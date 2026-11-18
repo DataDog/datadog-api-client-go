@@ -100,7 +100,7 @@ jobs:
           fi
       - name: Test authentication and credential refresh
         working-directory: tests
-        run: go test -race ./api -run 'AWS|OIDC|Authenticate|WithStaticCredentials|GenerateProof|CheckDatadogScoped'
+        run: go test -race ./api -run 'AWS|OIDC|Authenticate|WithStaticCredentials|GenerateProof|CheckDatadogScoped|DelegatedToken'
         env:
           GOTOOLCHAIN: auto
 
