@@ -15,7 +15,7 @@ type ProductAnalyticsJourneyFunnelStepGroup struct {
 	// Number of entities in this group that reached the next step.
 	ConversionCount int64 `json:"conversion_count"`
 	// Elapsed time statistics (min/max/avg in milliseconds).
-	ElapsedTimeToNextStep ProductAnalyticsElapsedTime `json:"elapsed_time_to_next_step"`
+	ElapsedTimeToNextStep *ProductAnalyticsElapsedTime `json:"elapsed_time_to_next_step,omitempty"`
 	// Group-by values identifying this cohort.
 	GroupTags []string `json:"group_tags"`
 	// Value of the computed metric for this group at this step.
@@ -29,10 +29,9 @@ type ProductAnalyticsJourneyFunnelStepGroup struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewProductAnalyticsJourneyFunnelStepGroup(conversionCount int64, elapsedTimeToNextStep ProductAnalyticsElapsedTime, groupTags []string, value float64) *ProductAnalyticsJourneyFunnelStepGroup {
+func NewProductAnalyticsJourneyFunnelStepGroup(conversionCount int64, groupTags []string, value float64) *ProductAnalyticsJourneyFunnelStepGroup {
 	this := ProductAnalyticsJourneyFunnelStepGroup{}
 	this.ConversionCount = conversionCount
-	this.ElapsedTimeToNextStep = elapsedTimeToNextStep
 	this.GroupTags = groupTags
 	this.Value = value
 	return &this
@@ -69,27 +68,32 @@ func (o *ProductAnalyticsJourneyFunnelStepGroup) SetConversionCount(v int64) {
 	o.ConversionCount = v
 }
 
-// GetElapsedTimeToNextStep returns the ElapsedTimeToNextStep field value.
+// GetElapsedTimeToNextStep returns the ElapsedTimeToNextStep field value if set, zero value otherwise.
 func (o *ProductAnalyticsJourneyFunnelStepGroup) GetElapsedTimeToNextStep() ProductAnalyticsElapsedTime {
-	if o == nil {
+	if o == nil || o.ElapsedTimeToNextStep == nil {
 		var ret ProductAnalyticsElapsedTime
 		return ret
 	}
-	return o.ElapsedTimeToNextStep
+	return *o.ElapsedTimeToNextStep
 }
 
-// GetElapsedTimeToNextStepOk returns a tuple with the ElapsedTimeToNextStep field value
+// GetElapsedTimeToNextStepOk returns a tuple with the ElapsedTimeToNextStep field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ProductAnalyticsJourneyFunnelStepGroup) GetElapsedTimeToNextStepOk() (*ProductAnalyticsElapsedTime, bool) {
-	if o == nil {
+	if o == nil || o.ElapsedTimeToNextStep == nil {
 		return nil, false
 	}
-	return &o.ElapsedTimeToNextStep, true
+	return o.ElapsedTimeToNextStep, true
 }
 
-// SetElapsedTimeToNextStep sets field value.
+// HasElapsedTimeToNextStep returns a boolean if a field has been set.
+func (o *ProductAnalyticsJourneyFunnelStepGroup) HasElapsedTimeToNextStep() bool {
+	return o != nil && o.ElapsedTimeToNextStep != nil
+}
+
+// SetElapsedTimeToNextStep gets a reference to the given ProductAnalyticsElapsedTime and assigns it to the ElapsedTimeToNextStep field.
 func (o *ProductAnalyticsJourneyFunnelStepGroup) SetElapsedTimeToNextStep(v ProductAnalyticsElapsedTime) {
-	o.ElapsedTimeToNextStep = v
+	o.ElapsedTimeToNextStep = &v
 }
 
 // GetGroupTags returns the GroupTags field value.
@@ -145,7 +149,9 @@ func (o ProductAnalyticsJourneyFunnelStepGroup) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["conversion_count"] = o.ConversionCount
-	toSerialize["elapsed_time_to_next_step"] = o.ElapsedTimeToNextStep
+	if o.ElapsedTimeToNextStep != nil {
+		toSerialize["elapsed_time_to_next_step"] = o.ElapsedTimeToNextStep
+	}
 	toSerialize["group_tags"] = o.GroupTags
 	toSerialize["value"] = o.Value
 
@@ -159,7 +165,7 @@ func (o ProductAnalyticsJourneyFunnelStepGroup) MarshalJSON() ([]byte, error) {
 func (o *ProductAnalyticsJourneyFunnelStepGroup) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		ConversionCount       *int64                       `json:"conversion_count"`
-		ElapsedTimeToNextStep *ProductAnalyticsElapsedTime `json:"elapsed_time_to_next_step"`
+		ElapsedTimeToNextStep *ProductAnalyticsElapsedTime `json:"elapsed_time_to_next_step,omitempty"`
 		GroupTags             *[]string                    `json:"group_tags"`
 		Value                 *float64                     `json:"value"`
 	}{}
@@ -168,9 +174,6 @@ func (o *ProductAnalyticsJourneyFunnelStepGroup) UnmarshalJSON(bytes []byte) (er
 	}
 	if all.ConversionCount == nil {
 		return fmt.Errorf("required field conversion_count missing")
-	}
-	if all.ElapsedTimeToNextStep == nil {
-		return fmt.Errorf("required field elapsed_time_to_next_step missing")
 	}
 	if all.GroupTags == nil {
 		return fmt.Errorf("required field group_tags missing")
@@ -187,10 +190,10 @@ func (o *ProductAnalyticsJourneyFunnelStepGroup) UnmarshalJSON(bytes []byte) (er
 
 	hasInvalidField := false
 	o.ConversionCount = *all.ConversionCount
-	if all.ElapsedTimeToNextStep.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.ElapsedTimeToNextStep != nil && all.ElapsedTimeToNextStep.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.ElapsedTimeToNextStep = *all.ElapsedTimeToNextStep
+	o.ElapsedTimeToNextStep = all.ElapsedTimeToNextStep
 	o.GroupTags = *all.GroupTags
 	o.Value = *all.Value
 
