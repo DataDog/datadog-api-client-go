@@ -12,7 +12,7 @@ import (
 
 // TeamLinkCreate Team link create
 type TeamLinkCreate struct {
-	// Team link attributes
+	// Team link attributes. A team can have at most 15 links.
 	Attributes TeamLinkAttributes `json:"attributes"`
 	// Team link type
 	Type TeamLinkType `json:"type"`

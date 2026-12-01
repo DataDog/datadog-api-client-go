@@ -12,11 +12,11 @@ import (
 
 // TeamHierarchyLinkTeamAttributes Team hierarchy links connect different teams. This represents attributes from teams that are connected by the team hierarchy link.
 type TeamHierarchyLinkTeamAttributes struct {
-	// The team's avatar
+	// The team's avatar, a single grapheme of at most 64 bytes.
 	Avatar datadog.NullableString `json:"avatar,omitempty"`
 	// The team's banner
 	Banner *int64 `json:"banner,omitempty"`
-	// The team's handle
+	// The team's handle. Limited to 195 bytes.
 	Handle string `json:"handle"`
 	// Whether the team is managed
 	IsManaged *bool `json:"is_managed,omitempty"`
@@ -24,7 +24,7 @@ type TeamHierarchyLinkTeamAttributes struct {
 	IsOpenMembership *bool `json:"is_open_membership,omitempty"`
 	// The number of links for the team
 	LinkCount *int64 `json:"link_count,omitempty"`
-	// The team's name
+	// The team's name. Can't be blank.
 	Name string `json:"name"`
 	// The team's summary
 	Summary datadog.NullableString `json:"summary,omitempty"`
