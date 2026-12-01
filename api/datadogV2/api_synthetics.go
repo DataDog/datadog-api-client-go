@@ -1075,7 +1075,8 @@ func (r *GetSyntheticsBrowserTestResultOptionalParameters) WithTimestamp(timesta
 }
 
 // GetSyntheticsBrowserTestResult Get a browser test result.
-// Get a specific full result from a given Synthetic browser test.
+// Get the full result of a Synthetic browser test.
+// For browser tests, `GetSyntheticsTestResult` returns the same result.
 func (a *SyntheticsApi) GetSyntheticsBrowserTestResult(ctx _context.Context, publicId string, resultId string, o ...GetSyntheticsBrowserTestResultOptionalParameters) (SyntheticsTestResultResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1513,7 +1514,13 @@ func (r *GetSyntheticsTestResultOptionalParameters) WithTimestamp(timestamp int6
 }
 
 // GetSyntheticsTestResult Get a test result.
-// Get a specific full result from a given Synthetic test.
+// Get the full result of a Synthetic test, including API and browser tests, by test public ID and result ID.
+// Keep result IDs as strings. Leave the optional `timestamp` unset unless you know the exact result event time
+// in Unix milliseconds.
+//
+// To inspect what ran, follow `data.relationships.test` to the test resource in `included`, when present.
+// Its `attributes.config` and `attributes.options` reflect run overrides and may differ from the current test.
+// `attributes.version` identifies the saved test version when available.
 func (a *SyntheticsApi) GetSyntheticsTestResult(ctx _context.Context, publicId string, resultId string, o ...GetSyntheticsTestResultOptionalParameters) (SyntheticsTestResultResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2017,7 +2024,8 @@ func (r *ListSyntheticsBrowserTestLatestResultsOptionalParameters) WithDeviceId(
 }
 
 // ListSyntheticsBrowserTestLatestResults Get a browser test's latest results.
-// Get the latest result summaries for a given Synthetic browser test.
+// Get the latest result summaries for a Synthetic browser test.
+// For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.
 // To filter tests across your organization by monitor status, state, or tags, use
 // the Search Synthetic tests with filters endpoint.
 func (a *SyntheticsApi) ListSyntheticsBrowserTestLatestResults(ctx _context.Context, publicId string, o ...ListSyntheticsBrowserTestLatestResultsOptionalParameters) (SyntheticsTestLatestResultsResponse, *_nethttp.Response, error) {
@@ -2315,7 +2323,12 @@ func (r *ListSyntheticsTestLatestResultsOptionalParameters) WithDeviceId(deviceI
 }
 
 // ListSyntheticsTestLatestResults Get a test's latest results.
-// Get the latest result summaries for a given Synthetic test.
+// Get the latest run summaries for a Synthetic test, including API and browser tests.
+// If you know the test public ID and result ID, fetch that run directly with `GetSyntheticsTestResult`.
+//
+// To find a failed run without a result ID, use `status=failed` with bounded `from_ts` and `to_ts` values
+// in Unix milliseconds. For an unresolved alert, treat nearby failures as candidates only.
+// Pass the selected summary's `id` as `result_id` to `GetSyntheticsTestResult`.
 // To filter tests across your organization by monitor status, state, or tags, use
 // the Search Synthetic tests with filters endpoint.
 func (a *SyntheticsApi) ListSyntheticsTestLatestResults(ctx _context.Context, publicId string, o ...ListSyntheticsTestLatestResultsOptionalParameters) (SyntheticsTestLatestResultsResponse, *_nethttp.Response, error) {
