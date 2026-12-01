@@ -36,6 +36,10 @@ type OIDCCloudAuthProviderAttributesResponse struct {
 	ProviderName *string `json:"provider_name,omitempty"`
 	// Claim matchers required for every token from this provider, in addition to the persona mapping matchers. Shared issuers can require an exact tenant claim.
 	RequiredClaims []OIDCCloudAuthClaimMatcher `json:"required_claims,omitempty"`
+	// Time the configuration was last updated.
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+	// UUID of the user who last updated the configuration.
+	UpdatedBy *uuid.UUID `json:"updated_by,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -374,6 +378,62 @@ func (o *OIDCCloudAuthProviderAttributesResponse) SetRequiredClaims(v []OIDCClou
 	o.RequiredClaims = v
 }
 
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
+func (o *OIDCCloudAuthProviderAttributesResponse) GetUpdatedAt() time.Time {
+	if o == nil || o.UpdatedAt == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.UpdatedAt
+}
+
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OIDCCloudAuthProviderAttributesResponse) GetUpdatedAtOk() (*time.Time, bool) {
+	if o == nil || o.UpdatedAt == nil {
+		return nil, false
+	}
+	return o.UpdatedAt, true
+}
+
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *OIDCCloudAuthProviderAttributesResponse) HasUpdatedAt() bool {
+	return o != nil && o.UpdatedAt != nil
+}
+
+// SetUpdatedAt gets a reference to the given time.Time and assigns it to the UpdatedAt field.
+func (o *OIDCCloudAuthProviderAttributesResponse) SetUpdatedAt(v time.Time) {
+	o.UpdatedAt = &v
+}
+
+// GetUpdatedBy returns the UpdatedBy field value if set, zero value otherwise.
+func (o *OIDCCloudAuthProviderAttributesResponse) GetUpdatedBy() uuid.UUID {
+	if o == nil || o.UpdatedBy == nil {
+		var ret uuid.UUID
+		return ret
+	}
+	return *o.UpdatedBy
+}
+
+// GetUpdatedByOk returns a tuple with the UpdatedBy field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OIDCCloudAuthProviderAttributesResponse) GetUpdatedByOk() (*uuid.UUID, bool) {
+	if o == nil || o.UpdatedBy == nil {
+		return nil, false
+	}
+	return o.UpdatedBy, true
+}
+
+// HasUpdatedBy returns a boolean if a field has been set.
+func (o *OIDCCloudAuthProviderAttributesResponse) HasUpdatedBy() bool {
+	return o != nil && o.UpdatedBy != nil
+}
+
+// SetUpdatedBy gets a reference to the given uuid.UUID and assigns it to the UpdatedBy field.
+func (o *OIDCCloudAuthProviderAttributesResponse) SetUpdatedBy(v uuid.UUID) {
+	o.UpdatedBy = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o OIDCCloudAuthProviderAttributesResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -417,6 +477,16 @@ func (o OIDCCloudAuthProviderAttributesResponse) MarshalJSON() ([]byte, error) {
 	if o.RequiredClaims != nil {
 		toSerialize["required_claims"] = o.RequiredClaims
 	}
+	if o.UpdatedAt != nil {
+		if o.UpdatedAt.Nanosecond() == 0 {
+			toSerialize["updated_at"] = o.UpdatedAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["updated_at"] = o.UpdatedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
+	}
+	if o.UpdatedBy != nil {
+		toSerialize["updated_by"] = o.UpdatedBy
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -438,13 +508,15 @@ func (o *OIDCCloudAuthProviderAttributesResponse) UnmarshalJSON(bytes []byte) (e
 		OrgUuidSource     *OIDCCloudAuthOrgUUIDSource `json:"org_uuid_source,omitempty"`
 		ProviderName      *string                     `json:"provider_name,omitempty"`
 		RequiredClaims    []OIDCCloudAuthClaimMatcher `json:"required_claims,omitempty"`
+		UpdatedAt         *time.Time                  `json:"updated_at,omitempty"`
+		UpdatedBy         *uuid.UUID                  `json:"updated_by,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"audiences", "created_at", "created_by", "discovery_type", "identity_claim_name", "issuer_url", "jwks_url", "org_uuid_claim_name", "org_uuid_source", "provider_name", "required_claims"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"audiences", "created_at", "created_by", "discovery_type", "identity_claim_name", "issuer_url", "jwks_url", "org_uuid_claim_name", "org_uuid_source", "provider_name", "required_claims", "updated_at", "updated_by"})
 	} else {
 		return err
 	}
@@ -469,6 +541,8 @@ func (o *OIDCCloudAuthProviderAttributesResponse) UnmarshalJSON(bytes []byte) (e
 	}
 	o.ProviderName = all.ProviderName
 	o.RequiredClaims = all.RequiredClaims
+	o.UpdatedAt = all.UpdatedAt
+	o.UpdatedBy = all.UpdatedBy
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

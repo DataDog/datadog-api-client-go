@@ -10,7 +10,8 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// OIDCCloudAuthClaimMatcherCreate Claim condition for creating a provider or persona mapping. A token claim must match at least one configured value.
+// OIDCCloudAuthClaimMatcherCreate Claim condition for creating a provider, persona mapping, or intake mapping. A token claim must
+// match at least one configured value.
 type OIDCCloudAuthClaimMatcherCreate struct {
 	// Name of the token claim.
 	Claim string `json:"claim"`
