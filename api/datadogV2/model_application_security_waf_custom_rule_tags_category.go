@@ -10,7 +10,8 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafCustomRuleTagsCategory The category of the WAF Rule, can be either `business_logic`, `attack_attempt` or `security_response`.
+// ApplicationSecurityWafCustomRuleTagsCategory The category of the WAF rule: `business_logic`, `attack_attempt`, `security_response`, or `api_security`.
+// A `business_logic` rule cannot be blocking.
 type ApplicationSecurityWafCustomRuleTagsCategory string
 
 // List of ApplicationSecurityWafCustomRuleTagsCategory.
@@ -18,12 +19,14 @@ const (
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_ATTACK_ATTEMPT    ApplicationSecurityWafCustomRuleTagsCategory = "attack_attempt"
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_BUSINESS_LOGIC    ApplicationSecurityWafCustomRuleTagsCategory = "business_logic"
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_SECURITY_RESPONSE ApplicationSecurityWafCustomRuleTagsCategory = "security_response"
+	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_API_SECURITY      ApplicationSecurityWafCustomRuleTagsCategory = "api_security"
 )
 
 var allowedApplicationSecurityWafCustomRuleTagsCategoryEnumValues = []ApplicationSecurityWafCustomRuleTagsCategory{
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_ATTACK_ATTEMPT,
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_BUSINESS_LOGIC,
 	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_SECURITY_RESPONSE,
+	APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_API_SECURITY,
 }
 
 // GetAllowedValues reeturns the list of possible values.

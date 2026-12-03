@@ -10,17 +10,24 @@ import (
 
 // ApplicationSecurityWafExclusionFilterAttributes Attributes describing a WAF exclusion filter.
 type ApplicationSecurityWafExclusionFilterAttributes struct {
+	// Conditions on the request that must all match for the exclusion filter to apply, in addition to `path_glob` and `ip_list`.
+	Conditions []ApplicationSecurityWafExclusionFilterCondition `json:"conditions,omitempty"`
 	// A description for the exclusion filter.
 	Description *string `json:"description,omitempty"`
 	// Indicates whether the exclusion filter is enabled.
 	Enabled *bool `json:"enabled,omitempty"`
 	// The event query matched by the legacy exclusion filter. Cannot be created nor updated.
 	EventQuery *string `json:"event_query,omitempty"`
+	// Request inputs excluded from the evaluation of the targeted WAF rules.
+	Inputs []ApplicationSecurityWafExclusionFilterInput `json:"inputs,omitempty"`
 	// The client IP addresses matched by the exclusion filter (CIDR notation is supported).
 	IpList []string `json:"ip_list,omitempty"`
 	// Extra information about the exclusion filter.
 	Metadata *ApplicationSecurityWafExclusionFilterMetadata `json:"metadata,omitempty"`
-	// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+	// The action taken when the exclusion filter matches. When set to `monitor`, security traces are emitted but the
+	// requests are not blocked. By default, security traces are not emitted and the requests are not blocked.
+	// A `monitor` exclusion filter can match only on `ip_list`: it cannot have `path_glob`, `parameters`,
+	// `rules_target`, `conditions`, or `inputs`.
 	OnMatch *ApplicationSecurityWafExclusionFilterOnMatch `json:"on_match,omitempty"`
 	// A list of parameters matched by the exclusion filter in the HTTP query string and HTTP request body. Nested parameters can be matched by joining fields with a dot character.
 	Parameters []string `json:"parameters,omitempty"`
@@ -52,6 +59,34 @@ func NewApplicationSecurityWafExclusionFilterAttributes() *ApplicationSecurityWa
 func NewApplicationSecurityWafExclusionFilterAttributesWithDefaults() *ApplicationSecurityWafExclusionFilterAttributes {
 	this := ApplicationSecurityWafExclusionFilterAttributes{}
 	return &this
+}
+
+// GetConditions returns the Conditions field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) GetConditions() []ApplicationSecurityWafExclusionFilterCondition {
+	if o == nil || o.Conditions == nil {
+		var ret []ApplicationSecurityWafExclusionFilterCondition
+		return ret
+	}
+	return o.Conditions
+}
+
+// GetConditionsOk returns a tuple with the Conditions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) GetConditionsOk() (*[]ApplicationSecurityWafExclusionFilterCondition, bool) {
+	if o == nil || o.Conditions == nil {
+		return nil, false
+	}
+	return &o.Conditions, true
+}
+
+// HasConditions returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) HasConditions() bool {
+	return o != nil && o.Conditions != nil
+}
+
+// SetConditions gets a reference to the given []ApplicationSecurityWafExclusionFilterCondition and assigns it to the Conditions field.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) SetConditions(v []ApplicationSecurityWafExclusionFilterCondition) {
+	o.Conditions = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -136,6 +171,34 @@ func (o *ApplicationSecurityWafExclusionFilterAttributes) HasEventQuery() bool {
 // SetEventQuery gets a reference to the given string and assigns it to the EventQuery field.
 func (o *ApplicationSecurityWafExclusionFilterAttributes) SetEventQuery(v string) {
 	o.EventQuery = &v
+}
+
+// GetInputs returns the Inputs field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) GetInputs() []ApplicationSecurityWafExclusionFilterInput {
+	if o == nil || o.Inputs == nil {
+		var ret []ApplicationSecurityWafExclusionFilterInput
+		return ret
+	}
+	return o.Inputs
+}
+
+// GetInputsOk returns a tuple with the Inputs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) GetInputsOk() (*[]ApplicationSecurityWafExclusionFilterInput, bool) {
+	if o == nil || o.Inputs == nil {
+		return nil, false
+	}
+	return &o.Inputs, true
+}
+
+// HasInputs returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) HasInputs() bool {
+	return o != nil && o.Inputs != nil
+}
+
+// SetInputs gets a reference to the given []ApplicationSecurityWafExclusionFilterInput and assigns it to the Inputs field.
+func (o *ApplicationSecurityWafExclusionFilterAttributes) SetInputs(v []ApplicationSecurityWafExclusionFilterInput) {
+	o.Inputs = v
 }
 
 // GetIpList returns the IpList field value if set, zero value otherwise.
@@ -368,6 +431,9 @@ func (o ApplicationSecurityWafExclusionFilterAttributes) MarshalJSON() ([]byte, 
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Conditions != nil {
+		toSerialize["conditions"] = o.Conditions
+	}
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
@@ -376,6 +442,9 @@ func (o ApplicationSecurityWafExclusionFilterAttributes) MarshalJSON() ([]byte, 
 	}
 	if o.EventQuery != nil {
 		toSerialize["event_query"] = o.EventQuery
+	}
+	if o.Inputs != nil {
+		toSerialize["inputs"] = o.Inputs
 	}
 	if o.IpList != nil {
 		toSerialize["ip_list"] = o.IpList
@@ -411,9 +480,11 @@ func (o ApplicationSecurityWafExclusionFilterAttributes) MarshalJSON() ([]byte, 
 // UnmarshalJSON deserializes the given payload.
 func (o *ApplicationSecurityWafExclusionFilterAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Conditions  []ApplicationSecurityWafExclusionFilterCondition   `json:"conditions,omitempty"`
 		Description *string                                            `json:"description,omitempty"`
 		Enabled     *bool                                              `json:"enabled,omitempty"`
 		EventQuery  *string                                            `json:"event_query,omitempty"`
+		Inputs      []ApplicationSecurityWafExclusionFilterInput       `json:"inputs,omitempty"`
 		IpList      []string                                           `json:"ip_list,omitempty"`
 		Metadata    *ApplicationSecurityWafExclusionFilterMetadata     `json:"metadata,omitempty"`
 		OnMatch     *ApplicationSecurityWafExclusionFilterOnMatch      `json:"on_match,omitempty"`
@@ -428,15 +499,17 @@ func (o *ApplicationSecurityWafExclusionFilterAttributes) UnmarshalJSON(bytes []
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "enabled", "event_query", "ip_list", "metadata", "on_match", "parameters", "path_glob", "rules_target", "scope", "search_query"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"conditions", "description", "enabled", "event_query", "inputs", "ip_list", "metadata", "on_match", "parameters", "path_glob", "rules_target", "scope", "search_query"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.Conditions = all.Conditions
 	o.Description = all.Description
 	o.Enabled = all.Enabled
 	o.EventQuery = all.EventQuery
+	o.Inputs = all.Inputs
 	o.IpList = all.IpList
 	if all.Metadata != nil && all.Metadata.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
