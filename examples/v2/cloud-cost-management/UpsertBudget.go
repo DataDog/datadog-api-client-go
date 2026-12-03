@@ -42,6 +42,7 @@ func main() {
 						},
 					},
 				},
+				Id:           datadog.PtrString("00000000-0a0a-0a0a-aaa0-00000000000a"),
 				MetricsQuery: datadog.PtrString("aws.cost.amortized{service:ec2} by {service}"),
 				Name:         datadog.PtrString("my budget"),
 				OrgId:        datadog.PtrInt64(123),

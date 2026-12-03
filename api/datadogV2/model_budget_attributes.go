@@ -26,6 +26,11 @@ type BudgetAttributes struct {
 	EndMonth *int64 `json:"end_month,omitempty"`
 	// The list of monthly budget entries.
 	Entries []BudgetWithEntriesDataAttributesEntriesItems `json:"entries,omitempty"`
+	// The identifier of the budget to update, as an alternative to `data.id`.
+	// Omit both identifiers to create a new budget.
+	// Only used in requests; the response returns the identifier in `data.id`.
+	// If both are provided, `data.attributes.id` takes precedence.
+	Id *string `json:"id,omitempty"`
 	// The cost query used to track against the budget.
 	MetricsQuery *string `json:"metrics_query,omitempty"`
 	// The name of the budget.
@@ -288,6 +293,34 @@ func (o *BudgetAttributes) SetEntries(v []BudgetWithEntriesDataAttributesEntries
 	o.Entries = v
 }
 
+// GetId returns the Id field value if set, zero value otherwise.
+func (o *BudgetAttributes) GetId() string {
+	if o == nil || o.Id == nil {
+		var ret string
+		return ret
+	}
+	return *o.Id
+}
+
+// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BudgetAttributes) GetIdOk() (*string, bool) {
+	if o == nil || o.Id == nil {
+		return nil, false
+	}
+	return o.Id, true
+}
+
+// HasId returns a boolean if a field has been set.
+func (o *BudgetAttributes) HasId() bool {
+	return o != nil && o.Id != nil
+}
+
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *BudgetAttributes) SetId(v string) {
+	o.Id = &v
+}
+
 // GetMetricsQuery returns the MetricsQuery field value if set, zero value otherwise.
 func (o *BudgetAttributes) GetMetricsQuery() string {
 	if o == nil || o.MetricsQuery == nil {
@@ -542,6 +575,9 @@ func (o BudgetAttributes) MarshalJSON() ([]byte, error) {
 	if o.Entries != nil {
 		toSerialize["entries"] = o.Entries
 	}
+	if o.Id != nil {
+		toSerialize["id"] = o.Id
+	}
 	if o.MetricsQuery != nil {
 		toSerialize["metrics_query"] = o.MetricsQuery
 	}
@@ -584,6 +620,7 @@ func (o *BudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		CreatedBy        *string                                       `json:"created_by,omitempty"`
 		EndMonth         *int64                                        `json:"end_month,omitempty"`
 		Entries          []BudgetWithEntriesDataAttributesEntriesItems `json:"entries,omitempty"`
+		Id               *string                                       `json:"id,omitempty"`
 		MetricsQuery     *string                                       `json:"metrics_query,omitempty"`
 		Name             *string                                       `json:"name,omitempty"`
 		OrgId            *int64                                        `json:"org_id,omitempty"`
@@ -598,7 +635,7 @@ func (o *BudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"costs", "costs_period_end", "costs_period_start", "costs_unit", "created_at", "created_by", "end_month", "entries", "metrics_query", "name", "org_id", "start_month", "tags", "total_amount", "updated_at", "updated_by"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"costs", "costs_period_end", "costs_period_start", "costs_unit", "created_at", "created_by", "end_month", "entries", "id", "metrics_query", "name", "org_id", "start_month", "tags", "total_amount", "updated_at", "updated_by"})
 	} else {
 		return err
 	}
@@ -618,6 +655,7 @@ func (o *BudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.CreatedBy = all.CreatedBy
 	o.EndMonth = all.EndMonth
 	o.Entries = all.Entries
+	o.Id = all.Id
 	o.MetricsQuery = all.MetricsQuery
 	o.Name = all.Name
 	o.OrgId = all.OrgId
