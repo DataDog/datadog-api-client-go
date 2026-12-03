@@ -20,44 +20,42 @@ require golang.org/x/net v0.36.0 // indirect
 require (
 	github.com/DataDog/datadog-api-client-go/packages/account-management v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/actions v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/ai-gateway v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/ai-guard v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/ai-observability v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/apm v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/app-api-protection v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/app-builder v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/audit-trail v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/bits-ai v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/case-management v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/ci-visibility v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/cloud-cost v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/cloud-cost-management v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/cloud-integrations v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/cloud-network-monitoring v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/code-coverage v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/cloud-security v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/code-security v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/containers v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/core v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/dashboards v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/data-observability v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/data-quality-monitoring v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/ddsql v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/disaster-recovery v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/end-user-device-monitoring v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/delivery-performance v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/deployment-gates v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/device-monitoring v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/error-tracking v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/events v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/experiments v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/feature-flags v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/fleet-automation v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/governance v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/incident-management v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/host-monitoring v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/incident-response v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/infrastructure v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/integrations v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/logs v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/metrics v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/monitors v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/multi-org v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/network-device-monitoring v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/network-monitoring v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/notebooks v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/observability-pipelines v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/on-call v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/product-analytics v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/reference-tables v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/rum v0.0.1
@@ -67,14 +65,13 @@ require (
 	github.com/DataDog/datadog-api-client-go/packages/service-level-objectives v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/session-replay v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/software-catalog v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/software-delivery v0.0.1
+	github.com/DataDog/datadog-api-client-go/packages/status-pages v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/storage-management v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/synthetics v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/teams v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/test-optimization v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/usage-metering v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/widgets v0.0.1
-	github.com/DataDog/datadog-api-client-go/packages/workflow-automation v0.0.1
 	github.com/DataDog/datadog-api-client-go/packages/workload-protection v0.0.1
 	github.com/DataDog/datadog-go v4.8.2+incompatible // indirect
 	github.com/DataDog/sketches-go v1.0.0 // indirect
@@ -116,21 +113,11 @@ replace github.com/DataDog/datadog-api-client-go/packages/apm => ../packages/apm
 
 replace github.com/DataDog/datadog-api-client-go/packages/app-api-protection => ../packages/app-api-protection
 
-replace github.com/DataDog/datadog-api-client-go/packages/app-builder => ../packages/app-builder
-
-replace github.com/DataDog/datadog-api-client-go/packages/audit-trail => ../packages/audit-trail
-
 replace github.com/DataDog/datadog-api-client-go/packages/bits-ai => ../packages/bits-ai
 
 replace github.com/DataDog/datadog-api-client-go/packages/ci-visibility => ../packages/ci-visibility
 
-replace github.com/DataDog/datadog-api-client-go/packages/cloud-cost => ../packages/cloud-cost
-
 replace github.com/DataDog/datadog-api-client-go/packages/cloud-integrations => ../packages/cloud-integrations
-
-replace github.com/DataDog/datadog-api-client-go/packages/cloud-network-monitoring => ../packages/cloud-network-monitoring
-
-replace github.com/DataDog/datadog-api-client-go/packages/code-coverage => ../packages/code-coverage
 
 replace github.com/DataDog/datadog-api-client-go/packages/code-security => ../packages/code-security
 
@@ -140,13 +127,7 @@ replace github.com/DataDog/datadog-api-client-go/packages/core => ../packages/co
 
 replace github.com/DataDog/datadog-api-client-go/packages/dashboards => ../packages/dashboards
 
-replace github.com/DataDog/datadog-api-client-go/packages/data-observability => ../packages/data-observability
-
 replace github.com/DataDog/datadog-api-client-go/packages/ddsql => ../packages/ddsql
-
-replace github.com/DataDog/datadog-api-client-go/packages/disaster-recovery => ../packages/disaster-recovery
-
-replace github.com/DataDog/datadog-api-client-go/packages/end-user-device-monitoring => ../packages/end-user-device-monitoring
 
 replace github.com/DataDog/datadog-api-client-go/packages/error-tracking => ../packages/error-tracking
 
@@ -160,11 +141,7 @@ replace github.com/DataDog/datadog-api-client-go/packages/fleet-automation => ..
 
 replace github.com/DataDog/datadog-api-client-go/packages/governance => ../packages/governance
 
-replace github.com/DataDog/datadog-api-client-go/packages/incident-management => ../packages/incident-management
-
 replace github.com/DataDog/datadog-api-client-go/packages/incident-response => ../packages/incident-response
-
-replace github.com/DataDog/datadog-api-client-go/packages/infrastructure => ../packages/infrastructure
 
 replace github.com/DataDog/datadog-api-client-go/packages/integrations => ../packages/integrations
 
@@ -176,13 +153,9 @@ replace github.com/DataDog/datadog-api-client-go/packages/monitors => ../package
 
 replace github.com/DataDog/datadog-api-client-go/packages/multi-org => ../packages/multi-org
 
-replace github.com/DataDog/datadog-api-client-go/packages/network-device-monitoring => ../packages/network-device-monitoring
-
 replace github.com/DataDog/datadog-api-client-go/packages/notebooks => ../packages/notebooks
 
 replace github.com/DataDog/datadog-api-client-go/packages/observability-pipelines => ../packages/observability-pipelines
-
-replace github.com/DataDog/datadog-api-client-go/packages/on-call => ../packages/on-call
 
 replace github.com/DataDog/datadog-api-client-go/packages/product-analytics => ../packages/product-analytics
 
@@ -202,8 +175,6 @@ replace github.com/DataDog/datadog-api-client-go/packages/session-replay => ../p
 
 replace github.com/DataDog/datadog-api-client-go/packages/software-catalog => ../packages/software-catalog
 
-replace github.com/DataDog/datadog-api-client-go/packages/software-delivery => ../packages/software-delivery
-
 replace github.com/DataDog/datadog-api-client-go/packages/storage-management => ../packages/storage-management
 
 replace github.com/DataDog/datadog-api-client-go/packages/synthetics => ../packages/synthetics
@@ -216,6 +187,26 @@ replace github.com/DataDog/datadog-api-client-go/packages/usage-metering => ../p
 
 replace github.com/DataDog/datadog-api-client-go/packages/widgets => ../packages/widgets
 
-replace github.com/DataDog/datadog-api-client-go/packages/workflow-automation => ../packages/workflow-automation
-
 replace github.com/DataDog/datadog-api-client-go/packages/workload-protection => ../packages/workload-protection
+
+replace github.com/DataDog/datadog-api-client-go/packages/ai-gateway => ../packages/ai-gateway
+
+replace github.com/DataDog/datadog-api-client-go/packages/case-management => ../packages/case-management
+
+replace github.com/DataDog/datadog-api-client-go/packages/cloud-cost-management => ../packages/cloud-cost-management
+
+replace github.com/DataDog/datadog-api-client-go/packages/cloud-security => ../packages/cloud-security
+
+replace github.com/DataDog/datadog-api-client-go/packages/data-quality-monitoring => ../packages/data-quality-monitoring
+
+replace github.com/DataDog/datadog-api-client-go/packages/delivery-performance => ../packages/delivery-performance
+
+replace github.com/DataDog/datadog-api-client-go/packages/deployment-gates => ../packages/deployment-gates
+
+replace github.com/DataDog/datadog-api-client-go/packages/device-monitoring => ../packages/device-monitoring
+
+replace github.com/DataDog/datadog-api-client-go/packages/host-monitoring => ../packages/host-monitoring
+
+replace github.com/DataDog/datadog-api-client-go/packages/network-monitoring => ../packages/network-monitoring
+
+replace github.com/DataDog/datadog-api-client-go/packages/status-pages => ../packages/status-pages
