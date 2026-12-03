@@ -1,0 +1,219 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+
+package datadogV2
+
+import (
+	"github.com/DataDog/datadog-api-client-go/packages/core/api/datadog"
+)
+
+// ActionConnectionAttributesUpdate The definition of `ActionConnectionAttributesUpdate` object.
+type ActionConnectionAttributesUpdate struct {
+	// AWS Secrets Manager settings shared by the credential references on a `DATACENTER` connection. These settings are required whenever a field uses an AWS Secrets Manager reference.
+	ExternalSecretsManager NullableActionConnectionAWSSecretsManager `json:"external_secrets_manager,omitempty"`
+	// The definition of `ActionConnectionIntegrationUpdate` object.
+	Integration *ActionConnectionIntegrationUpdate `json:"integration,omitempty"`
+	// Name of the connection
+	Name *string `json:"name,omitempty"`
+	// Tags associated with the connection. Each tag must follow the `key:value` format.
+	// The `default` tag key is reserved.
+	Tags []string `json:"tags,omitempty"`
+	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
+	UnparsedObject       map[string]interface{} `json:"-"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// NewActionConnectionAttributesUpdate instantiates a new ActionConnectionAttributesUpdate object.
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed.
+func NewActionConnectionAttributesUpdate() *ActionConnectionAttributesUpdate {
+	this := ActionConnectionAttributesUpdate{}
+	return &this
+}
+
+// NewActionConnectionAttributesUpdateWithDefaults instantiates a new ActionConnectionAttributesUpdate object.
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set.
+func NewActionConnectionAttributesUpdateWithDefaults() *ActionConnectionAttributesUpdate {
+	this := ActionConnectionAttributesUpdate{}
+	return &this
+}
+
+// GetExternalSecretsManager returns the ExternalSecretsManager field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ActionConnectionAttributesUpdate) GetExternalSecretsManager() ActionConnectionAWSSecretsManager {
+	if o == nil || o.ExternalSecretsManager.Get() == nil {
+		var ret ActionConnectionAWSSecretsManager
+		return ret
+	}
+	return *o.ExternalSecretsManager.Get()
+}
+
+// GetExternalSecretsManagerOk returns a tuple with the ExternalSecretsManager field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *ActionConnectionAttributesUpdate) GetExternalSecretsManagerOk() (*ActionConnectionAWSSecretsManager, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExternalSecretsManager.Get(), o.ExternalSecretsManager.IsSet()
+}
+
+// HasExternalSecretsManager returns a boolean if a field has been set.
+func (o *ActionConnectionAttributesUpdate) HasExternalSecretsManager() bool {
+	return o != nil && o.ExternalSecretsManager.IsSet()
+}
+
+// SetExternalSecretsManager gets a reference to the given NullableActionConnectionAWSSecretsManager and assigns it to the ExternalSecretsManager field.
+func (o *ActionConnectionAttributesUpdate) SetExternalSecretsManager(v ActionConnectionAWSSecretsManager) {
+	o.ExternalSecretsManager.Set(&v)
+}
+
+// SetExternalSecretsManagerNil sets the value for ExternalSecretsManager to be an explicit nil.
+func (o *ActionConnectionAttributesUpdate) SetExternalSecretsManagerNil() {
+	o.ExternalSecretsManager.Set(nil)
+}
+
+// UnsetExternalSecretsManager ensures that no value is present for ExternalSecretsManager, not even an explicit nil.
+func (o *ActionConnectionAttributesUpdate) UnsetExternalSecretsManager() {
+	o.ExternalSecretsManager.Unset()
+}
+
+// GetIntegration returns the Integration field value if set, zero value otherwise.
+func (o *ActionConnectionAttributesUpdate) GetIntegration() ActionConnectionIntegrationUpdate {
+	if o == nil || o.Integration == nil {
+		var ret ActionConnectionIntegrationUpdate
+		return ret
+	}
+	return *o.Integration
+}
+
+// GetIntegrationOk returns a tuple with the Integration field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionConnectionAttributesUpdate) GetIntegrationOk() (*ActionConnectionIntegrationUpdate, bool) {
+	if o == nil || o.Integration == nil {
+		return nil, false
+	}
+	return o.Integration, true
+}
+
+// HasIntegration returns a boolean if a field has been set.
+func (o *ActionConnectionAttributesUpdate) HasIntegration() bool {
+	return o != nil && o.Integration != nil
+}
+
+// SetIntegration gets a reference to the given ActionConnectionIntegrationUpdate and assigns it to the Integration field.
+func (o *ActionConnectionAttributesUpdate) SetIntegration(v ActionConnectionIntegrationUpdate) {
+	o.Integration = &v
+}
+
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *ActionConnectionAttributesUpdate) GetName() string {
+	if o == nil || o.Name == nil {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionConnectionAttributesUpdate) GetNameOk() (*string, bool) {
+	if o == nil || o.Name == nil {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *ActionConnectionAttributesUpdate) HasName() bool {
+	return o != nil && o.Name != nil
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *ActionConnectionAttributesUpdate) SetName(v string) {
+	o.Name = &v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *ActionConnectionAttributesUpdate) GetTags() []string {
+	if o == nil || o.Tags == nil {
+		var ret []string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ActionConnectionAttributesUpdate) GetTagsOk() (*[]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return &o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *ActionConnectionAttributesUpdate) HasTags() bool {
+	return o != nil && o.Tags != nil
+}
+
+// SetTags gets a reference to the given []string and assigns it to the Tags field.
+func (o *ActionConnectionAttributesUpdate) SetTags(v []string) {
+	o.Tags = v
+}
+
+// MarshalJSON serializes the struct using spec logic.
+func (o ActionConnectionAttributesUpdate) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.UnparsedObject != nil {
+		return datadog.Marshal(o.UnparsedObject)
+	}
+	if o.ExternalSecretsManager.IsSet() {
+		toSerialize["external_secrets_manager"] = o.ExternalSecretsManager.Get()
+	}
+	if o.Integration != nil {
+		toSerialize["integration"] = o.Integration
+	}
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+	return datadog.Marshal(toSerialize)
+}
+
+// UnmarshalJSON deserializes the given payload.
+func (o *ActionConnectionAttributesUpdate) UnmarshalJSON(bytes []byte) (err error) {
+	all := struct {
+		ExternalSecretsManager NullableActionConnectionAWSSecretsManager `json:"external_secrets_manager,omitempty"`
+		Integration            *ActionConnectionIntegrationUpdate        `json:"integration,omitempty"`
+		Name                   *string                                   `json:"name,omitempty"`
+		Tags                   []string                                  `json:"tags,omitempty"`
+	}{}
+	if err = datadog.Unmarshal(bytes, &all); err != nil {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	additionalProperties := make(map[string]interface{})
+	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
+		datadog.DeleteKeys(additionalProperties, &[]string{"external_secrets_manager", "integration", "name", "tags"})
+	} else {
+		return err
+	}
+	o.ExternalSecretsManager = all.ExternalSecretsManager
+	o.Integration = all.Integration
+	o.Name = all.Name
+	o.Tags = all.Tags
+
+	if len(additionalProperties) > 0 {
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return nil
+}
