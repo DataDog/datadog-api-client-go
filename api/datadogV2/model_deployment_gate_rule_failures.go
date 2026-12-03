@@ -12,12 +12,18 @@ import (
 
 // DeploymentGateRuleFailures Rule failure details.
 type DeploymentGateRuleFailures struct {
+	// Supporting evidence items for a Bits Deployment Analysis rule failure.
+	Evidence []DeploymentGateRuleFailureEvidence `json:"evidence,omitempty"`
+	// Whether `evidence` or `relevant_signals` were truncated to stay within response size limits.
+	EvidenceTruncated *bool `json:"evidence_truncated,omitempty"`
 	// Names of faulty APM resources.
 	FaultyApmResources []string `json:"faulty_apm_resources"`
 	//
 	Monitors []DeploymentGateRuleFailureMonitor `json:"monitors"`
 	//
 	Narratives []DeploymentGateRuleFailureNarrative `json:"narratives"`
+	// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+	RelevantSignals []string `json:"relevant_signals,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -41,6 +47,62 @@ func NewDeploymentGateRuleFailures(faultyApmResources []string, monitors []Deplo
 func NewDeploymentGateRuleFailuresWithDefaults() *DeploymentGateRuleFailures {
 	this := DeploymentGateRuleFailures{}
 	return &this
+}
+
+// GetEvidence returns the Evidence field value if set, zero value otherwise.
+func (o *DeploymentGateRuleFailures) GetEvidence() []DeploymentGateRuleFailureEvidence {
+	if o == nil || o.Evidence == nil {
+		var ret []DeploymentGateRuleFailureEvidence
+		return ret
+	}
+	return o.Evidence
+}
+
+// GetEvidenceOk returns a tuple with the Evidence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGateRuleFailures) GetEvidenceOk() (*[]DeploymentGateRuleFailureEvidence, bool) {
+	if o == nil || o.Evidence == nil {
+		return nil, false
+	}
+	return &o.Evidence, true
+}
+
+// HasEvidence returns a boolean if a field has been set.
+func (o *DeploymentGateRuleFailures) HasEvidence() bool {
+	return o != nil && o.Evidence != nil
+}
+
+// SetEvidence gets a reference to the given []DeploymentGateRuleFailureEvidence and assigns it to the Evidence field.
+func (o *DeploymentGateRuleFailures) SetEvidence(v []DeploymentGateRuleFailureEvidence) {
+	o.Evidence = v
+}
+
+// GetEvidenceTruncated returns the EvidenceTruncated field value if set, zero value otherwise.
+func (o *DeploymentGateRuleFailures) GetEvidenceTruncated() bool {
+	if o == nil || o.EvidenceTruncated == nil {
+		var ret bool
+		return ret
+	}
+	return *o.EvidenceTruncated
+}
+
+// GetEvidenceTruncatedOk returns a tuple with the EvidenceTruncated field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGateRuleFailures) GetEvidenceTruncatedOk() (*bool, bool) {
+	if o == nil || o.EvidenceTruncated == nil {
+		return nil, false
+	}
+	return o.EvidenceTruncated, true
+}
+
+// HasEvidenceTruncated returns a boolean if a field has been set.
+func (o *DeploymentGateRuleFailures) HasEvidenceTruncated() bool {
+	return o != nil && o.EvidenceTruncated != nil
+}
+
+// SetEvidenceTruncated gets a reference to the given bool and assigns it to the EvidenceTruncated field.
+func (o *DeploymentGateRuleFailures) SetEvidenceTruncated(v bool) {
+	o.EvidenceTruncated = &v
 }
 
 // GetFaultyApmResources returns the FaultyApmResources field value.
@@ -112,15 +174,52 @@ func (o *DeploymentGateRuleFailures) SetNarratives(v []DeploymentGateRuleFailure
 	o.Narratives = v
 }
 
+// GetRelevantSignals returns the RelevantSignals field value if set, zero value otherwise.
+func (o *DeploymentGateRuleFailures) GetRelevantSignals() []string {
+	if o == nil || o.RelevantSignals == nil {
+		var ret []string
+		return ret
+	}
+	return o.RelevantSignals
+}
+
+// GetRelevantSignalsOk returns a tuple with the RelevantSignals field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGateRuleFailures) GetRelevantSignalsOk() (*[]string, bool) {
+	if o == nil || o.RelevantSignals == nil {
+		return nil, false
+	}
+	return &o.RelevantSignals, true
+}
+
+// HasRelevantSignals returns a boolean if a field has been set.
+func (o *DeploymentGateRuleFailures) HasRelevantSignals() bool {
+	return o != nil && o.RelevantSignals != nil
+}
+
+// SetRelevantSignals gets a reference to the given []string and assigns it to the RelevantSignals field.
+func (o *DeploymentGateRuleFailures) SetRelevantSignals(v []string) {
+	o.RelevantSignals = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o DeploymentGateRuleFailures) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Evidence != nil {
+		toSerialize["evidence"] = o.Evidence
+	}
+	if o.EvidenceTruncated != nil {
+		toSerialize["evidence_truncated"] = o.EvidenceTruncated
+	}
 	toSerialize["faulty_apm_resources"] = o.FaultyApmResources
 	toSerialize["monitors"] = o.Monitors
 	toSerialize["narratives"] = o.Narratives
+	if o.RelevantSignals != nil {
+		toSerialize["relevant_signals"] = o.RelevantSignals
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -131,9 +230,12 @@ func (o DeploymentGateRuleFailures) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *DeploymentGateRuleFailures) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Evidence           []DeploymentGateRuleFailureEvidence   `json:"evidence,omitempty"`
+		EvidenceTruncated  *bool                                 `json:"evidence_truncated,omitempty"`
 		FaultyApmResources *[]string                             `json:"faulty_apm_resources"`
 		Monitors           *[]DeploymentGateRuleFailureMonitor   `json:"monitors"`
 		Narratives         *[]DeploymentGateRuleFailureNarrative `json:"narratives"`
+		RelevantSignals    []string                              `json:"relevant_signals,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -149,13 +251,16 @@ func (o *DeploymentGateRuleFailures) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"faulty_apm_resources", "monitors", "narratives"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"evidence", "evidence_truncated", "faulty_apm_resources", "monitors", "narratives", "relevant_signals"})
 	} else {
 		return err
 	}
+	o.Evidence = all.Evidence
+	o.EvidenceTruncated = all.EvidenceTruncated
 	o.FaultyApmResources = *all.FaultyApmResources
 	o.Monitors = *all.Monitors
 	o.Narratives = *all.Narratives
+	o.RelevantSignals = all.RelevantSignals
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

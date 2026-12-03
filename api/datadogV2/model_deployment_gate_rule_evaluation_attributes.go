@@ -41,6 +41,8 @@ type DeploymentGateRuleEvaluationAttributes struct {
 	Identifier string `json:"identifier"`
 	// Rule name.
 	Name string `json:"name"`
+	// Primary tag used to scope the rule evaluation. Omitted when unset.
+	PrimaryTag *string `json:"primary_tag,omitempty"`
 	// Reason for the rule result.
 	Reason string `json:"reason"`
 	// Configured deployment rule UUID. Null for just-in-time rules.
@@ -381,6 +383,34 @@ func (o *DeploymentGateRuleEvaluationAttributes) SetName(v string) {
 	o.Name = v
 }
 
+// GetPrimaryTag returns the PrimaryTag field value if set, zero value otherwise.
+func (o *DeploymentGateRuleEvaluationAttributes) GetPrimaryTag() string {
+	if o == nil || o.PrimaryTag == nil {
+		var ret string
+		return ret
+	}
+	return *o.PrimaryTag
+}
+
+// GetPrimaryTagOk returns a tuple with the PrimaryTag field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGateRuleEvaluationAttributes) GetPrimaryTagOk() (*string, bool) {
+	if o == nil || o.PrimaryTag == nil {
+		return nil, false
+	}
+	return o.PrimaryTag, true
+}
+
+// HasPrimaryTag returns a boolean if a field has been set.
+func (o *DeploymentGateRuleEvaluationAttributes) HasPrimaryTag() bool {
+	return o != nil && o.PrimaryTag != nil
+}
+
+// SetPrimaryTag gets a reference to the given string and assigns it to the PrimaryTag field.
+func (o *DeploymentGateRuleEvaluationAttributes) SetPrimaryTag(v string) {
+	o.PrimaryTag = &v
+}
+
 // GetReason returns the Reason field value.
 func (o *DeploymentGateRuleEvaluationAttributes) GetReason() string {
 	if o == nil {
@@ -562,6 +592,9 @@ func (o DeploymentGateRuleEvaluationAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize["gate_id"] = o.GateId.Get()
 	toSerialize["identifier"] = o.Identifier
 	toSerialize["name"] = o.Name
+	if o.PrimaryTag != nil {
+		toSerialize["primary_tag"] = o.PrimaryTag
+	}
 	toSerialize["reason"] = o.Reason
 	toSerialize["rule_id"] = o.RuleId.Get()
 	toSerialize["service"] = o.Service
@@ -595,6 +628,7 @@ func (o *DeploymentGateRuleEvaluationAttributes) UnmarshalJSON(bytes []byte) (er
 		GateId           datadog.NullableUUID                                         `json:"gate_id"`
 		Identifier       *string                                                      `json:"identifier"`
 		Name             *string                                                      `json:"name"`
+		PrimaryTag       *string                                                      `json:"primary_tag,omitempty"`
 		Reason           *string                                                      `json:"reason"`
 		RuleId           datadog.NullableUUID                                         `json:"rule_id"`
 		Service          *string                                                      `json:"service"`
@@ -665,7 +699,7 @@ func (o *DeploymentGateRuleEvaluationAttributes) UnmarshalJSON(bytes []byte) (er
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"configuration", "dry_run", "duration_seconds", "env", "evaluation_id", "failures", "finished_at", "gate_dry_run", "gate_evaluation_id", "gate_id", "identifier", "name", "reason", "rule_id", "service", "started_at", "status", "type", "version"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"configuration", "dry_run", "duration_seconds", "env", "evaluation_id", "failures", "finished_at", "gate_dry_run", "gate_evaluation_id", "gate_id", "identifier", "name", "primary_tag", "reason", "rule_id", "service", "started_at", "status", "type", "version"})
 	} else {
 		return err
 	}
@@ -689,6 +723,7 @@ func (o *DeploymentGateRuleEvaluationAttributes) UnmarshalJSON(bytes []byte) (er
 	o.GateId = all.GateId
 	o.Identifier = *all.Identifier
 	o.Name = *all.Name
+	o.PrimaryTag = all.PrimaryTag
 	o.Reason = *all.Reason
 	o.RuleId = all.RuleId
 	o.Service = *all.Service

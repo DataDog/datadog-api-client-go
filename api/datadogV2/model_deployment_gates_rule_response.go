@@ -12,10 +12,14 @@ import (
 type DeploymentGatesRuleResponse struct {
 	// Whether this rule was evaluated in dry-run mode.
 	DryRun *bool `json:"dry_run,omitempty"`
+	// Supporting evidence items for a Bits Deployment Analysis rule failure.
+	Evidence []DeploymentGateRuleFailureEvidence `json:"evidence,omitempty"`
 	// The name of the rule.
 	Name *string `json:"name,omitempty"`
 	// The reason for the rule result, if applicable.
 	Reason *string `json:"reason,omitempty"`
+	// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
+	RelevantSignals []string `json:"relevant_signals,omitempty"`
 	// The recorded result of a gate or rule evaluation.
 	// - `in_progress`: The evaluation is still running.
 	// - `pass`: All rules passed successfully.
@@ -69,6 +73,34 @@ func (o *DeploymentGatesRuleResponse) HasDryRun() bool {
 // SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
 func (o *DeploymentGatesRuleResponse) SetDryRun(v bool) {
 	o.DryRun = &v
+}
+
+// GetEvidence returns the Evidence field value if set, zero value otherwise.
+func (o *DeploymentGatesRuleResponse) GetEvidence() []DeploymentGateRuleFailureEvidence {
+	if o == nil || o.Evidence == nil {
+		var ret []DeploymentGateRuleFailureEvidence
+		return ret
+	}
+	return o.Evidence
+}
+
+// GetEvidenceOk returns a tuple with the Evidence field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGatesRuleResponse) GetEvidenceOk() (*[]DeploymentGateRuleFailureEvidence, bool) {
+	if o == nil || o.Evidence == nil {
+		return nil, false
+	}
+	return &o.Evidence, true
+}
+
+// HasEvidence returns a boolean if a field has been set.
+func (o *DeploymentGatesRuleResponse) HasEvidence() bool {
+	return o != nil && o.Evidence != nil
+}
+
+// SetEvidence gets a reference to the given []DeploymentGateRuleFailureEvidence and assigns it to the Evidence field.
+func (o *DeploymentGatesRuleResponse) SetEvidence(v []DeploymentGateRuleFailureEvidence) {
+	o.Evidence = v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -127,6 +159,34 @@ func (o *DeploymentGatesRuleResponse) SetReason(v string) {
 	o.Reason = &v
 }
 
+// GetRelevantSignals returns the RelevantSignals field value if set, zero value otherwise.
+func (o *DeploymentGatesRuleResponse) GetRelevantSignals() []string {
+	if o == nil || o.RelevantSignals == nil {
+		var ret []string
+		return ret
+	}
+	return o.RelevantSignals
+}
+
+// GetRelevantSignalsOk returns a tuple with the RelevantSignals field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGatesRuleResponse) GetRelevantSignalsOk() (*[]string, bool) {
+	if o == nil || o.RelevantSignals == nil {
+		return nil, false
+	}
+	return &o.RelevantSignals, true
+}
+
+// HasRelevantSignals returns a boolean if a field has been set.
+func (o *DeploymentGatesRuleResponse) HasRelevantSignals() bool {
+	return o != nil && o.RelevantSignals != nil
+}
+
+// SetRelevantSignals gets a reference to the given []string and assigns it to the RelevantSignals field.
+func (o *DeploymentGatesRuleResponse) SetRelevantSignals(v []string) {
+	o.RelevantSignals = v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *DeploymentGatesRuleResponse) GetStatus() DeploymentGatesEvaluationResultResponseAttributesGateStatus {
 	if o == nil || o.Status == nil {
@@ -164,11 +224,17 @@ func (o DeploymentGatesRuleResponse) MarshalJSON() ([]byte, error) {
 	if o.DryRun != nil {
 		toSerialize["dry_run"] = o.DryRun
 	}
+	if o.Evidence != nil {
+		toSerialize["evidence"] = o.Evidence
+	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
 	if o.Reason != nil {
 		toSerialize["reason"] = o.Reason
+	}
+	if o.RelevantSignals != nil {
+		toSerialize["relevant_signals"] = o.RelevantSignals
 	}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
@@ -183,25 +249,29 @@ func (o DeploymentGatesRuleResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		DryRun *bool                                                        `json:"dry_run,omitempty"`
-		Name   *string                                                      `json:"name,omitempty"`
-		Reason *string                                                      `json:"reason,omitempty"`
-		Status *DeploymentGatesEvaluationResultResponseAttributesGateStatus `json:"status,omitempty"`
+		DryRun          *bool                                                        `json:"dry_run,omitempty"`
+		Evidence        []DeploymentGateRuleFailureEvidence                          `json:"evidence,omitempty"`
+		Name            *string                                                      `json:"name,omitempty"`
+		Reason          *string                                                      `json:"reason,omitempty"`
+		RelevantSignals []string                                                     `json:"relevant_signals,omitempty"`
+		Status          *DeploymentGatesEvaluationResultResponseAttributesGateStatus `json:"status,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "name", "reason", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "evidence", "name", "reason", "relevant_signals", "status"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.DryRun = all.DryRun
+	o.Evidence = all.Evidence
 	o.Name = all.Name
 	o.Reason = all.Reason
+	o.RelevantSignals = all.RelevantSignals
 	if all.Status != nil && !all.Status.IsValid() {
 		hasInvalidField = true
 	} else {
