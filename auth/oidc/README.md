@@ -15,26 +15,46 @@ every exchange.
 | --- | --- | --- |
 | `WithTokenFile(path)` | Anywhere the platform writes a token file, such as a Kubernetes projected service account token | Read from the file |
 | `WithTokenEnv(name)` | CI systems that inject a token, such as GitLab `id_tokens` | Read from the environment variable |
-| `WithGCPMetadata(serviceAccount)` | Compute Engine, GKE, Cloud Run and other GCP runtimes | Google ID token from the metadata server |
+| `WithGCPMetadata(serviceAccount)` | Compute Engine, GKE, Cloud Run and other GCP runtimes | Google ID token with `aud = datadog/<org-uuid>`, from the metadata server |
 | `WithGCPImpersonation(serviceAccount, accessToken)` | Anywhere with Google credentials | Google ID token from IAM Credentials `generateIdToken`; the caller needs `roles/iam.serviceAccountOpenIdTokenCreator` on the service account |
+| `WithAzureManagedIdentity(app, clientID)` | Azure VMs, Container Instances and other hosts with a managed identity | Microsoft Entra access token for `app`, identifying the managed identity |
+| `WithAzureClientSecret(app, tenantID, clientID, secret)` | Anywhere | Microsoft Entra access token for `app`, identifying the client application |
+| `WithAzureClientAssertion(app, tenantID, clientID, assertion)` | AKS workload identity, or any platform token trusted by a federated identity credential | Microsoft Entra access token for `app`, identifying the client application |
 
-For `WithGCPMetadata`, an empty `serviceAccount` selects the runtime's default
-service account, and `GCE_METADATA_HOST` overrides the metadata server host. For
-`WithGCPImpersonation`, `accessToken` returns an OAuth 2.0 access token, for
-example from an `oauth2.TokenSource` built by `golang.org/x/oauth2/google`.
+For `WithGCPImpersonation`, `accessToken` returns an OAuth 2.0 access token, for
+example from an `oauth2.TokenSource` built by `golang.org/x/oauth2/google`. For
+AKS workload identity, pass `oidcauth.AssertionFromFile(os.Getenv("AZURE_FEDERATED_TOKEN_FILE"))`
+as the assertion. `GCE_METADATA_HOST` and `AZURE_AUTHORITY_HOST` override the
+metadata server and the Entra authority host.
 
-The token must already be addressed to Datadog: its `aud` claim must be exactly
-`datadog/<org-uuid>`, as a string or a single-element array. GCP sources request
-that audience. The provider decodes the token before contacting Datadog and
-refuses it, without sending it, if:
+## How the token names the organization
 
-- `aud` is missing, names another service or organization, or has more than one value;
+The token must name exactly one organization, the one in
+`DelegatedTokenConfig.OrgUUID`, in one of two ways:
+
+- **Audience:** `aud` is exactly `datadog/<org-uuid>`, as a string or a
+  single-element array. The token is then accepted only by Datadog. File,
+  environment and GCP sources use this.
+- **Claim:** `aud` is a single other value and a signed `dd_org_uuid` claim
+  names the organization. Microsoft Entra ID can't issue a `datadog/` audience,
+  so Azure sources request a token for the customer's Datadog Entra application
+  (`app`, its client ID or App ID URI), and a claims-mapping policy on that
+  application adds `dd_org_uuid`. Because the audience is the customer's
+  application, the token is also accepted wherever that application is.
+
+The provider decodes the token before contacting Datadog and refuses it, without
+sending it, if:
+
+- `aud` is missing, has more than one value, or is a `datadog/` audience for
+  another organization;
+- `aud` is not a Datadog audience and there is no `dd_org_uuid` claim;
 - `dd_org_uuid` is present and names another organization;
 - `exp` is missing or in the past.
 
 The provider does not verify the signature; Datadog verifies it during the
 exchange. Errors from identity providers report the HTTP status and the
-provider's error code, such as `PERMISSION_DENIED`, never response bodies.
+provider's error code, such as `PERMISSION_DENIED` or `invalid_client
+AADSTS700213`, never response bodies.
 
 ```go
 import (
@@ -68,17 +88,18 @@ cannot be forwarded to another URL.
 `Provider.ProofContext` returns the `oidc-<token>` proof after the same checks,
 without contacting Datadog; `Provider.Proof` is the same with a background
 context. Callers that exchange the proof at another endpoint, such as
-`/api/v2/intake-key`, can reuse the token sources and audience checks.
+`/api/v2/intake-key`, can reuse the token sources and organization checks.
 
 ## Datadog setup
 
 The organization needs a custom OIDC provider and an identity mapping:
 
 - the provider's issuer URL must exactly match the token's `iss`, and Datadog
-  must be able to reach its discovery document and keys (for GCP,
-  `https://accounts.google.com`);
-- the provider must set `org_uuid_source` to `aud` and list `datadog/<org-uuid>`
-  in its audiences;
+  must be able to reach its discovery document and keys;
+- the provider sets `org_uuid_source` to `aud` and lists `datadog/<org-uuid>`
+  in its audiences, or, for Microsoft Entra ID, sets `org_uuid_source` to
+  `dd_org_uuid` and lists the Datadog application's client ID, which is the
+  token's `aud`;
 - the identity mapping selects which Datadog user or service account the
   workload acts as, and must match a narrow claim such as an exact `sub`.
 
