@@ -191,6 +191,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "ScorecardsApi": reflect.ValueOf(datadogV2.NewScorecardsApi),
 	    "SeatsApi": reflect.ValueOf(datadogV2.NewSeatsApi),
 	    "EntityRiskScoresApi": reflect.ValueOf(datadogV2.NewEntityRiskScoresApi),
+	    "CodeSecurityApi": reflect.ValueOf(datadogV2.NewCodeSecurityApi),
 	    "ThreatIntelligenceApi": reflect.ValueOf(datadogV2.NewThreatIntelligenceApi),
 	    "BitsSecurityAnalystApi": reflect.ValueOf(datadogV2.NewBitsSecurityAnalystApi),
 	    "SensitiveDataScannerApi": reflect.ValueOf(datadogV2.NewSensitiveDataScannerApi),
