@@ -31,6 +31,7 @@ const (
 	CASEINSIGHTTYPE_APM_RECOMMENDATION              CaseInsightType = "APM_RECOMMENDATION"
 	CASEINSIGHTTYPE_SCM_URL                         CaseInsightType = "SCM_URL"
 	CASEINSIGHTTYPE_PROFILING_DOWNSIZING_EXPERIMENT CaseInsightType = "PROFILING_DOWNSIZING_EXPERIMENT"
+	CASEINSIGHTTYPE_EXTERNAL_URL                    CaseInsightType = "EXTERNAL_URL"
 )
 
 var allowedCaseInsightTypeEnumValues = []CaseInsightType{
@@ -50,6 +51,7 @@ var allowedCaseInsightTypeEnumValues = []CaseInsightType{
 	CASEINSIGHTTYPE_APM_RECOMMENDATION,
 	CASEINSIGHTTYPE_SCM_URL,
 	CASEINSIGHTTYPE_PROFILING_DOWNSIZING_EXPERIMENT,
+	CASEINSIGHTTYPE_EXTERNAL_URL,
 }
 
 // GetAllowedValues reeturns the list of possible values.

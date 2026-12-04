@@ -24,6 +24,8 @@ type CaseAttributes struct {
 	CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 	// Description
 	Description *string `json:"description,omitempty"`
+	// Insights attached to the work item.
+	Insights []CaseInsight `json:"insights,omitempty"`
 	// Jira issue attached to work item
 	JiraIssue NullableJiraIssue `json:"jira_issue,omitempty"`
 	// Key
@@ -262,6 +264,34 @@ func (o *CaseAttributes) HasDescription() bool {
 // SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *CaseAttributes) SetDescription(v string) {
 	o.Description = &v
+}
+
+// GetInsights returns the Insights field value if set, zero value otherwise.
+func (o *CaseAttributes) GetInsights() []CaseInsight {
+	if o == nil || o.Insights == nil {
+		var ret []CaseInsight
+		return ret
+	}
+	return o.Insights
+}
+
+// GetInsightsOk returns a tuple with the Insights field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetInsightsOk() (*[]CaseInsight, bool) {
+	if o == nil || o.Insights == nil {
+		return nil, false
+	}
+	return &o.Insights, true
+}
+
+// HasInsights returns a boolean if a field has been set.
+func (o *CaseAttributes) HasInsights() bool {
+	return o != nil && o.Insights != nil
+}
+
+// SetInsights gets a reference to the given []CaseInsight and assigns it to the Insights field.
+func (o *CaseAttributes) SetInsights(v []CaseInsight) {
+	o.Insights = v
 }
 
 // GetJiraIssue returns the JiraIssue field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -639,6 +669,9 @@ func (o CaseAttributes) MarshalJSON() ([]byte, error) {
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
+	if o.Insights != nil {
+		toSerialize["insights"] = o.Insights
+	}
 	if o.JiraIssue.IsSet() {
 		toSerialize["jira_issue"] = o.JiraIssue.Get()
 	}
@@ -688,6 +721,7 @@ func (o *CaseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		CreatedAt        *time.Time                      `json:"created_at,omitempty"`
 		CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 		Description      *string                         `json:"description,omitempty"`
+		Insights         []CaseInsight                   `json:"insights,omitempty"`
 		JiraIssue        NullableJiraIssue               `json:"jira_issue,omitempty"`
 		Key              *string                         `json:"key,omitempty"`
 		ModifiedAt       datadog.NullableTime            `json:"modified_at,omitempty"`
@@ -705,7 +739,7 @@ func (o *CaseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "attributes", "closed_at", "created_at", "custom_attributes", "description", "jira_issue", "key", "modified_at", "priority", "service_now_ticket", "status", "status_group", "status_name", "title", "type", "type_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "attributes", "closed_at", "created_at", "custom_attributes", "description", "insights", "jira_issue", "key", "modified_at", "priority", "service_now_ticket", "status", "status_group", "status_name", "title", "type", "type_id"})
 	} else {
 		return err
 	}
@@ -717,6 +751,7 @@ func (o *CaseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.CreatedAt = all.CreatedAt
 	o.CustomAttributes = all.CustomAttributes
 	o.Description = all.Description
+	o.Insights = all.Insights
 	o.JiraIssue = all.JiraIssue
 	o.Key = all.Key
 	o.ModifiedAt = all.ModifiedAt
