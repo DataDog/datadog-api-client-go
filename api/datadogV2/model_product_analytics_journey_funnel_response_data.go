@@ -13,7 +13,8 @@ import (
 // ProductAnalyticsJourneyFunnelResponseData The single JSON:API resource holding a computed funnel. Its attributes contain the number of
 // entities that entered, the end-to-end conversion, and one entry per funnel step.
 type ProductAnalyticsJourneyFunnelResponseData struct {
-	// Attributes of a journey funnel response.
+	// Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+	// example for a one-step funnel or when conversion is 0.
 	Attributes ProductAnalyticsJourneyFunnelResponseAttributes `json:"attributes"`
 	// Identifier of this result.
 	Id string `json:"id"`
