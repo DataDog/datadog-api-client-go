@@ -12,19 +12,19 @@ import (
 
 // TeamCreateAttributes Team creation attributes
 type TeamCreateAttributes struct {
-	// Unicode representation of the avatar for the team, limited to a single grapheme
+	// Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
 	Avatar datadog.NullableString `json:"avatar,omitempty"`
 	// Banner selection for the team
 	Banner datadog.NullableInt64 `json:"banner,omitempty"`
 	// Free-form markdown description/content for the team's homepage
 	Description *string `json:"description,omitempty"`
-	// The team's identifier
+	// The team's identifier. Limited to 195 bytes.
 	Handle string `json:"handle"`
-	// Collection of hidden modules for the team
+	// Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
 	HiddenModules []string `json:"hidden_modules,omitempty"`
-	// The name of the team
+	// The name of the team. Can't be blank.
 	Name string `json:"name"`
-	// Collection of visible modules for the team
+	// Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
 	VisibleModules []string `json:"visible_modules,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
