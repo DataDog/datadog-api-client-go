@@ -25,7 +25,6 @@ func main() {
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
-	configuration.SetUnstableOperationEnabled("v2.DeleteLLMObsDatasetRecords", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewAgentObservabilityApi(apiClient)
 	r, err := api.DeleteLLMObsDatasetRecords(ctx, "project_id", "dataset_id", body)

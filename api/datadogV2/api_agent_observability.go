@@ -31,15 +31,6 @@ func (a *AgentObservabilityApi) AggregateLLMObsExperimentation(ctx _context.Cont
 		localVarReturnValue LLMObsExperimentationAnalyticsResponse
 	)
 
-	operationId := "v2.AggregateLLMObsExperimentation"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.AggregateLLMObsExperimentation")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -128,15 +119,6 @@ func (a *AgentObservabilityApi) BatchUpdateLLMObsDataset(ctx _context.Context, p
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDatasetRecordsMutationResponse
 	)
-
-	operationId := "v2.BatchUpdateLLMObsDataset"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.BatchUpdateLLMObsDataset")
 	if err != nil {
@@ -228,15 +210,6 @@ func (a *AgentObservabilityApi) CloneLLMObsDataset(ctx _context.Context, project
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDatasetResponse
 	)
-
-	operationId := "v2.CloneLLMObsDataset"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CloneLLMObsDataset")
 	if err != nil {
@@ -332,15 +305,6 @@ func (a *AgentObservabilityApi) CreateLLMObsAnnotationQueue(ctx _context.Context
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsAnnotationQueueResponse
 	)
-
-	operationId := "v2.CreateLLMObsAnnotationQueue"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsAnnotationQueue")
 	if err != nil {
@@ -440,15 +404,6 @@ func (a *AgentObservabilityApi) CreateLLMObsAnnotationQueueInteractions(ctx _con
 		localVarReturnValue LLMObsAnnotationQueueInteractionsResponse
 	)
 
-	operationId := "v2.CreateLLMObsAnnotationQueueInteractions"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsAnnotationQueueInteractions")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -539,15 +494,6 @@ func (a *AgentObservabilityApi) CreateLLMObsDataset(ctx _context.Context, projec
 		localVarReturnValue LLMObsDatasetResponse
 	)
 
-	operationId := "v2.CreateLLMObsDataset"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsDataset")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -637,15 +583,6 @@ func (a *AgentObservabilityApi) CreateLLMObsDatasetRecords(ctx _context.Context,
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDatasetRecordsMutationResponse
 	)
-
-	operationId := "v2.CreateLLMObsDatasetRecords"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsDatasetRecords")
 	if err != nil {
@@ -738,15 +675,6 @@ func (a *AgentObservabilityApi) CreateLLMObsExperiment(ctx _context.Context, bod
 		localVarReturnValue LLMObsExperimentResponse
 	)
 
-	operationId := "v2.CreateLLMObsExperiment"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsExperiment")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -835,15 +763,6 @@ func (a *AgentObservabilityApi) CreateLLMObsExperimentEvents(ctx _context.Contex
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.CreateLLMObsExperimentEvents"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsExperimentEvents")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -924,15 +843,6 @@ func (a *AgentObservabilityApi) CreateLLMObsIntegrationInference(ctx _context.Co
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsIntegrationInferenceResponse
 	)
-
-	operationId := "v2.CreateLLMObsIntegrationInference"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsIntegrationInference")
 	if err != nil {
@@ -1025,15 +935,6 @@ func (a *AgentObservabilityApi) CreateLLMObsProject(ctx _context.Context, body L
 		localVarReturnValue LLMObsProjectResponse
 	)
 
-	operationId := "v2.CreateLLMObsProject"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsProject")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1124,15 +1025,6 @@ func (a *AgentObservabilityApi) CreateLLMObsPrompt(ctx _context.Context, body LL
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsCreatePromptResponse
 	)
-
-	operationId := "v2.CreateLLMObsPrompt"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsPrompt")
 	if err != nil {
@@ -1225,15 +1117,6 @@ func (a *AgentObservabilityApi) CreateLLMObsPromptVersion(ctx _context.Context, 
 		localVarReturnValue LLMObsPromptVersionResponse
 	)
 
-	operationId := "v2.CreateLLMObsPromptVersion"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.CreateLLMObsPromptVersion")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1323,15 +1206,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsAnnotationQueue(ctx _context.Context
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsAnnotationQueue"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsAnnotationQueue")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1408,15 +1282,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsAnnotationQueueInteractions(ctx _con
 		localVarHTTPMethod = _nethttp.MethodPost
 		localVarPostBody   interface{}
 	)
-
-	operationId := "v2.DeleteLLMObsAnnotationQueueInteractions"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsAnnotationQueueInteractions")
 	if err != nil {
@@ -1498,15 +1363,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsAnnotations(ctx _context.Context, qu
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDeleteAnnotationsResponse
 	)
-
-	operationId := "v2.DeleteLLMObsAnnotations"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsAnnotations")
 	if err != nil {
@@ -1683,15 +1539,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsDatasetRecords(ctx _context.Context,
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsDatasetRecords"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsDatasetRecords")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1773,15 +1620,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsDatasets(ctx _context.Context, proje
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsDatasets"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsDatasets")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1862,15 +1700,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsExperiments(ctx _context.Context, bo
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsExperiments"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsExperiments")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -1950,15 +1779,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsPatternsConfig(ctx _context.Context,
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsPatternsConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsPatternsConfig")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2035,15 +1855,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsProjects(ctx _context.Context, body 
 		localVarHTTPMethod = _nethttp.MethodPost
 		localVarPostBody   interface{}
 	)
-
-	operationId := "v2.DeleteLLMObsProjects"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsProjects")
 	if err != nil {
@@ -2124,15 +1935,6 @@ func (a *AgentObservabilityApi) DeleteLLMObsPrompt(ctx _context.Context, promptI
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDeletedPromptResponse
 	)
-
-	operationId := "v2.DeleteLLMObsPrompt"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsPrompt")
 	if err != nil {
@@ -2251,15 +2053,6 @@ func (a *AgentObservabilityApi) ExportLLMObsDataset(ctx _context.Context, projec
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ExportLLMObsDataset"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ExportLLMObsDataset")
@@ -2386,15 +2179,6 @@ func (a *AgentObservabilityApi) GetLLMObsAnnotatedInteraction(ctx _context.Conte
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.GetLLMObsAnnotatedInteraction"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsAnnotatedInteraction")
@@ -2557,15 +2341,6 @@ func (a *AgentObservabilityApi) GetLLMObsAnnotatedInteractions(ctx _context.Cont
 		localVarReturnValue LLMObsAnnotatedInteractionsResponse
 	)
 
-	operationId := "v2.GetLLMObsAnnotatedInteractions"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsAnnotatedInteractions")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2686,15 +2461,6 @@ func (a *AgentObservabilityApi) GetLLMObsAnnotatedInteractionsByTraceIDs(ctx _co
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.GetLLMObsAnnotatedInteractionsByTraceIDs"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsAnnotatedInteractionsByTraceIDs")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2795,15 +2561,6 @@ func (a *AgentObservabilityApi) GetLLMObsAnnotationQueueLabelSchema(ctx _context
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsAnnotationQueueLabelSchemaResponse
 	)
-
-	operationId := "v2.GetLLMObsAnnotationQueueLabelSchema"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsAnnotationQueueLabelSchema")
 	if err != nil {
@@ -2988,15 +2745,6 @@ func (a *AgentObservabilityApi) GetLLMObsDatasetDraftState(ctx _context.Context,
 		localVarReturnValue LLMObsDatasetDraftStateResponse
 	)
 
-	operationId := "v2.GetLLMObsDatasetDraftState"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsDatasetDraftState")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -3085,15 +2833,6 @@ func (a *AgentObservabilityApi) GetLLMObsPatternsConfig(ctx _context.Context) (L
 		localVarReturnValue LLMObsPatternsConfigResponse
 	)
 
-	operationId := "v2.GetLLMObsPatternsConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsPatternsConfig")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -3180,15 +2919,6 @@ func (a *AgentObservabilityApi) GetLLMObsPatternsRunStatus(ctx _context.Context,
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPatternsRunStatusResponse
 	)
-
-	operationId := "v2.GetLLMObsPatternsRunStatus"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsPatternsRunStatus")
 	if err != nil {
@@ -3302,15 +3032,6 @@ func (a *AgentObservabilityApi) GetLLMObsPrompt(ctx _context.Context, promptId s
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.GetLLMObsPrompt"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsPrompt")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -3400,15 +3121,6 @@ func (a *AgentObservabilityApi) GetLLMObsPromptVersion(ctx _context.Context, pro
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPromptVersionResponse
 	)
-
-	operationId := "v2.GetLLMObsPromptVersion"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsPromptVersion")
 	if err != nil {
@@ -3532,15 +3244,6 @@ func (a *AgentObservabilityApi) ListLLMObsAnnotationQueues(ctx _context.Context,
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListLLMObsAnnotationQueues"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsAnnotationQueues")
@@ -3777,15 +3480,6 @@ func (a *AgentObservabilityApi) ListLLMObsDatasetRecords(ctx _context.Context, p
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsDatasetRecords"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsDatasetRecords")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -3882,15 +3576,6 @@ func (a *AgentObservabilityApi) ListLLMObsDatasetVersions(ctx _context.Context, 
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDatasetVersionsResponse
 	)
-
-	operationId := "v2.ListLLMObsDatasetVersions"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsDatasetVersions")
 	if err != nil {
@@ -4026,15 +3711,6 @@ func (a *AgentObservabilityApi) ListLLMObsDatasets(ctx _context.Context, project
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsDatasets"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsDatasets")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4166,15 +3842,6 @@ func (a *AgentObservabilityApi) ListLLMObsExperimentEvents(ctx _context.Context,
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsExperimentEvents"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsExperimentEvents")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4270,15 +3937,6 @@ func (a *AgentObservabilityApi) ListLLMObsExperimentEventsV1(ctx _context.Contex
 		localVarReturnValue LLMObsExperimentSpansResponse
 	)
 
-	operationId := "v2.ListLLMObsExperimentEventsV1"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsExperimentEventsV1")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4367,15 +4025,6 @@ func (a *AgentObservabilityApi) ListLLMObsExperimentEventsV2(ctx _context.Contex
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsExperimentEventsV2Response
 	)
-
-	operationId := "v2.ListLLMObsExperimentEventsV2"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsExperimentEventsV2")
 	if err != nil {
@@ -4566,15 +4215,6 @@ func (a *AgentObservabilityApi) ListLLMObsExperiments(ctx _context.Context, o ..
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsExperiments"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsExperiments")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4697,15 +4337,6 @@ func (a *AgentObservabilityApi) ListLLMObsIntegrationAccounts(ctx _context.Conte
 		localVarReturnValue []LLMObsIntegrationAccount
 	)
 
-	operationId := "v2.ListLLMObsIntegrationAccounts"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsIntegrationAccounts")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4792,15 +4423,6 @@ func (a *AgentObservabilityApi) ListLLMObsIntegrationModels(ctx _context.Context
 		localVarPostBody    interface{}
 		localVarReturnValue []LLMObsIntegrationModel
 	)
-
-	operationId := "v2.ListLLMObsIntegrationModels"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsIntegrationModels")
 	if err != nil {
@@ -4923,15 +4545,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsClusteredPoints(ctx _context.C
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsPatternsClusteredPoints"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsClusteredPoints")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -5025,15 +4638,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsConfigs(ctx _context.Context) 
 		localVarReturnValue LLMObsPatternsConfigsResponse
 	)
 
-	operationId := "v2.ListLLMObsPatternsConfigs"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsConfigs")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -5119,15 +4723,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsRuns(ctx _context.Context, con
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPatternsRunsResponse
 	)
-
-	operationId := "v2.ListLLMObsPatternsRuns"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsRuns")
 	if err != nil {
@@ -5215,15 +4810,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsTemplates(ctx _context.Context
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPatternsTemplatesResponse
 	)
-
-	operationId := "v2.ListLLMObsPatternsTemplates"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsTemplates")
 	if err != nil {
@@ -5326,15 +4912,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsTopics(ctx _context.Context, c
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListLLMObsPatternsTopics"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsTopics")
@@ -5459,15 +5036,6 @@ func (a *AgentObservabilityApi) ListLLMObsPatternsTopicsWithClusteredPoints(ctx 
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListLLMObsPatternsTopicsWithClusteredPoints"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPatternsTopicsWithClusteredPoints")
@@ -5609,15 +5177,6 @@ func (a *AgentObservabilityApi) ListLLMObsProjects(ctx _context.Context, o ...Li
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsProjects"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsProjects")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -5715,15 +5274,6 @@ func (a *AgentObservabilityApi) ListLLMObsPromptVersions(ctx _context.Context, p
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPromptVersionsResponse
 	)
-
-	operationId := "v2.ListLLMObsPromptVersions"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPromptVersions")
 	if err != nil {
@@ -5835,15 +5385,6 @@ func (a *AgentObservabilityApi) ListLLMObsPrompts(ctx _context.Context, o ...Lis
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListLLMObsPrompts"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsPrompts")
@@ -6037,15 +5578,6 @@ func (a *AgentObservabilityApi) ListLLMObsSpans(ctx _context.Context, o ...ListL
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListLLMObsSpans"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsSpans")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6168,15 +5700,6 @@ func (a *AgentObservabilityApi) LockLLMObsDatasetDraftState(ctx _context.Context
 		localVarReturnValue LLMObsDatasetDraftStateResponse
 	)
 
-	operationId := "v2.LockLLMObsDatasetDraftState"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.LockLLMObsDatasetDraftState")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6264,15 +5787,6 @@ func (a *AgentObservabilityApi) RestoreLLMObsDatasetVersion(ctx _context.Context
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.RestoreLLMObsDatasetVersion"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.RestoreLLMObsDatasetVersion")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6358,15 +5872,6 @@ func (a *AgentObservabilityApi) SearchLLMObsExperimentation(ctx _context.Context
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsExperimentationSearchResponse
 	)
-
-	operationId := "v2.SearchLLMObsExperimentation"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.SearchLLMObsExperimentation")
 	if err != nil {
@@ -6456,15 +5961,6 @@ func (a *AgentObservabilityApi) SearchLLMObsSpans(ctx _context.Context, body LLM
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsSpansResponse
 	)
-
-	operationId := "v2.SearchLLMObsSpans"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.SearchLLMObsSpans")
 	if err != nil {
@@ -6558,15 +6054,6 @@ func (a *AgentObservabilityApi) SimpleSearchLLMObsExperimentation(ctx _context.C
 		localVarReturnValue LLMObsExperimentationSimpleSearchResponse
 	)
 
-	operationId := "v2.SimpleSearchLLMObsExperimentation"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.SimpleSearchLLMObsExperimentation")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6656,15 +6143,6 @@ func (a *AgentObservabilityApi) TriggerLLMObsPatterns(ctx _context.Context, body
 		localVarReturnValue LLMObsPatternsTriggerResponse
 	)
 
-	operationId := "v2.TriggerLLMObsPatterns"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.TriggerLLMObsPatterns")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6753,15 +6231,6 @@ func (a *AgentObservabilityApi) UnlockLLMObsDatasetDraftState(ctx _context.Conte
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.UnlockLLMObsDatasetDraftState"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UnlockLLMObsDatasetDraftState")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6842,15 +6311,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsAnnotationQueue(ctx _context.Context
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsAnnotationQueueResponse
 	)
-
-	operationId := "v2.UpdateLLMObsAnnotationQueue"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsAnnotationQueue")
 	if err != nil {
@@ -6944,15 +6404,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsAnnotationQueueLabelSchema(ctx _cont
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsAnnotationQueueLabelSchemaResponse
 	)
-
-	operationId := "v2.UpdateLLMObsAnnotationQueueLabelSchema"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsAnnotationQueueLabelSchema")
 	if err != nil {
@@ -7133,15 +6584,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsDataset(ctx _context.Context, projec
 		localVarReturnValue LLMObsDatasetResponse
 	)
 
-	operationId := "v2.UpdateLLMObsDataset"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsDataset")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -7232,15 +6674,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsDatasetRecords(ctx _context.Context,
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsDatasetRecordsMutationResponse
 	)
-
-	operationId := "v2.UpdateLLMObsDatasetRecords"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsDatasetRecords")
 	if err != nil {
@@ -7333,15 +6766,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsExperiment(ctx _context.Context, exp
 		localVarReturnValue LLMObsExperimentResponse
 	)
 
-	operationId := "v2.UpdateLLMObsExperiment"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsExperiment")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -7431,15 +6855,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsProject(ctx _context.Context, projec
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsProjectResponse
 	)
-
-	operationId := "v2.UpdateLLMObsProject"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsProject")
 	if err != nil {
@@ -7531,15 +6946,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsPrompt(ctx _context.Context, promptI
 		localVarReturnValue LLMObsPromptResponse
 	)
 
-	operationId := "v2.UpdateLLMObsPrompt"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsPrompt")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -7629,15 +7035,6 @@ func (a *AgentObservabilityApi) UpdateLLMObsPromptVersion(ctx _context.Context, 
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPromptVersionResponse
 	)
-
-	operationId := "v2.UpdateLLMObsPromptVersion"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsPromptVersion")
 	if err != nil {
@@ -7791,15 +7188,6 @@ func (a *AgentObservabilityApi) UploadLLMObsDatasetRecordsFile(ctx _context.Cont
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.UploadLLMObsDatasetRecordsFile"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UploadLLMObsDatasetRecordsFile")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -7916,15 +7304,6 @@ func (a *AgentObservabilityApi) UpsertLLMObsAnnotations(ctx _context.Context, qu
 		localVarReturnValue LLMObsAnnotationsResponse
 	)
 
-	operationId := "v2.UpsertLLMObsAnnotations"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpsertLLMObsAnnotations")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -8014,15 +7393,6 @@ func (a *AgentObservabilityApi) UpsertLLMObsPatternsConfig(ctx _context.Context,
 		localVarPostBody    interface{}
 		localVarReturnValue LLMObsPatternsConfigResponse
 	)
-
-	operationId := "v2.UpsertLLMObsPatternsConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpsertLLMObsPatternsConfig")
 	if err != nil {
