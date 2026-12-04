@@ -17,6 +17,11 @@ type IssueRelationships struct {
 	BitsInvestigation *IssueBitsInvestigationRelationship `json:"bits_investigation,omitempty"`
 	// Relationship between the issue and case.
 	Case *IssueCaseRelationship `json:"case,omitempty"`
+	// Relationship between the issue and the events Error Tracking recorded on it.
+	// Returned when `lifecycle` is included.
+	// Comments and other activity on the issue's case are in the case timeline,
+	// `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
+	Lifecycle *IssueLifecycleRelationship `json:"lifecycle,omitempty"`
 	// Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
 	PullRequests *IssuePullRequestsRelationship `json:"pull_requests,omitempty"`
 	// Relationship between the issue and its curated error samples.
@@ -129,6 +134,34 @@ func (o *IssueRelationships) HasCase() bool {
 // SetCase gets a reference to the given IssueCaseRelationship and assigns it to the Case field.
 func (o *IssueRelationships) SetCase(v IssueCaseRelationship) {
 	o.Case = &v
+}
+
+// GetLifecycle returns the Lifecycle field value if set, zero value otherwise.
+func (o *IssueRelationships) GetLifecycle() IssueLifecycleRelationship {
+	if o == nil || o.Lifecycle == nil {
+		var ret IssueLifecycleRelationship
+		return ret
+	}
+	return *o.Lifecycle
+}
+
+// GetLifecycleOk returns a tuple with the Lifecycle field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IssueRelationships) GetLifecycleOk() (*IssueLifecycleRelationship, bool) {
+	if o == nil || o.Lifecycle == nil {
+		return nil, false
+	}
+	return o.Lifecycle, true
+}
+
+// HasLifecycle returns a boolean if a field has been set.
+func (o *IssueRelationships) HasLifecycle() bool {
+	return o != nil && o.Lifecycle != nil
+}
+
+// SetLifecycle gets a reference to the given IssueLifecycleRelationship and assigns it to the Lifecycle field.
+func (o *IssueRelationships) SetLifecycle(v IssueLifecycleRelationship) {
+	o.Lifecycle = &v
 }
 
 // GetPullRequests returns the PullRequests field value if set, zero value otherwise.
@@ -258,6 +291,9 @@ func (o IssueRelationships) MarshalJSON() ([]byte, error) {
 	if o.Case != nil {
 		toSerialize["case"] = o.Case
 	}
+	if o.Lifecycle != nil {
+		toSerialize["lifecycle"] = o.Lifecycle
+	}
 	if o.PullRequests != nil {
 		toSerialize["pull_requests"] = o.PullRequests
 	}
@@ -283,6 +319,7 @@ func (o *IssueRelationships) UnmarshalJSON(bytes []byte) (err error) {
 		Assignee          *IssueAssigneeRelationship          `json:"assignee,omitempty"`
 		BitsInvestigation *IssueBitsInvestigationRelationship `json:"bits_investigation,omitempty"`
 		Case              *IssueCaseRelationship              `json:"case,omitempty"`
+		Lifecycle         *IssueLifecycleRelationship         `json:"lifecycle,omitempty"`
 		PullRequests      *IssuePullRequestsRelationship      `json:"pull_requests,omitempty"`
 		Samples           *IssueSamplesRelationship           `json:"samples,omitempty"`
 		TeamOwners        *IssueTeamOwnersRelationship        `json:"team_owners,omitempty"`
@@ -293,7 +330,7 @@ func (o *IssueRelationships) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"assignee", "bits_investigation", "case", "pull_requests", "samples", "team_owners", "watches"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"assignee", "bits_investigation", "case", "lifecycle", "pull_requests", "samples", "team_owners", "watches"})
 	} else {
 		return err
 	}
@@ -311,6 +348,10 @@ func (o *IssueRelationships) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Case = all.Case
+	if all.Lifecycle != nil && all.Lifecycle.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Lifecycle = all.Lifecycle
 	if all.PullRequests != nil && all.PullRequests.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
