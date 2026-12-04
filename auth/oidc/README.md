@@ -41,6 +41,7 @@ The token must name exactly one organization, the one in
   (`app`, its client ID or App ID URI), and a claims-mapping policy on that
   application adds `dd_org_uuid`. Because the audience is the customer's
   application, the token is also accepted wherever that application is.
+  `dd_org_uuid` may omit the hyphens, as some identity providers require.
 
 The provider decodes the token before contacting Datadog and refuses it, without
 sending it, if:

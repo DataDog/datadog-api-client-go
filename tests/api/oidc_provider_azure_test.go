@@ -160,6 +160,7 @@ func TestCheckDatadogScopedAcceptsOrgClaimWithOtherAudience(t *testing.T) {
 		reason string
 	}{
 		{"matching claim", map[string]any{"aud": "app-client-id", "dd_org_uuid": testOrgUUID, "exp": future}, ""},
+		{"matching claim without hyphens", map[string]any{"aud": "app-client-id", "dd_org_uuid": strings.ReplaceAll(testOrgUUID, "-", ""), "exp": future}, ""},
 		{"mismatched claim", map[string]any{"aud": "app-client-id", "dd_org_uuid": "other-org", "exp": future}, "dd_org_uuid does not match"},
 		{"claim with several audiences", map[string]any{"aud": []string{"app-client-id", "other-api"}, "dd_org_uuid": testOrgUUID, "exp": future}, "aud has 2 values"},
 		{"claim with another org's audience", map[string]any{"aud": "datadog/other-org", "dd_org_uuid": testOrgUUID, "exp": future}, "datadog/ audience that does not match"},
