@@ -19,8 +19,8 @@ type ApplicationSecurityPolicyAttributes struct {
 	IsDefault *bool `json:"isDefault,omitempty"`
 	// The name of the WAF policy.
 	Name string `json:"name"`
-	// Presets enabled on this policy.
-	ProtectionPresets []string `json:"protectionPresets,omitempty"`
+	// Presets enabled on this policy. Unknown presets are ignored.
+	ProtectionPresets []ApplicationSecurityPolicyProtectionPreset `json:"protectionPresets,omitempty"`
 	// Rule overrides applied by the policy.
 	Rules []ApplicationSecurityPolicyRuleOverride `json:"rules,omitempty"`
 	// Deprecated: Ruleset overrides. Use `protectionPresets` instead.
@@ -133,9 +133,9 @@ func (o *ApplicationSecurityPolicyAttributes) SetName(v string) {
 }
 
 // GetProtectionPresets returns the ProtectionPresets field value if set, zero value otherwise.
-func (o *ApplicationSecurityPolicyAttributes) GetProtectionPresets() []string {
+func (o *ApplicationSecurityPolicyAttributes) GetProtectionPresets() []ApplicationSecurityPolicyProtectionPreset {
 	if o == nil || o.ProtectionPresets == nil {
-		var ret []string
+		var ret []ApplicationSecurityPolicyProtectionPreset
 		return ret
 	}
 	return o.ProtectionPresets
@@ -143,7 +143,7 @@ func (o *ApplicationSecurityPolicyAttributes) GetProtectionPresets() []string {
 
 // GetProtectionPresetsOk returns a tuple with the ProtectionPresets field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ApplicationSecurityPolicyAttributes) GetProtectionPresetsOk() (*[]string, bool) {
+func (o *ApplicationSecurityPolicyAttributes) GetProtectionPresetsOk() (*[]ApplicationSecurityPolicyProtectionPreset, bool) {
 	if o == nil || o.ProtectionPresets == nil {
 		return nil, false
 	}
@@ -155,8 +155,8 @@ func (o *ApplicationSecurityPolicyAttributes) HasProtectionPresets() bool {
 	return o != nil && o.ProtectionPresets != nil
 }
 
-// SetProtectionPresets gets a reference to the given []string and assigns it to the ProtectionPresets field.
-func (o *ApplicationSecurityPolicyAttributes) SetProtectionPresets(v []string) {
+// SetProtectionPresets gets a reference to the given []ApplicationSecurityPolicyProtectionPreset and assigns it to the ProtectionPresets field.
+func (o *ApplicationSecurityPolicyAttributes) SetProtectionPresets(v []ApplicationSecurityPolicyProtectionPreset) {
 	o.ProtectionPresets = v
 }
 
@@ -311,14 +311,14 @@ func (o ApplicationSecurityPolicyAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ApplicationSecurityPolicyAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description       *string                                    `json:"description"`
-		IsDefault         *bool                                      `json:"isDefault,omitempty"`
-		Name              *string                                    `json:"name"`
-		ProtectionPresets []string                                   `json:"protectionPresets,omitempty"`
-		Rules             []ApplicationSecurityPolicyRuleOverride    `json:"rules,omitempty"`
-		Rulesets          []ApplicationSecurityPolicyRulesetOverride `json:"rulesets,omitempty"`
-		Scope             []ApplicationSecurityPolicyScope           `json:"scope,omitempty"`
-		Version           *int64                                     `json:"version,omitempty"`
+		Description       *string                                     `json:"description"`
+		IsDefault         *bool                                       `json:"isDefault,omitempty"`
+		Name              *string                                     `json:"name"`
+		ProtectionPresets []ApplicationSecurityPolicyProtectionPreset `json:"protectionPresets,omitempty"`
+		Rules             []ApplicationSecurityPolicyRuleOverride     `json:"rules,omitempty"`
+		Rulesets          []ApplicationSecurityPolicyRulesetOverride  `json:"rulesets,omitempty"`
+		Scope             []ApplicationSecurityPolicyScope            `json:"scope,omitempty"`
+		Version           *int64                                      `json:"version,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)

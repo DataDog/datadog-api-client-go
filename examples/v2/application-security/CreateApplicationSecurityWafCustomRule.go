@@ -17,7 +17,7 @@ func main() {
 		Data: datadogV2.ApplicationSecurityWafCustomRuleCreateData{
 			Attributes: datadogV2.ApplicationSecurityWafCustomRuleCreateAttributes{
 				Action: &datadogV2.ApplicationSecurityWafCustomRuleAction{
-					Action: datadogV2.APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_REQUEST.Ptr(),
+					Action: datadogV2.APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_REQUEST,
 					Parameters: &datadogV2.ApplicationSecurityWafCustomRuleActionParameters{
 						Location:   datadog.PtrString("/blocking"),
 						StatusCode: datadog.PtrInt64(403),
@@ -46,9 +46,29 @@ func main() {
 						},
 					},
 				},
-				Enabled:  false,
-				Name:     "Block request from a bad useragent",
+				Enabled:         false,
+				ExpireAtSeconds: datadog.PtrInt64(1767225600),
+				Name:            "Block request from a bad useragent",
+				Output: &datadogV2.ApplicationSecurityWafCustomRuleOutput{
+					Attributes: []datadogV2.ApplicationSecurityWafCustomRuleOutputAttribute{
+						{
+							Address:      datadog.PtrString("server.request.headers.no_cookies"),
+							KeyPath:      []string{},
+							Path:         "custom.business_logic.login_method",
+							Transformers: []string{},
+						},
+					},
+					Event: datadog.PtrBool(true),
+					Keep:  datadog.PtrBool(true),
+				},
 				PathGlob: datadog.PtrString("/api/search/*"),
+				Policies: []datadogV2.ApplicationSecurityWafCustomRulePolicy{
+					{
+						Blocking: datadog.PtrBool(false),
+						Enabled:  datadog.PtrBool(true),
+						PolicyId: "recommended",
+					},
+				},
 				Scope: []datadogV2.ApplicationSecurityWafCustomRuleScope{
 					{
 						Env:     "prod",
@@ -58,6 +78,9 @@ func main() {
 				Tags: datadogV2.ApplicationSecurityWafCustomRuleTags{
 					Category: datadogV2.APPLICATIONSECURITYWAFCUSTOMRULETAGSCATEGORY_BUSINESS_LOGIC,
 					Type:     "users.login.success",
+				},
+				Transformers: []datadogV2.ApplicationSecurityWafCustomRuleTransformer{
+					datadogV2.APPLICATIONSECURITYWAFCUSTOMRULETRANSFORMER_LOWERCASE,
 				},
 			},
 			Type: datadogV2.APPLICATIONSECURITYWAFCUSTOMRULETYPE_CUSTOM_RULE,

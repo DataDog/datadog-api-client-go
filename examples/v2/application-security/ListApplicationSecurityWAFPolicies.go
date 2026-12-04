@@ -18,7 +18,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewApplicationSecurityApi(apiClient)
-	resp, r, err := api.ListApplicationSecurityWAFPolicies(ctx)
+	resp, r, err := api.ListApplicationSecurityWAFPolicies(ctx, *datadogV2.NewListApplicationSecurityWAFPoliciesOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ApplicationSecurityApi.ListApplicationSecurityWAFPolicies`: %v\n", err)

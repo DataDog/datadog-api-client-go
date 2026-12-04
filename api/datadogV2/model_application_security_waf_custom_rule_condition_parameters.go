@@ -23,9 +23,12 @@ type ApplicationSecurityWafCustomRuleConditionParameters struct {
 	Options *ApplicationSecurityWafCustomRuleConditionOptions `json:"options,omitempty"`
 	// Regex to use with the condition. Only used with match_regex and !match_regex operator.
 	Regex *string `json:"regex,omitempty"`
-	// The type of the value to compare against. Only used with the equals and !equals operator.
+	// The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+	// `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+	// `float`.
 	Type *ApplicationSecurityWafCustomRuleConditionParametersType `json:"type,omitempty"`
 	// Store the captured value in the specified tag name. Only used with the capture_data operator.
+	// With the `equals`, `!equals`, `greater_than`, and `lower_than` operators, the value to compare against.
 	Value *string `json:"value,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
