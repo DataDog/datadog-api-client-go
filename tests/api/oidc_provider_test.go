@@ -18,6 +18,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadogV2"
 	oidcauth "github.com/DataDog/datadog-api-client-go/v2/auth/oidc"
+	oidctoken "github.com/DataDog/datadog-api-client-go/v2/auth/oidc/token"
 )
 
 func oidcTestToken(t *testing.T, claims map[string]any) string {
@@ -121,7 +122,7 @@ func TestOIDCProofMatchesAuthenticateProof(t *testing.T) {
 	}
 
 	t.Setenv("DD_TEST_OIDC_TOKEN", oidcTestToken(t, map[string]any{"aud": "other-api", "exp": time.Now().Add(time.Minute).Unix()}))
-	var scopeError *oidcauth.TokenScopeError
+	var scopeError *oidctoken.TokenScopeError
 	if _, err := provider.Proof(testOrgUUID); !errors.As(err, &scopeError) {
 		t.Fatalf("Proof for an unscoped token returned %v, want TokenScopeError", err)
 	}
@@ -201,6 +202,10 @@ func TestOIDCAuthenticateRefusesTokensNotScopedToDatadog(t *testing.T) {
 		{"case-variant claims only", oidcRawToken(fmt.Sprintf(`{"AUD":"datadog/%s","EXP":%d}`, testOrgUUID, future)), "no aud claim"},
 		{"non-numeric expiry", oidcRawToken(fmt.Sprintf(`{"aud":"datadog/%s","exp":"soon"}`, testOrgUUID)), "exp is not a number"},
 		{"payload is not an object", oidcRawToken(`["aud"]`), "not a JSON object"},
+		{"null audience", oidcTestToken(t, map[string]any{"aud": nil, "exp": future}), "no aud claim"},
+		{"null expiry", oidcTestToken(t, map[string]any{"aud": "datadog/" + testOrgUUID, "exp": nil}), "no exp claim"},
+		{"expiry out of range", oidcRawToken(fmt.Sprintf(`{"aud":"datadog/%s","exp":1e300}`, testOrgUUID)), "exp is out of range"},
+		{"negative expiry out of range", oidcRawToken(fmt.Sprintf(`{"aud":"datadog/%s","exp":-1e300}`, testOrgUUID)), "exp is out of range"},
 	}
 
 	var requests atomic.Int32
@@ -217,7 +222,7 @@ func TestOIDCAuthenticateRefusesTokensNotScopedToDatadog(t *testing.T) {
 				t.Fatalf("creating provider: %v", err)
 			}
 			_, err = provider.Authenticate(delegatedTokenContext(server.URL), oidcDelegatedTokenConfig())
-			var scopeError *oidcauth.TokenScopeError
+			var scopeError *oidctoken.TokenScopeError
 			if !errors.As(err, &scopeError) || !strings.Contains(scopeError.Reason, test.reason) {
 				t.Fatalf("error = %v, want TokenScopeError containing %q", err, test.reason)
 			}
@@ -240,9 +245,16 @@ func TestCheckDatadogScopedAcceptsBothAudienceForms(t *testing.T) {
 		"single element": []string{"datadog/" + testOrgUUID},
 	} {
 		token := oidcTestToken(t, map[string]any{"aud": aud, "exp": future, "dd_org_uuid": testOrgUUID})
-		if err := oidcauth.CheckDatadogScoped(token, testOrgUUID, time.Now()); err != nil {
+		if err := oidctoken.CheckDatadogScoped(token, testOrgUUID, time.Now()); err != nil {
 			t.Errorf("%s audience: %v", name, err)
 		}
+	}
+}
+
+func TestCheckDatadogScopedTreatsNullOrgClaimAsAbsent(t *testing.T) {
+	token := oidcTestToken(t, map[string]any{"aud": "datadog/" + testOrgUUID, "exp": time.Now().Add(time.Minute).Unix(), "dd_org_uuid": nil})
+	if err := oidctoken.CheckDatadogScoped(token, testOrgUUID, time.Now()); err != nil {
+		t.Fatalf("null dd_org_uuid: %v", err)
 	}
 }
 
