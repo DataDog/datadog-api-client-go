@@ -17105,6 +17105,8 @@ func (a *SecurityMonitoringApi) RunHistoricalJob(ctx _context.Context, body RunH
 type SearchRemediationGroupsOptionalParameters struct {
 	FilterFindingType *[]RemediationGroupFindingType
 	FilterQuery       *string
+	FilterStatus      *[]RemediationGroupStatus
+	FilterAssigneeId  *[]string
 	Sort              *string
 	PageSize          *int64
 	PageNumber        *int64
@@ -17126,6 +17128,18 @@ func (r *SearchRemediationGroupsOptionalParameters) WithFilterFindingType(filter
 // WithFilterQuery sets the corresponding parameter name and returns the struct.
 func (r *SearchRemediationGroupsOptionalParameters) WithFilterQuery(filterQuery string) *SearchRemediationGroupsOptionalParameters {
 	r.FilterQuery = &filterQuery
+	return r
+}
+
+// WithFilterStatus sets the corresponding parameter name and returns the struct.
+func (r *SearchRemediationGroupsOptionalParameters) WithFilterStatus(filterStatus []RemediationGroupStatus) *SearchRemediationGroupsOptionalParameters {
+	r.FilterStatus = &filterStatus
+	return r
+}
+
+// WithFilterAssigneeId sets the corresponding parameter name and returns the struct.
+func (r *SearchRemediationGroupsOptionalParameters) WithFilterAssigneeId(filterAssigneeId []string) *SearchRemediationGroupsOptionalParameters {
+	r.FilterAssigneeId = &filterAssigneeId
 	return r
 }
 
@@ -17155,20 +17169,22 @@ func (r *SearchRemediationGroupsOptionalParameters) WithInclude(include Remediat
 
 // SearchRemediationGroups Search remediation groups.
 // Search the remediation groups of your organization. A remediation group gathers the open security findings
-// that one change fixes, such as updating a package in a repository.
+// that one change fixes, such as updating a package in a repository or upgrading an image.
 //
 // Each group comes from a grouping definition, which sets the finding type it covers and the kind object the
 // group returns:
 //
-// | Grouping definition  | Finding type            | Kind object      |
-// | -------------------- | ----------------------- | ---------------- |
-// | `sca.package_update` | `library_vulnerability` | `package_update` |
+// | Grouping definition    | Finding type                       | Kind object      |
+// | ---------------------- | ---------------------------------- | ---------------- |
+// | `sca.package_update`   | `library_vulnerability`            | `package_update` |
+// | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`   |
 //
 // Groups are computed from the attributes of security findings, described in the
 // [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
 // each kind object lists the findings its grouping definition reads and the attribute each field comes from.
 //
-// The search includes all open findings, regardless of when they were first detected.
+// The search includes all open findings, regardless of when they were first detected. A closed group with no
+// open findings is listed from its auto-closed findings.
 //
 // This endpoint requires the `cases_read` permission and either the `security_monitoring_findings_read` or
 // `appsec_vm_read` permission.
@@ -17219,6 +17235,28 @@ func (a *SecurityMonitoringApi) SearchRemediationGroups(ctx _context.Context, o 
 	}
 	if optionalParams.FilterQuery != nil {
 		localVarQueryParams.Add("filter[query]", datadog.ParameterToString(*optionalParams.FilterQuery, ""))
+	}
+	if optionalParams.FilterStatus != nil {
+		t := *optionalParams.FilterStatus
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("filter[status]", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("filter[status]", datadog.ParameterToString(t, "multi"))
+		}
+	}
+	if optionalParams.FilterAssigneeId != nil {
+		t := *optionalParams.FilterAssigneeId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("filter[assignee_id]", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("filter[assignee_id]", datadog.ParameterToString(t, "multi"))
+		}
 	}
 	if optionalParams.Sort != nil {
 		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
