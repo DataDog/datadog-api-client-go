@@ -2026,6 +2026,11 @@ func (r *ListSyntheticsBrowserTestLatestResultsOptionalParameters) WithDeviceId(
 // ListSyntheticsBrowserTestLatestResults Get a browser test's latest results.
 // Get the latest result summaries for a Synthetic browser test.
 // For browser tests, `ListSyntheticsTestLatestResults` returns the same summaries.
+//
+// The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,
+// more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.
+// To retrieve all matching summaries, query smaller, non-overlapping time windows.
+//
 // To filter tests across your organization by monitor status, state, or tags, use
 // the Search Synthetic tests with filters endpoint.
 func (a *SyntheticsApi) ListSyntheticsBrowserTestLatestResults(ctx _context.Context, publicId string, o ...ListSyntheticsBrowserTestLatestResultsOptionalParameters) (SyntheticsTestLatestResultsResponse, *_nethttp.Response, error) {
@@ -2325,6 +2330,10 @@ func (r *ListSyntheticsTestLatestResultsOptionalParameters) WithDeviceId(deviceI
 // ListSyntheticsTestLatestResults Get a test's latest results.
 // Get the latest run summaries for a Synthetic test, including API and browser tests.
 // If you know the test public ID and result ID, fetch that run directly with `GetSyntheticsTestResult`.
+//
+// The response includes up to 150 of the most recent matching result summaries. If it contains 150 summaries,
+// more runs may match even when you specify `from_ts` and `to_ts`. This endpoint doesn't support pagination.
+// To retrieve all matching summaries, query smaller, non-overlapping time windows.
 //
 // To find a failed run without a result ID, use `status=failed` with bounded `from_ts` and `to_ts` values
 // in Unix milliseconds. For an unresolved alert, treat nearby failures as candidates only.
