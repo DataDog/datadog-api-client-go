@@ -10,13 +10,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GCPCudMetadataConfig The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+// GCPCudMetadataConfig The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
 type GCPCudMetadataConfig struct {
 	// The BigQuery dataset ID of the CUD metadata export.
 	DatasetId string `json:"dataset_id"`
 	// The Google Cloud project ID of the CUD metadata export.
 	ProjectId string `json:"project_id"`
-	// The BigQuery table ID of the CUD metadata export.
+	// The BigQuery table ID of the CUD metadata export. Google names this table, so it is always `cud_subscriptions_export`.
 	TableId string `json:"table_id"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

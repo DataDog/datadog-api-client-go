@@ -12,7 +12,7 @@ import (
 
 // GCPUsageCostConfigPatchData Google Cloud Usage Cost config patch data.
 type GCPUsageCostConfigPatchData struct {
-	// Attributes for Google Cloud Usage Cost config patch request.
+	// Attributes for Google Cloud Usage Cost config patch request. Send `is_enabled` alone to change the account status, or `is_enabled: true` with `cud_metadata_config` to update the committed use discount (CUD) metadata export. A CUD metadata update never changes the account status.
 	Attributes GCPUsageCostConfigPatchRequestAttributes `json:"attributes"`
 	// Type of Google Cloud Usage Cost config patch request.
 	Type GCPUsageCostConfigPatchRequestType `json:"type"`
