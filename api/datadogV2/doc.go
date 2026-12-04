@@ -1347,6 +1347,7 @@
 //   - [RumRetentionFiltersApi.GetRetentionFilter]
 //   - [RumRetentionFiltersApi.ListExclusionFilters]
 //   - [RumRetentionFiltersApi.ListPermanentRetentionFilters]
+//   - [RumRetentionFiltersApi.ListRUMRetentionFilterRecommendations]
 //   - [RumRetentionFiltersApi.ListRetentionFilters]
 //   - [RumRetentionFiltersApi.OrderRetentionFilters]
 //   - [RumRetentionFiltersApi.UpdateExclusionFilter]
