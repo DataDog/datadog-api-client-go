@@ -18,7 +18,7 @@ type GCPUsageCostConfigAttributes struct {
 	BucketName string `json:"bucket_name"`
 	// The timestamp when the Google Cloud Usage Cost config was created.
 	CreatedAt *string `json:"created_at,omitempty"`
-	// The BigQuery table the committed use discount (CUD) metadata is read from. Only returned when CUD metadata is configured for the account.
+	// The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
 	CudMetadataConfig *GCPCudMetadataConfig `json:"cud_metadata_config,omitempty"`
 	// The error codes reported for the committed use discount (CUD) metadata export. Only returned when CUD metadata is configured for the account.
 	CudMetadataErrorCodes []int32 `json:"cud_metadata_error_codes,omitempty"`

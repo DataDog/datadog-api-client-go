@@ -16,6 +16,8 @@ type GCPUsageCostConfigPostRequestAttributes struct {
 	BillingAccountId string `json:"billing_account_id"`
 	// The Google Cloud bucket name used to store the Usage Cost export.
 	BucketName string `json:"bucket_name"`
+	// The BigQuery table that holds the Google Cloud committed use discount (CUD) metadata export. Responses include it only when CUD metadata is configured for the account. CUD metadata is not available on the Government sites (US1-FED and US2-FED).
+	CudMetadataConfig *GCPCudMetadataConfig `json:"cud_metadata_config,omitempty"`
 	// The export dataset name used for the Google Cloud Usage Cost report.
 	ExportDatasetName string `json:"export_dataset_name"`
 	// The export prefix used for the Google Cloud Usage Cost report.
@@ -95,6 +97,34 @@ func (o *GCPUsageCostConfigPostRequestAttributes) GetBucketNameOk() (*string, bo
 // SetBucketName sets field value.
 func (o *GCPUsageCostConfigPostRequestAttributes) SetBucketName(v string) {
 	o.BucketName = v
+}
+
+// GetCudMetadataConfig returns the CudMetadataConfig field value if set, zero value otherwise.
+func (o *GCPUsageCostConfigPostRequestAttributes) GetCudMetadataConfig() GCPCudMetadataConfig {
+	if o == nil || o.CudMetadataConfig == nil {
+		var ret GCPCudMetadataConfig
+		return ret
+	}
+	return *o.CudMetadataConfig
+}
+
+// GetCudMetadataConfigOk returns a tuple with the CudMetadataConfig field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GCPUsageCostConfigPostRequestAttributes) GetCudMetadataConfigOk() (*GCPCudMetadataConfig, bool) {
+	if o == nil || o.CudMetadataConfig == nil {
+		return nil, false
+	}
+	return o.CudMetadataConfig, true
+}
+
+// HasCudMetadataConfig returns a boolean if a field has been set.
+func (o *GCPUsageCostConfigPostRequestAttributes) HasCudMetadataConfig() bool {
+	return o != nil && o.CudMetadataConfig != nil
+}
+
+// SetCudMetadataConfig gets a reference to the given GCPCudMetadataConfig and assigns it to the CudMetadataConfig field.
+func (o *GCPUsageCostConfigPostRequestAttributes) SetCudMetadataConfig(v GCPCudMetadataConfig) {
+	o.CudMetadataConfig = &v
 }
 
 // GetExportDatasetName returns the ExportDatasetName field value.
@@ -202,6 +232,9 @@ func (o GCPUsageCostConfigPostRequestAttributes) MarshalJSON() ([]byte, error) {
 	}
 	toSerialize["billing_account_id"] = o.BillingAccountId
 	toSerialize["bucket_name"] = o.BucketName
+	if o.CudMetadataConfig != nil {
+		toSerialize["cud_metadata_config"] = o.CudMetadataConfig
+	}
 	toSerialize["export_dataset_name"] = o.ExportDatasetName
 	if o.ExportPrefix != nil {
 		toSerialize["export_prefix"] = o.ExportPrefix
@@ -218,12 +251,13 @@ func (o GCPUsageCostConfigPostRequestAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *GCPUsageCostConfigPostRequestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		BillingAccountId  *string `json:"billing_account_id"`
-		BucketName        *string `json:"bucket_name"`
-		ExportDatasetName *string `json:"export_dataset_name"`
-		ExportPrefix      *string `json:"export_prefix,omitempty"`
-		ExportProjectName *string `json:"export_project_name"`
-		ServiceAccount    *string `json:"service_account"`
+		BillingAccountId  *string               `json:"billing_account_id"`
+		BucketName        *string               `json:"bucket_name"`
+		CudMetadataConfig *GCPCudMetadataConfig `json:"cud_metadata_config,omitempty"`
+		ExportDatasetName *string               `json:"export_dataset_name"`
+		ExportPrefix      *string               `json:"export_prefix,omitempty"`
+		ExportProjectName *string               `json:"export_project_name"`
+		ServiceAccount    *string               `json:"service_account"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -245,12 +279,18 @@ func (o *GCPUsageCostConfigPostRequestAttributes) UnmarshalJSON(bytes []byte) (e
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"billing_account_id", "bucket_name", "export_dataset_name", "export_prefix", "export_project_name", "service_account"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"billing_account_id", "bucket_name", "cud_metadata_config", "export_dataset_name", "export_prefix", "export_project_name", "service_account"})
 	} else {
 		return err
 	}
+
+	hasInvalidField := false
 	o.BillingAccountId = *all.BillingAccountId
 	o.BucketName = *all.BucketName
+	if all.CudMetadataConfig != nil && all.CudMetadataConfig.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.CudMetadataConfig = all.CudMetadataConfig
 	o.ExportDatasetName = *all.ExportDatasetName
 	o.ExportPrefix = all.ExportPrefix
 	o.ExportProjectName = *all.ExportProjectName
@@ -258,6 +298,10 @@ func (o *GCPUsageCostConfigPostRequestAttributes) UnmarshalJSON(bytes []byte) (e
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
+	}
+
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
