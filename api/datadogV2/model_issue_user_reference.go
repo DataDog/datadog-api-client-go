@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssueUserReference The user the issue is assigned to.
+// IssueUserReference A reference to a user, such as the user the issue is assigned to.
 type IssueUserReference struct {
 	// User identifier.
 	Id string `json:"id"`

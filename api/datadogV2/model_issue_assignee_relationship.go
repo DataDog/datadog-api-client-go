@@ -12,7 +12,7 @@ import (
 
 // IssueAssigneeRelationship Relationship between the issue and assignee.
 type IssueAssigneeRelationship struct {
-	// The user the issue is assigned to.
+	// A reference to a user, such as the user the issue is assigned to.
 	Data IssueUserReference `json:"data"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

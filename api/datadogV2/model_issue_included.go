@@ -16,6 +16,7 @@ type IssueIncluded struct {
 	IssuePullRequest *IssuePullRequest
 	IssueWatch       *IssueWatch
 	IssueSample      *IssueSample
+	IssueStateChange *IssueStateChange
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -49,6 +50,11 @@ func IssueWatchAsIssueIncluded(v *IssueWatch) IssueIncluded {
 // IssueSampleAsIssueIncluded is a convenience function that returns IssueSample wrapped in IssueIncluded.
 func IssueSampleAsIssueIncluded(v *IssueSample) IssueIncluded {
 	return IssueIncluded{IssueSample: v}
+}
+
+// IssueStateChangeAsIssueIncluded is a convenience function that returns IssueStateChange wrapped in IssueIncluded.
+func IssueStateChangeAsIssueIncluded(v *IssueStateChange) IssueIncluded {
+	return IssueIncluded{IssueStateChange: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -157,6 +163,23 @@ func (obj *IssueIncluded) UnmarshalJSON(data []byte) error {
 		obj.IssueSample = nil
 	}
 
+	// try to unmarshal data into IssueStateChange
+	err = datadog.Unmarshal(data, &obj.IssueStateChange)
+	if err == nil {
+		if obj.IssueStateChange != nil && obj.IssueStateChange.UnparsedObject == nil {
+			jsonIssueStateChange, _ := datadog.Marshal(obj.IssueStateChange)
+			if string(jsonIssueStateChange) == "{}" { // empty struct
+				obj.IssueStateChange = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.IssueStateChange = nil
+		}
+	} else {
+		obj.IssueStateChange = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.IssueCase = nil
@@ -165,6 +188,7 @@ func (obj *IssueIncluded) UnmarshalJSON(data []byte) error {
 		obj.IssuePullRequest = nil
 		obj.IssueWatch = nil
 		obj.IssueSample = nil
+		obj.IssueStateChange = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -194,6 +218,10 @@ func (obj IssueIncluded) MarshalJSON() ([]byte, error) {
 
 	if obj.IssueSample != nil {
 		return datadog.Marshal(&obj.IssueSample)
+	}
+
+	if obj.IssueStateChange != nil {
+		return datadog.Marshal(&obj.IssueStateChange)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -226,6 +254,10 @@ func (obj *IssueIncluded) GetActualInstance() interface{} {
 
 	if obj.IssueSample != nil {
 		return obj.IssueSample
+	}
+
+	if obj.IssueStateChange != nil {
+		return obj.IssueStateChange
 	}
 
 	// all schemas are nil
