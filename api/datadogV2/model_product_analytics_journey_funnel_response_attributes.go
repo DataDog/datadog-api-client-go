@@ -10,16 +10,19 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ProductAnalyticsJourneyFunnelResponseAttributes Attributes of a journey funnel response.
+// ProductAnalyticsJourneyFunnelResponseAttributes Attributes of a journey funnel response. `end_to_end_elapsed_time` is omitted when no entity converts, for
+// example for a one-step funnel or when conversion is 0.
 type ProductAnalyticsJourneyFunnelResponseAttributes struct {
 	// Conversion rate from the first step to the last step.
 	EndToEndConversionRate float64 `json:"end_to_end_conversion_rate"`
 	// Elapsed time statistics (min/max/avg in milliseconds).
-	EndToEndElapsedTime ProductAnalyticsElapsedTime `json:"end_to_end_elapsed_time"`
+	EndToEndElapsedTime *ProductAnalyticsElapsedTime `json:"end_to_end_elapsed_time,omitempty"`
 	// The funnel steps, in the order given by the search expression.
 	FunnelSteps []ProductAnalyticsJourneyFunnelStep `json:"funnel_steps"`
-	// Number of entities that entered the funnel.
-	InitialCount int64 `json:"initial_count"`
+	// Number of entities that entered the funnel. The service does not return this field. Use the `value` of
+	// the first entry in `funnel_steps` only when the query counts the joined entity. For rates or other
+	// aggregates, run a separate entity-count query to get the number of entrants.
+	InitialCount *int64 `json:"initial_count,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -29,12 +32,10 @@ type ProductAnalyticsJourneyFunnelResponseAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewProductAnalyticsJourneyFunnelResponseAttributes(endToEndConversionRate float64, endToEndElapsedTime ProductAnalyticsElapsedTime, funnelSteps []ProductAnalyticsJourneyFunnelStep, initialCount int64) *ProductAnalyticsJourneyFunnelResponseAttributes {
+func NewProductAnalyticsJourneyFunnelResponseAttributes(endToEndConversionRate float64, funnelSteps []ProductAnalyticsJourneyFunnelStep) *ProductAnalyticsJourneyFunnelResponseAttributes {
 	this := ProductAnalyticsJourneyFunnelResponseAttributes{}
 	this.EndToEndConversionRate = endToEndConversionRate
-	this.EndToEndElapsedTime = endToEndElapsedTime
 	this.FunnelSteps = funnelSteps
-	this.InitialCount = initialCount
 	return &this
 }
 
@@ -69,27 +70,32 @@ func (o *ProductAnalyticsJourneyFunnelResponseAttributes) SetEndToEndConversionR
 	o.EndToEndConversionRate = v
 }
 
-// GetEndToEndElapsedTime returns the EndToEndElapsedTime field value.
+// GetEndToEndElapsedTime returns the EndToEndElapsedTime field value if set, zero value otherwise.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) GetEndToEndElapsedTime() ProductAnalyticsElapsedTime {
-	if o == nil {
+	if o == nil || o.EndToEndElapsedTime == nil {
 		var ret ProductAnalyticsElapsedTime
 		return ret
 	}
-	return o.EndToEndElapsedTime
+	return *o.EndToEndElapsedTime
 }
 
-// GetEndToEndElapsedTimeOk returns a tuple with the EndToEndElapsedTime field value
+// GetEndToEndElapsedTimeOk returns a tuple with the EndToEndElapsedTime field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) GetEndToEndElapsedTimeOk() (*ProductAnalyticsElapsedTime, bool) {
-	if o == nil {
+	if o == nil || o.EndToEndElapsedTime == nil {
 		return nil, false
 	}
-	return &o.EndToEndElapsedTime, true
+	return o.EndToEndElapsedTime, true
 }
 
-// SetEndToEndElapsedTime sets field value.
+// HasEndToEndElapsedTime returns a boolean if a field has been set.
+func (o *ProductAnalyticsJourneyFunnelResponseAttributes) HasEndToEndElapsedTime() bool {
+	return o != nil && o.EndToEndElapsedTime != nil
+}
+
+// SetEndToEndElapsedTime gets a reference to the given ProductAnalyticsElapsedTime and assigns it to the EndToEndElapsedTime field.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) SetEndToEndElapsedTime(v ProductAnalyticsElapsedTime) {
-	o.EndToEndElapsedTime = v
+	o.EndToEndElapsedTime = &v
 }
 
 // GetFunnelSteps returns the FunnelSteps field value.
@@ -115,27 +121,32 @@ func (o *ProductAnalyticsJourneyFunnelResponseAttributes) SetFunnelSteps(v []Pro
 	o.FunnelSteps = v
 }
 
-// GetInitialCount returns the InitialCount field value.
+// GetInitialCount returns the InitialCount field value if set, zero value otherwise.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) GetInitialCount() int64 {
-	if o == nil {
+	if o == nil || o.InitialCount == nil {
 		var ret int64
 		return ret
 	}
-	return o.InitialCount
+	return *o.InitialCount
 }
 
-// GetInitialCountOk returns a tuple with the InitialCount field value
+// GetInitialCountOk returns a tuple with the InitialCount field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) GetInitialCountOk() (*int64, bool) {
-	if o == nil {
+	if o == nil || o.InitialCount == nil {
 		return nil, false
 	}
-	return &o.InitialCount, true
+	return o.InitialCount, true
 }
 
-// SetInitialCount sets field value.
+// HasInitialCount returns a boolean if a field has been set.
+func (o *ProductAnalyticsJourneyFunnelResponseAttributes) HasInitialCount() bool {
+	return o != nil && o.InitialCount != nil
+}
+
+// SetInitialCount gets a reference to the given int64 and assigns it to the InitialCount field.
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) SetInitialCount(v int64) {
-	o.InitialCount = v
+	o.InitialCount = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -145,9 +156,13 @@ func (o ProductAnalyticsJourneyFunnelResponseAttributes) MarshalJSON() ([]byte, 
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["end_to_end_conversion_rate"] = o.EndToEndConversionRate
-	toSerialize["end_to_end_elapsed_time"] = o.EndToEndElapsedTime
+	if o.EndToEndElapsedTime != nil {
+		toSerialize["end_to_end_elapsed_time"] = o.EndToEndElapsedTime
+	}
 	toSerialize["funnel_steps"] = o.FunnelSteps
-	toSerialize["initial_count"] = o.InitialCount
+	if o.InitialCount != nil {
+		toSerialize["initial_count"] = o.InitialCount
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -159,9 +174,9 @@ func (o ProductAnalyticsJourneyFunnelResponseAttributes) MarshalJSON() ([]byte, 
 func (o *ProductAnalyticsJourneyFunnelResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		EndToEndConversionRate *float64                             `json:"end_to_end_conversion_rate"`
-		EndToEndElapsedTime    *ProductAnalyticsElapsedTime         `json:"end_to_end_elapsed_time"`
+		EndToEndElapsedTime    *ProductAnalyticsElapsedTime         `json:"end_to_end_elapsed_time,omitempty"`
 		FunnelSteps            *[]ProductAnalyticsJourneyFunnelStep `json:"funnel_steps"`
-		InitialCount           *int64                               `json:"initial_count"`
+		InitialCount           *int64                               `json:"initial_count,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -169,14 +184,8 @@ func (o *ProductAnalyticsJourneyFunnelResponseAttributes) UnmarshalJSON(bytes []
 	if all.EndToEndConversionRate == nil {
 		return fmt.Errorf("required field end_to_end_conversion_rate missing")
 	}
-	if all.EndToEndElapsedTime == nil {
-		return fmt.Errorf("required field end_to_end_elapsed_time missing")
-	}
 	if all.FunnelSteps == nil {
 		return fmt.Errorf("required field funnel_steps missing")
-	}
-	if all.InitialCount == nil {
-		return fmt.Errorf("required field initial_count missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
@@ -187,12 +196,12 @@ func (o *ProductAnalyticsJourneyFunnelResponseAttributes) UnmarshalJSON(bytes []
 
 	hasInvalidField := false
 	o.EndToEndConversionRate = *all.EndToEndConversionRate
-	if all.EndToEndElapsedTime.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.EndToEndElapsedTime != nil && all.EndToEndElapsedTime.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.EndToEndElapsedTime = *all.EndToEndElapsedTime
+	o.EndToEndElapsedTime = all.EndToEndElapsedTime
 	o.FunnelSteps = *all.FunnelSteps
-	o.InitialCount = *all.InitialCount
+	o.InitialCount = all.InitialCount
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
