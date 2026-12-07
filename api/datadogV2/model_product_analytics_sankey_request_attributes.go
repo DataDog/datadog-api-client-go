@@ -12,7 +12,10 @@ import (
 
 // ProductAnalyticsSankeyRequestAttributes Attributes of a Sankey request.
 type ProductAnalyticsSankeyRequestAttributes struct {
-	// The shape of the Sankey diagram, expressed as the facets to flow between and how many steps to show.
+	// The shape of the Sankey diagram: the step it is anchored on and how many steps to show.
+	// Set at most one of `source` or `target` to a step, and send the other one as an empty string.
+	// Setting both returns `Invalid Sankey Mode`. Leaving both empty starts the diagram from any view.
+	// Each column of the diagram lists view names.
 	Definition ProductAnalyticsSankeyDefinition `json:"definition"`
 	// Selects the sessions a Sankey diagram is built from.
 	Search ProductAnalyticsSankeySearch `json:"search"`
