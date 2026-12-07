@@ -19,7 +19,7 @@ import (
 type CloudAuthenticationApi datadog.Service
 
 // CreateAWSCloudAuthIntakeMapping Create an AWS cloud authentication intake mapping.
-// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog, and managed API key rotation must be enabled for the organization. Patterns that conflict with existing intake or persona mappings are rejected.
+// Create an AWS cloud authentication intake mapping to authorize an AWS ARN pattern for Agent authentication. The AWS account must already be integrated with Datadog. Patterns that conflict with existing intake or persona mappings are rejected.
 func (a *CloudAuthenticationApi) CreateAWSCloudAuthIntakeMapping(ctx _context.Context, body AWSCloudAuthIntakeMappingCreateRequest) (AWSCloudAuthIntakeMappingResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -412,8 +412,8 @@ func (a *CloudAuthenticationApi) CreateGitHubCloudAuthPersonaMapping(ctx _contex
 
 // CreateOIDCCloudAuthIntakeMapping Create a Custom OIDC intake mapping.
 // Create a Custom OIDC intake mapping. An intake mapping lets tokens from a registered Custom OIDC
-// provider submit telemetry when their claims match the mapping. Both Custom OIDC authentication
-// and managed API key rotation must be enabled for the organization.
+// provider submit telemetry when their claims match the mapping. Custom OIDC authentication
+// must be enabled for the organization.
 func (a *CloudAuthenticationApi) CreateOIDCCloudAuthIntakeMapping(ctx _context.Context, body OIDCCloudAuthIntakeMappingCreateRequest) (OIDCCloudAuthIntakeMappingResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
