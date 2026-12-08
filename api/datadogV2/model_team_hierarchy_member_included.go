@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamHierarchyMemberIncluded - An included user or the requested team, distinguished by resource type.
+// TeamHierarchyMemberIncluded - An included user or team, distinguished by resource type.
 type TeamHierarchyMemberIncluded struct {
 	TeamHierarchyMemberUser *TeamHierarchyMemberUser
 	TeamHierarchyMemberTeam *TeamHierarchyMemberTeam
