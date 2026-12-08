@@ -12,6 +12,10 @@ import (
 // and it must match the action pattern's integration. An empty object means
 // the policy has no scope restriction.
 type ExecutionPolicyScope struct {
+	// Restricts the policy to specific AWS regions.
+	Aws *ExecutionPolicyAWSScope `json:"aws,omitempty"`
+	// Restricts the policy to specific Azure subscriptions.
+	Azure *ExecutionPolicyAzureScope `json:"azure,omitempty"`
 	// Restricts the policy to specific Kubernetes namespaces.
 	Kubernetes *ExecutionPolicyKubernetesScope `json:"kubernetes,omitempty"`
 	// Restricts the policy to specific remote shell paths.
@@ -40,6 +44,62 @@ func NewExecutionPolicyScope() *ExecutionPolicyScope {
 func NewExecutionPolicyScopeWithDefaults() *ExecutionPolicyScope {
 	this := ExecutionPolicyScope{}
 	return &this
+}
+
+// GetAws returns the Aws field value if set, zero value otherwise.
+func (o *ExecutionPolicyScope) GetAws() ExecutionPolicyAWSScope {
+	if o == nil || o.Aws == nil {
+		var ret ExecutionPolicyAWSScope
+		return ret
+	}
+	return *o.Aws
+}
+
+// GetAwsOk returns a tuple with the Aws field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExecutionPolicyScope) GetAwsOk() (*ExecutionPolicyAWSScope, bool) {
+	if o == nil || o.Aws == nil {
+		return nil, false
+	}
+	return o.Aws, true
+}
+
+// HasAws returns a boolean if a field has been set.
+func (o *ExecutionPolicyScope) HasAws() bool {
+	return o != nil && o.Aws != nil
+}
+
+// SetAws gets a reference to the given ExecutionPolicyAWSScope and assigns it to the Aws field.
+func (o *ExecutionPolicyScope) SetAws(v ExecutionPolicyAWSScope) {
+	o.Aws = &v
+}
+
+// GetAzure returns the Azure field value if set, zero value otherwise.
+func (o *ExecutionPolicyScope) GetAzure() ExecutionPolicyAzureScope {
+	if o == nil || o.Azure == nil {
+		var ret ExecutionPolicyAzureScope
+		return ret
+	}
+	return *o.Azure
+}
+
+// GetAzureOk returns a tuple with the Azure field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExecutionPolicyScope) GetAzureOk() (*ExecutionPolicyAzureScope, bool) {
+	if o == nil || o.Azure == nil {
+		return nil, false
+	}
+	return o.Azure, true
+}
+
+// HasAzure returns a boolean if a field has been set.
+func (o *ExecutionPolicyScope) HasAzure() bool {
+	return o != nil && o.Azure != nil
+}
+
+// SetAzure gets a reference to the given ExecutionPolicyAzureScope and assigns it to the Azure field.
+func (o *ExecutionPolicyScope) SetAzure(v ExecutionPolicyAzureScope) {
+	o.Azure = &v
 }
 
 // GetKubernetes returns the Kubernetes field value if set, zero value otherwise.
@@ -160,6 +220,12 @@ func (o ExecutionPolicyScope) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Aws != nil {
+		toSerialize["aws"] = o.Aws
+	}
+	if o.Azure != nil {
+		toSerialize["azure"] = o.Azure
+	}
 	if o.Kubernetes != nil {
 		toSerialize["kubernetes"] = o.Kubernetes
 	}
@@ -182,6 +248,8 @@ func (o ExecutionPolicyScope) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ExecutionPolicyScope) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Aws                *ExecutionPolicyAWSScope                `json:"aws,omitempty"`
+		Azure              *ExecutionPolicyAzureScope              `json:"azure,omitempty"`
 		Kubernetes         *ExecutionPolicyKubernetesScope         `json:"kubernetes,omitempty"`
 		RemoteActionRshell *ExecutionPolicyRemoteActionRshellScope `json:"remote_action_rshell,omitempty"`
 		Scripts            *ExecutionPolicyScriptScope             `json:"scripts,omitempty"`
@@ -192,12 +260,20 @@ func (o *ExecutionPolicyScope) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"kubernetes", "remote_action_rshell", "scripts", "slack"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"aws", "azure", "kubernetes", "remote_action_rshell", "scripts", "slack"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	if all.Aws != nil && all.Aws.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Aws = all.Aws
+	if all.Azure != nil && all.Azure.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Azure = all.Azure
 	if all.Kubernetes != nil && all.Kubernetes.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
