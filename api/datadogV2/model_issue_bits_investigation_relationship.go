@@ -10,8 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssueBitsInvestigationRelationship Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-// in the `include` query parameter.
+// IssueBitsInvestigationRelationship Bits AI investigation linked to the issue.
 type IssueBitsInvestigationRelationship struct {
 	// The Bits AI investigation linked to the issue.
 	Data IssueBitsInvestigationReference `json:"data"`

@@ -9,6 +9,8 @@ import (
 )
 
 // UpdateAppsDatastoreItemRequestDataAttributesItemChanges Changes to apply to a datastore item using set operations.
+// Top-level keys other than `ops_set` are treated as implicit set operations, so `{"status": "active"}` is equivalent to `{"ops_set": {"status": "active"}}`.
+// Keys starting with `ops_` other than `ops_set` are rejected.
 type UpdateAppsDatastoreItemRequestDataAttributesItemChanges struct {
 	// Set operation that contains key-value pairs to set on the datastore item.
 	OpsSet map[string]interface{} `json:"ops_set,omitempty"`

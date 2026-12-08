@@ -18,7 +18,7 @@ type PostmortemTemplateAttributesResponse struct {
 	// The templated content of the postmortem, supporting Markdown and incident template variables.
 	Content string `json:"content"`
 	// When the template was created.
-	CreatedAt time.Time `json:"createdAt"`
+	Created time.Time `json:"created"`
 	// Settings for a postmortem template stored in Google Docs. Required when `location` is `google_docs`.
 	GoogleDocsPostmortemSettings *GoogleDocsPostmortemSettings `json:"google_docs_postmortem_settings,omitempty"`
 	// When set, marks this template as a default. The effective default for an incident type is the template with the most recent `is_default` timestamp.
@@ -26,7 +26,7 @@ type PostmortemTemplateAttributesResponse struct {
 	// The location where the postmortem is created and stored.
 	Location PostmortemTemplateLocation `json:"location"`
 	// When the template was last modified.
-	ModifiedAt time.Time `json:"modifiedAt"`
+	Modified time.Time `json:"modified"`
 	// The name of the template.
 	Name string `json:"name"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -38,13 +38,13 @@ type PostmortemTemplateAttributesResponse struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewPostmortemTemplateAttributesResponse(content string, createdAt time.Time, isDefault datadog.NullableTime, location PostmortemTemplateLocation, modifiedAt time.Time, name string) *PostmortemTemplateAttributesResponse {
+func NewPostmortemTemplateAttributesResponse(content string, created time.Time, isDefault datadog.NullableTime, location PostmortemTemplateLocation, modified time.Time, name string) *PostmortemTemplateAttributesResponse {
 	this := PostmortemTemplateAttributesResponse{}
 	this.Content = content
-	this.CreatedAt = createdAt
+	this.Created = created
 	this.IsDefault = isDefault
 	this.Location = location
-	this.ModifiedAt = modifiedAt
+	this.Modified = modified
 	this.Name = name
 	return &this
 }
@@ -110,27 +110,27 @@ func (o *PostmortemTemplateAttributesResponse) SetContent(v string) {
 	o.Content = v
 }
 
-// GetCreatedAt returns the CreatedAt field value.
-func (o *PostmortemTemplateAttributesResponse) GetCreatedAt() time.Time {
+// GetCreated returns the Created field value.
+func (o *PostmortemTemplateAttributesResponse) GetCreated() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
 	}
-	return o.CreatedAt
+	return o.Created
 }
 
-// GetCreatedAtOk returns a tuple with the CreatedAt field value
+// GetCreatedOk returns a tuple with the Created field value
 // and a boolean to check if the value has been set.
-func (o *PostmortemTemplateAttributesResponse) GetCreatedAtOk() (*time.Time, bool) {
+func (o *PostmortemTemplateAttributesResponse) GetCreatedOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.CreatedAt, true
+	return &o.Created, true
 }
 
-// SetCreatedAt sets field value.
-func (o *PostmortemTemplateAttributesResponse) SetCreatedAt(v time.Time) {
-	o.CreatedAt = v
+// SetCreated sets field value.
+func (o *PostmortemTemplateAttributesResponse) SetCreated(v time.Time) {
+	o.Created = v
 }
 
 // GetGoogleDocsPostmortemSettings returns the GoogleDocsPostmortemSettings field value if set, zero value otherwise.
@@ -209,27 +209,27 @@ func (o *PostmortemTemplateAttributesResponse) SetLocation(v PostmortemTemplateL
 	o.Location = v
 }
 
-// GetModifiedAt returns the ModifiedAt field value.
-func (o *PostmortemTemplateAttributesResponse) GetModifiedAt() time.Time {
+// GetModified returns the Modified field value.
+func (o *PostmortemTemplateAttributesResponse) GetModified() time.Time {
 	if o == nil {
 		var ret time.Time
 		return ret
 	}
-	return o.ModifiedAt
+	return o.Modified
 }
 
-// GetModifiedAtOk returns a tuple with the ModifiedAt field value
+// GetModifiedOk returns a tuple with the Modified field value
 // and a boolean to check if the value has been set.
-func (o *PostmortemTemplateAttributesResponse) GetModifiedAtOk() (*time.Time, bool) {
+func (o *PostmortemTemplateAttributesResponse) GetModifiedOk() (*time.Time, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.ModifiedAt, true
+	return &o.Modified, true
 }
 
-// SetModifiedAt sets field value.
-func (o *PostmortemTemplateAttributesResponse) SetModifiedAt(v time.Time) {
-	o.ModifiedAt = v
+// SetModified sets field value.
+func (o *PostmortemTemplateAttributesResponse) SetModified(v time.Time) {
+	o.Modified = v
 }
 
 // GetName returns the Name field value.
@@ -265,20 +265,20 @@ func (o PostmortemTemplateAttributesResponse) MarshalJSON() ([]byte, error) {
 		toSerialize["confluence_postmortem_settings"] = o.ConfluencePostmortemSettings
 	}
 	toSerialize["content"] = o.Content
-	if o.CreatedAt.Nanosecond() == 0 {
-		toSerialize["createdAt"] = o.CreatedAt.Format("2006-01-02T15:04:05Z07:00")
+	if o.Created.Nanosecond() == 0 {
+		toSerialize["created"] = o.Created.Format("2006-01-02T15:04:05Z07:00")
 	} else {
-		toSerialize["createdAt"] = o.CreatedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		toSerialize["created"] = o.Created.Format("2006-01-02T15:04:05.000Z07:00")
 	}
 	if o.GoogleDocsPostmortemSettings != nil {
 		toSerialize["google_docs_postmortem_settings"] = o.GoogleDocsPostmortemSettings
 	}
 	toSerialize["is_default"] = o.IsDefault.Get()
 	toSerialize["location"] = o.Location
-	if o.ModifiedAt.Nanosecond() == 0 {
-		toSerialize["modifiedAt"] = o.ModifiedAt.Format("2006-01-02T15:04:05Z07:00")
+	if o.Modified.Nanosecond() == 0 {
+		toSerialize["modified"] = o.Modified.Format("2006-01-02T15:04:05Z07:00")
 	} else {
-		toSerialize["modifiedAt"] = o.ModifiedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		toSerialize["modified"] = o.Modified.Format("2006-01-02T15:04:05.000Z07:00")
 	}
 	toSerialize["name"] = o.Name
 
@@ -293,11 +293,11 @@ func (o *PostmortemTemplateAttributesResponse) UnmarshalJSON(bytes []byte) (err 
 	all := struct {
 		ConfluencePostmortemSettings *ConfluencePostmortemSettings `json:"confluence_postmortem_settings,omitempty"`
 		Content                      *string                       `json:"content"`
-		CreatedAt                    *time.Time                    `json:"createdAt"`
+		Created                      *time.Time                    `json:"created"`
 		GoogleDocsPostmortemSettings *GoogleDocsPostmortemSettings `json:"google_docs_postmortem_settings,omitempty"`
 		IsDefault                    datadog.NullableTime          `json:"is_default"`
 		Location                     *PostmortemTemplateLocation   `json:"location"`
-		ModifiedAt                   *time.Time                    `json:"modifiedAt"`
+		Modified                     *time.Time                    `json:"modified"`
 		Name                         *string                       `json:"name"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -306,8 +306,8 @@ func (o *PostmortemTemplateAttributesResponse) UnmarshalJSON(bytes []byte) (err 
 	if all.Content == nil {
 		return fmt.Errorf("required field content missing")
 	}
-	if all.CreatedAt == nil {
-		return fmt.Errorf("required field createdAt missing")
+	if all.Created == nil {
+		return fmt.Errorf("required field created missing")
 	}
 	if !all.IsDefault.IsSet() {
 		return fmt.Errorf("required field is_default missing")
@@ -315,15 +315,15 @@ func (o *PostmortemTemplateAttributesResponse) UnmarshalJSON(bytes []byte) (err 
 	if all.Location == nil {
 		return fmt.Errorf("required field location missing")
 	}
-	if all.ModifiedAt == nil {
-		return fmt.Errorf("required field modifiedAt missing")
+	if all.Modified == nil {
+		return fmt.Errorf("required field modified missing")
 	}
 	if all.Name == nil {
 		return fmt.Errorf("required field name missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"confluence_postmortem_settings", "content", "createdAt", "google_docs_postmortem_settings", "is_default", "location", "modifiedAt", "name"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"confluence_postmortem_settings", "content", "created", "google_docs_postmortem_settings", "is_default", "location", "modified", "name"})
 	} else {
 		return err
 	}
@@ -334,7 +334,7 @@ func (o *PostmortemTemplateAttributesResponse) UnmarshalJSON(bytes []byte) (err 
 	}
 	o.ConfluencePostmortemSettings = all.ConfluencePostmortemSettings
 	o.Content = *all.Content
-	o.CreatedAt = *all.CreatedAt
+	o.Created = *all.Created
 	if all.GoogleDocsPostmortemSettings != nil && all.GoogleDocsPostmortemSettings.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
@@ -345,7 +345,7 @@ func (o *PostmortemTemplateAttributesResponse) UnmarshalJSON(bytes []byte) (err 
 	} else {
 		o.Location = *all.Location
 	}
-	o.ModifiedAt = *all.ModifiedAt
+	o.Modified = *all.Modified
 	o.Name = *all.Name
 
 	if len(additionalProperties) > 0 {

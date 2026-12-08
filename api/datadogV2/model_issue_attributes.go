@@ -14,13 +14,15 @@ type IssueAttributes struct {
 	ErrorMessage *string `json:"error_message,omitempty"`
 	// Type of the error that matches the issue.
 	ErrorType *string `json:"error_type,omitempty"`
-	// Path of the file where the issue occurred.
+	// Path of the file where the issue occurred. The value is empty when the stack trace is missing, obfuscated,
+	// or can't be parsed.
 	FilePath *string `json:"file_path,omitempty"`
 	// Timestamp of the first seen error in milliseconds since the Unix epoch.
 	FirstSeen *int64 `json:"first_seen,omitempty"`
 	// The application version (for example, git commit hash) where the issue was first observed.
 	FirstSeenVersion *string `json:"first_seen_version,omitempty"`
-	// Name of the function where the issue occurred.
+	// Name of the function where the issue occurred. The value is empty when the stack trace is missing,
+	// obfuscated, or can't be parsed.
 	FunctionName *string `json:"function_name,omitempty"`
 	// Error is a crash.
 	IsCrash *bool `json:"is_crash,omitempty"`
@@ -32,7 +34,8 @@ type IssueAttributes struct {
 	LastSeenVersion *string `json:"last_seen_version,omitempty"`
 	// Platform associated with the issue.
 	Platform *IssuePlatform `json:"platform,omitempty"`
-	// Regression information for an issue that was previously resolved and then reopened.
+	// Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+	// have this field.
 	Regression *IssueRegression `json:"regression,omitempty"`
 	// Service name.
 	Service *string `json:"service,omitempty"`

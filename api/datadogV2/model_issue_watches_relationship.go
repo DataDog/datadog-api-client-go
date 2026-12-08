@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssueWatchesRelationship Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+// IssueWatchesRelationship Relationship between the issue and its active watches.
 type IssueWatchesRelationship struct {
 	// Array of active watches on the issue.
 	Data []IssueWatchReference `json:"data"`
