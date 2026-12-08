@@ -15,6 +15,8 @@ type UpdateAppsDatastoreItemRequestDataAttributes struct {
 	// The unique identifier of the item being updated.
 	Id *string `json:"id,omitempty"`
 	// Changes to apply to a datastore item using set operations.
+	// Top-level keys other than `ops_set` are treated as implicit set operations, so `{"status": "active"}` is equivalent to `{"ops_set": {"status": "active"}}`.
+	// Keys starting with `ops_` other than `ops_set` are rejected.
 	ItemChanges UpdateAppsDatastoreItemRequestDataAttributesItemChanges `json:"item_changes"`
 	// The primary key that identifies the item to update. Cannot exceed 256 characters.
 	ItemKey string `json:"item_key"`
