@@ -166691,6 +166691,30 @@ paths:
         operator: OR
         permissions:
           - apps_datastore_manage
+  /api/v2/actions-datastores/live-drill-check:
+    get:
+      description: Temporary operation for live-drill verification of pin-only dependent branches.
+      operationId: GetActionsDatastoreLiveDrillCheck
+      responses:
+        "200":
+          content:
+            application/json:
+              examples:
+                default:
+                  value:
+                    data: []
+              schema:
+                $ref: "#/components/schemas/DatastoreArray"
+          description: OK
+        "429":
+          $ref: "#/components/responses/TooManyRequestsResponse"
+      summary: Live drill check
+      tags:
+        - Actions Datastores
+      x-permission:
+        operator: OR
+        permissions:
+          - apps_datastore_read
   /api/v2/actions-datastores/{datastore_id}:
     delete:
       description: Deletes a datastore by its unique identifier.

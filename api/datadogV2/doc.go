@@ -112,6 +112,7 @@
 //   - [ActionsDatastoresApi.CreateDatastore]
 //   - [ActionsDatastoresApi.DeleteDatastore]
 //   - [ActionsDatastoresApi.DeleteDatastoreItem]
+//   - [ActionsDatastoresApi.GetActionsDatastoreLiveDrillCheck]
 //   - [ActionsDatastoresApi.GetDatastore]
 //   - [ActionsDatastoresApi.ListDatastoreItems]
 //   - [ActionsDatastoresApi.ListDatastores]
