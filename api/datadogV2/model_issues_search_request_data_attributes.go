@@ -20,12 +20,14 @@ type IssuesSearchRequestDataAttributes struct {
 	From int64 `json:"from"`
 	// The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
 	OrderBy *IssuesSearchRequestDataAttributesOrderBy `json:"order_by,omitempty"`
-	// Persona for the search. Either `track` or `persona` must be specified.
-	// Ignored if `track` is specified.
+	// Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+	// or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+	// Specify `track` or `persona`. If you specify both, the search uses `track`.
 	Persona *IssuesSearchRequestDataAttributesPersona `json:"persona,omitempty"`
 	// Search query following the event search syntax.
 	Query string `json:"query"`
-	// Filter issues by state. Multiple values are combined with OR logic.
+	// States to filter issues by. The search returns issues in any of the listed states, and in all states
+	// if you omit this field.
 	States []IssueState `json:"states,omitempty"`
 	// Filter issues by team IDs. Multiple values are combined with OR logic.
 	TeamIds []uuid.UUID `json:"team_ids,omitempty"`

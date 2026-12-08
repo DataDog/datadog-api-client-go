@@ -18,8 +18,8 @@ func main() {
 			Attributes: datadogV2.CaseInsightsAttributes{
 				Insights: []datadogV2.CaseInsight{
 					{
-						Ref:        "/monitors/12345?q=total",
-						ResourceId: "12345",
+						Ref:        "/security/signals?event=AQAAAYvzExampleSignalId",
+						ResourceId: "AQAAAYvzExampleSignalId",
 						Type:       datadogV2.CASEINSIGHTTYPE_SECURITY_SIGNAL,
 					},
 				},
