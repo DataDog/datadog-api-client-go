@@ -2459,15 +2459,6 @@ func (a *SecurityMonitoringApi) CreateSecurityFindingsAutomationDueDateRule(ctx 
 		localVarReturnValue DueDateRuleResponse
 	)
 
-	operationId := "v2.CreateSecurityFindingsAutomationDueDateRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.CreateSecurityFindingsAutomationDueDateRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2563,15 +2554,6 @@ func (a *SecurityMonitoringApi) CreateSecurityFindingsAutomationInboxRule(ctx _c
 		localVarPostBody    interface{}
 		localVarReturnValue InboxRuleResponse
 	)
-
-	operationId := "v2.CreateSecurityFindingsAutomationInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.CreateSecurityFindingsAutomationInboxRule")
 	if err != nil {
@@ -2671,15 +2653,6 @@ func (a *SecurityMonitoringApi) CreateSecurityFindingsAutomationMuteRule(ctx _co
 		localVarReturnValue MuteRuleResponse
 	)
 
-	operationId := "v2.CreateSecurityFindingsAutomationMuteRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.CreateSecurityFindingsAutomationMuteRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2778,15 +2751,6 @@ func (a *SecurityMonitoringApi) CreateSecurityFindingsAutomationSeverityModifier
 		localVarReturnValue SeverityModifierRuleResponse
 	)
 
-	operationId := "v2.CreateSecurityFindingsAutomationSeverityModifierRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.CreateSecurityFindingsAutomationSeverityModifierRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -2883,15 +2847,6 @@ func (a *SecurityMonitoringApi) CreateSecurityFindingsAutomationTicketCreationRu
 		localVarPostBody    interface{}
 		localVarReturnValue TicketCreationRuleResponse
 	)
-
-	operationId := "v2.CreateSecurityFindingsAutomationTicketCreationRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.CreateSecurityFindingsAutomationTicketCreationRule")
 	if err != nil {
@@ -4577,15 +4532,6 @@ func (a *SecurityMonitoringApi) DeleteSecurityFindingsAutomationDueDateRule(ctx 
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteSecurityFindingsAutomationDueDateRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DeleteSecurityFindingsAutomationDueDateRule")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4657,15 +4603,6 @@ func (a *SecurityMonitoringApi) DeleteSecurityFindingsAutomationInboxRule(ctx _c
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
 	)
-
-	operationId := "v2.DeleteSecurityFindingsAutomationInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DeleteSecurityFindingsAutomationInboxRule")
 	if err != nil {
@@ -4739,15 +4676,6 @@ func (a *SecurityMonitoringApi) DeleteSecurityFindingsAutomationMuteRule(ctx _co
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteSecurityFindingsAutomationMuteRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DeleteSecurityFindingsAutomationMuteRule")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -4820,15 +4748,6 @@ func (a *SecurityMonitoringApi) DeleteSecurityFindingsAutomationSeverityModifier
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
 	)
-
-	operationId := "v2.DeleteSecurityFindingsAutomationSeverityModifierRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DeleteSecurityFindingsAutomationSeverityModifierRule")
 	if err != nil {
@@ -4909,15 +4828,6 @@ func (a *SecurityMonitoringApi) DeleteSecurityFindingsAutomationTicketCreationRu
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
 	)
-
-	operationId := "v2.DeleteSecurityFindingsAutomationTicketCreationRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DeleteSecurityFindingsAutomationTicketCreationRule")
 	if err != nil {
@@ -5758,15 +5668,6 @@ func (a *SecurityMonitoringApi) DisableSecurityFindingsAutomationDefaultInboxRul
 		localVarReturnValue DefaultInboxRuleResponse
 	)
 
-	operationId := "v2.DisableSecurityFindingsAutomationDefaultInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.DisableSecurityFindingsAutomationDefaultInboxRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -6182,15 +6083,6 @@ func (a *SecurityMonitoringApi) EnableSecurityFindingsAutomationDefaultInboxRule
 		localVarPostBody    interface{}
 		localVarReturnValue DefaultInboxRuleResponse
 	)
-
-	operationId := "v2.EnableSecurityFindingsAutomationDefaultInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.EnableSecurityFindingsAutomationDefaultInboxRule")
 	if err != nil {
@@ -8191,15 +8083,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationDefaultInboxRule(ct
 		localVarReturnValue DefaultInboxRuleResponse
 	)
 
-	operationId := "v2.GetSecurityFindingsAutomationDefaultInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationDefaultInboxRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -8277,15 +8160,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationDueDateRule(ctx _co
 		localVarPostBody    interface{}
 		localVarReturnValue DueDateRuleResponse
 	)
-
-	operationId := "v2.GetSecurityFindingsAutomationDueDateRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationDueDateRule")
 	if err != nil {
@@ -8365,15 +8239,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationInboxRule(ctx _cont
 		localVarReturnValue InboxRuleResponse
 	)
 
-	operationId := "v2.GetSecurityFindingsAutomationInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationInboxRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -8452,15 +8317,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationMuteRule(ctx _conte
 		localVarReturnValue MuteRuleResponse
 	)
 
-	operationId := "v2.GetSecurityFindingsAutomationMuteRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationMuteRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -8538,15 +8394,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationSeverityModifierRul
 		localVarPostBody    interface{}
 		localVarReturnValue SeverityModifierRuleResponse
 	)
-
-	operationId := "v2.GetSecurityFindingsAutomationSeverityModifierRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationSeverityModifierRule")
 	if err != nil {
@@ -8634,15 +8481,6 @@ func (a *SecurityMonitoringApi) GetSecurityFindingsAutomationTicketCreationRule(
 		localVarPostBody    interface{}
 		localVarReturnValue TicketCreationRuleResponse
 	)
-
-	operationId := "v2.GetSecurityFindingsAutomationTicketCreationRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.GetSecurityFindingsAutomationTicketCreationRule")
 	if err != nil {
@@ -12964,15 +12802,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationDefaultInboxRules(
 		localVarReturnValue DefaultInboxRulesResponse
 	)
 
-	operationId := "v2.ListSecurityFindingsAutomationDefaultInboxRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationDefaultInboxRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -13087,15 +12916,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationDueDateRules(ctx _
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListSecurityFindingsAutomationDueDateRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationDueDateRules")
@@ -13219,15 +13039,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationInboxRules(ctx _co
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListSecurityFindingsAutomationInboxRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationInboxRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -13347,15 +13158,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationMuteRules(ctx _con
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListSecurityFindingsAutomationMuteRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationMuteRules")
@@ -13480,15 +13282,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationSeverityModifierRu
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListSecurityFindingsAutomationSeverityModifierRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationSeverityModifierRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -13611,15 +13404,6 @@ func (a *SecurityMonitoringApi) ListSecurityFindingsAutomationTicketCreationRule
 	}
 	if len(o) == 1 {
 		optionalParams = o[0]
-	}
-
-	operationId := "v2.ListSecurityFindingsAutomationTicketCreationRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
 	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListSecurityFindingsAutomationTicketCreationRules")
@@ -16452,15 +16236,6 @@ func (a *SecurityMonitoringApi) ReorderSecurityFindingsAutomationDueDateRules(ct
 		localVarReturnValue DueDateRuleReorderResponse
 	)
 
-	operationId := "v2.ReorderSecurityFindingsAutomationDueDateRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ReorderSecurityFindingsAutomationDueDateRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -16557,15 +16332,6 @@ func (a *SecurityMonitoringApi) ReorderSecurityFindingsAutomationInboxRules(ctx 
 		localVarReturnValue InboxRuleReorderResponse
 	)
 
-	operationId := "v2.ReorderSecurityFindingsAutomationInboxRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ReorderSecurityFindingsAutomationInboxRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -16660,15 +16426,6 @@ func (a *SecurityMonitoringApi) ReorderSecurityFindingsAutomationMuteRules(ctx _
 		localVarPostBody    interface{}
 		localVarReturnValue MuteRuleReorderResponse
 	)
-
-	operationId := "v2.ReorderSecurityFindingsAutomationMuteRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ReorderSecurityFindingsAutomationMuteRules")
 	if err != nil {
@@ -16765,15 +16522,6 @@ func (a *SecurityMonitoringApi) ReorderSecurityFindingsAutomationSeverityModifie
 		localVarReturnValue SeverityModifierRuleReorderResponse
 	)
 
-	operationId := "v2.ReorderSecurityFindingsAutomationSeverityModifierRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ReorderSecurityFindingsAutomationSeverityModifierRules")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -16868,15 +16616,6 @@ func (a *SecurityMonitoringApi) ReorderSecurityFindingsAutomationTicketCreationR
 		localVarPostBody    interface{}
 		localVarReturnValue TicketCreationRuleReorderResponse
 	)
-
-	operationId := "v2.ReorderSecurityFindingsAutomationTicketCreationRules"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ReorderSecurityFindingsAutomationTicketCreationRules")
 	if err != nil {
@@ -18782,15 +18521,6 @@ func (a *SecurityMonitoringApi) UpdateSecurityFindingsAutomationDueDateRule(ctx 
 		localVarReturnValue DueDateRuleResponse
 	)
 
-	operationId := "v2.UpdateSecurityFindingsAutomationDueDateRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.UpdateSecurityFindingsAutomationDueDateRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -18883,15 +18613,6 @@ func (a *SecurityMonitoringApi) UpdateSecurityFindingsAutomationInboxRule(ctx _c
 		localVarPostBody    interface{}
 		localVarReturnValue InboxRuleResponse
 	)
-
-	operationId := "v2.UpdateSecurityFindingsAutomationInboxRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.UpdateSecurityFindingsAutomationInboxRule")
 	if err != nil {
@@ -18986,15 +18707,6 @@ func (a *SecurityMonitoringApi) UpdateSecurityFindingsAutomationMuteRule(ctx _co
 		localVarReturnValue MuteRuleResponse
 	)
 
-	operationId := "v2.UpdateSecurityFindingsAutomationMuteRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.UpdateSecurityFindingsAutomationMuteRule")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -19087,15 +18799,6 @@ func (a *SecurityMonitoringApi) UpdateSecurityFindingsAutomationSeverityModifier
 		localVarPostBody    interface{}
 		localVarReturnValue SeverityModifierRuleResponse
 	)
-
-	operationId := "v2.UpdateSecurityFindingsAutomationSeverityModifierRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.UpdateSecurityFindingsAutomationSeverityModifierRule")
 	if err != nil {
@@ -19191,15 +18894,6 @@ func (a *SecurityMonitoringApi) UpdateSecurityFindingsAutomationTicketCreationRu
 		localVarPostBody    interface{}
 		localVarReturnValue TicketCreationRuleResponse
 	)
-
-	operationId := "v2.UpdateSecurityFindingsAutomationTicketCreationRule"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.UpdateSecurityFindingsAutomationTicketCreationRule")
 	if err != nil {
