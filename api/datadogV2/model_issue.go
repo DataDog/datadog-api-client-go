@@ -16,7 +16,9 @@ type Issue struct {
 	Attributes IssueAttributes `json:"attributes"`
 	// Issue identifier.
 	Id string `json:"id"`
-	// Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+	// Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+	// Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+	// empty when the issue has no curated samples.
 	Relationships *IssueRelationships `json:"relationships,omitempty"`
 	// Type of the object.
 	Type IssueType `json:"type"`

@@ -16,6 +16,8 @@ type CaseCreateAttributes struct {
 	CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 	// Description
 	Description *string `json:"description,omitempty"`
+	// Insights attached to the work item when it is created.
+	Insights []CaseInsight `json:"insights,omitempty"`
 	// Work item priority
 	Priority *CasePriority `json:"priority,omitempty"`
 	// Status of the work item. Must be one of the existing statuses for the work item's type.
@@ -106,6 +108,34 @@ func (o *CaseCreateAttributes) HasDescription() bool {
 // SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *CaseCreateAttributes) SetDescription(v string) {
 	o.Description = &v
+}
+
+// GetInsights returns the Insights field value if set, zero value otherwise.
+func (o *CaseCreateAttributes) GetInsights() []CaseInsight {
+	if o == nil || o.Insights == nil {
+		var ret []CaseInsight
+		return ret
+	}
+	return o.Insights
+}
+
+// GetInsightsOk returns a tuple with the Insights field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseCreateAttributes) GetInsightsOk() (*[]CaseInsight, bool) {
+	if o == nil || o.Insights == nil {
+		return nil, false
+	}
+	return &o.Insights, true
+}
+
+// HasInsights returns a boolean if a field has been set.
+func (o *CaseCreateAttributes) HasInsights() bool {
+	return o != nil && o.Insights != nil
+}
+
+// SetInsights gets a reference to the given []CaseInsight and assigns it to the Insights field.
+func (o *CaseCreateAttributes) SetInsights(v []CaseInsight) {
+	o.Insights = v
 }
 
 // GetPriority returns the Priority field value if set, zero value otherwise.
@@ -222,6 +252,9 @@ func (o CaseCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
+	if o.Insights != nil {
+		toSerialize["insights"] = o.Insights
+	}
 	if o.Priority != nil {
 		toSerialize["priority"] = o.Priority
 	}
@@ -242,6 +275,7 @@ func (o *CaseCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 		Description      *string                         `json:"description,omitempty"`
+		Insights         []CaseInsight                   `json:"insights,omitempty"`
 		Priority         *CasePriority                   `json:"priority,omitempty"`
 		StatusName       *string                         `json:"status_name,omitempty"`
 		Title            *string                         `json:"title"`
@@ -258,7 +292,7 @@ func (o *CaseCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"custom_attributes", "description", "priority", "status_name", "title", "type_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"custom_attributes", "description", "insights", "priority", "status_name", "title", "type_id"})
 	} else {
 		return err
 	}
@@ -266,6 +300,7 @@ func (o *CaseCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	hasInvalidField := false
 	o.CustomAttributes = all.CustomAttributes
 	o.Description = all.Description
+	o.Insights = all.Insights
 	if all.Priority != nil && !all.Priority.IsValid() {
 		hasInvalidField = true
 	} else {

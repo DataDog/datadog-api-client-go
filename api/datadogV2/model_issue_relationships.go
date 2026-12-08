@@ -8,12 +8,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssueRelationships Relationship between the issue and other resources, such as an assignee, case, teams, pull requests, watches, samples, or a Bits AI investigation.
+// IssueRelationships Resources linked to the issue, such as its assignee, case, teams, pull requests, watches, samples, and
+// Bits AI investigation. The response omits a relationship the issue doesn't have, except `samples`, which is
+// empty when the issue has no curated samples.
 type IssueRelationships struct {
 	// Relationship between the issue and assignee.
 	Assignee *IssueAssigneeRelationship `json:"assignee,omitempty"`
-	// Bits AI investigation linked to the issue, returned when `bits_investigation` is requested
-	// in the `include` query parameter.
+	// Bits AI investigation linked to the issue.
 	BitsInvestigation *IssueBitsInvestigationRelationship `json:"bits_investigation,omitempty"`
 	// Relationship between the issue and case.
 	Case *IssueCaseRelationship `json:"case,omitempty"`
@@ -22,13 +23,13 @@ type IssueRelationships struct {
 	// Comments and other activity on the issue's case are in the case timeline,
 	// `GET /api/v2/cases/{case_id}/timelines`, where `case_id` is the ID in the `case` relationship.
 	Lifecycle *IssueLifecycleRelationship `json:"lifecycle,omitempty"`
-	// Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+	// Relationship between the issue and its linked pull requests.
 	PullRequests *IssuePullRequestsRelationship `json:"pull_requests,omitempty"`
 	// Relationship between the issue and its curated error samples.
 	Samples *IssueSamplesRelationship `json:"samples,omitempty"`
 	// Relationship between the issue and teams.
 	TeamOwners *IssueTeamOwnersRelationship `json:"team_owners,omitempty"`
-	// Relationship between the issue and its active watches. Returned when `watches` is included and the issue has an active watch.
+	// Relationship between the issue and its active watches.
 	Watches *IssueWatchesRelationship `json:"watches,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

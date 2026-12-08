@@ -10,8 +10,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssuesSearchRequestDataAttributesPersona Persona for the search. Either `track` or `persona` must be specified.
-// Ignored if `track` is specified.
+// IssuesSearchRequestDataAttributesPersona Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
+// or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
+// Specify `track` or `persona`. If you specify both, the search uses `track`.
 type IssuesSearchRequestDataAttributesPersona string
 
 // List of IssuesSearchRequestDataAttributesPersona.
