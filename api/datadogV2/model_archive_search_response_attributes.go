@@ -37,6 +37,11 @@ type ArchiveSearchResponseAttributes struct {
 	// Rehydration settings of the Archive Search. Absent when the search only scans the archive
 	// without indexing the results.
 	Rehydration *ArchiveSearchRehydration `json:"rehydration,omitempty"`
+	// Link to the results of the Archive Search in Datadog. Only returned when the search is
+	// retrieved or listed, and only when `status` is `COMPLETED`, `QUOTA_REACHED` or
+	// `CANCELLED`. It points to the Log Explorer for a search with `rehydration`, and to the
+	// Archive Search results page otherwise.
+	ResultsUrl *string `json:"results_url,omitempty"`
 	// Current state of an Archive Search.
 	Status ArchiveSearchStatus `json:"status"`
 	// End of the searched time range, as an ISO 8601 timestamp.
@@ -345,6 +350,34 @@ func (o *ArchiveSearchResponseAttributes) SetRehydration(v ArchiveSearchRehydrat
 	o.Rehydration = &v
 }
 
+// GetResultsUrl returns the ResultsUrl field value if set, zero value otherwise.
+func (o *ArchiveSearchResponseAttributes) GetResultsUrl() string {
+	if o == nil || o.ResultsUrl == nil {
+		var ret string
+		return ret
+	}
+	return *o.ResultsUrl
+}
+
+// GetResultsUrlOk returns a tuple with the ResultsUrl field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ArchiveSearchResponseAttributes) GetResultsUrlOk() (*string, bool) {
+	if o == nil || o.ResultsUrl == nil {
+		return nil, false
+	}
+	return o.ResultsUrl, true
+}
+
+// HasResultsUrl returns a boolean if a field has been set.
+func (o *ArchiveSearchResponseAttributes) HasResultsUrl() bool {
+	return o != nil && o.ResultsUrl != nil
+}
+
+// SetResultsUrl gets a reference to the given string and assigns it to the ResultsUrl field.
+func (o *ArchiveSearchResponseAttributes) SetResultsUrl(v string) {
+	o.ResultsUrl = &v
+}
+
 // GetStatus returns the Status field value.
 func (o *ArchiveSearchResponseAttributes) GetStatus() ArchiveSearchStatus {
 	if o == nil {
@@ -428,6 +461,9 @@ func (o ArchiveSearchResponseAttributes) MarshalJSON() ([]byte, error) {
 	if o.Rehydration != nil {
 		toSerialize["rehydration"] = o.Rehydration
 	}
+	if o.ResultsUrl != nil {
+		toSerialize["results_url"] = o.ResultsUrl
+	}
 	toSerialize["status"] = o.Status
 	if o.To.Nanosecond() == 0 {
 		toSerialize["to"] = o.To.Format("2006-01-02T15:04:05Z07:00")
@@ -455,6 +491,7 @@ func (o *ArchiveSearchResponseAttributes) UnmarshalJSON(bytes []byte) (err error
 		Name             *string                   `json:"name"`
 		Query            *string                   `json:"query"`
 		Rehydration      *ArchiveSearchRehydration `json:"rehydration,omitempty"`
+		ResultsUrl       *string                   `json:"results_url,omitempty"`
 		Status           *ArchiveSearchStatus      `json:"status"`
 		To               *time.Time                `json:"to"`
 	}{}
@@ -490,7 +527,7 @@ func (o *ArchiveSearchResponseAttributes) UnmarshalJSON(bytes []byte) (err error
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"archive_id", "bytes_scanned", "completed_at", "created_at", "description", "events_scanned", "expected_duration", "from", "name", "query", "rehydration", "status", "to"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archive_id", "bytes_scanned", "completed_at", "created_at", "description", "events_scanned", "expected_duration", "from", "name", "query", "rehydration", "results_url", "status", "to"})
 	} else {
 		return err
 	}
@@ -510,6 +547,7 @@ func (o *ArchiveSearchResponseAttributes) UnmarshalJSON(bytes []byte) (err error
 		hasInvalidField = true
 	}
 	o.Rehydration = all.Rehydration
+	o.ResultsUrl = all.ResultsUrl
 	if !all.Status.IsValid() {
 		hasInvalidField = true
 	} else {
