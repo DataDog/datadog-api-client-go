@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssuePullRequestsRelationship Relationship between the issue and its linked pull requests. Returned when `pull_requests` is included and the issue has linked pull requests.
+// IssuePullRequestsRelationship Relationship between the issue and its linked pull requests.
 type IssuePullRequestsRelationship struct {
 	// Array of pull requests linked to the issue.
 	Data []IssuePullRequestReference `json:"data"`

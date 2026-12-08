@@ -11,7 +11,8 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IssueRegression Regression information for an issue that was previously resolved and then reopened.
+// IssueRegression Regression information for an issue that was resolved and then reopened. Issues that never regressed don't
+// have this field.
 type IssueRegression struct {
 	// Timestamp when the issue was reopened (regressed).
 	RegressedAt time.Time `json:"regressed_at"`
