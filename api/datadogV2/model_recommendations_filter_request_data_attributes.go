@@ -14,18 +14,47 @@ type RecommendationsFilterRequestDataAttributes struct {
 	// by dotted paths such as `tags.env` or wildcard patterns such as `*target*`.
 	// Arrays are traversed without indexes. Matched objects and arrays are returned whole.
 	// A maximum of 256 selectors can be requested. Selectors that match nothing return no field.
+	// Deprecated: use `projection`, which keeps the structure of the selected fields.
+	// A request can't have both `extra_fields` and `projection`.
+	// Deprecated
 	ExtraFields []string `json:"extra_fields,omitempty"`
 	// Filter expression applied to the recommendations. When supplied, this attribute overrides
 	// `data.id`, including when empty. When omitted, `data.id` is used. If the resulting filter
 	// is empty, it defaults to `*`. Scope, view, and pagination still apply.
 	Filter *string `json:"filter,omitempty"`
+	// Start of the time range to read, inclusive. Accepts an ISO 8601 date and time (for example,
+	// `2026-11-30T12:00:00Z`; a time without an offset is UTC), a date (`2026-11-30`, read as 00:00 UTC),
+	// a Unix timestamp, or date math. A number is a Unix timestamp in seconds when that is at most
+	// 10 years after the current time, and in milliseconds otherwise. Date math starts from `now`, or
+	// from a timestamp followed by `||` (for example, `2026-11-30||+12h`), and applies any number of
+	// `+` or `-` steps (for example, `now-7d`) and `/` rounding steps (for example, `now/d`), with the
+	// units `y`, `M`, `w`, `d`, `h` or `H` (hours), `m`, `s`, and `ms`. A step number is at most
+	// 2147483647, and smaller limits apply to some units. Rounding moves `from` back to the start of
+	// the unit. Times are resolved to the millisecond: a fractional time rounds up to the next
+	// millisecond, and `meta.window` shows the rounded range read. Times before 1970 or after 9999
+	// are rejected. Defaults to 1 day before `to`. A 1-day range holds exactly one generation, so
+	// leave out both `from` and `to` to read the current recommendations.
+	From *string `json:"from,omitempty"`
+	// Parts of each recommendation event to return in the `custom` and `tag` attributes. `@a.b` selects
+	// the attribute `a.b`, returned in `custom.a.b`; a bare `a` selects the tag `a`, returned in `tag.a`.
+	// A `*` matches any characters within one path segment or tag key, for example `@actions.*_state`.
+	// Selected parts keep the event's structure and JSON types: arrays stay arrays, with only the
+	// selected fields in each element, and a path that ends on an object returns the whole object.
+	// The other attributes are still returned. A maximum of 256 paths can be requested. A request
+	// can't have both `projection` and `extra_fields`.
+	Projection []string `json:"projection,omitempty"`
 	// Recommendations scope. Defaults to `ccm`; use `experiment` for experimental recommendations
 	// or `*` for both. An empty value is treated as `ccm`.
 	Scope *RecommendationsFilterRequestScope `json:"scope,omitempty"`
 	// Ordered list of sort clauses applied to the result set.
 	Sort []RecommendationsFilterRequestSortItems `json:"sort,omitempty"`
+	// End of the time range to read, exclusive, in the same formats as `from`. Rounding moves `to`
+	// forward to the end of the unit. Defaults to now. `from` must be before `to`. A range that holds
+	// no whole millisecond or no generation returns no recommendations.
+	To *string `json:"to,omitempty"`
 	// Status view to return: `all`, `active` (not dismissed), `dismissed`, `open`, `in-progress`,
 	// or `completed`. Defaults to `all`, which returns recommendations in every status.
+	// Unless the time range holds only the latest generation, rows match on their stored status.
 	View *string `json:"view,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -50,6 +79,7 @@ func NewRecommendationsFilterRequestDataAttributesWithDefaults() *Recommendation
 }
 
 // GetExtraFields returns the ExtraFields field value if set, zero value otherwise.
+// Deprecated
 func (o *RecommendationsFilterRequestDataAttributes) GetExtraFields() []string {
 	if o == nil || o.ExtraFields == nil {
 		var ret []string
@@ -60,6 +90,7 @@ func (o *RecommendationsFilterRequestDataAttributes) GetExtraFields() []string {
 
 // GetExtraFieldsOk returns a tuple with the ExtraFields field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RecommendationsFilterRequestDataAttributes) GetExtraFieldsOk() (*[]string, bool) {
 	if o == nil || o.ExtraFields == nil {
 		return nil, false
@@ -73,6 +104,7 @@ func (o *RecommendationsFilterRequestDataAttributes) HasExtraFields() bool {
 }
 
 // SetExtraFields gets a reference to the given []string and assigns it to the ExtraFields field.
+// Deprecated
 func (o *RecommendationsFilterRequestDataAttributes) SetExtraFields(v []string) {
 	o.ExtraFields = v
 }
@@ -103,6 +135,62 @@ func (o *RecommendationsFilterRequestDataAttributes) HasFilter() bool {
 // SetFilter gets a reference to the given string and assigns it to the Filter field.
 func (o *RecommendationsFilterRequestDataAttributes) SetFilter(v string) {
 	o.Filter = &v
+}
+
+// GetFrom returns the From field value if set, zero value otherwise.
+func (o *RecommendationsFilterRequestDataAttributes) GetFrom() string {
+	if o == nil || o.From == nil {
+		var ret string
+		return ret
+	}
+	return *o.From
+}
+
+// GetFromOk returns a tuple with the From field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RecommendationsFilterRequestDataAttributes) GetFromOk() (*string, bool) {
+	if o == nil || o.From == nil {
+		return nil, false
+	}
+	return o.From, true
+}
+
+// HasFrom returns a boolean if a field has been set.
+func (o *RecommendationsFilterRequestDataAttributes) HasFrom() bool {
+	return o != nil && o.From != nil
+}
+
+// SetFrom gets a reference to the given string and assigns it to the From field.
+func (o *RecommendationsFilterRequestDataAttributes) SetFrom(v string) {
+	o.From = &v
+}
+
+// GetProjection returns the Projection field value if set, zero value otherwise.
+func (o *RecommendationsFilterRequestDataAttributes) GetProjection() []string {
+	if o == nil || o.Projection == nil {
+		var ret []string
+		return ret
+	}
+	return o.Projection
+}
+
+// GetProjectionOk returns a tuple with the Projection field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RecommendationsFilterRequestDataAttributes) GetProjectionOk() (*[]string, bool) {
+	if o == nil || o.Projection == nil {
+		return nil, false
+	}
+	return &o.Projection, true
+}
+
+// HasProjection returns a boolean if a field has been set.
+func (o *RecommendationsFilterRequestDataAttributes) HasProjection() bool {
+	return o != nil && o.Projection != nil
+}
+
+// SetProjection gets a reference to the given []string and assigns it to the Projection field.
+func (o *RecommendationsFilterRequestDataAttributes) SetProjection(v []string) {
+	o.Projection = v
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise.
@@ -161,6 +249,34 @@ func (o *RecommendationsFilterRequestDataAttributes) SetSort(v []Recommendations
 	o.Sort = v
 }
 
+// GetTo returns the To field value if set, zero value otherwise.
+func (o *RecommendationsFilterRequestDataAttributes) GetTo() string {
+	if o == nil || o.To == nil {
+		var ret string
+		return ret
+	}
+	return *o.To
+}
+
+// GetToOk returns a tuple with the To field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RecommendationsFilterRequestDataAttributes) GetToOk() (*string, bool) {
+	if o == nil || o.To == nil {
+		return nil, false
+	}
+	return o.To, true
+}
+
+// HasTo returns a boolean if a field has been set.
+func (o *RecommendationsFilterRequestDataAttributes) HasTo() bool {
+	return o != nil && o.To != nil
+}
+
+// SetTo gets a reference to the given string and assigns it to the To field.
+func (o *RecommendationsFilterRequestDataAttributes) SetTo(v string) {
+	o.To = &v
+}
+
 // GetView returns the View field value if set, zero value otherwise.
 func (o *RecommendationsFilterRequestDataAttributes) GetView() string {
 	if o == nil || o.View == nil {
@@ -201,11 +317,20 @@ func (o RecommendationsFilterRequestDataAttributes) MarshalJSON() ([]byte, error
 	if o.Filter != nil {
 		toSerialize["filter"] = o.Filter
 	}
+	if o.From != nil {
+		toSerialize["from"] = o.From
+	}
+	if o.Projection != nil {
+		toSerialize["projection"] = o.Projection
+	}
 	if o.Scope != nil {
 		toSerialize["scope"] = o.Scope
 	}
 	if o.Sort != nil {
 		toSerialize["sort"] = o.Sort
+	}
+	if o.To != nil {
+		toSerialize["to"] = o.To
 	}
 	if o.View != nil {
 		toSerialize["view"] = o.View
@@ -222,8 +347,11 @@ func (o *RecommendationsFilterRequestDataAttributes) UnmarshalJSON(bytes []byte)
 	all := struct {
 		ExtraFields []string                                `json:"extra_fields,omitempty"`
 		Filter      *string                                 `json:"filter,omitempty"`
+		From        *string                                 `json:"from,omitempty"`
+		Projection  []string                                `json:"projection,omitempty"`
 		Scope       *RecommendationsFilterRequestScope      `json:"scope,omitempty"`
 		Sort        []RecommendationsFilterRequestSortItems `json:"sort,omitempty"`
+		To          *string                                 `json:"to,omitempty"`
 		View        *string                                 `json:"view,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -231,7 +359,7 @@ func (o *RecommendationsFilterRequestDataAttributes) UnmarshalJSON(bytes []byte)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"extra_fields", "filter", "scope", "sort", "view"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"extra_fields", "filter", "from", "projection", "scope", "sort", "to", "view"})
 	} else {
 		return err
 	}
@@ -239,12 +367,15 @@ func (o *RecommendationsFilterRequestDataAttributes) UnmarshalJSON(bytes []byte)
 	hasInvalidField := false
 	o.ExtraFields = all.ExtraFields
 	o.Filter = all.Filter
+	o.From = all.From
+	o.Projection = all.Projection
 	if all.Scope != nil && !all.Scope.IsValid() {
 		hasInvalidField = true
 	} else {
 		o.Scope = all.Scope
 	}
 	o.Sort = all.Sort
+	o.To = all.To
 	o.View = all.View
 
 	if len(additionalProperties) > 0 {
