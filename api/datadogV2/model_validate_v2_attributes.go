@@ -16,6 +16,8 @@ type ValidateV2Attributes struct {
 	ApiKeyId string `json:"api_key_id"`
 	// List of scope names associated with the API key.
 	ApiKeyScopes []string `json:"api_key_scopes"`
+	// The UUID of the organization that owns the API key. Matches `data.id`.
+	OrgUuid *string `json:"org_uuid,omitempty"`
 	// Whether the API key is valid.
 	Valid bool `json:"valid"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -89,6 +91,34 @@ func (o *ValidateV2Attributes) SetApiKeyScopes(v []string) {
 	o.ApiKeyScopes = v
 }
 
+// GetOrgUuid returns the OrgUuid field value if set, zero value otherwise.
+func (o *ValidateV2Attributes) GetOrgUuid() string {
+	if o == nil || o.OrgUuid == nil {
+		var ret string
+		return ret
+	}
+	return *o.OrgUuid
+}
+
+// GetOrgUuidOk returns a tuple with the OrgUuid field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ValidateV2Attributes) GetOrgUuidOk() (*string, bool) {
+	if o == nil || o.OrgUuid == nil {
+		return nil, false
+	}
+	return o.OrgUuid, true
+}
+
+// HasOrgUuid returns a boolean if a field has been set.
+func (o *ValidateV2Attributes) HasOrgUuid() bool {
+	return o != nil && o.OrgUuid != nil
+}
+
+// SetOrgUuid gets a reference to the given string and assigns it to the OrgUuid field.
+func (o *ValidateV2Attributes) SetOrgUuid(v string) {
+	o.OrgUuid = &v
+}
+
 // GetValid returns the Valid field value.
 func (o *ValidateV2Attributes) GetValid() bool {
 	if o == nil {
@@ -120,6 +150,9 @@ func (o ValidateV2Attributes) MarshalJSON() ([]byte, error) {
 	}
 	toSerialize["api_key_id"] = o.ApiKeyId
 	toSerialize["api_key_scopes"] = o.ApiKeyScopes
+	if o.OrgUuid != nil {
+		toSerialize["org_uuid"] = o.OrgUuid
+	}
 	toSerialize["valid"] = o.Valid
 
 	for key, value := range o.AdditionalProperties {
@@ -133,6 +166,7 @@ func (o *ValidateV2Attributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		ApiKeyId     *string   `json:"api_key_id"`
 		ApiKeyScopes *[]string `json:"api_key_scopes"`
+		OrgUuid      *string   `json:"org_uuid,omitempty"`
 		Valid        *bool     `json:"valid"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -149,12 +183,13 @@ func (o *ValidateV2Attributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"api_key_id", "api_key_scopes", "valid"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"api_key_id", "api_key_scopes", "org_uuid", "valid"})
 	} else {
 		return err
 	}
 	o.ApiKeyId = *all.ApiKeyId
 	o.ApiKeyScopes = *all.ApiKeyScopes
+	o.OrgUuid = all.OrgUuid
 	o.Valid = *all.Valid
 
 	if len(additionalProperties) > 0 {
