@@ -258,6 +258,19 @@ func TestCheckDatadogScopedTreatsNullOrgClaimAsAbsent(t *testing.T) {
 	}
 }
 
+func TestDeprecatedOIDCScopeNamesForwardToOIDCToken(t *testing.T) {
+	token := oidcTestToken(t, map[string]any{"aud": "https://other.example", "exp": time.Now().Add(time.Minute).Unix()})
+	err := oidcauth.CheckDatadogScoped(token, testOrgUUID, time.Now())
+	var oldErr *oidcauth.TokenScopeError
+	var newErr *oidctoken.TokenScopeError
+	if !errors.As(err, &oldErr) || !errors.As(err, &newErr) {
+		t.Fatalf("got %T (%v), want a TokenScopeError matching both names", err, err)
+	}
+	if want := oidctoken.CheckDatadogScoped(token, testOrgUUID, time.Now()); err.Error() != want.Error() {
+		t.Fatalf("got %q, want %q", err, want)
+	}
+}
+
 func TestOIDCNewValidatesOptions(t *testing.T) {
 	tests := map[string][]oidcauth.Option{
 		"no token source":   nil,
