@@ -17,11 +17,15 @@ type SyntheticsFastTestType string
 const (
 	SYNTHETICSFASTTESTTYPE_FAST_API     SyntheticsFastTestType = "fast-api"
 	SYNTHETICSFASTTESTTYPE_FAST_BROWSER SyntheticsFastTestType = "fast-browser"
+	SYNTHETICSFASTTESTTYPE_API          SyntheticsFastTestType = "api"
+	SYNTHETICSFASTTESTTYPE_NETWORK      SyntheticsFastTestType = "network"
 )
 
 var allowedSyntheticsFastTestTypeEnumValues = []SyntheticsFastTestType{
 	SYNTHETICSFASTTESTTYPE_FAST_API,
 	SYNTHETICSFASTTESTTYPE_FAST_BROWSER,
+	SYNTHETICSFASTTESTTYPE_API,
+	SYNTHETICSFASTTESTTYPE_NETWORK,
 }
 
 // GetAllowedValues reeturns the list of possible values.

@@ -14,7 +14,8 @@ type SyntheticsBatchDetailsData struct {
 	Metadata *SyntheticsCIBatchMetadata `json:"metadata,omitempty"`
 	// List of results for the batch.
 	Results []SyntheticsBatchResult `json:"results,omitempty"`
-	// Determines whether the batch has passed, failed, or is in progress.
+	// Status of a CI batch or an individual run. A batch status is `in_progress`,
+	// `passed`, or `failed`. An individual run status can also be `skipped`.
 	Status *SyntheticsBatchStatus `json:"status,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

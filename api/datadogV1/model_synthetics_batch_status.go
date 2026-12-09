@@ -10,20 +10,23 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// SyntheticsBatchStatus Determines whether the batch has passed, failed, or is in progress.
+// SyntheticsBatchStatus Status of a CI batch or an individual run. A batch status is `in_progress`,
+// `passed`, or `failed`. An individual run status can also be `skipped`.
 type SyntheticsBatchStatus string
 
 // List of SyntheticsBatchStatus.
 const (
-	SYNTHETICSBATCHSTATUS_PASSED  SyntheticsBatchStatus = "passed"
-	SYNTHETICSBATCHSTATUS_SKIPPED SyntheticsBatchStatus = "skipped"
-	SYNTHETICSBATCHSTATUS_FAILED  SyntheticsBatchStatus = "failed"
+	SYNTHETICSBATCHSTATUS_PASSED      SyntheticsBatchStatus = "passed"
+	SYNTHETICSBATCHSTATUS_SKIPPED     SyntheticsBatchStatus = "skipped"
+	SYNTHETICSBATCHSTATUS_FAILED      SyntheticsBatchStatus = "failed"
+	SYNTHETICSBATCHSTATUS_IN_PROGRESS SyntheticsBatchStatus = "in_progress"
 )
 
 var allowedSyntheticsBatchStatusEnumValues = []SyntheticsBatchStatus{
 	SYNTHETICSBATCHSTATUS_PASSED,
 	SYNTHETICSBATCHSTATUS_SKIPPED,
 	SYNTHETICSBATCHSTATUS_FAILED,
+	SYNTHETICSBATCHSTATUS_IN_PROGRESS,
 }
 
 // GetAllowedValues reeturns the list of possible values.
