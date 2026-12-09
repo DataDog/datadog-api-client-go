@@ -8,8 +8,8 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// SyntheticsFastTestResult Fast test result response. Returns `null` if the result is not yet available
-// (the test is still running or timed out before completing).
+// SyntheticsFastTestResult Fast test result response. Returns `null` if no result is available by the
+// end of the lookup.
 type SyntheticsFastTestResult struct {
 	// Fast test result data object (JSON:API format).
 	Data *SyntheticsFastTestResultData `json:"data,omitempty"`

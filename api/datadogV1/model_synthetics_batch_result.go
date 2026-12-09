@@ -22,7 +22,8 @@ type SyntheticsBatchResult struct {
 	ResultId *string `json:"result_id,omitempty"`
 	// Number of times this result has been retried.
 	Retries *float64 `json:"retries,omitempty"`
-	// Determines whether the batch has passed, failed, or is in progress.
+	// Status of a CI batch or an individual run. A batch status is `in_progress`,
+	// `passed`, or `failed`. An individual run status can also be `skipped`.
 	Status *SyntheticsBatchStatus `json:"status,omitempty"`
 	// Name of the test.
 	TestName *string `json:"test_name,omitempty"`

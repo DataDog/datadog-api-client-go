@@ -10,7 +10,7 @@ import (
 
 // SyntheticsTriggerCITestsResponse Object containing information about the tests triggered.
 type SyntheticsTriggerCITestsResponse struct {
-	// The public ID of the batch triggered.
+	// The CI batch ID, or `null` if no CI batch was created.
 	BatchId datadog.NullableString `json:"batch_id,omitempty"`
 	// List of Synthetic locations.
 	Locations []SyntheticsTriggerCITestLocation `json:"locations,omitempty"`

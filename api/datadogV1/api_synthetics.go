@@ -195,7 +195,10 @@ func (a *SyntheticsApi) CreatePrivateLocation(ctx _context.Context, body Synthet
 }
 
 // CreateSyntheticsAPITest Create an API test.
-// Create a Synthetic API test.
+// Create a Synthetic API test. Set `status` to `paused` to create the test
+// without enabling scheduled runs. If you omit `status`, it defaults to
+// `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+// before enabling scheduled runs.
 func (a *SyntheticsApi) CreateSyntheticsAPITest(ctx _context.Context, body SyntheticsAPITest) (SyntheticsAPITest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -284,7 +287,10 @@ func (a *SyntheticsApi) CreateSyntheticsAPITest(ctx _context.Context, body Synth
 }
 
 // CreateSyntheticsBrowserTest Create a browser test.
-// Create a Synthetic browser test.
+// Create a Synthetic browser test. Set `status` to `paused` to create the
+// test without enabling scheduled runs. If you omit `status`, it defaults
+// to `live`. To verify a paused test, use the Trigger Synthetic tests endpoint
+// before enabling scheduled runs.
 func (a *SyntheticsApi) CreateSyntheticsBrowserTest(ctx _context.Context, body SyntheticsBrowserTest) (SyntheticsBrowserTest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -1788,7 +1794,12 @@ func (a *SyntheticsApi) GetPrivateLocation(ctx _context.Context, locationId stri
 }
 
 // GetSyntheticsCIBatch Get details of batch.
-// Get a batch's updated details.
+// Get the status and individual results of a CI batch. Use the `batch_id`
+// returned by the Trigger tests from CI/CD pipelines endpoint.
+//
+// Poll while `data.status` is `in_progress`. The batch has finished when
+// `data.status` is `passed` or `failed`. Read `data.results` for individual
+// run statuses.
 func (a *SyntheticsApi) GetSyntheticsCIBatch(ctx _context.Context, batchId string) (SyntheticsBatchDetails, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2376,7 +2387,9 @@ func (a *SyntheticsApi) ListTestsWithPagination(ctx _context.Context, o ...ListT
 }
 
 // PatchTest Patch a Synthetic test.
-// Patch the configuration of a Synthetic test with partial data.
+// Apply JSON Patch operations to specific fields of a saved Synthetic test.
+// Before editing an assertion or step by array index, retrieve the current
+// test configuration to identify the entry you want to change.
 func (a *SyntheticsApi) PatchTest(ctx _context.Context, publicId string, body SyntheticsPatchTestBody) (SyntheticsTestDetails, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -2635,7 +2648,11 @@ func (a *SyntheticsApi) SearchTests(ctx _context.Context, o ...SearchTestsOption
 }
 
 // TriggerCITests Trigger tests from CI/CD pipelines.
-// Trigger a set of Synthetic tests for continuous integration.
+// Trigger Synthetic tests from a CI/CD pipeline. For on-demand runs outside
+// CI/CD, use the Trigger Synthetic tests endpoint.
+//
+// Pass the run IDs in `results[].result_id` to the Poll for test results
+// endpoint to check whether each run passed or failed.
 func (a *SyntheticsApi) TriggerCITests(ctx _context.Context, body SyntheticsCITestBody) (SyntheticsTriggerCITestsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -2724,7 +2741,13 @@ func (a *SyntheticsApi) TriggerCITests(ctx _context.Context, body SyntheticsCITe
 }
 
 // TriggerTests Trigger Synthetic tests.
-// Trigger a set of Synthetic tests.
+// Trigger on-demand runs for one or more saved Synthetic tests by public ID.
+// Without overrides, each test runs with its saved configuration.
+// To trigger runs from CI, use the Trigger tests from CI/CD pipelines endpoint.
+//
+// The response returns run IDs in `results[].result_id`. A test can return
+// more than one run ID. Use the Poll for test results endpoint to check
+// whether each run passed or failed.
 func (a *SyntheticsApi) TriggerTests(ctx _context.Context, body SyntheticsTriggerBody) (SyntheticsTriggerCITestsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -2813,7 +2836,8 @@ func (a *SyntheticsApi) TriggerTests(ctx _context.Context, body SyntheticsTrigge
 }
 
 // UpdateAPITest Edit an API test.
-// Edit the configuration of a Synthetic API test.
+// Update the configuration of a saved Synthetic API test. To change
+// specific fields, use the Patch a Synthetic test endpoint.
 func (a *SyntheticsApi) UpdateAPITest(ctx _context.Context, publicId string, body SyntheticsAPITest) (SyntheticsAPITest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -2903,7 +2927,8 @@ func (a *SyntheticsApi) UpdateAPITest(ctx _context.Context, publicId string, bod
 }
 
 // UpdateBrowserTest Edit a browser test.
-// Edit the configuration of a Synthetic browser test.
+// Update the configuration of a saved Synthetic browser test. To change
+// specific fields, use the Patch a Synthetic test endpoint.
 func (a *SyntheticsApi) UpdateBrowserTest(ctx _context.Context, publicId string, body SyntheticsBrowserTest) (SyntheticsBrowserTest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -3173,7 +3198,10 @@ func (a *SyntheticsApi) UpdatePrivateLocation(ctx _context.Context, locationId s
 }
 
 // UpdateTestPauseStatus Pause or start a test.
-// Pause or start a Synthetic test by changing the status.
+// Change whether a saved Synthetic test runs on a schedule. Set `new_status`
+// to `live` to enable scheduled runs or `paused` to stop them. To start an
+// on-demand run without changing the schedule, use the Trigger Synthetic
+// tests endpoint.
 func (a *SyntheticsApi) UpdateTestPauseStatus(ctx _context.Context, publicId string, body SyntheticsUpdateTestPauseStatusPayload) (bool, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
