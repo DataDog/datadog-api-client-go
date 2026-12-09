@@ -13,8 +13,8 @@ import (
 // ExecutionPolicyActionPattern The set of actions this policy applies to.
 type ExecutionPolicyActionPattern struct {
 	// The fully qualified action names this policy matches. Use `*` to match all actions
-	// of the integration, or a fully qualified name prefixed with the integration's action
-	// namespace (for example `com.datadoghq.script.*` for the Script integration).
+	// of the integration, or a fully qualified name prefixed with the action
+	// namespace of the integration (for example `com.datadoghq.script.*` for the Script integration).
 	ActionFqns []string `json:"action_fqns"`
 	// The integration the action pattern applies to.
 	Integration ExecutionPolicyIntegration `json:"integration"`
