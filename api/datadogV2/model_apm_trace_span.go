@@ -20,6 +20,8 @@ type APMTraceSpan struct {
 	Error APMSpanErrorFlag `json:"error"`
 	// String-valued tags attached to the span. Tag keys starting with `_` are
 	// filtered out of the response.
+	// When the span carries error details, they are flat keys here. These may include `error.message`,
+	// `error.type`, `error.stack`, and `error.handling_stack`, depending on the tracing library and the span.
 	Meta map[string]string `json:"meta"`
 	// Numeric metrics attached to the span. Metric keys starting with `_` are
 	// filtered out of the response.
