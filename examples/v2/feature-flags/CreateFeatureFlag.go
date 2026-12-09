@@ -47,7 +47,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewFeatureFlagsApi(apiClient)
-	resp, r, err := api.CreateFeatureFlag(ctx, body)
+	resp, r, err := api.CreateFeatureFlag(ctx, body, *datadogV2.NewCreateFeatureFlagOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FeatureFlagsApi.CreateFeatureFlag`: %v\n", err)

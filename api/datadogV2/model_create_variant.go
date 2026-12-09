@@ -16,7 +16,8 @@ type CreateVariant struct {
 	Key string `json:"key"`
 	// The name of the variant.
 	Name string `json:"name"`
-	// The value of the variant as a string.
+	// The variant value. For a STRING flag, an explicit empty string is valid.
+	// Omitting the value or sending null returns 400.
 	Value string `json:"value"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

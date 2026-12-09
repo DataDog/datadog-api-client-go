@@ -22,7 +22,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewFeatureFlagsApi(apiClient)
-	resp, r, err := api.UnarchiveFeatureFlag(ctx, FeatureFlagDataID)
+	resp, r, err := api.UnarchiveFeatureFlag(ctx, FeatureFlagDataID, *datadogV2.NewUnarchiveFeatureFlagOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `FeatureFlagsApi.UnarchiveFeatureFlag`: %v\n", err)

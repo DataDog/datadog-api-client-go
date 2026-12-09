@@ -12,7 +12,8 @@ import (
 type UpdateVariantAttributes struct {
 	// The display name of the variant.
 	Name *string `json:"name,omitempty"`
-	// The value of the variant as a string.
+	// The new variant value. On an individual variant update, omitting the value or sending
+	// an empty string keeps the current value.
 	Value *string `json:"value,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

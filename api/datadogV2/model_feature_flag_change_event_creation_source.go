@@ -10,18 +10,20 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// FeatureFlagChangeEventCreationSource Where the change was made: `UI` for the Datadog app, or `MCP` for a Model Context Protocol (MCP) client.
+// FeatureFlagChangeEventCreationSource Reported source of the change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform. Null when no source was recorded.
 type FeatureFlagChangeEventCreationSource string
 
 // List of FeatureFlagChangeEventCreationSource.
 const (
 	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_UI  FeatureFlagChangeEventCreationSource = "UI"
 	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_MCP FeatureFlagChangeEventCreationSource = "MCP"
+	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_TF  FeatureFlagChangeEventCreationSource = "TF"
 )
 
 var allowedFeatureFlagChangeEventCreationSourceEnumValues = []FeatureFlagChangeEventCreationSource{
 	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_UI,
 	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_MCP,
+	FEATUREFLAGCHANGEEVENTCREATIONSOURCE_TF,
 }
 
 // GetAllowedValues reeturns the list of possible values.
