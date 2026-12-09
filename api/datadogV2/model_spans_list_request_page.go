@@ -12,7 +12,7 @@ import (
 type SpansListRequestPage struct {
 	// List following results with a cursor provided in the previous query.
 	Cursor *string `json:"cursor,omitempty"`
-	// Maximum number of spans in the response.
+	// Maximum number of spans in the response. Use an integer, such as `25`, not a quoted number or a fractional value.
 	Limit *int32 `json:"limit,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
