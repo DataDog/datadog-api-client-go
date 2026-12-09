@@ -34,6 +34,8 @@ type SecurityMonitoringBatchMigrationResourceAttributes struct {
 	// The UUID of the user or service account who last updated the resource,
 	// or the name of a system actor.
 	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	// How many of the logs the translated rule matches are analyzed by Cloud SIEM.
+	LogCoverage NullableSecurityMonitoringBatchMigrationResourceLogCoverage `json:"logCoverage,omitempty"`
 	// The name of the resource.
 	Name string `json:"name"`
 	// The translation output. When the resource is `completed`, a Cloud SIEM detection rule
@@ -279,6 +281,45 @@ func (o *SecurityMonitoringBatchMigrationResourceAttributes) SetLastUpdatedBy(v 
 	o.LastUpdatedBy = &v
 }
 
+// GetLogCoverage returns the LogCoverage field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) GetLogCoverage() SecurityMonitoringBatchMigrationResourceLogCoverage {
+	if o == nil || o.LogCoverage.Get() == nil {
+		var ret SecurityMonitoringBatchMigrationResourceLogCoverage
+		return ret
+	}
+	return *o.LogCoverage.Get()
+}
+
+// GetLogCoverageOk returns a tuple with the LogCoverage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) GetLogCoverageOk() (*SecurityMonitoringBatchMigrationResourceLogCoverage, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LogCoverage.Get(), o.LogCoverage.IsSet()
+}
+
+// HasLogCoverage returns a boolean if a field has been set.
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) HasLogCoverage() bool {
+	return o != nil && o.LogCoverage.IsSet()
+}
+
+// SetLogCoverage gets a reference to the given NullableSecurityMonitoringBatchMigrationResourceLogCoverage and assigns it to the LogCoverage field.
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) SetLogCoverage(v SecurityMonitoringBatchMigrationResourceLogCoverage) {
+	o.LogCoverage.Set(&v)
+}
+
+// SetLogCoverageNil sets the value for LogCoverage to be an explicit nil.
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) SetLogCoverageNil() {
+	o.LogCoverage.Set(nil)
+}
+
+// UnsetLogCoverage ensures that no value is present for LogCoverage, not even an explicit nil.
+func (o *SecurityMonitoringBatchMigrationResourceAttributes) UnsetLogCoverage() {
+	o.LogCoverage.Unset()
+}
+
 // GetName returns the Name field value.
 func (o *SecurityMonitoringBatchMigrationResourceAttributes) GetName() string {
 	if o == nil {
@@ -429,6 +470,9 @@ func (o SecurityMonitoringBatchMigrationResourceAttributes) MarshalJSON() ([]byt
 	if o.LastUpdatedBy != nil {
 		toSerialize["lastUpdatedBy"] = o.LastUpdatedBy
 	}
+	if o.LogCoverage.IsSet() {
+		toSerialize["logCoverage"] = o.LogCoverage.Get()
+	}
 	toSerialize["name"] = o.Name
 	if o.Output != nil {
 		toSerialize["output"] = o.Output
@@ -448,19 +492,20 @@ func (o SecurityMonitoringBatchMigrationResourceAttributes) MarshalJSON() ([]byt
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityMonitoringBatchMigrationResourceAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		BatchId       *uuid.UUID                                         `json:"batchId"`
-		CreatedAt     *time.Time                                         `json:"createdAt"`
-		CreatedBy     *string                                            `json:"createdBy,omitempty"`
-		Description   *string                                            `json:"description,omitempty"`
-		Input         *string                                            `json:"input"`
-		InputType     *SecurityMonitoringBatchMigrationResourceInputType `json:"inputType"`
-		LastUpdatedAt *time.Time                                         `json:"lastUpdatedAt"`
-		LastUpdatedBy *string                                            `json:"lastUpdatedBy,omitempty"`
-		Name          *string                                            `json:"name"`
-		Output        map[string]interface{}                             `json:"output"`
-		OutputType    *string                                            `json:"outputType"`
-		RuleId        *string                                            `json:"ruleId,omitempty"`
-		Status        *SecurityMonitoringBatchMigrationResourceStatus    `json:"status"`
+		BatchId       *uuid.UUID                                                  `json:"batchId"`
+		CreatedAt     *time.Time                                                  `json:"createdAt"`
+		CreatedBy     *string                                                     `json:"createdBy,omitempty"`
+		Description   *string                                                     `json:"description,omitempty"`
+		Input         *string                                                     `json:"input"`
+		InputType     *SecurityMonitoringBatchMigrationResourceInputType          `json:"inputType"`
+		LastUpdatedAt *time.Time                                                  `json:"lastUpdatedAt"`
+		LastUpdatedBy *string                                                     `json:"lastUpdatedBy,omitempty"`
+		LogCoverage   NullableSecurityMonitoringBatchMigrationResourceLogCoverage `json:"logCoverage,omitempty"`
+		Name          *string                                                     `json:"name"`
+		Output        map[string]interface{}                                      `json:"output"`
+		OutputType    *string                                                     `json:"outputType"`
+		RuleId        *string                                                     `json:"ruleId,omitempty"`
+		Status        *SecurityMonitoringBatchMigrationResourceStatus             `json:"status"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -494,7 +539,7 @@ func (o *SecurityMonitoringBatchMigrationResourceAttributes) UnmarshalJSON(bytes
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"batchId", "createdAt", "createdBy", "description", "input", "inputType", "lastUpdatedAt", "lastUpdatedBy", "name", "output", "outputType", "ruleId", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"batchId", "createdAt", "createdBy", "description", "input", "inputType", "lastUpdatedAt", "lastUpdatedBy", "logCoverage", "name", "output", "outputType", "ruleId", "status"})
 	} else {
 		return err
 	}
@@ -512,6 +557,7 @@ func (o *SecurityMonitoringBatchMigrationResourceAttributes) UnmarshalJSON(bytes
 	}
 	o.LastUpdatedAt = *all.LastUpdatedAt
 	o.LastUpdatedBy = all.LastUpdatedBy
+	o.LogCoverage = all.LogCoverage
 	o.Name = *all.Name
 	o.Output = all.Output
 	o.OutputType = *all.OutputType
