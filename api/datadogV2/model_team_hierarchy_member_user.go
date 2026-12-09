@@ -12,7 +12,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamHierarchyMemberUser A user included in the hierarchy members response.
+// TeamHierarchyMemberUser An included user.
 type TeamHierarchyMemberUser struct {
 	// Attributes of user object returned by the API.
 	Attributes UserAttributes `json:"attributes"`

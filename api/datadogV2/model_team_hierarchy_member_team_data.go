@@ -16,7 +16,7 @@ import (
 type TeamHierarchyMemberTeamData struct {
 	// UUID of the team.
 	Id uuid.UUID `json:"id"`
-	// Requested team resource type.
+	// Team resource type.
 	Type TeamHierarchyMemberTeamType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

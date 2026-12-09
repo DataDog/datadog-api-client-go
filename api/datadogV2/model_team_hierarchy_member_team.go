@@ -12,13 +12,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamHierarchyMemberTeam The requested team, included at most once. Descendant teams are not included.
+// TeamHierarchyMemberTeam An included team.
 type TeamHierarchyMemberTeam struct {
-	// Available attributes of the requested team.
+	// Available attributes of the team.
 	Attributes *TeamHierarchyMemberTeamAttributes `json:"attributes,omitempty"`
-	// UUID of the requested team.
+	// UUID of the team.
 	Id uuid.UUID `json:"id"`
-	// Requested team resource type.
+	// Team resource type.
 	Type TeamHierarchyMemberTeamType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

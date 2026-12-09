@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamHierarchyMemberTeamType Requested team resource type.
+// TeamHierarchyMemberTeamType Team resource type.
 type TeamHierarchyMemberTeamType string
 
 // List of TeamHierarchyMemberTeamType.

@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamHierarchyMemberTeamAttributes Available attributes of the requested team.
+// TeamHierarchyMemberTeamAttributes Available attributes of the team.
 type TeamHierarchyMemberTeamAttributes struct {
 	// Handle of the team.
 	Handle *string `json:"handle,omitempty"`
