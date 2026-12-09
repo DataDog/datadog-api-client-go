@@ -94,6 +94,143 @@ func (a *ErrorTrackingApi) DeleteIssueAssignee(ctx _context.Context, issueId str
 	return localVarHTTPResponse, nil
 }
 
+// GetErrorTrackingIngestionSummaryOptionalParameters holds optional parameters for GetErrorTrackingIngestionSummary.
+type GetErrorTrackingIngestionSummaryOptionalParameters struct {
+	FilterQuery  *string
+	FilterSource *[]ErrorTrackingIngestionSource
+}
+
+// NewGetErrorTrackingIngestionSummaryOptionalParameters creates an empty struct for parameters.
+func NewGetErrorTrackingIngestionSummaryOptionalParameters() *GetErrorTrackingIngestionSummaryOptionalParameters {
+	this := GetErrorTrackingIngestionSummaryOptionalParameters{}
+	return &this
+}
+
+// WithFilterQuery sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIngestionSummaryOptionalParameters) WithFilterQuery(filterQuery string) *GetErrorTrackingIngestionSummaryOptionalParameters {
+	r.FilterQuery = &filterQuery
+	return r
+}
+
+// WithFilterSource sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIngestionSummaryOptionalParameters) WithFilterSource(filterSource []ErrorTrackingIngestionSource) *GetErrorTrackingIngestionSummaryOptionalParameters {
+	r.FilterSource = &filterSource
+	return r
+}
+
+// GetErrorTrackingIngestionSummary Get the Error Tracking ingestion summary.
+// Get counts of tracked and skipped errors per source over a time window, along with top breakdowns and event
+// search queries for each entry.
+// The response omits sources that you don't have read access to.
+func (a *ErrorTrackingApi) GetErrorTrackingIngestionSummary(ctx _context.Context, filterFrom int64, filterTo int64, o ...GetErrorTrackingIngestionSummaryOptionalParameters) (ErrorTrackingIngestionSummaryResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue ErrorTrackingIngestionSummaryResponse
+		optionalParams      GetErrorTrackingIngestionSummaryOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type GetErrorTrackingIngestionSummaryOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.GetErrorTrackingIngestionSummary"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ErrorTrackingApi.GetErrorTrackingIngestionSummary")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/error-tracking/ingestion/summary"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarQueryParams.Add("filter[from]", datadog.ParameterToString(filterFrom, ""))
+	localVarQueryParams.Add("filter[to]", datadog.ParameterToString(filterTo, ""))
+	if optionalParams.FilterQuery != nil {
+		localVarQueryParams.Add("filter[query]", datadog.ParameterToString(*optionalParams.FilterQuery, ""))
+	}
+	if optionalParams.FilterSource != nil {
+		localVarQueryParams.Add("filter[source]", datadog.ParameterToString(*optionalParams.FilterSource, "csv"))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 401 || localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // GetIssueOptionalParameters holds optional parameters for GetIssue.
 type GetIssueOptionalParameters struct {
 	Include             *[]GetIssueIncludeQueryParameterItem
@@ -290,6 +427,140 @@ func (a *ErrorTrackingApi) GetIssueImpact(ctx _context.Context, issueId string, 
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 401 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// ListErrorTrackingSkipReasonsOptionalParameters holds optional parameters for ListErrorTrackingSkipReasons.
+type ListErrorTrackingSkipReasonsOptionalParameters struct {
+	FilterId     *[]string
+	FilterSource *[]ErrorTrackingIngestionSource
+}
+
+// NewListErrorTrackingSkipReasonsOptionalParameters creates an empty struct for parameters.
+func NewListErrorTrackingSkipReasonsOptionalParameters() *ListErrorTrackingSkipReasonsOptionalParameters {
+	this := ListErrorTrackingSkipReasonsOptionalParameters{}
+	return &this
+}
+
+// WithFilterId sets the corresponding parameter name and returns the struct.
+func (r *ListErrorTrackingSkipReasonsOptionalParameters) WithFilterId(filterId []string) *ListErrorTrackingSkipReasonsOptionalParameters {
+	r.FilterId = &filterId
+	return r
+}
+
+// WithFilterSource sets the corresponding parameter name and returns the struct.
+func (r *ListErrorTrackingSkipReasonsOptionalParameters) WithFilterSource(filterSource []ErrorTrackingIngestionSource) *ListErrorTrackingSkipReasonsOptionalParameters {
+	r.FilterSource = &filterSource
+	return r
+}
+
+// ListErrorTrackingSkipReasons List Error Tracking skip reasons.
+// List the reasons Error Tracking can skip errors. Each skip reason includes its category, severity, the settings page
+// where it's managed, and per-source explanations, resolutions, and links.
+func (a *ErrorTrackingApi) ListErrorTrackingSkipReasons(ctx _context.Context, o ...ListErrorTrackingSkipReasonsOptionalParameters) (ErrorTrackingSkipReasonsResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue ErrorTrackingSkipReasonsResponse
+		optionalParams      ListErrorTrackingSkipReasonsOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListErrorTrackingSkipReasonsOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.ListErrorTrackingSkipReasons"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ErrorTrackingApi.ListErrorTrackingSkipReasons")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/error-tracking/ingestion/skip_reasons"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if optionalParams.FilterId != nil {
+		localVarQueryParams.Add("filter[id]", datadog.ParameterToString(*optionalParams.FilterId, "csv"))
+	}
+	if optionalParams.FilterSource != nil {
+		localVarQueryParams.Add("filter[source]", datadog.ParameterToString(*optionalParams.FilterSource, "csv"))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 401 || localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
