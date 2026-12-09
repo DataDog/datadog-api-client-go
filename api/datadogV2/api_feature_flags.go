@@ -18,15 +18,42 @@ import (
 // FeatureFlagsApi service type
 type FeatureFlagsApi datadog.Service
 
+// ArchiveFeatureFlagOptionalParameters holds optional parameters for ArchiveFeatureFlag.
+type ArchiveFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewArchiveFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewArchiveFeatureFlagOptionalParameters() *ArchiveFeatureFlagOptionalParameters {
+	this := ArchiveFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *ArchiveFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *ArchiveFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // ArchiveFeatureFlag Archive a feature flag.
 // Archives a feature flag. Archived flags are
 // hidden from the main list but remain accessible and can be unarchived.
-func (a *FeatureFlagsApi) ArchiveFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID) (FeatureFlagResponse, *_nethttp.Response, error) {
+// If the flag requires approval, a Terraform-attributed archive returns 403 unless the caller
+// has the Feature Flag Approvals Override permission.
+func (a *FeatureFlagsApi) ArchiveFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, o ...ArchiveFeatureFlagOptionalParameters) (FeatureFlagResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue FeatureFlagResponse
+		optionalParams      ArchiveFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ArchiveFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.ArchiveFeatureFlag")
 	if err != nil {
@@ -39,6 +66,9 @@ func (a *FeatureFlagsApi) ArchiveFeatureFlag(ctx _context.Context, featureFlagId
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Accept"] = "application/json"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -197,14 +227,39 @@ func (a *FeatureFlagsApi) CreateAllocationsForFeatureFlagInEnvironment(ctx _cont
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// CreateFeatureFlagOptionalParameters holds optional parameters for CreateFeatureFlag.
+type CreateFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewCreateFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewCreateFeatureFlagOptionalParameters() *CreateFeatureFlagOptionalParameters {
+	this := CreateFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *CreateFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *CreateFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // CreateFeatureFlag Create a feature flag.
 // Creates a new feature flag with variants.
-func (a *FeatureFlagsApi) CreateFeatureFlag(ctx _context.Context, body CreateFeatureFlagRequest) (FeatureFlagResponse, *_nethttp.Response, error) {
+func (a *FeatureFlagsApi) CreateFeatureFlag(ctx _context.Context, body CreateFeatureFlagRequest, o ...CreateFeatureFlagOptionalParameters) (FeatureFlagResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue FeatureFlagResponse
+		optionalParams      CreateFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type CreateFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.CreateFeatureFlag")
 	if err != nil {
@@ -216,6 +271,9 @@ func (a *FeatureFlagsApi) CreateFeatureFlag(ctx _context.Context, body CreateFea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -377,6 +435,23 @@ func (a *FeatureFlagsApi) CreateFeatureFlagsEnvironment(ctx _context.Context, bo
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// CreateVariantForFeatureFlagOptionalParameters holds optional parameters for CreateVariantForFeatureFlag.
+type CreateVariantForFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewCreateVariantForFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewCreateVariantForFeatureFlagOptionalParameters() *CreateVariantForFeatureFlagOptionalParameters {
+	this := CreateVariantForFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *CreateVariantForFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *CreateVariantForFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // CreateVariantForFeatureFlag Add a variant to a feature flag.
 // Adds a single new variant to an existing feature flag. This endpoint is
 // additive-only: it never modifies existing variants. A request whose `key`
@@ -385,12 +460,20 @@ func (a *FeatureFlagsApi) CreateFeatureFlagsEnvironment(ctx _context.Context, bo
 // The server generates the variant UUID and returns it in the response body;
 // callers (for example, the flag-migration tool) need this UUID to reference
 // the new variant in subsequent allocation syncs.
-func (a *FeatureFlagsApi) CreateVariantForFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, body CreateVariantRequest) (VariantResponse, *_nethttp.Response, error) {
+func (a *FeatureFlagsApi) CreateVariantForFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, body CreateVariantRequest, o ...CreateVariantForFeatureFlagOptionalParameters) (VariantResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue VariantResponse
+		optionalParams      CreateVariantForFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type CreateVariantForFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.CreateVariantForFeatureFlag")
 	if err != nil {
@@ -403,6 +486,9 @@ func (a *FeatureFlagsApi) CreateVariantForFeatureFlag(ctx _context.Context, feat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -550,15 +636,40 @@ func (a *FeatureFlagsApi) DeleteFeatureFlagsEnvironment(ctx _context.Context, en
 	return localVarHTTPResponse, nil
 }
 
+// DeleteVariantFromFeatureFlagOptionalParameters holds optional parameters for DeleteVariantFromFeatureFlag.
+type DeleteVariantFromFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewDeleteVariantFromFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewDeleteVariantFromFeatureFlagOptionalParameters() *DeleteVariantFromFeatureFlagOptionalParameters {
+	this := DeleteVariantFromFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *DeleteVariantFromFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *DeleteVariantFromFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // DeleteVariantFromFeatureFlag Delete a variant.
 // Deletes a variant from a feature flag.
 //
 // When backend approvals are enabled and the flag requires approval, this endpoint creates and returns a `FlagSuggestion` with `201 Created` instead of deleting the variant immediately. If a pending suggestion already exists for this flag's variant property, the endpoint returns `409 Conflict`.
-func (a *FeatureFlagsApi) DeleteVariantFromFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, variantId uuid.UUID) (*_nethttp.Response, error) {
+func (a *FeatureFlagsApi) DeleteVariantFromFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, variantId uuid.UUID, o ...DeleteVariantFromFeatureFlagOptionalParameters) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
+		optionalParams     DeleteVariantFromFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return nil, datadog.ReportError("only one argument of type DeleteVariantFromFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.DeleteVariantFromFeatureFlag")
 	if err != nil {
@@ -572,6 +683,9 @@ func (a *FeatureFlagsApi) DeleteVariantFromFeatureFlag(ctx _context.Context, fea
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Accept"] = "*/*"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -2271,15 +2385,42 @@ func (a *FeatureFlagsApi) StopExposureSchedule(ctx _context.Context, exposureSch
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UnarchiveFeatureFlagOptionalParameters holds optional parameters for UnarchiveFeatureFlag.
+type UnarchiveFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewUnarchiveFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewUnarchiveFeatureFlagOptionalParameters() *UnarchiveFeatureFlagOptionalParameters {
+	this := UnarchiveFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *UnarchiveFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *UnarchiveFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // UnarchiveFeatureFlag Unarchive a feature flag.
 // Unarchives a previously archived feature flag,
 // making it visible in the main list again.
-func (a *FeatureFlagsApi) UnarchiveFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID) (FeatureFlagResponse, *_nethttp.Response, error) {
+// If the flag requires approval, a Terraform-attributed unarchive returns 403 unless the caller
+// has the Feature Flag Approvals Override permission.
+func (a *FeatureFlagsApi) UnarchiveFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, o ...UnarchiveFeatureFlagOptionalParameters) (FeatureFlagResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue FeatureFlagResponse
+		optionalParams      UnarchiveFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type UnarchiveFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.UnarchiveFeatureFlag")
 	if err != nil {
@@ -2292,6 +2433,9 @@ func (a *FeatureFlagsApi) UnarchiveFeatureFlag(ctx _context.Context, featureFlag
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Accept"] = "application/json"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -2451,6 +2595,23 @@ func (a *FeatureFlagsApi) UpdateAllocationsForFeatureFlagInEnvironment(ctx _cont
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UpdateFeatureFlagOptionalParameters holds optional parameters for UpdateFeatureFlag.
+type UpdateFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewUpdateFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewUpdateFeatureFlagOptionalParameters() *UpdateFeatureFlagOptionalParameters {
+	this := UpdateFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *UpdateFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *UpdateFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // UpdateFeatureFlag Update a feature flag.
 // Updates an existing feature flag's metadata such as
 //
@@ -2460,12 +2621,33 @@ func (a *FeatureFlagsApi) UpdateAllocationsForFeatureFlagInEnvironment(ctx _cont
 // `team:<team-handle>` in the array. `tags` is a full replacement of the
 // existing tag set (including any `team:` tag), so include every tag you
 // want to keep, not just the ones you're adding.
-func (a *FeatureFlagsApi) UpdateFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, body UpdateFeatureFlagRequest) (FeatureFlagResponse, *_nethttp.Response, error) {
+//
+// When the flag requires approval, a Terraform-attributed update requires the Feature Flag
+// Approvals Override permission, even for a metadata-only edit. Without that permission
+// the request returns 403.
+//
+// Include `variants` to replace the flag's variants in the same transaction as the other changes.
+// If the flag requires approval and a request with `variants` edits or deletes existing
+// variants or changes `distribution_channel`, the request returns 403 unless the caller has the
+// Feature Flag Approvals Override permission. A 403 response creates no suggestion. The request
+// returns 409 when a pending suggestion exists for a changed `distribution_channel`, or when a
+// variant suggestion is pending and the request edits or deletes any existing variant. For
+// non-Terraform requests, adding variants needs no approval and does not conflict with pending
+// suggestions, the same as creating a single variant.
+func (a *FeatureFlagsApi) UpdateFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, body UpdateFeatureFlagRequest, o ...UpdateFeatureFlagOptionalParameters) (FeatureFlagResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
 		localVarPostBody    interface{}
 		localVarReturnValue FeatureFlagResponse
+		optionalParams      UpdateFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type UpdateFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.UpdateFeatureFlag")
 	if err != nil {
@@ -2478,6 +2660,9 @@ func (a *FeatureFlagsApi) UpdateFeatureFlag(ctx _context.Context, featureFlagId 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -2525,7 +2710,7 @@ func (a *FeatureFlagsApi) UpdateFeatureFlag(ctx _context.Context, featureFlagId 
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2750,15 +2935,40 @@ func (a *FeatureFlagsApi) UpdateSavedFilterAttributes(ctx _context.Context, save
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UpdateVariantForFeatureFlagOptionalParameters holds optional parameters for UpdateVariantForFeatureFlag.
+type UpdateVariantForFeatureFlagOptionalParameters struct {
+	CreationSource *FeatureFlagCreationSource
+}
+
+// NewUpdateVariantForFeatureFlagOptionalParameters creates an empty struct for parameters.
+func NewUpdateVariantForFeatureFlagOptionalParameters() *UpdateVariantForFeatureFlagOptionalParameters {
+	this := UpdateVariantForFeatureFlagOptionalParameters{}
+	return &this
+}
+
+// WithCreationSource sets the corresponding parameter name and returns the struct.
+func (r *UpdateVariantForFeatureFlagOptionalParameters) WithCreationSource(creationSource FeatureFlagCreationSource) *UpdateVariantForFeatureFlagOptionalParameters {
+	r.CreationSource = &creationSource
+	return r
+}
+
 // UpdateVariantForFeatureFlag Update a variant.
 // Updates the name and value of an existing variant on a feature flag.
 //
 // When backend approvals are enabled and the flag requires approval, this endpoint creates and returns a `FlagSuggestion` with `201 Created` instead of applying the change immediately. Use the returned suggestion `id` to approve or reject the change. If a pending suggestion already exists for this flag's variant property, the endpoint returns `409 Conflict`.
-func (a *FeatureFlagsApi) UpdateVariantForFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, variantId uuid.UUID, body UpdateVariantRequest) (*_nethttp.Response, error) {
+func (a *FeatureFlagsApi) UpdateVariantForFeatureFlag(ctx _context.Context, featureFlagId uuid.UUID, variantId uuid.UUID, body UpdateVariantRequest, o ...UpdateVariantForFeatureFlagOptionalParameters) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodPut
 		localVarPostBody   interface{}
+		optionalParams     UpdateVariantForFeatureFlagOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return nil, datadog.ReportError("only one argument of type UpdateVariantForFeatureFlagOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.UpdateVariantForFeatureFlag")
 	if err != nil {
@@ -2772,6 +2982,9 @@ func (a *FeatureFlagsApi) UpdateVariantForFeatureFlag(ctx _context.Context, feat
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.CreationSource != nil {
+		localVarQueryParams.Add("creation_source", datadog.ParameterToString(*optionalParams.CreationSource, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "*/*"
 

@@ -50,6 +50,8 @@ type FeatureFlagListItemAttributes struct {
 	StalenessStatusOverride *FeatureFlagStalenessStatusOverride `json:"staleness_status_override,omitempty"`
 	// Tags associated with the feature flag.
 	Tags []string `json:"tags,omitempty"`
+	// Whether the flag is marked as managed by Terraform. The marker does not change permissions or approval requirements.
+	TerraformManaged *bool `json:"terraform_managed,omitempty"`
 	// The timestamp when the feature flag was last updated.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// The type of values for the feature flag variants.
@@ -569,6 +571,34 @@ func (o *FeatureFlagListItemAttributes) SetTags(v []string) {
 	o.Tags = v
 }
 
+// GetTerraformManaged returns the TerraformManaged field value if set, zero value otherwise.
+func (o *FeatureFlagListItemAttributes) GetTerraformManaged() bool {
+	if o == nil || o.TerraformManaged == nil {
+		var ret bool
+		return ret
+	}
+	return *o.TerraformManaged
+}
+
+// GetTerraformManagedOk returns a tuple with the TerraformManaged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FeatureFlagListItemAttributes) GetTerraformManagedOk() (*bool, bool) {
+	if o == nil || o.TerraformManaged == nil {
+		return nil, false
+	}
+	return o.TerraformManaged, true
+}
+
+// HasTerraformManaged returns a boolean if a field has been set.
+func (o *FeatureFlagListItemAttributes) HasTerraformManaged() bool {
+	return o != nil && o.TerraformManaged != nil
+}
+
+// SetTerraformManaged gets a reference to the given bool and assigns it to the TerraformManaged field.
+func (o *FeatureFlagListItemAttributes) SetTerraformManaged(v bool) {
+	o.TerraformManaged = &v
+}
+
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
 func (o *FeatureFlagListItemAttributes) GetUpdatedAt() time.Time {
 	if o == nil || o.UpdatedAt == nil {
@@ -698,6 +728,9 @@ func (o FeatureFlagListItemAttributes) MarshalJSON() ([]byte, error) {
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
+	if o.TerraformManaged != nil {
+		toSerialize["terraform_managed"] = o.TerraformManaged
+	}
 	if o.UpdatedAt != nil {
 		if o.UpdatedAt.Nanosecond() == 0 {
 			toSerialize["updated_at"] = o.UpdatedAt.Format("2006-01-02T15:04:05Z07:00")
@@ -734,6 +767,7 @@ func (o *FeatureFlagListItemAttributes) UnmarshalJSON(bytes []byte) (err error) 
 		StalenessStatus         *string                             `json:"staleness_status,omitempty"`
 		StalenessStatusOverride *FeatureFlagStalenessStatusOverride `json:"staleness_status_override,omitempty"`
 		Tags                    []string                            `json:"tags,omitempty"`
+		TerraformManaged        *bool                               `json:"terraform_managed,omitempty"`
 		UpdatedAt               *time.Time                          `json:"updated_at,omitempty"`
 		ValueType               *ValueType                          `json:"value_type"`
 		Variants                *[]Variant                          `json:"variants"`
@@ -758,7 +792,7 @@ func (o *FeatureFlagListItemAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "bucketing_mode", "created_at", "created_by", "description", "distribution_channel", "feature_flag_environments", "is_favorite", "json_schema", "key", "last_updated_by", "name", "require_approval", "staleness_details", "staleness_status", "staleness_status_override", "tags", "updated_at", "value_type", "variants"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "bucketing_mode", "created_at", "created_by", "description", "distribution_channel", "feature_flag_environments", "is_favorite", "json_schema", "key", "last_updated_by", "name", "require_approval", "staleness_details", "staleness_status", "staleness_status_override", "tags", "terraform_managed", "updated_at", "value_type", "variants"})
 	} else {
 		return err
 	}
@@ -792,6 +826,7 @@ func (o *FeatureFlagListItemAttributes) UnmarshalJSON(bytes []byte) (err error) 
 		o.StalenessStatusOverride = all.StalenessStatusOverride
 	}
 	o.Tags = all.Tags
+	o.TerraformManaged = all.TerraformManaged
 	o.UpdatedAt = all.UpdatedAt
 	if !all.ValueType.IsValid() {
 		hasInvalidField = true

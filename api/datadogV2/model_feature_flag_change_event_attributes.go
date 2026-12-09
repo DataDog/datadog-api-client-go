@@ -17,7 +17,7 @@ type FeatureFlagChangeEventAttributes struct {
 	Action FeatureFlagChangeEventAction `json:"action"`
 	// Additional details about the change, as a JSON-encoded string.
 	ChangeMetadata datadog.NullableString `json:"change_metadata,omitempty"`
-	// Where the change was made: `UI` for the Datadog app, or `MCP` for a Model Context Protocol (MCP) client.
+	// Reported source of the change: `UI` for the Datadog app, `MCP` for a Model Context Protocol (MCP) client, or `TF` for Terraform. Null when no source was recorded.
 	CreationSource NullableFeatureFlagChangeEventCreationSource `json:"creation_source,omitempty"`
 	// A readable sentence describing the change, as shown on the flag history page and in the Action column of the CSV export.
 	Description *string `json:"description,omitempty"`
