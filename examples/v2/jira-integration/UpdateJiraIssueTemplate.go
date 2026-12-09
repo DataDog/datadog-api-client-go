@@ -18,7 +18,7 @@ func main() {
 		Data: datadogV2.JiraIssueTemplateUpdateRequestData{
 			Attributes: datadogV2.JiraIssueTemplateUpdateRequestAttributes{
 				Fields: map[string]interface{}{
-					"description": "{'payload': 'Updated Description', 'type': 'json'}",
+					"description": map[string]interface{}{"payload": "Updated Description", "type": "json"},
 				},
 				Name: datadog.PtrString("test_template_updated"),
 			},

@@ -21,7 +21,7 @@ func main() {
 				EndAt:       *datadog.NewNullableTime(datadog.PtrTime(time.Date(2025, 8, 29, 13, 17, 0, 0, time.UTC))),
 				Fields: map[string]interface{}{
 					"customers_impacted": "all",
-					"products_impacted":  "['shopping', 'marketing']",
+					"products_impacted":  []interface{}{"shopping", "marketing"},
 				},
 				StartAt: datadog.PtrTime(time.Date(2025, 8, 28, 13, 17, 0, 0, time.UTC)),
 			},

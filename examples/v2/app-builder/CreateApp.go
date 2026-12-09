@@ -49,7 +49,7 @@ func main() {
 										IsVisible: &datadogV2.ComponentPropertiesIsVisible{
 											String: datadog.PtrString("true")},
 										AdditionalProperties: map[string]interface{}{
-											"layout": "{'default': {'x': 0, 'y': 0, 'width': 4, 'height': 5}}",
+											"layout": map[string]interface{}{"default": map[string]interface{}{"x": 0, "y": 0, "width": 4, "height": 5}},
 										},
 									},
 									Events: []datadogV2.AppBuilderEvent{},
@@ -67,12 +67,12 @@ func main() {
 														Bool: datadog.PtrBool(true)},
 													AdditionalProperties: map[string]interface{}{
 														"data":             "${fetchFacts?.outputs?.body?.data}",
-														"columns":          "[{'dataPath': 'fact', 'header': 'fact', 'isHidden': False, 'id': '0ae2ae9e-0280-4389-83c6-1c5949f7e674'}, {'dataPath': 'length', 'header': 'length', 'isHidden': True, 'id': 'c9048611-0196-4a00-9366-1ef9e3ec0408'}, {'id': '8fa9284b-7a58-4f13-9959-57b7d8a7fe8f', 'dataPath': 'Due Date', 'header': 'Unused Old Column', 'disableSortBy': False, 'formatter': {'type': 'formatted_time', 'format': 'LARGE_WITHOUT_TIME'}, 'isDeleted': True}]",
+														"columns":          []interface{}{map[string]interface{}{"dataPath": "fact", "header": "fact", "isHidden": false, "id": "0ae2ae9e-0280-4389-83c6-1c5949f7e674"}, map[string]interface{}{"dataPath": "length", "header": "length", "isHidden": true, "id": "c9048611-0196-4a00-9366-1ef9e3ec0408"}, map[string]interface{}{"id": "8fa9284b-7a58-4f13-9959-57b7d8a7fe8f", "dataPath": "Due Date", "header": "Unused Old Column", "disableSortBy": false, "formatter": map[string]interface{}{"type": "formatted_time", "format": "LARGE_WITHOUT_TIME"}, "isDeleted": true}},
 														"summary":          true,
 														"pageSize":         "${pageSize?.value}",
 														"paginationType":   "server_side",
 														"isLoading":        "${fetchFacts?.isLoading}",
-														"rowButtons":       "[]",
+														"rowButtons":       []interface{}{},
 														"isWrappable":      false,
 														"isScrollable":     "vertical",
 														"isSubRowsEnabled": false,
@@ -86,7 +86,7 @@ func main() {
 										IsVisible: &datadogV2.ComponentPropertiesIsVisible{
 											String: datadog.PtrString("true")},
 										AdditionalProperties: map[string]interface{}{
-											"layout": "{'default': {'x': 0, 'y': 5, 'width': 12, 'height': 96}}",
+											"layout": map[string]interface{}{"default": map[string]interface{}{"x": 0, "y": 5, "width": 12, "height": 96}},
 										},
 									},
 									Events: []datadogV2.AppBuilderEvent{},
@@ -117,7 +117,7 @@ ${randomFact?.outputs?.fact}`,
 										IsVisible: &datadogV2.ComponentPropertiesIsVisible{
 											String: datadog.PtrString("true")},
 										AdditionalProperties: map[string]interface{}{
-											"layout": "{'default': {'x': 0, 'y': 101, 'width': 12, 'height': 16}}",
+											"layout": map[string]interface{}{"default": map[string]interface{}{"x": 0, "y": 101, "width": 12, "height": 16}},
 										},
 									},
 									Events: []datadogV2.AppBuilderEvent{},
@@ -159,7 +159,7 @@ ${randomFact?.outputs?.fact}`,
 										IsVisible: &datadogV2.ComponentPropertiesIsVisible{
 											String: datadog.PtrString("true")},
 										AdditionalProperties: map[string]interface{}{
-											"layout": "{'default': {'x': 10, 'y': 134, 'width': 2, 'height': 4}}",
+											"layout": map[string]interface{}{"default": map[string]interface{}{"x": 10, "y": 134, "width": 2, "height": 4}},
 										},
 									},
 									Events: []datadogV2.AppBuilderEvent{},
@@ -201,7 +201,7 @@ ${randomFact?.outputs?.fact}`,
 										IsVisible: &datadogV2.ComponentPropertiesIsVisible{
 											String: datadog.PtrString("true")},
 										AdditionalProperties: map[string]interface{}{
-											"layout": "{'default': {'x': 10, 'y': 138, 'width': 2, 'height': 4}}",
+											"layout": map[string]interface{}{"default": map[string]interface{}{"x": 10, "y": 138, "width": 2, "height": 4}},
 										},
 									},
 									Events: []datadogV2.AppBuilderEvent{},
@@ -228,7 +228,7 @@ ${randomFact?.outputs?.fact}`,
 											ActionQuerySpecInput: map[string]interface{}{
 												"verb":      "GET",
 												"url":       "https://catfact.ninja/facts",
-												"urlParams": "[{'key': 'limit', 'value': '${pageSize.value.toString()}'}, {'key': 'page', 'value': '${(table0.pageIndex + 1).toString()}'}]",
+												"urlParams": []interface{}{map[string]interface{}{"key": "limit", "value": "${pageSize.value.toString()}"}, map[string]interface{}{"key": "page", "value": "${(table0.pageIndex + 1).toString()}"}},
 											}},
 									}},
 							},

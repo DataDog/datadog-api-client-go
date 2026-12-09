@@ -36,7 +36,7 @@ func main() {
 				Start:           1692464000000,
 				Ttl:             datadogV2.CREATESNAPSHOTTTL_SIXTY_DAYS.Ptr(),
 				WidgetDefinition: map[string]interface{}{
-					"requests": "[{'q': 'avg:system.cpu.user{*}'}]",
+					"requests": []interface{}{map[string]interface{}{"q": "avg:system.cpu.user{*}"}},
 					"type":     "timeseries",
 				},
 				Width: datadog.PtrInt64(300),

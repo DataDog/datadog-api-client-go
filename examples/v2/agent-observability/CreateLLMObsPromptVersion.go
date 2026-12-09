@@ -18,7 +18,7 @@ func main() {
 			Attributes: datadogV2.LLMObsCreatePromptVersionDataAttributes{
 				Config: map[string]interface{}{
 					"model":           "provider-model",
-					"response_format": "{'type': 'json_object'}",
+					"response_format": map[string]interface{}{"type": "json_object"},
 					"temperature":     0.2,
 				},
 				EnvIds: []string{},

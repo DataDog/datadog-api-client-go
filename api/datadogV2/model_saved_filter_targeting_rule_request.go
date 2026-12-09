@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// SavedFilterTargetingRuleRequest A replacement saved filter targeting rule.
+// SavedFilterTargetingRuleRequest A saved filter targeting rule to create or replace.
 type SavedFilterTargetingRuleRequest struct {
 	// Inline conditions combined with AND. Must contain at least one condition.
 	Conditions []SavedFilterConditionRequest `json:"conditions"`

@@ -16,6 +16,8 @@ type SavedFilterConditionRequest struct {
 	Attribute string `json:"attribute"`
 	// The comparison operator used by a saved filter condition.
 	Operator SavedFilterConditionOperator `json:"operator"`
+	// Nested saved-filter references are not supported. Omit this field or send null. All non-null values are rejected.
+	SavedFilterId datadog.NullableString `json:"saved_filter_id,omitempty"`
 	// Values used by the condition operator. Values must satisfy the selected operator and the organization targeting limits.
 	Value []string `json:"value"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -89,6 +91,45 @@ func (o *SavedFilterConditionRequest) SetOperator(v SavedFilterConditionOperator
 	o.Operator = v
 }
 
+// GetSavedFilterId returns the SavedFilterId field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *SavedFilterConditionRequest) GetSavedFilterId() string {
+	if o == nil || o.SavedFilterId.Get() == nil {
+		var ret string
+		return ret
+	}
+	return *o.SavedFilterId.Get()
+}
+
+// GetSavedFilterIdOk returns a tuple with the SavedFilterId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *SavedFilterConditionRequest) GetSavedFilterIdOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SavedFilterId.Get(), o.SavedFilterId.IsSet()
+}
+
+// HasSavedFilterId returns a boolean if a field has been set.
+func (o *SavedFilterConditionRequest) HasSavedFilterId() bool {
+	return o != nil && o.SavedFilterId.IsSet()
+}
+
+// SetSavedFilterId gets a reference to the given datadog.NullableString and assigns it to the SavedFilterId field.
+func (o *SavedFilterConditionRequest) SetSavedFilterId(v string) {
+	o.SavedFilterId.Set(&v)
+}
+
+// SetSavedFilterIdNil sets the value for SavedFilterId to be an explicit nil.
+func (o *SavedFilterConditionRequest) SetSavedFilterIdNil() {
+	o.SavedFilterId.Set(nil)
+}
+
+// UnsetSavedFilterId ensures that no value is present for SavedFilterId, not even an explicit nil.
+func (o *SavedFilterConditionRequest) UnsetSavedFilterId() {
+	o.SavedFilterId.Unset()
+}
+
 // GetValue returns the Value field value.
 func (o *SavedFilterConditionRequest) GetValue() []string {
 	if o == nil {
@@ -120,6 +161,9 @@ func (o SavedFilterConditionRequest) MarshalJSON() ([]byte, error) {
 	}
 	toSerialize["attribute"] = o.Attribute
 	toSerialize["operator"] = o.Operator
+	if o.SavedFilterId.IsSet() {
+		toSerialize["saved_filter_id"] = o.SavedFilterId.Get()
+	}
 	toSerialize["value"] = o.Value
 
 	for key, value := range o.AdditionalProperties {
@@ -131,9 +175,10 @@ func (o SavedFilterConditionRequest) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SavedFilterConditionRequest) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Attribute *string                       `json:"attribute"`
-		Operator  *SavedFilterConditionOperator `json:"operator"`
-		Value     *[]string                     `json:"value"`
+		Attribute     *string                       `json:"attribute"`
+		Operator      *SavedFilterConditionOperator `json:"operator"`
+		SavedFilterId datadog.NullableString        `json:"saved_filter_id,omitempty"`
+		Value         *[]string                     `json:"value"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -149,7 +194,7 @@ func (o *SavedFilterConditionRequest) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"attribute", "operator", "value"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attribute", "operator", "saved_filter_id", "value"})
 	} else {
 		return err
 	}
@@ -161,6 +206,7 @@ func (o *SavedFilterConditionRequest) UnmarshalJSON(bytes []byte) (err error) {
 	} else {
 		o.Operator = *all.Operator
 	}
+	o.SavedFilterId = all.SavedFilterId
 	o.Value = *all.Value
 
 	if len(additionalProperties) > 0 {

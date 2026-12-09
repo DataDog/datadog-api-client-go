@@ -93,7 +93,7 @@ func main() {
 					Description: datadog.PtrString("Get the current weather for a location."),
 					Name:        "get_weather",
 					Parameters: map[string]interface{}{
-						"properties": "{'location': {'type': 'string'}}",
+						"properties": map[string]interface{}{"location": map[string]interface{}{"type": "string"}},
 						"type":       "object",
 					},
 				},

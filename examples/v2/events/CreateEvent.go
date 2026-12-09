@@ -24,7 +24,7 @@ func main() {
 							Type: datadogV2.CHANGEEVENTCUSTOMATTRIBUTESAUTHORTYPE_USER,
 						},
 						ChangeMetadata: map[string]interface{}{
-							"dd":            "{'team': 'datadog_team', 'user_email': 'datadog@datadog.com', 'user_id': 'datadog_user_id', 'user_name': 'datadog_username'}",
+							"dd":            map[string]interface{}{"team": "datadog_team", "user_email": "datadog@datadog.com", "user_id": "datadog_user_id", "user_name": "datadog_username"},
 							"resource_link": "datadog.com/feature/fallback_payments_test",
 						},
 						ChangedResource: datadogV2.ChangeEventCustomAttributesChangedResource{
@@ -40,12 +40,12 @@ func main() {
 						NewValue: map[string]interface{}{
 							"enabled":    true,
 							"percentage": "50%",
-							"rule":       "{'datacenter': 'devcycle.us1.prod'}",
+							"rule":       map[string]interface{}{"datacenter": "devcycle.us1.prod"},
 						},
 						PrevValue: map[string]interface{}{
 							"enabled":    true,
 							"percentage": "10%",
-							"rule":       "{'datacenter': 'devcycle.us1.prod'}",
+							"rule":       map[string]interface{}{"datacenter": "devcycle.us1.prod"},
 						},
 					}},
 				Category:      datadogV2.EVENTCATEGORY_CHANGE,

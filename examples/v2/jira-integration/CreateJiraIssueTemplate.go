@@ -18,7 +18,7 @@ func main() {
 		Data: &datadogV2.JiraIssueTemplateCreateRequestData{
 			Attributes: &datadogV2.JiraIssueTemplateCreateRequestAttributes{
 				Fields: map[string]interface{}{
-					"description": "{'payload': 'Test', 'type': 'json'}",
+					"description": map[string]interface{}{"payload": "Test", "type": "json"},
 				},
 				IssueTypeId: datadog.PtrString("12730"),
 				JiraAccount: &datadogV2.JiraIssueTemplateCreateRequestAttributesJiraAccount{

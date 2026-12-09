@@ -17,7 +17,7 @@ func main() {
 		Data: datadogV2.EntityIntegrationConfigRequestData{
 			Attributes: datadogV2.EntityIntegrationConfigRequestAttributes{
 				Config: map[string]interface{}{
-					"enabled_repos": "[{'github_org_name': 'myorg', 'hostname': 'github.com', 'repo_name': 'myrepo'}]",
+					"enabled_repos": []interface{}{map[string]interface{}{"github_org_name": "myorg", "hostname": "github.com", "repo_name": "myrepo"}},
 				},
 			},
 			Type: datadogV2.ENTITYINTEGRATIONCONFIGREQUESTTYPE_ENTITY_INTEGRATION_CONFIG_REQUESTS,
