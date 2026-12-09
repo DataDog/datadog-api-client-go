@@ -11,6 +11,8 @@ import (
 // SpansQueryFilter The search and filter query settings.
 type SpansQueryFilter struct {
 	// The minimum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+	// Pass a string, such as `"now-15m"` or an ISO8601 timestamp. In JavaScript, use
+	// `startDate.toISOString()` to convert the start `Date` to a string before passing it.
 	From *string `json:"from,omitempty"`
 	// The search query, following the
 	// [span search syntax](https://docs.datadoghq.com/tracing/trace_explorer/query_syntax/).
@@ -23,6 +25,8 @@ type SpansQueryFilter struct {
 	// with `\` instead, for example `resource_name:Clients\:\:*`.
 	Query *string `json:"query,omitempty"`
 	// The maximum time for the requested spans, supports date-time ISO8601, date math, and regular timestamps (milliseconds).
+	// Pass a string, such as `"now"` or an ISO8601 timestamp. In JavaScript, use
+	// `endDate.toISOString()` to convert the end `Date` to a string before passing it.
 	To *string `json:"to,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

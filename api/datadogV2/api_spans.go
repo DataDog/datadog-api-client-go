@@ -115,6 +115,9 @@ func (a *SpansApi) AggregateSpans(ctx _context.Context, body SpansAggregateReque
 // [Results are paginated][1].
 //
 // Use this endpoint to build complex spans filtering and search.
+// Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
+// Omit `page.cursor` for the first page. For subsequent pages, pass the response
+// `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
 // This endpoint is rate limited to `50` requests per minute per organization.
 //
 // [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
@@ -319,6 +322,8 @@ func (r *ListSpansGetOptionalParameters) WithPageLimit(pageLimit int32) *ListSpa
 // [Results are paginated][1].
 //
 // Use this endpoint to see your latest spans.
+// Omit `page[cursor]` for the first page. For subsequent pages, pass the response
+// `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
 // This endpoint is rate limited to `50` requests per minute per organization.
 //
 // [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
