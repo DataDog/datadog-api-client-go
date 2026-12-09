@@ -10,15 +10,15 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamLinkAttributes Team link attributes
+// TeamLinkAttributes Team link attributes. A team can have at most 15 links.
 type TeamLinkAttributes struct {
-	// The link's label
+	// The link's label. Can't be blank.
 	Label string `json:"label"`
 	// The link's position, used to sort links for the team
 	Position *int32 `json:"position,omitempty"`
 	// ID of the team the link is associated with
 	TeamId *string `json:"team_id,omitempty"`
-	// The URL for the link
+	// The URL for the link. Must use the `http`, `https`, `ftp`, or `ftps` scheme.
 	Url string `json:"url"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

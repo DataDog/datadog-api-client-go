@@ -13,7 +13,7 @@ import (
 
 // TeamAttributes Team attributes
 type TeamAttributes struct {
-	// Unicode representation of the avatar for the team, limited to a single grapheme
+	// Unicode representation of the avatar for the team, limited to a single grapheme of at most 64 bytes.
 	Avatar datadog.NullableString `json:"avatar,omitempty"`
 	// Banner selection for the team
 	Banner datadog.NullableInt64 `json:"banner,omitempty"`
@@ -21,11 +21,11 @@ type TeamAttributes struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Free-form markdown description/content for the team's homepage
 	Description datadog.NullableString `json:"description,omitempty"`
-	// The team's identifier
+	// The team's identifier. Limited to 195 bytes.
 	Handle string `json:"handle"`
 	// Collection of handles associated with the team.
 	Handles datadog.NullableList[string] `json:"handles,omitempty"`
-	// Collection of hidden modules for the team
+	// Collection of hidden modules for the team. Duplicates are removed, then at most 64 modules are allowed.
 	HiddenModules datadog.NullableList[string] `json:"hidden_modules,omitempty"`
 	// Whether the team is managed from an external source
 	IsManaged *bool `json:"is_managed,omitempty"`
@@ -35,7 +35,7 @@ type TeamAttributes struct {
 	LinkCount *int32 `json:"link_count,omitempty"`
 	// Modification date of the team
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
-	// The name of the team
+	// The name of the team. Can't be blank.
 	Name string `json:"name"`
 	// The mechanism that created the team, such as `teams_api`, `teams_terraform`, or `teams_ui`.
 	// Omitted when unknown.
@@ -44,7 +44,7 @@ type TeamAttributes struct {
 	Summary datadog.NullableString `json:"summary,omitempty"`
 	// The number of users belonging to the team
 	UserCount *int32 `json:"user_count,omitempty"`
-	// Collection of visible modules for the team
+	// Collection of visible modules for the team. Duplicates are removed, then at most 64 modules are allowed.
 	VisibleModules datadog.NullableList[string] `json:"visible_modules,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
