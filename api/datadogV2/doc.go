@@ -271,6 +271,7 @@
 //   - [BitsAIApi.TriggerInvestigation]
 //   - [BitsSecurityAnalystApi.AddSecurityAgentOutreachPolicyDomain]
 //   - [BitsSecurityAnalystApi.CountSecurityAgentInvestigations]
+//   - [BitsSecurityAnalystApi.CreateSecurityAgentInvestigation]
 //   - [BitsSecurityAnalystApi.GetSecurityAgentInvestigation]
 //   - [BitsSecurityAnalystApi.GetSecurityAgentOutreachPolicy]
 //   - [BitsSecurityAnalystApi.ListSecurityAgentInvestigations]

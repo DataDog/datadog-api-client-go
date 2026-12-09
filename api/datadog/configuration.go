@@ -1547,6 +1547,7 @@ func NewConfiguration() *Configuration {
 			"v2.AddSTIXThreatIntel":                                     false,
 			"v2.AddSecurityAgentOutreachPolicyDomain":                   false,
 			"v2.CountSecurityAgentInvestigations":                       false,
+			"v2.CreateSecurityAgentInvestigation":                       false,
 			"v2.GetSecurityAgentInvestigation":                          false,
 			"v2.GetSecurityAgentOutreachPolicy":                         false,
 			"v2.ListSecurityAgentInvestigations":                        false,
