@@ -15,11 +15,11 @@ type PostmortemCellType string
 
 // List of PostmortemCellType.
 const (
-	POSTMORTEMCELLTYPE_MARKDOWN PostmortemCellType = "markdown"
+	POSTMORTEMCELLTYPE_NOTEBOOK_CELLS PostmortemCellType = "notebook_cells"
 )
 
 var allowedPostmortemCellTypeEnumValues = []PostmortemCellType{
-	POSTMORTEMCELLTYPE_MARKDOWN,
+	POSTMORTEMCELLTYPE_NOTEBOOK_CELLS,
 }
 
 // GetAllowedValues reeturns the list of possible values.

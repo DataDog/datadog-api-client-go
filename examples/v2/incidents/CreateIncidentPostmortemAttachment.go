@@ -18,14 +18,14 @@ func main() {
 			Attributes: datadogV2.PostmortemAttachmentRequestAttributes{
 				Cells: []datadogV2.PostmortemCell{
 					{
-						Attributes: &datadogV2.PostmortemCellAttributes{
-							Definition: &datadogV2.PostmortemCellDefinition{
-								Content: datadog.PtrString(`## Incident Summary
-This incident was caused by...`),
+						Attributes: datadogV2.PostmortemCellAttributes{
+							Definition: datadogV2.PostmortemCellDefinition{
+								Text: `## Incident Summary
+This incident was caused by...`,
+								Type: datadogV2.POSTMORTEMCELLDEFINITIONTYPE_MARKDOWN,
 							},
 						},
-						Id:   datadog.PtrString("cell-1"),
-						Type: datadogV2.POSTMORTEMCELLTYPE_MARKDOWN.Ptr(),
+						Type: datadogV2.POSTMORTEMCELLTYPE_NOTEBOOK_CELLS,
 					},
 				},
 				Content: datadog.PtrString(`# Incident Report - IR-123
