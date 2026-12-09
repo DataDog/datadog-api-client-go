@@ -6225,6 +6225,36 @@ func (r *SearchCostRecommendationsOptionalParameters) WithPageToken(pageToken st
 
 // SearchCostRecommendations Search cost recommendations.
 // List cost recommendations matching a filter, with pagination and sorting.
+//
+// Recommendations are generated once a day for each organization. Each run, called a generation,
+// is a complete snapshot of the organization's recommendations, and all of its events carry the
+// time of the run. The request reads the events with `from` <= timestamp < `to` (returned in
+// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+// 24 hours, returns the current recommendations. A longer range returns every generation in it:
+// each recommendation appears once per generation, and each row's `timestamp` is the time of its
+// generation. For example, to get a resource's recommendation history, filter on
+// `@dd_resource_key:<key>`, set `from` to `now-30d`, and sort by `timestamp` in ascending order.
+// Leave out `from` and `to` to get only the current recommendations.
+//
+// In `filter`, `sort`, and `projection`, `@a.b` refers to the recommendation attribute `a.b`, which
+// `projection` returns in `custom.a.b`, and a bare `a` refers to the tag `a`, which `projection`
+// returns in `tag.a`.
+//
+// Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
+// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
+// for a monthly amount or by 365 for a yearly amount.
+//
+// Status is live when the time range holds only the latest generation, as the default range does:
+// the `status` attribute, `view`, and a projected `@status` include dismissals and work item
+// changes made in the last few minutes, which the `@status` attribute can take up to about
+// 3 minutes to reflect. Otherwise, for any range that includes an older generation (even one alone),
+// every row, including those of the latest generation, is returned as stored: `status`, a projected
+// `@status`, and `view` use the stored status.
+//
+// To get the next page, send the same request with `page[token]` set to `meta.page.next_page_token`.
+// With absolute `from` and `to`, the pages are stable. Without them, or with relative times such as
+// `now-7d`, the time range moves with the current time, so a paging loop that runs while a
+// generation enters or leaves the range can skip or repeat rows.
 func (a *CloudCostManagementApi) SearchCostRecommendations(ctx _context.Context, body RecommendationsFilterRequest, o ...SearchCostRecommendationsOptionalParameters) (CostRecommendationArray, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -6324,6 +6354,64 @@ func (a *CloudCostManagementApi) SearchCostRecommendations(ctx _context.Context,
 	}
 
 	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// SearchCostRecommendationsWithPagination provides a paginated version of SearchCostRecommendations returning a channel with all items.
+func (a *CloudCostManagementApi) SearchCostRecommendationsWithPagination(ctx _context.Context, body RecommendationsFilterRequest, o ...SearchCostRecommendationsOptionalParameters) (<-chan datadog.PaginationResult[CostRecommendationData], func()) {
+	ctx, cancel := _context.WithCancel(ctx)
+	pageSize_ := int32(50)
+	if len(o) == 0 {
+		o = append(o, SearchCostRecommendationsOptionalParameters{})
+	}
+	if o[0].PageSize != nil {
+		pageSize_ = *o[0].PageSize
+	}
+	o[0].PageSize = &pageSize_
+
+	items := make(chan datadog.PaginationResult[CostRecommendationData], pageSize_)
+	go func() {
+		for {
+			resp, _, err := a.SearchCostRecommendations(ctx, body, o...)
+			if err != nil {
+				var returnItem CostRecommendationData
+				items <- datadog.PaginationResult[CostRecommendationData]{Item: returnItem, Error: err}
+				break
+			}
+			respData, ok := resp.GetDataOk()
+			if !ok {
+				break
+			}
+			results := *respData
+
+			for _, item := range results {
+				select {
+				case items <- datadog.PaginationResult[CostRecommendationData]{Item: item, Error: nil}:
+				case <-ctx.Done():
+					close(items)
+					return
+				}
+			}
+			if len(results) == 0 {
+				break
+			}
+			cursorMeta, ok := resp.GetMetaOk()
+			if !ok {
+				break
+			}
+			cursorMetaPage, ok := cursorMeta.GetPageOk()
+			if !ok {
+				break
+			}
+			cursorMetaPageNextPageToken, ok := cursorMetaPage.GetNextPageTokenOk()
+			if !ok {
+				break
+			}
+
+			o[0].PageToken = cursorMetaPageNextPageToken
+		}
+		close(items)
+	}()
+	return items, cancel
 }
 
 // UpdateCostAWSCURConfig Update Cloud Cost Management AWS CUR config.

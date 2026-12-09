@@ -8,11 +8,15 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CostRecommendationDataAttributesPotentialDailySavings Estimated daily savings if the recommendation is applied.
+// CostRecommendationDataAttributesPotentialDailySavings Estimated daily savings if the recommendation is applied, the same amount as the
+// `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
+// amount. For the amount in the currency of the cloud bill, add
+// `@potential_daily_savings_details.bill.*` to the search `projection`.
 type CostRecommendationDataAttributesPotentialDailySavings struct {
 	// Numeric amount of the potential daily savings.
 	Amount *float64 `json:"amount,omitempty"`
-	// ISO 4217 currency code for the savings amount.
+	// ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency
+	// (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost`.
 	Currency *string `json:"currency,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

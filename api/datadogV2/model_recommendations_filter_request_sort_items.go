@@ -12,7 +12,8 @@ import (
 
 // RecommendationsFilterRequestSortItems A single sort clause applied to the cost recommendations result set.
 type RecommendationsFilterRequestSortItems struct {
-	// Field to sort by (for example, `@potential_daily_savings`).
+	// Field to sort by (for example, `@potential_daily_savings`, or `timestamp` to order rows by
+	// generation).
 	Expression *string `json:"expression,omitempty"`
 	// Sort direction, either `ASC` or `DESC` (case-insensitive).
 	Order string `json:"order"`
