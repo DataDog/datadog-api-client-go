@@ -18,6 +18,10 @@ type SpansListRequestAttributes struct {
 	// Paging attributes for listing spans.
 	Page *SpansListRequestPage `json:"page,omitempty"`
 	// Sort parameters when querying spans.
+	// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+	// so one page may not reach the end of the time range.
+	// Spans are ordered by their end time (`end_timestamp`), the same time that `filter.from`
+	// and `filter.to` apply to.
 	Sort *SpansSort `json:"sort,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

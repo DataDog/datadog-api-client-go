@@ -24,6 +24,9 @@ type SpansGroupBy struct {
 	// the number of time buckets must not exceed 400,000.
 	Limit *int64 `json:"limit,omitempty"`
 	// The value to use for spans that don't have the facet used to group by.
+	// Spans that lack the facet are left out of the results unless this is set.
+	// With several group-by entries, only spans that carry every facet without a `missing` value are counted,
+	// so a combined grouping can come back empty.
 	Missing *SpansGroupByMissing `json:"missing,omitempty"`
 	// A sort rule. With `type: alphabetical` (the default), buckets are sorted by facet value
 	// and only `order` is allowed. With `type: measure`, buckets are sorted by a computed value:

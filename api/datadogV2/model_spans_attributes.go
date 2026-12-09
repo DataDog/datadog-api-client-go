@@ -15,6 +15,8 @@ type SpansAttributes struct {
 	// JSON object of attributes from your span.
 	Attributes map[string]interface{} `json:"attributes,omitempty"`
 	// JSON object of custom spans data.
+	// When the span carries error details, they are under `custom.error`. These may include `message`, `type`,
+	// `stack`, and `handling_stack`, depending on the tracing library and the span.
 	Custom map[string]interface{} `json:"custom,omitempty"`
 	// End timestamp of your span.
 	EndTimestamp *time.Time `json:"end_timestamp,omitempty"`
