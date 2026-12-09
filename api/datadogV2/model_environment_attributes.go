@@ -31,6 +31,8 @@ type EnvironmentAttributes struct {
 	SubjectAuthorizationOidcProviderId datadog.NullableUUID `json:"subject_authorization_oidc_provider_id,omitempty"`
 	// Whether assignment requests for this environment require subject authorization. Allowed values are `disabled` and `enabled`. Enabling requires a provider ID formatted as a nonzero UUID. If omitted on create, defaults to `disabled`. If omitted on update, the stored state is preserved. `null` is not accepted. This setting applies only to the current Datadog site and is not copied to other sites. Before you enable it, configure an eligible Custom OIDC provider in the same organization and site, and verify that the provider's keys are published. Assignment requests fail when the required verification configuration is unavailable.
 	SubjectAuthorizationState *EnvironmentSubjectAuthorizationState `json:"subject_authorization_state,omitempty"`
+	// Indicates whether this environment is managed by Terraform.
+	TerraformManaged *bool `json:"terraform_managed,omitempty"`
 	// The timestamp when the environment was last updated.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -286,6 +288,34 @@ func (o *EnvironmentAttributes) SetSubjectAuthorizationState(v EnvironmentSubjec
 	o.SubjectAuthorizationState = &v
 }
 
+// GetTerraformManaged returns the TerraformManaged field value if set, zero value otherwise.
+func (o *EnvironmentAttributes) GetTerraformManaged() bool {
+	if o == nil || o.TerraformManaged == nil {
+		var ret bool
+		return ret
+	}
+	return *o.TerraformManaged
+}
+
+// GetTerraformManagedOk returns a tuple with the TerraformManaged field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *EnvironmentAttributes) GetTerraformManagedOk() (*bool, bool) {
+	if o == nil || o.TerraformManaged == nil {
+		return nil, false
+	}
+	return o.TerraformManaged, true
+}
+
+// HasTerraformManaged returns a boolean if a field has been set.
+func (o *EnvironmentAttributes) HasTerraformManaged() bool {
+	return o != nil && o.TerraformManaged != nil
+}
+
+// SetTerraformManaged gets a reference to the given bool and assigns it to the TerraformManaged field.
+func (o *EnvironmentAttributes) SetTerraformManaged(v bool) {
+	o.TerraformManaged = &v
+}
+
 // GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
 func (o *EnvironmentAttributes) GetUpdatedAt() time.Time {
 	if o == nil || o.UpdatedAt == nil {
@@ -346,6 +376,9 @@ func (o EnvironmentAttributes) MarshalJSON() ([]byte, error) {
 	if o.SubjectAuthorizationState != nil {
 		toSerialize["subject_authorization_state"] = o.SubjectAuthorizationState
 	}
+	if o.TerraformManaged != nil {
+		toSerialize["terraform_managed"] = o.TerraformManaged
+	}
 	if o.UpdatedAt != nil {
 		if o.UpdatedAt.Nanosecond() == 0 {
 			toSerialize["updated_at"] = o.UpdatedAt.Format("2006-01-02T15:04:05Z07:00")
@@ -371,6 +404,7 @@ func (o *EnvironmentAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		RequireFeatureFlagApproval         *bool                                 `json:"require_feature_flag_approval,omitempty"`
 		SubjectAuthorizationOidcProviderId datadog.NullableUUID                  `json:"subject_authorization_oidc_provider_id,omitempty"`
 		SubjectAuthorizationState          *EnvironmentSubjectAuthorizationState `json:"subject_authorization_state,omitempty"`
+		TerraformManaged                   *bool                                 `json:"terraform_managed,omitempty"`
 		UpdatedAt                          *time.Time                            `json:"updated_at,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -381,7 +415,7 @@ func (o *EnvironmentAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "is_production", "name", "observe_full_evaluation_data", "queries", "require_feature_flag_approval", "subject_authorization_oidc_provider_id", "subject_authorization_state", "updated_at"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "is_production", "name", "observe_full_evaluation_data", "queries", "require_feature_flag_approval", "subject_authorization_oidc_provider_id", "subject_authorization_state", "terraform_managed", "updated_at"})
 	} else {
 		return err
 	}
@@ -399,6 +433,7 @@ func (o *EnvironmentAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	} else {
 		o.SubjectAuthorizationState = all.SubjectAuthorizationState
 	}
+	o.TerraformManaged = all.TerraformManaged
 	o.UpdatedAt = all.UpdatedAt
 
 	if len(additionalProperties) > 0 {
