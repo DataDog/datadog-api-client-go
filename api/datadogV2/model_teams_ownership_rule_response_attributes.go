@@ -12,7 +12,7 @@ import (
 
 // TeamsOwnershipRuleResponseAttributes The attributes of a teams ownership rule.
 type TeamsOwnershipRuleResponseAttributes struct {
-	// The ID of the RUM application this mapping applies to.
+	// The ID of the RUM application this rule applies to.
 	// For browser applications, this is the real application UUID.
 	// For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
 	ApplicationId string `json:"application_id"`

@@ -17,7 +17,7 @@ type AggregatedResource struct {
 	AvgDurationMs float64 `json:"avg_duration_ms"`
 	// Average start time relative to view start in milliseconds.
 	AvgStartTimeMs float64 `json:"avg_start_time_ms"`
-	// Cache hit rate as a percentage.
+	// Cache hit rate as a ratio between 0 and 1, computed over cached and downloaded requests.
 	CacheHitRatePct float64 `json:"cache_hit_rate_pct"`
 	// Number of requests served from cache.
 	CachedCount int32 `json:"cached_count"`

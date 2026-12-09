@@ -847,8 +847,9 @@ func (a *RUMOperationsApi) ListRUMOperations(ctx _context.Context, o ...ListRUMO
 }
 
 // UpdateRUMOperation Update a RUM operation.
-// Update an existing RUM operation. Fields omitted from the request body keep their existing value,
-// with the exception of `journey_rum`, which is required and fully replaced on every update.
+// Update an existing RUM operation. The `name`, `tags`, and `journey_rum` fields are required, and
+// `journey_rum` is fully replaced on every update. When omitted, `display_name`, `category`,
+// `application_id`, and `feature_ids` keep their existing value, and `description` is cleared.
 func (a *RUMOperationsApi) UpdateRUMOperation(ctx _context.Context, rumOperationId string, body RUMOperationUpdateRequest) (RUMOperationResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
