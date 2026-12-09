@@ -30,7 +30,8 @@ func main() {
 					"slack-test-channel",
 				},
 				BundleConfig: &datadogV2.MonitorNotificationRuleBundleConfig{
-					Duration: 3600,
+					Enabled:  datadog.PtrBool(true),
+					Duration: datadog.PtrInt32(3600),
 				},
 			},
 			Id:   MonitorNotificationRuleDataID,
