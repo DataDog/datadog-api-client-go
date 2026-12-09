@@ -963,6 +963,8 @@ func NewConfiguration() *Configuration {
 			"v2.GetOpenAPI":                                             false,
 			"v2.ListAPIs":                                               false,
 			"v2.UpdateOpenAPI":                                          false,
+			"v2.ResumeInvestigation":                                    false,
+			"v2.SteerInvestigation":                                     false,
 			"v2.BulkCreateAiGatewayModels":                              false,
 			"v2.CreateAiGatewayBudget":                                  false,
 			"v2.CreateAiGatewayDataCaptureOverride":                     false,
