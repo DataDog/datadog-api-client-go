@@ -10,13 +10,13 @@ import (
 
 // PostmortemAttachmentRequestAttributes Postmortem attachment attributes
 type PostmortemAttachmentRequestAttributes struct {
-	// The cells of the postmortem
+	// The cells of a postmortem stored in Datadog Notebooks
 	Cells []PostmortemCell `json:"cells,omitempty"`
 	// The content of the postmortem
 	Content *string `json:"content,omitempty"`
 	// The ID of the postmortem template
 	PostmortemTemplateId *string `json:"postmortem_template_id,omitempty"`
-	// The title of the postmortem
+	// The title of the postmortem. Ignored for Datadog Notebooks postmortems, which are named `Postmortem IR-<number>: <incident title>`.
 	Title *string `json:"title,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

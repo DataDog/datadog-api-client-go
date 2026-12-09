@@ -5,13 +5,15 @@
 package datadogV2
 
 import (
+	"fmt"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
 // PostmortemCellAttributes Attributes of a postmortem cell
 type PostmortemCellAttributes struct {
-	// Definition of a postmortem cell
-	Definition *PostmortemCellDefinition `json:"definition,omitempty"`
+	// Definition of a postmortem Markdown cell
+	Definition PostmortemCellDefinition `json:"definition"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -21,8 +23,9 @@ type PostmortemCellAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewPostmortemCellAttributes() *PostmortemCellAttributes {
+func NewPostmortemCellAttributes(definition PostmortemCellDefinition) *PostmortemCellAttributes {
 	this := PostmortemCellAttributes{}
+	this.Definition = definition
 	return &this
 }
 
@@ -34,32 +37,27 @@ func NewPostmortemCellAttributesWithDefaults() *PostmortemCellAttributes {
 	return &this
 }
 
-// GetDefinition returns the Definition field value if set, zero value otherwise.
+// GetDefinition returns the Definition field value.
 func (o *PostmortemCellAttributes) GetDefinition() PostmortemCellDefinition {
-	if o == nil || o.Definition == nil {
+	if o == nil {
 		var ret PostmortemCellDefinition
 		return ret
 	}
-	return *o.Definition
+	return o.Definition
 }
 
-// GetDefinitionOk returns a tuple with the Definition field value if set, nil otherwise
+// GetDefinitionOk returns a tuple with the Definition field value
 // and a boolean to check if the value has been set.
 func (o *PostmortemCellAttributes) GetDefinitionOk() (*PostmortemCellDefinition, bool) {
-	if o == nil || o.Definition == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Definition, true
+	return &o.Definition, true
 }
 
-// HasDefinition returns a boolean if a field has been set.
-func (o *PostmortemCellAttributes) HasDefinition() bool {
-	return o != nil && o.Definition != nil
-}
-
-// SetDefinition gets a reference to the given PostmortemCellDefinition and assigns it to the Definition field.
+// SetDefinition sets field value.
 func (o *PostmortemCellAttributes) SetDefinition(v PostmortemCellDefinition) {
-	o.Definition = &v
+	o.Definition = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -68,9 +66,7 @@ func (o PostmortemCellAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.Definition != nil {
-		toSerialize["definition"] = o.Definition
-	}
+	toSerialize["definition"] = o.Definition
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -81,10 +77,13 @@ func (o PostmortemCellAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *PostmortemCellAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Definition *PostmortemCellDefinition `json:"definition,omitempty"`
+		Definition *PostmortemCellDefinition `json:"definition"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	if all.Definition == nil {
+		return fmt.Errorf("required field definition missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
@@ -94,10 +93,10 @@ func (o *PostmortemCellAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 
 	hasInvalidField := false
-	if all.Definition != nil && all.Definition.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.Definition.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.Definition = all.Definition
+	o.Definition = *all.Definition
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

@@ -5,17 +5,17 @@
 package datadogV2
 
 import (
+	"fmt"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// PostmortemCell A cell in the postmortem
+// PostmortemCell A cell in the postmortem, in the format of a Notebooks API cell
 type PostmortemCell struct {
 	// Attributes of a postmortem cell
-	Attributes *PostmortemCellAttributes `json:"attributes,omitempty"`
-	// The unique identifier of the cell
-	Id *string `json:"id,omitempty"`
+	Attributes PostmortemCellAttributes `json:"attributes"`
 	// The postmortem cell resource type.
-	Type *PostmortemCellType `json:"type,omitempty"`
+	Type PostmortemCellType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -25,8 +25,10 @@ type PostmortemCell struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewPostmortemCell() *PostmortemCell {
+func NewPostmortemCell(attributes PostmortemCellAttributes, typeVar PostmortemCellType) *PostmortemCell {
 	this := PostmortemCell{}
+	this.Attributes = attributes
+	this.Type = typeVar
 	return &this
 }
 
@@ -35,91 +37,55 @@ func NewPostmortemCell() *PostmortemCell {
 // but it doesn't guarantee that properties required by API are set.
 func NewPostmortemCellWithDefaults() *PostmortemCell {
 	this := PostmortemCell{}
+	var typeVar PostmortemCellType = POSTMORTEMCELLTYPE_NOTEBOOK_CELLS
+	this.Type = typeVar
 	return &this
 }
 
-// GetAttributes returns the Attributes field value if set, zero value otherwise.
+// GetAttributes returns the Attributes field value.
 func (o *PostmortemCell) GetAttributes() PostmortemCellAttributes {
-	if o == nil || o.Attributes == nil {
+	if o == nil {
 		var ret PostmortemCellAttributes
 		return ret
 	}
-	return *o.Attributes
+	return o.Attributes
 }
 
-// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// GetAttributesOk returns a tuple with the Attributes field value
 // and a boolean to check if the value has been set.
 func (o *PostmortemCell) GetAttributesOk() (*PostmortemCellAttributes, bool) {
-	if o == nil || o.Attributes == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Attributes, true
+	return &o.Attributes, true
 }
 
-// HasAttributes returns a boolean if a field has been set.
-func (o *PostmortemCell) HasAttributes() bool {
-	return o != nil && o.Attributes != nil
-}
-
-// SetAttributes gets a reference to the given PostmortemCellAttributes and assigns it to the Attributes field.
+// SetAttributes sets field value.
 func (o *PostmortemCell) SetAttributes(v PostmortemCellAttributes) {
-	o.Attributes = &v
+	o.Attributes = v
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
-func (o *PostmortemCell) GetId() string {
-	if o == nil || o.Id == nil {
-		var ret string
-		return ret
-	}
-	return *o.Id
-}
-
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *PostmortemCell) GetIdOk() (*string, bool) {
-	if o == nil || o.Id == nil {
-		return nil, false
-	}
-	return o.Id, true
-}
-
-// HasId returns a boolean if a field has been set.
-func (o *PostmortemCell) HasId() bool {
-	return o != nil && o.Id != nil
-}
-
-// SetId gets a reference to the given string and assigns it to the Id field.
-func (o *PostmortemCell) SetId(v string) {
-	o.Id = &v
-}
-
-// GetType returns the Type field value if set, zero value otherwise.
+// GetType returns the Type field value.
 func (o *PostmortemCell) GetType() PostmortemCellType {
-	if o == nil || o.Type == nil {
+	if o == nil {
 		var ret PostmortemCellType
 		return ret
 	}
-	return *o.Type
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *PostmortemCell) GetTypeOk() (*PostmortemCellType, bool) {
-	if o == nil || o.Type == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *PostmortemCell) HasType() bool {
-	return o != nil && o.Type != nil
-}
-
-// SetType gets a reference to the given PostmortemCellType and assigns it to the Type field.
+// SetType sets field value.
 func (o *PostmortemCell) SetType(v PostmortemCellType) {
-	o.Type = &v
+	o.Type = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -128,15 +94,8 @@ func (o PostmortemCell) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.Attributes != nil {
-		toSerialize["attributes"] = o.Attributes
-	}
-	if o.Id != nil {
-		toSerialize["id"] = o.Id
-	}
-	if o.Type != nil {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["attributes"] = o.Attributes
+	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -147,30 +106,34 @@ func (o PostmortemCell) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *PostmortemCell) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Attributes *PostmortemCellAttributes `json:"attributes,omitempty"`
-		Id         *string                   `json:"id,omitempty"`
-		Type       *PostmortemCellType       `json:"type,omitempty"`
+		Attributes *PostmortemCellAttributes `json:"attributes"`
+		Type       *PostmortemCellType       `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
+	if all.Attributes == nil {
+		return fmt.Errorf("required field attributes missing")
+	}
+	if all.Type == nil {
+		return fmt.Errorf("required field type missing")
+	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "id", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
-	if all.Attributes != nil && all.Attributes.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.Attributes.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.Attributes = all.Attributes
-	o.Id = all.Id
-	if all.Type != nil && !all.Type.IsValid() {
+	o.Attributes = *all.Attributes
+	if !all.Type.IsValid() {
 		hasInvalidField = true
 	} else {
-		o.Type = all.Type
+		o.Type = *all.Type
 	}
 
 	if len(additionalProperties) > 0 {
