@@ -17,7 +17,7 @@ type ContainerImageGroupAttributes struct {
 	// Name of the Container Image group.
 	Name *string `json:"name,omitempty"`
 	// Tags from the group name parsed in key/value format.
-	Tags interface{} `json:"tags,omitempty"`
+	Tags map[string]string `json:"tags,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -97,9 +97,9 @@ func (o *ContainerImageGroupAttributes) SetName(v string) {
 }
 
 // GetTags returns the Tags field value if set, zero value otherwise.
-func (o *ContainerImageGroupAttributes) GetTags() interface{} {
+func (o *ContainerImageGroupAttributes) GetTags() map[string]string {
 	if o == nil || o.Tags == nil {
-		var ret interface{}
+		var ret map[string]string
 		return ret
 	}
 	return o.Tags
@@ -107,7 +107,7 @@ func (o *ContainerImageGroupAttributes) GetTags() interface{} {
 
 // GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ContainerImageGroupAttributes) GetTagsOk() (*interface{}, bool) {
+func (o *ContainerImageGroupAttributes) GetTagsOk() (*map[string]string, bool) {
 	if o == nil || o.Tags == nil {
 		return nil, false
 	}
@@ -119,8 +119,8 @@ func (o *ContainerImageGroupAttributes) HasTags() bool {
 	return o != nil && o.Tags != nil
 }
 
-// SetTags gets a reference to the given interface{} and assigns it to the Tags field.
-func (o *ContainerImageGroupAttributes) SetTags(v interface{}) {
+// SetTags gets a reference to the given map[string]string and assigns it to the Tags field.
+func (o *ContainerImageGroupAttributes) SetTags(v map[string]string) {
 	o.Tags = v
 }
 
@@ -149,9 +149,9 @@ func (o ContainerImageGroupAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ContainerImageGroupAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Count *int64      `json:"count,omitempty"`
-		Name  *string     `json:"name,omitempty"`
-		Tags  interface{} `json:"tags,omitempty"`
+		Count *int64            `json:"count,omitempty"`
+		Name  *string           `json:"name,omitempty"`
+		Tags  map[string]string `json:"tags,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
