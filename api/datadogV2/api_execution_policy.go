@@ -6,8 +6,6 @@ package datadogV2
 
 import (
 	_context "context"
-	_fmt "fmt"
-	_log "log"
 	_nethttp "net/http"
 	_neturl "net/url"
 	"reflect"
@@ -26,15 +24,6 @@ func (a *ExecutionPolicyApi) CreateExecutionPolicy(ctx _context.Context, body Ex
 		localVarPostBody    interface{}
 		localVarReturnValue ExecutionPolicyResponse
 	)
-
-	operationId := "v2.CreateExecutionPolicy"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ExecutionPolicyApi.CreateExecutionPolicy")
 	if err != nil {
@@ -124,15 +113,6 @@ func (a *ExecutionPolicyApi) DeleteExecutionPolicy(ctx _context.Context, policyI
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteExecutionPolicy"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ExecutionPolicyApi.DeleteExecutionPolicy")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -210,15 +190,6 @@ func (a *ExecutionPolicyApi) GetExecutionPolicy(ctx _context.Context, policyId s
 		localVarPostBody    interface{}
 		localVarReturnValue ExecutionPolicyResponse
 	)
-
-	operationId := "v2.GetExecutionPolicy"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ExecutionPolicyApi.GetExecutionPolicy")
 	if err != nil {
@@ -381,15 +352,6 @@ func (a *ExecutionPolicyApi) ListExecutionPolicies(ctx _context.Context, o ...Li
 		optionalParams = o[0]
 	}
 
-	operationId := "v2.ListExecutionPolicies"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ExecutionPolicyApi.ListExecutionPolicies")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -531,6 +493,54 @@ func (a *ExecutionPolicyApi) ListExecutionPolicies(ctx _context.Context, o ...Li
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ListExecutionPoliciesWithPagination provides a paginated version of ListExecutionPolicies returning a channel with all items.
+func (a *ExecutionPolicyApi) ListExecutionPoliciesWithPagination(ctx _context.Context, o ...ListExecutionPoliciesOptionalParameters) (<-chan datadog.PaginationResult[ExecutionPolicyResponseData], func()) {
+	ctx, cancel := _context.WithCancel(ctx)
+	pageSize_ := int32(100)
+	if len(o) == 0 {
+		o = append(o, ListExecutionPoliciesOptionalParameters{})
+	}
+	if o[0].PageSize != nil {
+		pageSize_ = *o[0].PageSize
+	}
+	o[0].PageSize = &pageSize_
+	page_ := int32(0)
+	o[0].PageNumber = &page_
+
+	items := make(chan datadog.PaginationResult[ExecutionPolicyResponseData], pageSize_)
+	go func() {
+		for {
+			resp, _, err := a.ListExecutionPolicies(ctx, o...)
+			if err != nil {
+				var returnItem ExecutionPolicyResponseData
+				items <- datadog.PaginationResult[ExecutionPolicyResponseData]{Item: returnItem, Error: err}
+				break
+			}
+			respData, ok := resp.GetDataOk()
+			if !ok {
+				break
+			}
+			results := *respData
+
+			for _, item := range results {
+				select {
+				case items <- datadog.PaginationResult[ExecutionPolicyResponseData]{Item: item, Error: nil}:
+				case <-ctx.Done():
+					close(items)
+					return
+				}
+			}
+			if len(results) < int(pageSize_) {
+				break
+			}
+			pageOffset_ := *o[0].PageNumber + 1
+			o[0].PageNumber = &pageOffset_
+		}
+		close(items)
+	}()
+	return items, cancel
+}
+
 // UpdateExecutionPolicy Update an execution policy.
 // Update an existing execution policy.
 // Returns the execution policy object when the request is successful.
@@ -540,15 +550,6 @@ func (a *ExecutionPolicyApi) UpdateExecutionPolicy(ctx _context.Context, policyI
 		localVarPostBody    interface{}
 		localVarReturnValue ExecutionPolicyResponse
 	)
-
-	operationId := "v2.UpdateExecutionPolicy"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ExecutionPolicyApi.UpdateExecutionPolicy")
 	if err != nil {
