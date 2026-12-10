@@ -7,13 +7,15 @@ package datadogV2
 import (
 	"fmt"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
 // SnapshotCreateRequestDataAttributes Attributes for creating a heatmap snapshot, including the view, session, event, and device context.
 type SnapshotCreateRequestDataAttributes struct {
-	// Unique identifier of the RUM application.
-	ApplicationId string `json:"application_id"`
+	// RUM application ID.
+	ApplicationId uuid.UUID `json:"application_id"`
 	// Device type used when capturing the snapshot (e.g., desktop, mobile, tablet).
 	DeviceType string `json:"device_type"`
 	// Unique identifier of the RUM event associated with the snapshot.
@@ -39,7 +41,7 @@ type SnapshotCreateRequestDataAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewSnapshotCreateRequestDataAttributes(applicationId string, deviceType string, eventId string, isDeviceTypeSelectedByUser bool, snapshotName string, start int64, viewName string) *SnapshotCreateRequestDataAttributes {
+func NewSnapshotCreateRequestDataAttributes(applicationId uuid.UUID, deviceType string, eventId string, isDeviceTypeSelectedByUser bool, snapshotName string, start int64, viewName string) *SnapshotCreateRequestDataAttributes {
 	this := SnapshotCreateRequestDataAttributes{}
 	this.ApplicationId = applicationId
 	this.DeviceType = deviceType
@@ -60,9 +62,9 @@ func NewSnapshotCreateRequestDataAttributesWithDefaults() *SnapshotCreateRequest
 }
 
 // GetApplicationId returns the ApplicationId field value.
-func (o *SnapshotCreateRequestDataAttributes) GetApplicationId() string {
+func (o *SnapshotCreateRequestDataAttributes) GetApplicationId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.ApplicationId
@@ -70,7 +72,7 @@ func (o *SnapshotCreateRequestDataAttributes) GetApplicationId() string {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value
 // and a boolean to check if the value has been set.
-func (o *SnapshotCreateRequestDataAttributes) GetApplicationIdOk() (*string, bool) {
+func (o *SnapshotCreateRequestDataAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,7 +80,7 @@ func (o *SnapshotCreateRequestDataAttributes) GetApplicationIdOk() (*string, boo
 }
 
 // SetApplicationId sets field value.
-func (o *SnapshotCreateRequestDataAttributes) SetApplicationId(v string) {
+func (o *SnapshotCreateRequestDataAttributes) SetApplicationId(v uuid.UUID) {
 	o.ApplicationId = v
 }
 
@@ -305,15 +307,15 @@ func (o SnapshotCreateRequestDataAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SnapshotCreateRequestDataAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplicationId              *string `json:"application_id"`
-		DeviceType                 *string `json:"device_type"`
-		EventId                    *string `json:"event_id"`
-		IsDeviceTypeSelectedByUser *bool   `json:"is_device_type_selected_by_user"`
-		SessionId                  *string `json:"session_id,omitempty"`
-		SnapshotName               *string `json:"snapshot_name"`
-		Start                      *int64  `json:"start"`
-		ViewId                     *string `json:"view_id,omitempty"`
-		ViewName                   *string `json:"view_name"`
+		ApplicationId              *uuid.UUID `json:"application_id"`
+		DeviceType                 *string    `json:"device_type"`
+		EventId                    *string    `json:"event_id"`
+		IsDeviceTypeSelectedByUser *bool      `json:"is_device_type_selected_by_user"`
+		SessionId                  *string    `json:"session_id,omitempty"`
+		SnapshotName               *string    `json:"snapshot_name"`
+		Start                      *int64     `json:"start"`
+		ViewId                     *string    `json:"view_id,omitempty"`
+		ViewName                   *string    `json:"view_name"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)

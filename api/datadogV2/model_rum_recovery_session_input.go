@@ -14,7 +14,7 @@ import (
 
 // RumRecoverySessionInput Archived session to recover.
 type RumRecoverySessionInput struct {
-	// Application UUID.
+	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Session UUID.
 	SessionId uuid.UUID `json:"session_id"`

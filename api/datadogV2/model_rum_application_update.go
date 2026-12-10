@@ -7,6 +7,8 @@ package datadogV2
 import (
 	"fmt"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -16,7 +18,7 @@ type RUMApplicationUpdate struct {
 	// Changing `product_analytics_retention_state` or `product_analytics_replay_sample_rate` requires the `product_analytics_apps_write` permission.
 	Attributes *RUMApplicationUpdateAttributes `json:"attributes,omitempty"`
 	// RUM application ID.
-	Id string `json:"id"`
+	Id uuid.UUID `json:"id"`
 	// RUM application update type.
 	Type RUMApplicationUpdateType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -28,7 +30,7 @@ type RUMApplicationUpdate struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewRUMApplicationUpdate(id string, typeVar RUMApplicationUpdateType) *RUMApplicationUpdate {
+func NewRUMApplicationUpdate(id uuid.UUID, typeVar RUMApplicationUpdateType) *RUMApplicationUpdate {
 	this := RUMApplicationUpdate{}
 	this.Id = id
 	this.Type = typeVar
@@ -74,9 +76,9 @@ func (o *RUMApplicationUpdate) SetAttributes(v RUMApplicationUpdateAttributes) {
 }
 
 // GetId returns the Id field value.
-func (o *RUMApplicationUpdate) GetId() string {
+func (o *RUMApplicationUpdate) GetId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.Id
@@ -84,7 +86,7 @@ func (o *RUMApplicationUpdate) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *RUMApplicationUpdate) GetIdOk() (*string, bool) {
+func (o *RUMApplicationUpdate) GetIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +94,7 @@ func (o *RUMApplicationUpdate) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value.
-func (o *RUMApplicationUpdate) SetId(v string) {
+func (o *RUMApplicationUpdate) SetId(v uuid.UUID) {
 	o.Id = v
 }
 
@@ -141,7 +143,7 @@ func (o RUMApplicationUpdate) MarshalJSON() ([]byte, error) {
 func (o *RUMApplicationUpdate) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Attributes *RUMApplicationUpdateAttributes `json:"attributes,omitempty"`
-		Id         *string                         `json:"id"`
+		Id         *uuid.UUID                      `json:"id"`
 		Type       *RUMApplicationUpdateType       `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {

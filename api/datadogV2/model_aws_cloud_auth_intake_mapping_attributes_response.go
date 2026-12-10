@@ -14,10 +14,7 @@ import (
 type AWSCloudAuthIntakeMappingAttributesResponse struct {
 	// AWS caller ARN pattern allowed to authenticate for telemetry submission. ARN syntax and AWS integration membership are validated by the server. For an assumed role, use the STS assumed-role ARN with a trailing /* wildcard to match its sessions.
 	ArnPattern string `json:"arn_pattern"`
-	// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-	Capabilities []string `json:"capabilities,omitempty"`
-	// Deprecated. Use `capabilities` instead. Whether Private Action Runner enrollment is enabled for this mapping.
-	// Deprecated
+	// Whether the mapping allows Private Action Runner enrollment. This attribute may be omitted when enrollment is disabled. Enrollment permission is managed separately from the ARN pattern.
 	ParEnrollmentEnabled *bool `json:"par_enrollment_enabled,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -65,36 +62,7 @@ func (o *AWSCloudAuthIntakeMappingAttributesResponse) SetArnPattern(v string) {
 	o.ArnPattern = v
 }
 
-// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
-func (o *AWSCloudAuthIntakeMappingAttributesResponse) GetCapabilities() []string {
-	if o == nil || o.Capabilities == nil {
-		var ret []string
-		return ret
-	}
-	return o.Capabilities
-}
-
-// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *AWSCloudAuthIntakeMappingAttributesResponse) GetCapabilitiesOk() (*[]string, bool) {
-	if o == nil || o.Capabilities == nil {
-		return nil, false
-	}
-	return &o.Capabilities, true
-}
-
-// HasCapabilities returns a boolean if a field has been set.
-func (o *AWSCloudAuthIntakeMappingAttributesResponse) HasCapabilities() bool {
-	return o != nil && o.Capabilities != nil
-}
-
-// SetCapabilities gets a reference to the given []string and assigns it to the Capabilities field.
-func (o *AWSCloudAuthIntakeMappingAttributesResponse) SetCapabilities(v []string) {
-	o.Capabilities = v
-}
-
 // GetParEnrollmentEnabled returns the ParEnrollmentEnabled field value if set, zero value otherwise.
-// Deprecated
 func (o *AWSCloudAuthIntakeMappingAttributesResponse) GetParEnrollmentEnabled() bool {
 	if o == nil || o.ParEnrollmentEnabled == nil {
 		var ret bool
@@ -105,7 +73,6 @@ func (o *AWSCloudAuthIntakeMappingAttributesResponse) GetParEnrollmentEnabled() 
 
 // GetParEnrollmentEnabledOk returns a tuple with the ParEnrollmentEnabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-// Deprecated
 func (o *AWSCloudAuthIntakeMappingAttributesResponse) GetParEnrollmentEnabledOk() (*bool, bool) {
 	if o == nil || o.ParEnrollmentEnabled == nil {
 		return nil, false
@@ -119,7 +86,6 @@ func (o *AWSCloudAuthIntakeMappingAttributesResponse) HasParEnrollmentEnabled() 
 }
 
 // SetParEnrollmentEnabled gets a reference to the given bool and assigns it to the ParEnrollmentEnabled field.
-// Deprecated
 func (o *AWSCloudAuthIntakeMappingAttributesResponse) SetParEnrollmentEnabled(v bool) {
 	o.ParEnrollmentEnabled = &v
 }
@@ -131,9 +97,6 @@ func (o AWSCloudAuthIntakeMappingAttributesResponse) MarshalJSON() ([]byte, erro
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["arn_pattern"] = o.ArnPattern
-	if o.Capabilities != nil {
-		toSerialize["capabilities"] = o.Capabilities
-	}
 	if o.ParEnrollmentEnabled != nil {
 		toSerialize["par_enrollment_enabled"] = o.ParEnrollmentEnabled
 	}
@@ -147,9 +110,8 @@ func (o AWSCloudAuthIntakeMappingAttributesResponse) MarshalJSON() ([]byte, erro
 // UnmarshalJSON deserializes the given payload.
 func (o *AWSCloudAuthIntakeMappingAttributesResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ArnPattern           *string  `json:"arn_pattern"`
-		Capabilities         []string `json:"capabilities,omitempty"`
-		ParEnrollmentEnabled *bool    `json:"par_enrollment_enabled,omitempty"`
+		ArnPattern           *string `json:"arn_pattern"`
+		ParEnrollmentEnabled *bool   `json:"par_enrollment_enabled,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -159,12 +121,11 @@ func (o *AWSCloudAuthIntakeMappingAttributesResponse) UnmarshalJSON(bytes []byte
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"arn_pattern", "capabilities", "par_enrollment_enabled"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"arn_pattern", "par_enrollment_enabled"})
 	} else {
 		return err
 	}
 	o.ArnPattern = *all.ArnPattern
-	o.Capabilities = all.Capabilities
 	o.ParEnrollmentEnabled = all.ParEnrollmentEnabled
 
 	if len(additionalProperties) > 0 {

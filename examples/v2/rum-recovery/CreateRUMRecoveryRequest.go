@@ -21,7 +21,7 @@ func main() {
 					RequestType: datadogV2.RUMRECOVERYSESSIONSREQUESTTYPE_SESSIONS.Ptr(),
 					Sessions: []datadogV2.RumRecoverySessionInput{
 						{
-							ApplicationId: uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"),
+							ApplicationId: uuid.MustParse("abcd1234-0000-0000-abcd-1234abcd5678"),
 							SessionId:     uuid.MustParse("00000000-0000-4000-8000-000000000001"),
 						},
 					},

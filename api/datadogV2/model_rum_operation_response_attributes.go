@@ -15,7 +15,7 @@ import (
 
 // RUMOperationResponseAttributes Attributes of a RUM operation response.
 type RUMOperationResponseAttributes struct {
-	// The RUM application ID the operation belongs to.
+	// RUM application ID.
 	ApplicationId datadog.NullableUUID `json:"application_id,omitempty"`
 	// The category of the RUM operation.
 	Category datadog.NullableString `json:"category,omitempty"`
