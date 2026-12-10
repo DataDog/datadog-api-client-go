@@ -7,6 +7,8 @@ package datadogV2
 import (
 	"fmt"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -15,7 +17,7 @@ type TeamsOwnershipRuleResponseAttributes struct {
 	// The ID of the RUM application this rule applies to.
 	// For browser applications, this is the real application UUID.
 	// For mobile applications, this is the nil UUID `00000000-0000-0000-0000-000000000000` (wildcard), meaning the ownership applies across all applications.
-	ApplicationId string `json:"application_id"`
+	ApplicationId uuid.UUID `json:"application_id"`
 	// How the `view_name` is matched against RUM view names.
 	MatchType TeamsOwnershipMatchType `json:"match_type"`
 	// The RUM application's service name. For browser applications, may be empty. For mobile applications, this is the service that scopes the ownership.
@@ -33,7 +35,7 @@ type TeamsOwnershipRuleResponseAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewTeamsOwnershipRuleResponseAttributes(applicationId string, matchType TeamsOwnershipMatchType, service string, teams []TeamsOwnershipRuleTeamMapping, viewName string) *TeamsOwnershipRuleResponseAttributes {
+func NewTeamsOwnershipRuleResponseAttributes(applicationId uuid.UUID, matchType TeamsOwnershipMatchType, service string, teams []TeamsOwnershipRuleTeamMapping, viewName string) *TeamsOwnershipRuleResponseAttributes {
 	this := TeamsOwnershipRuleResponseAttributes{}
 	this.ApplicationId = applicationId
 	this.MatchType = matchType
@@ -54,9 +56,9 @@ func NewTeamsOwnershipRuleResponseAttributesWithDefaults() *TeamsOwnershipRuleRe
 }
 
 // GetApplicationId returns the ApplicationId field value.
-func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationId() string {
+func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.ApplicationId
@@ -64,7 +66,7 @@ func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationId() string {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value
 // and a boolean to check if the value has been set.
-func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationIdOk() (*string, bool) {
+func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -72,7 +74,7 @@ func (o *TeamsOwnershipRuleResponseAttributes) GetApplicationIdOk() (*string, bo
 }
 
 // SetApplicationId sets field value.
-func (o *TeamsOwnershipRuleResponseAttributes) SetApplicationId(v string) {
+func (o *TeamsOwnershipRuleResponseAttributes) SetApplicationId(v uuid.UUID) {
 	o.ApplicationId = v
 }
 
@@ -189,7 +191,7 @@ func (o TeamsOwnershipRuleResponseAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *TeamsOwnershipRuleResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplicationId *string                          `json:"application_id"`
+		ApplicationId *uuid.UUID                       `json:"application_id"`
 		MatchType     *TeamsOwnershipMatchType         `json:"match_type"`
 		Service       *string                          `json:"service"`
 		Teams         *[]TeamsOwnershipRuleTeamMapping `json:"teams"`

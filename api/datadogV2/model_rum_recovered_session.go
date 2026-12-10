@@ -14,7 +14,7 @@ import (
 
 // RumRecoveredSession Progress for one targeted session.
 type RumRecoveredSession struct {
-	// Application UUID.
+	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Failure details, if present.
 	ErrorMessage *string `json:"error_message,omitempty"`
