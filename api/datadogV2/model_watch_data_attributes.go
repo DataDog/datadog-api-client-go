@@ -8,13 +8,15 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
 // WatchDataAttributes Attributes for recording a session watch event, including the application, event reference, and timestamp.
 type WatchDataAttributes struct {
-	// Unique identifier of the RUM application containing the session.
-	ApplicationId string `json:"application_id"`
+	// RUM application ID.
+	ApplicationId uuid.UUID `json:"application_id"`
 	// Data source type indicating the origin of the session data (e.g., rum or product_analytics).
 	DataSource *string `json:"data_source,omitempty"`
 	// Unique identifier of the RUM event that was watched.
@@ -30,7 +32,7 @@ type WatchDataAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewWatchDataAttributes(applicationId string, eventId string, timestamp time.Time) *WatchDataAttributes {
+func NewWatchDataAttributes(applicationId uuid.UUID, eventId string, timestamp time.Time) *WatchDataAttributes {
 	this := WatchDataAttributes{}
 	this.ApplicationId = applicationId
 	this.EventId = eventId
@@ -47,9 +49,9 @@ func NewWatchDataAttributesWithDefaults() *WatchDataAttributes {
 }
 
 // GetApplicationId returns the ApplicationId field value.
-func (o *WatchDataAttributes) GetApplicationId() string {
+func (o *WatchDataAttributes) GetApplicationId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.ApplicationId
@@ -57,7 +59,7 @@ func (o *WatchDataAttributes) GetApplicationId() string {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value
 // and a boolean to check if the value has been set.
-func (o *WatchDataAttributes) GetApplicationIdOk() (*string, bool) {
+func (o *WatchDataAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +67,7 @@ func (o *WatchDataAttributes) GetApplicationIdOk() (*string, bool) {
 }
 
 // SetApplicationId sets field value.
-func (o *WatchDataAttributes) SetApplicationId(v string) {
+func (o *WatchDataAttributes) SetApplicationId(v uuid.UUID) {
 	o.ApplicationId = v
 }
 
@@ -169,7 +171,7 @@ func (o WatchDataAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *WatchDataAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplicationId *string    `json:"application_id"`
+		ApplicationId *uuid.UUID `json:"application_id"`
 		DataSource    *string    `json:"data_source,omitempty"`
 		EventId       *string    `json:"event_id"`
 		Timestamp     *time.Time `json:"timestamp"`
