@@ -10,10 +10,14 @@ import (
 
 // MonitorFormulaAndFunctionDataJobsMonitorOptions Monitor configuration options for data jobs queries.
 type MonitorFormulaAndFunctionDataJobsMonitorOptions struct {
+	// Deprecated compatibility option retained for existing configurations.
+	// Has no effect without organization-level enablement; contact Datadog Support before new use.
+	// Preserve existing values until a coordinated migration is available.
 	// Alert separately for each failed run instead of on the count of trailing failures.
 	// Only supported for `failed_runs` monitors with the `aastra` query dialect. It requires
 	// a `> 0` threshold with no warning threshold, an evaluation window of at most two days,
 	// and renotification disabled.
+	// Deprecated
 	AlertOnEveryFailure *bool `json:"alert_on_every_failure,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -38,6 +42,7 @@ func NewMonitorFormulaAndFunctionDataJobsMonitorOptionsWithDefaults() *MonitorFo
 }
 
 // GetAlertOnEveryFailure returns the AlertOnEveryFailure field value if set, zero value otherwise.
+// Deprecated
 func (o *MonitorFormulaAndFunctionDataJobsMonitorOptions) GetAlertOnEveryFailure() bool {
 	if o == nil || o.AlertOnEveryFailure == nil {
 		var ret bool
@@ -48,6 +53,7 @@ func (o *MonitorFormulaAndFunctionDataJobsMonitorOptions) GetAlertOnEveryFailure
 
 // GetAlertOnEveryFailureOk returns a tuple with the AlertOnEveryFailure field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *MonitorFormulaAndFunctionDataJobsMonitorOptions) GetAlertOnEveryFailureOk() (*bool, bool) {
 	if o == nil || o.AlertOnEveryFailure == nil {
 		return nil, false
@@ -61,6 +67,7 @@ func (o *MonitorFormulaAndFunctionDataJobsMonitorOptions) HasAlertOnEveryFailure
 }
 
 // SetAlertOnEveryFailure gets a reference to the given bool and assigns it to the AlertOnEveryFailure field.
+// Deprecated
 func (o *MonitorFormulaAndFunctionDataJobsMonitorOptions) SetAlertOnEveryFailure(v bool) {
 	o.AlertOnEveryFailure = &v
 }
