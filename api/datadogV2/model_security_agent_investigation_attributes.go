@@ -15,12 +15,18 @@ import (
 type SecurityAgentInvestigationAttributes struct {
 	// Summary of the investigation's findings.
 	Conclusion *string `json:"conclusion,omitempty"`
+	// The organization's context knowledge that the verdict relied on. Only returned when requested in
+	// `fields[investigations]`.
+	ContextKnowledge []SecurityAgentInvestigationContextKnowledge `json:"context_knowledge,omitempty"`
 	// When the investigation started.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// The entities the investigation found, by role.
 	KeyEntities *SecurityAgentInvestigationKeyEntities `json:"key_entities,omitempty"`
 	// The evidence the verdict rests on.
 	KeyEvidence []SecurityAgentInvestigationKeyEvidence `json:"key_evidence,omitempty"`
+	// Process trees around the processes the alert was raised on, for endpoint detection signals. Only
+	// returned when requested in `fields[investigations]`.
+	ProcessLineage []SecurityAgentInvestigationProcessLineage `json:"process_lineage,omitempty"`
 	// Suggested responses to the signal.
 	ResponseSuggestions *SecurityAgentInvestigationResponseSuggestions `json:"response_suggestions,omitempty"`
 	// ID of the detection rule that generated the signal.
@@ -29,15 +35,26 @@ type SecurityAgentInvestigationAttributes struct {
 	Signal *SecurityAgentInvestigationSignal `json:"signal,omitempty"`
 	// ID of the signal, in its V1 form.
 	SignalId *string `json:"signal_id,omitempty"`
+	// Signals the same detection rule generated in the 30 days up to the investigation, including this one.
+	// Absent when the count is unavailable.
+	SignalOccurrences *SecurityAgentInvestigationSignalOccurrences `json:"signal_occurrences,omitempty"`
 	// State of the investigation: `investigating` while it runs, `completed` after it has a result, or `failed`
 	// when it produced no result before its timeout.
 	State *SecurityAgentInvestigationState `json:"state,omitempty"`
+	// The full analysis of each step and the entities it looked at, in the order of `steps`. Only returned
+	// when requested in `fields[investigations]`.
+	StepDetails []SecurityAgentInvestigationStepDetail `json:"step_details,omitempty"`
 	// The steps of the investigation, in order.
 	Steps []SecurityAgentInvestigationStep `json:"steps,omitempty"`
 	// When the investigation last changed.
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 	// Verdict of the investigation. Only completed investigations have one.
 	Verdict *SecurityAgentInvestigationVerdict `json:"verdict,omitempty"`
+	// Subcategory of the verdict, such as `sample_or_testing_activity` or `spam`. Absent when none applies,
+	// or when it only repeats the verdict.
+	VerdictCategory *string `json:"verdict_category,omitempty"`
+	// The full reasoning behind the verdict. Only returned when requested in `fields[investigations]`.
+	VerdictReasoning *string `json:"verdict_reasoning,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -86,6 +103,34 @@ func (o *SecurityAgentInvestigationAttributes) HasConclusion() bool {
 // SetConclusion gets a reference to the given string and assigns it to the Conclusion field.
 func (o *SecurityAgentInvestigationAttributes) SetConclusion(v string) {
 	o.Conclusion = &v
+}
+
+// GetContextKnowledge returns the ContextKnowledge field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetContextKnowledge() []SecurityAgentInvestigationContextKnowledge {
+	if o == nil || o.ContextKnowledge == nil {
+		var ret []SecurityAgentInvestigationContextKnowledge
+		return ret
+	}
+	return o.ContextKnowledge
+}
+
+// GetContextKnowledgeOk returns a tuple with the ContextKnowledge field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetContextKnowledgeOk() (*[]SecurityAgentInvestigationContextKnowledge, bool) {
+	if o == nil || o.ContextKnowledge == nil {
+		return nil, false
+	}
+	return &o.ContextKnowledge, true
+}
+
+// HasContextKnowledge returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasContextKnowledge() bool {
+	return o != nil && o.ContextKnowledge != nil
+}
+
+// SetContextKnowledge gets a reference to the given []SecurityAgentInvestigationContextKnowledge and assigns it to the ContextKnowledge field.
+func (o *SecurityAgentInvestigationAttributes) SetContextKnowledge(v []SecurityAgentInvestigationContextKnowledge) {
+	o.ContextKnowledge = v
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
@@ -170,6 +215,34 @@ func (o *SecurityAgentInvestigationAttributes) HasKeyEvidence() bool {
 // SetKeyEvidence gets a reference to the given []SecurityAgentInvestigationKeyEvidence and assigns it to the KeyEvidence field.
 func (o *SecurityAgentInvestigationAttributes) SetKeyEvidence(v []SecurityAgentInvestigationKeyEvidence) {
 	o.KeyEvidence = v
+}
+
+// GetProcessLineage returns the ProcessLineage field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetProcessLineage() []SecurityAgentInvestigationProcessLineage {
+	if o == nil || o.ProcessLineage == nil {
+		var ret []SecurityAgentInvestigationProcessLineage
+		return ret
+	}
+	return o.ProcessLineage
+}
+
+// GetProcessLineageOk returns a tuple with the ProcessLineage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetProcessLineageOk() (*[]SecurityAgentInvestigationProcessLineage, bool) {
+	if o == nil || o.ProcessLineage == nil {
+		return nil, false
+	}
+	return &o.ProcessLineage, true
+}
+
+// HasProcessLineage returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasProcessLineage() bool {
+	return o != nil && o.ProcessLineage != nil
+}
+
+// SetProcessLineage gets a reference to the given []SecurityAgentInvestigationProcessLineage and assigns it to the ProcessLineage field.
+func (o *SecurityAgentInvestigationAttributes) SetProcessLineage(v []SecurityAgentInvestigationProcessLineage) {
+	o.ProcessLineage = v
 }
 
 // GetResponseSuggestions returns the ResponseSuggestions field value if set, zero value otherwise.
@@ -284,6 +357,34 @@ func (o *SecurityAgentInvestigationAttributes) SetSignalId(v string) {
 	o.SignalId = &v
 }
 
+// GetSignalOccurrences returns the SignalOccurrences field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetSignalOccurrences() SecurityAgentInvestigationSignalOccurrences {
+	if o == nil || o.SignalOccurrences == nil {
+		var ret SecurityAgentInvestigationSignalOccurrences
+		return ret
+	}
+	return *o.SignalOccurrences
+}
+
+// GetSignalOccurrencesOk returns a tuple with the SignalOccurrences field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetSignalOccurrencesOk() (*SecurityAgentInvestigationSignalOccurrences, bool) {
+	if o == nil || o.SignalOccurrences == nil {
+		return nil, false
+	}
+	return o.SignalOccurrences, true
+}
+
+// HasSignalOccurrences returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasSignalOccurrences() bool {
+	return o != nil && o.SignalOccurrences != nil
+}
+
+// SetSignalOccurrences gets a reference to the given SecurityAgentInvestigationSignalOccurrences and assigns it to the SignalOccurrences field.
+func (o *SecurityAgentInvestigationAttributes) SetSignalOccurrences(v SecurityAgentInvestigationSignalOccurrences) {
+	o.SignalOccurrences = &v
+}
+
 // GetState returns the State field value if set, zero value otherwise.
 func (o *SecurityAgentInvestigationAttributes) GetState() SecurityAgentInvestigationState {
 	if o == nil || o.State == nil {
@@ -310,6 +411,34 @@ func (o *SecurityAgentInvestigationAttributes) HasState() bool {
 // SetState gets a reference to the given SecurityAgentInvestigationState and assigns it to the State field.
 func (o *SecurityAgentInvestigationAttributes) SetState(v SecurityAgentInvestigationState) {
 	o.State = &v
+}
+
+// GetStepDetails returns the StepDetails field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetStepDetails() []SecurityAgentInvestigationStepDetail {
+	if o == nil || o.StepDetails == nil {
+		var ret []SecurityAgentInvestigationStepDetail
+		return ret
+	}
+	return o.StepDetails
+}
+
+// GetStepDetailsOk returns a tuple with the StepDetails field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetStepDetailsOk() (*[]SecurityAgentInvestigationStepDetail, bool) {
+	if o == nil || o.StepDetails == nil {
+		return nil, false
+	}
+	return &o.StepDetails, true
+}
+
+// HasStepDetails returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasStepDetails() bool {
+	return o != nil && o.StepDetails != nil
+}
+
+// SetStepDetails gets a reference to the given []SecurityAgentInvestigationStepDetail and assigns it to the StepDetails field.
+func (o *SecurityAgentInvestigationAttributes) SetStepDetails(v []SecurityAgentInvestigationStepDetail) {
+	o.StepDetails = v
 }
 
 // GetSteps returns the Steps field value if set, zero value otherwise.
@@ -396,6 +525,62 @@ func (o *SecurityAgentInvestigationAttributes) SetVerdict(v SecurityAgentInvesti
 	o.Verdict = &v
 }
 
+// GetVerdictCategory returns the VerdictCategory field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetVerdictCategory() string {
+	if o == nil || o.VerdictCategory == nil {
+		var ret string
+		return ret
+	}
+	return *o.VerdictCategory
+}
+
+// GetVerdictCategoryOk returns a tuple with the VerdictCategory field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetVerdictCategoryOk() (*string, bool) {
+	if o == nil || o.VerdictCategory == nil {
+		return nil, false
+	}
+	return o.VerdictCategory, true
+}
+
+// HasVerdictCategory returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasVerdictCategory() bool {
+	return o != nil && o.VerdictCategory != nil
+}
+
+// SetVerdictCategory gets a reference to the given string and assigns it to the VerdictCategory field.
+func (o *SecurityAgentInvestigationAttributes) SetVerdictCategory(v string) {
+	o.VerdictCategory = &v
+}
+
+// GetVerdictReasoning returns the VerdictReasoning field value if set, zero value otherwise.
+func (o *SecurityAgentInvestigationAttributes) GetVerdictReasoning() string {
+	if o == nil || o.VerdictReasoning == nil {
+		var ret string
+		return ret
+	}
+	return *o.VerdictReasoning
+}
+
+// GetVerdictReasoningOk returns a tuple with the VerdictReasoning field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentInvestigationAttributes) GetVerdictReasoningOk() (*string, bool) {
+	if o == nil || o.VerdictReasoning == nil {
+		return nil, false
+	}
+	return o.VerdictReasoning, true
+}
+
+// HasVerdictReasoning returns a boolean if a field has been set.
+func (o *SecurityAgentInvestigationAttributes) HasVerdictReasoning() bool {
+	return o != nil && o.VerdictReasoning != nil
+}
+
+// SetVerdictReasoning gets a reference to the given string and assigns it to the VerdictReasoning field.
+func (o *SecurityAgentInvestigationAttributes) SetVerdictReasoning(v string) {
+	o.VerdictReasoning = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -404,6 +589,9 @@ func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 	}
 	if o.Conclusion != nil {
 		toSerialize["conclusion"] = o.Conclusion
+	}
+	if o.ContextKnowledge != nil {
+		toSerialize["context_knowledge"] = o.ContextKnowledge
 	}
 	if o.CreatedAt != nil {
 		if o.CreatedAt.Nanosecond() == 0 {
@@ -418,6 +606,9 @@ func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 	if o.KeyEvidence != nil {
 		toSerialize["key_evidence"] = o.KeyEvidence
 	}
+	if o.ProcessLineage != nil {
+		toSerialize["process_lineage"] = o.ProcessLineage
+	}
 	if o.ResponseSuggestions != nil {
 		toSerialize["response_suggestions"] = o.ResponseSuggestions
 	}
@@ -430,8 +621,14 @@ func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 	if o.SignalId != nil {
 		toSerialize["signal_id"] = o.SignalId
 	}
+	if o.SignalOccurrences != nil {
+		toSerialize["signal_occurrences"] = o.SignalOccurrences
+	}
 	if o.State != nil {
 		toSerialize["state"] = o.State
+	}
+	if o.StepDetails != nil {
+		toSerialize["step_details"] = o.StepDetails
 	}
 	if o.Steps != nil {
 		toSerialize["steps"] = o.Steps
@@ -446,6 +643,12 @@ func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 	if o.Verdict != nil {
 		toSerialize["verdict"] = o.Verdict
 	}
+	if o.VerdictCategory != nil {
+		toSerialize["verdict_category"] = o.VerdictCategory
+	}
+	if o.VerdictReasoning != nil {
+		toSerialize["verdict_reasoning"] = o.VerdictReasoning
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -457,36 +660,44 @@ func (o SecurityAgentInvestigationAttributes) MarshalJSON() ([]byte, error) {
 func (o *SecurityAgentInvestigationAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Conclusion          *string                                        `json:"conclusion,omitempty"`
+		ContextKnowledge    []SecurityAgentInvestigationContextKnowledge   `json:"context_knowledge,omitempty"`
 		CreatedAt           *time.Time                                     `json:"created_at,omitempty"`
 		KeyEntities         *SecurityAgentInvestigationKeyEntities         `json:"key_entities,omitempty"`
 		KeyEvidence         []SecurityAgentInvestigationKeyEvidence        `json:"key_evidence,omitempty"`
+		ProcessLineage      []SecurityAgentInvestigationProcessLineage     `json:"process_lineage,omitempty"`
 		ResponseSuggestions *SecurityAgentInvestigationResponseSuggestions `json:"response_suggestions,omitempty"`
 		RuleId              *string                                        `json:"rule_id,omitempty"`
 		Signal              *SecurityAgentInvestigationSignal              `json:"signal,omitempty"`
 		SignalId            *string                                        `json:"signal_id,omitempty"`
+		SignalOccurrences   *SecurityAgentInvestigationSignalOccurrences   `json:"signal_occurrences,omitempty"`
 		State               *SecurityAgentInvestigationState               `json:"state,omitempty"`
+		StepDetails         []SecurityAgentInvestigationStepDetail         `json:"step_details,omitempty"`
 		Steps               []SecurityAgentInvestigationStep               `json:"steps,omitempty"`
 		UpdatedAt           *time.Time                                     `json:"updated_at,omitempty"`
 		Verdict             *SecurityAgentInvestigationVerdict             `json:"verdict,omitempty"`
+		VerdictCategory     *string                                        `json:"verdict_category,omitempty"`
+		VerdictReasoning    *string                                        `json:"verdict_reasoning,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"conclusion", "created_at", "key_entities", "key_evidence", "response_suggestions", "rule_id", "signal", "signal_id", "state", "steps", "updated_at", "verdict"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"conclusion", "context_knowledge", "created_at", "key_entities", "key_evidence", "process_lineage", "response_suggestions", "rule_id", "signal", "signal_id", "signal_occurrences", "state", "step_details", "steps", "updated_at", "verdict", "verdict_category", "verdict_reasoning"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.Conclusion = all.Conclusion
+	o.ContextKnowledge = all.ContextKnowledge
 	o.CreatedAt = all.CreatedAt
 	if all.KeyEntities != nil && all.KeyEntities.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
 	o.KeyEntities = all.KeyEntities
 	o.KeyEvidence = all.KeyEvidence
+	o.ProcessLineage = all.ProcessLineage
 	if all.ResponseSuggestions != nil && all.ResponseSuggestions.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
@@ -497,11 +708,16 @@ func (o *SecurityAgentInvestigationAttributes) UnmarshalJSON(bytes []byte) (err 
 	}
 	o.Signal = all.Signal
 	o.SignalId = all.SignalId
+	if all.SignalOccurrences != nil && all.SignalOccurrences.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.SignalOccurrences = all.SignalOccurrences
 	if all.State != nil && !all.State.IsValid() {
 		hasInvalidField = true
 	} else {
 		o.State = all.State
 	}
+	o.StepDetails = all.StepDetails
 	o.Steps = all.Steps
 	o.UpdatedAt = all.UpdatedAt
 	if all.Verdict != nil && !all.Verdict.IsValid() {
@@ -509,6 +725,8 @@ func (o *SecurityAgentInvestigationAttributes) UnmarshalJSON(bytes []byte) (err 
 	} else {
 		o.Verdict = all.Verdict
 	}
+	o.VerdictCategory = all.VerdictCategory
+	o.VerdictReasoning = all.VerdictReasoning
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

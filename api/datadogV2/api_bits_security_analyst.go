@@ -334,7 +334,10 @@ func (r *GetSecurityAgentInvestigationOptionalParameters) WithFieldsInvestigatio
 
 // GetSecurityAgentInvestigation Get a Bits Security Analyst investigation.
 // Get a Bits Security Analyst investigation by its ID, with its verdict, conclusion, evidence, steps, and
-// response suggestions. While the investigation is running, the response has a `Retry-After` header.
+// response suggestions. To also get the full reasoning behind the verdict, the analysis of each step, the
+// process trees, or the context knowledge the verdict used, request `verdict_reasoning`, `step_details`,
+// `process_lineage`, or `context_knowledge` in `fields[investigations]`. While the investigation is running,
+// the response has a `Retry-After` header.
 func (a *BitsSecurityAnalystApi) GetSecurityAgentInvestigation(ctx _context.Context, investigationId string, o ...GetSecurityAgentInvestigationOptionalParameters) (SecurityAgentInvestigationResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
