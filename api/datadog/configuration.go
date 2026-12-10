@@ -1417,6 +1417,7 @@ func NewConfiguration() *Configuration {
 			"v2.ListJiraAccounts":                                       false,
 			"v2.ListJiraIssueTemplates":                                 false,
 			"v2.UpdateJiraIssueTemplate":                                false,
+			"v2.GetClusterAutoscalingPeriodicRecommendations":           false,
 			"v2.CancelArchiveSearch":                                    false,
 			"v2.CreateArchiveSearch":                                    false,
 			"v2.GetArchiveSearch":                                       false,

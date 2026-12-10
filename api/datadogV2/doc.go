@@ -1175,6 +1175,7 @@
 //   - [OpsgenieIntegrationApi.ListOpsgenieServices]
 //   - [OpsgenieIntegrationApi.UpdateOpsgenieAccount]
 //   - [OpsgenieIntegrationApi.UpdateOpsgenieService]
+//   - [OrchestrationApi.GetClusterAutoscalingPeriodicRecommendations]
 //   - [OrgAuthorizedClientsApi.DeleteOrgAuthorizedClient]
 //   - [OrgAuthorizedClientsApi.DeleteOrgAuthorizedClientAllUserAuthorizations]
 //   - [OrgAuthorizedClientsApi.DeleteOrgAuthorizedClientUserAuthorization]
