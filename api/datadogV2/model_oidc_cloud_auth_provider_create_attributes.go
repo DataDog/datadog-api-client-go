@@ -18,7 +18,7 @@ type OIDCCloudAuthProviderCreateAttributes struct {
 	DiscoveryType OIDCCloudAuthDiscoveryType `json:"discovery_type"`
 	// Claim used by legacy identity_pattern mappings and in identity logs.
 	IdentityClaimName *string `json:"identity_claim_name,omitempty"`
-	// HTTPS issuer URL that must match the token issuer. For oidc_discovery, signing keys are located through the issuer discovery document.
+	// HTTPS issuer URL that must match the token issuer. For `oidc_discovery`, signing keys are located through the issuer discovery document.
 	IssuerUrl string `json:"issuer_url"`
 	// HTTPS JSON Web Key Set URL. Required when `discovery_type` is `direct_jwks`.
 	JwksUrl *string `json:"jwks_url,omitempty"`

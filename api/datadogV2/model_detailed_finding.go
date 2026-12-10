@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// DetailedFinding A single finding with with message and resource configuration.
+// DetailedFinding A single finding with message and resource configuration.
 type DetailedFinding struct {
 	// The JSON:API attributes of the detailed finding.
 	Attributes *DetailedFindingAttributes `json:"attributes,omitempty"`
