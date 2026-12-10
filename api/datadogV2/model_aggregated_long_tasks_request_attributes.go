@@ -14,7 +14,7 @@ import (
 
 // AggregatedLongTasksRequestAttributes Attributes for an aggregated long tasks query.
 type AggregatedLongTasksRequestAttributes struct {
-	// The RUM application ID to analyze.
+	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Performance criteria to filter view instances by a metric threshold. When criteria are
 	// applied, specify at least one of `min` or `max`. When both are provided, `min` must be less
