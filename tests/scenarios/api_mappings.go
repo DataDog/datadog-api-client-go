@@ -142,6 +142,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "FastlyIntegrationApi": reflect.ValueOf(datadogV2.NewFastlyIntegrationApi),
 	    "OktaIntegrationApi": reflect.ValueOf(datadogV2.NewOktaIntegrationApi),
 	    "IPAllowlistApi": reflect.ValueOf(datadogV2.NewIPAllowlistApi),
+	    "OrchestrationApi": reflect.ValueOf(datadogV2.NewOrchestrationApi),
 	    "LogsApi": reflect.ValueOf(datadogV2.NewLogsApi),
 	    "LogsArchiveSearchesApi": reflect.ValueOf(datadogV2.NewLogsArchiveSearchesApi),
 	    "LogsArchivesApi": reflect.ValueOf(datadogV2.NewLogsArchivesApi),
