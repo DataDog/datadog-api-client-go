@@ -7,8 +7,6 @@ package datadogV2
 import (
 	"fmt"
 
-	"github.com/google/uuid"
-
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -18,8 +16,8 @@ type RumSdkConfigRumAttributes struct {
 	AllowedTracingUrls []RumSdkConfigTracingUrlConfig `json:"allowed_tracing_urls,omitempty"`
 	// A list of origin patterns allowed for cross-origin session tracking.
 	AllowedTrackingOrigins []RumSdkConfigMatchOption `json:"allowed_tracking_origins,omitempty"`
-	// RUM application ID.
-	ApplicationId uuid.UUID `json:"application_id"`
+	// The ID of the RUM application this configuration belongs to.
+	ApplicationId string `json:"application_id"`
 	// A list of dynamic option key-value pairs.
 	Context []RumSdkConfigDynamicOptionPair `json:"context,omitempty"`
 	// The default privacy masking level applied to all RUM data.
@@ -51,7 +49,7 @@ type RumSdkConfigRumAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewRumSdkConfigRumAttributes(applicationId uuid.UUID, defaultPrivacyLevel string, enablePrivacyForActionName bool, sessionReplaySampleRate int64, sessionSampleRate int64) *RumSdkConfigRumAttributes {
+func NewRumSdkConfigRumAttributes(applicationId string, defaultPrivacyLevel string, enablePrivacyForActionName bool, sessionReplaySampleRate int64, sessionSampleRate int64) *RumSdkConfigRumAttributes {
 	this := RumSdkConfigRumAttributes{}
 	this.ApplicationId = applicationId
 	this.DefaultPrivacyLevel = defaultPrivacyLevel
@@ -126,9 +124,9 @@ func (o *RumSdkConfigRumAttributes) SetAllowedTrackingOrigins(v []RumSdkConfigMa
 }
 
 // GetApplicationId returns the ApplicationId field value.
-func (o *RumSdkConfigRumAttributes) GetApplicationId() uuid.UUID {
+func (o *RumSdkConfigRumAttributes) GetApplicationId() string {
 	if o == nil {
-		var ret uuid.UUID
+		var ret string
 		return ret
 	}
 	return o.ApplicationId
@@ -136,7 +134,7 @@ func (o *RumSdkConfigRumAttributes) GetApplicationId() uuid.UUID {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value
 // and a boolean to check if the value has been set.
-func (o *RumSdkConfigRumAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
+func (o *RumSdkConfigRumAttributes) GetApplicationIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -144,7 +142,7 @@ func (o *RumSdkConfigRumAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
 }
 
 // SetApplicationId sets field value.
-func (o *RumSdkConfigRumAttributes) SetApplicationId(v uuid.UUID) {
+func (o *RumSdkConfigRumAttributes) SetApplicationId(v string) {
 	o.ApplicationId = v
 }
 
@@ -486,7 +484,7 @@ func (o *RumSdkConfigRumAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		AllowedTracingUrls           []RumSdkConfigTracingUrlConfig  `json:"allowed_tracing_urls,omitempty"`
 		AllowedTrackingOrigins       []RumSdkConfigMatchOption       `json:"allowed_tracking_origins,omitempty"`
-		ApplicationId                *uuid.UUID                      `json:"application_id"`
+		ApplicationId                *string                         `json:"application_id"`
 		Context                      []RumSdkConfigDynamicOptionPair `json:"context,omitempty"`
 		DefaultPrivacyLevel          *string                         `json:"default_privacy_level"`
 		EnablePrivacyForActionName   *bool                           `json:"enable_privacy_for_action_name"`

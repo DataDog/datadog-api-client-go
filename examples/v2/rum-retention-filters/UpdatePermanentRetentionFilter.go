@@ -10,12 +10,11 @@ import (
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadogV2"
-	"github.com/google/uuid"
 )
 
 func main() {
 	// there is a valid "rum_application" in the system
-	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
+	RumApplicationDataID := os.Getenv("RUM_APPLICATION_DATA_ID")
 
 	body := datadogV2.RumPermanentRetentionFilterUpdateRequest{
 		Data: datadogV2.RumPermanentRetentionFilterUpdateData{

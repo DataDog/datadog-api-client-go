@@ -7,15 +7,13 @@ package datadogV2
 import (
 	"time"
 
-	"github.com/google/uuid"
-
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
 // SnapshotDataAttributes Attributes of a heatmap snapshot, including view context, device information, and audit metadata.
 type SnapshotDataAttributes struct {
-	// RUM application ID.
-	ApplicationId *uuid.UUID `json:"application_id,omitempty"`
+	// Unique identifier of the RUM application.
+	ApplicationId *string `json:"application_id,omitempty"`
 	// Timestamp when the snapshot was created.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Display name of the user who created the snapshot.
@@ -67,9 +65,9 @@ func NewSnapshotDataAttributesWithDefaults() *SnapshotDataAttributes {
 }
 
 // GetApplicationId returns the ApplicationId field value if set, zero value otherwise.
-func (o *SnapshotDataAttributes) GetApplicationId() uuid.UUID {
+func (o *SnapshotDataAttributes) GetApplicationId() string {
 	if o == nil || o.ApplicationId == nil {
-		var ret uuid.UUID
+		var ret string
 		return ret
 	}
 	return *o.ApplicationId
@@ -77,7 +75,7 @@ func (o *SnapshotDataAttributes) GetApplicationId() uuid.UUID {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SnapshotDataAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
+func (o *SnapshotDataAttributes) GetApplicationIdOk() (*string, bool) {
 	if o == nil || o.ApplicationId == nil {
 		return nil, false
 	}
@@ -89,8 +87,8 @@ func (o *SnapshotDataAttributes) HasApplicationId() bool {
 	return o != nil && o.ApplicationId != nil
 }
 
-// SetApplicationId gets a reference to the given uuid.UUID and assigns it to the ApplicationId field.
-func (o *SnapshotDataAttributes) SetApplicationId(v uuid.UUID) {
+// SetApplicationId gets a reference to the given string and assigns it to the ApplicationId field.
+func (o *SnapshotDataAttributes) SetApplicationId(v string) {
 	o.ApplicationId = &v
 }
 
@@ -555,7 +553,7 @@ func (o SnapshotDataAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SnapshotDataAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplicationId              *uuid.UUID `json:"application_id,omitempty"`
+		ApplicationId              *string    `json:"application_id,omitempty"`
 		CreatedAt                  *time.Time `json:"created_at,omitempty"`
 		CreatedBy                  *string    `json:"created_by,omitempty"`
 		CreatedByHandle            *string    `json:"created_by_handle,omitempty"`
