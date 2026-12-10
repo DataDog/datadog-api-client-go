@@ -50,6 +50,11 @@ so the proof cannot be forwarded to another URL.
 contacting Datadog. Callers that exchange the proof at another endpoint, such as
 `/api/v2/intake-key`, can reuse the token handling and audience checks.
 
+The token file reading and audience checks live in `auth/oidc/token` (package
+`oidctoken`: `ReadFile`, `Normalize`, `CheckDatadogScoped`), which imports only
+the standard library. Callers that run their own exchange, such as the Datadog
+Agent, can use it without linking `api/datadog`.
+
 ## Datadog setup
 
 The organization needs a custom OIDC provider and an identity mapping:
