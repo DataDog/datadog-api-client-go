@@ -21,6 +21,11 @@ type UpdateFeatureFlagAttributes struct {
 	// Whether changes to this feature flag require approval. Setting it to `false` requires the
 	// Feature Flag Approvals Override permission.
 	RequireApproval *bool `json:"require_approval,omitempty"`
+	// The lifecycle to set. `ACTIVE` makes the flag temporary; `PERMANENT` excludes it from
+	// staleness detection. Either value clears any snooze; omit the field to keep the lifecycle.
+	// Do not copy the top-level `staleness_status` from a response into this field: that legacy
+	// response field is always `ACTIVE`.
+	StalenessStatus *UpdateFeatureFlagStalenessStatus `json:"staleness_status,omitempty"`
 	// Tags associated with the feature flag. This field replaces the full set of
 	// existing tags; omit it to leave tags unchanged, or pass an empty array to
 	// clear all tags. The owning team is set by including a tag of the form
@@ -206,6 +211,34 @@ func (o *UpdateFeatureFlagAttributes) SetRequireApproval(v bool) {
 	o.RequireApproval = &v
 }
 
+// GetStalenessStatus returns the StalenessStatus field value if set, zero value otherwise.
+func (o *UpdateFeatureFlagAttributes) GetStalenessStatus() UpdateFeatureFlagStalenessStatus {
+	if o == nil || o.StalenessStatus == nil {
+		var ret UpdateFeatureFlagStalenessStatus
+		return ret
+	}
+	return *o.StalenessStatus
+}
+
+// GetStalenessStatusOk returns a tuple with the StalenessStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *UpdateFeatureFlagAttributes) GetStalenessStatusOk() (*UpdateFeatureFlagStalenessStatus, bool) {
+	if o == nil || o.StalenessStatus == nil {
+		return nil, false
+	}
+	return o.StalenessStatus, true
+}
+
+// HasStalenessStatus returns a boolean if a field has been set.
+func (o *UpdateFeatureFlagAttributes) HasStalenessStatus() bool {
+	return o != nil && o.StalenessStatus != nil
+}
+
+// SetStalenessStatus gets a reference to the given UpdateFeatureFlagStalenessStatus and assigns it to the StalenessStatus field.
+func (o *UpdateFeatureFlagAttributes) SetStalenessStatus(v UpdateFeatureFlagStalenessStatus) {
+	o.StalenessStatus = &v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *UpdateFeatureFlagAttributes) GetTags() []string {
 	if o == nil || o.Tags == nil {
@@ -283,6 +316,9 @@ func (o UpdateFeatureFlagAttributes) MarshalJSON() ([]byte, error) {
 	if o.RequireApproval != nil {
 		toSerialize["require_approval"] = o.RequireApproval
 	}
+	if o.StalenessStatus != nil {
+		toSerialize["staleness_status"] = o.StalenessStatus
+	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
@@ -299,20 +335,21 @@ func (o UpdateFeatureFlagAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *UpdateFeatureFlagAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description         *string                         `json:"description,omitempty"`
-		DistributionChannel *FeatureFlagDistributionChannel `json:"distribution_channel,omitempty"`
-		JsonSchema          datadog.NullableString          `json:"json_schema,omitempty"`
-		Name                *string                         `json:"name,omitempty"`
-		RequireApproval     *bool                           `json:"require_approval,omitempty"`
-		Tags                []string                        `json:"tags,omitempty"`
-		Variants            []CreateVariant                 `json:"variants,omitempty"`
+		Description         *string                           `json:"description,omitempty"`
+		DistributionChannel *FeatureFlagDistributionChannel   `json:"distribution_channel,omitempty"`
+		JsonSchema          datadog.NullableString            `json:"json_schema,omitempty"`
+		Name                *string                           `json:"name,omitempty"`
+		RequireApproval     *bool                             `json:"require_approval,omitempty"`
+		StalenessStatus     *UpdateFeatureFlagStalenessStatus `json:"staleness_status,omitempty"`
+		Tags                []string                          `json:"tags,omitempty"`
+		Variants            []CreateVariant                   `json:"variants,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "distribution_channel", "json_schema", "name", "require_approval", "tags", "variants"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "distribution_channel", "json_schema", "name", "require_approval", "staleness_status", "tags", "variants"})
 	} else {
 		return err
 	}
@@ -327,6 +364,11 @@ func (o *UpdateFeatureFlagAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.JsonSchema = all.JsonSchema
 	o.Name = all.Name
 	o.RequireApproval = all.RequireApproval
+	if all.StalenessStatus != nil && !all.StalenessStatus.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.StalenessStatus = all.StalenessStatus
+	}
 	o.Tags = all.Tags
 	o.Variants = all.Variants
 
