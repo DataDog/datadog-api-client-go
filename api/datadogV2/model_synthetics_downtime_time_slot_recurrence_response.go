@@ -12,6 +12,8 @@ import (
 
 // SyntheticsDowntimeTimeSlotRecurrenceResponse Recurrence settings returned in a Synthetics downtime time slot response.
 type SyntheticsDowntimeTimeSlotRecurrenceResponse struct {
+	// A specific date and time used to define the start or end of a Synthetics downtime time slot.
+	End *SyntheticsDowntimeTimeSlotDate `json:"end,omitempty"`
 	// The recurrence frequency of a Synthetics downtime time slot.
 	Frequency SyntheticsDowntimeFrequency `json:"frequency"`
 	// The interval between recurrences, relative to the frequency.
@@ -45,6 +47,34 @@ func NewSyntheticsDowntimeTimeSlotRecurrenceResponse(frequency SyntheticsDowntim
 func NewSyntheticsDowntimeTimeSlotRecurrenceResponseWithDefaults() *SyntheticsDowntimeTimeSlotRecurrenceResponse {
 	this := SyntheticsDowntimeTimeSlotRecurrenceResponse{}
 	return &this
+}
+
+// GetEnd returns the End field value if set, zero value otherwise.
+func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) GetEnd() SyntheticsDowntimeTimeSlotDate {
+	if o == nil || o.End == nil {
+		var ret SyntheticsDowntimeTimeSlotDate
+		return ret
+	}
+	return *o.End
+}
+
+// GetEndOk returns a tuple with the End field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) GetEndOk() (*SyntheticsDowntimeTimeSlotDate, bool) {
+	if o == nil || o.End == nil {
+		return nil, false
+	}
+	return o.End, true
+}
+
+// HasEnd returns a boolean if a field has been set.
+func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) HasEnd() bool {
+	return o != nil && o.End != nil
+}
+
+// SetEnd gets a reference to the given SyntheticsDowntimeTimeSlotDate and assigns it to the End field.
+func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) SetEnd(v SyntheticsDowntimeTimeSlotDate) {
+	o.End = &v
 }
 
 // GetFrequency returns the Frequency field value.
@@ -178,6 +208,9 @@ func (o SyntheticsDowntimeTimeSlotRecurrenceResponse) MarshalJSON() ([]byte, err
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.End != nil {
+		toSerialize["end"] = o.End
+	}
 	toSerialize["frequency"] = o.Frequency
 	toSerialize["interval"] = o.Interval
 	if o.Until != nil {
@@ -197,6 +230,7 @@ func (o SyntheticsDowntimeTimeSlotRecurrenceResponse) MarshalJSON() ([]byte, err
 // UnmarshalJSON deserializes the given payload.
 func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		End              *SyntheticsDowntimeTimeSlotDate     `json:"end,omitempty"`
 		Frequency        *SyntheticsDowntimeFrequency        `json:"frequency"`
 		Interval         *int64                              `json:"interval"`
 		Until            *SyntheticsDowntimeTimeSlotDate     `json:"until,omitempty"`
@@ -217,12 +251,16 @@ func (o *SyntheticsDowntimeTimeSlotRecurrenceResponse) UnmarshalJSON(bytes []byt
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"frequency", "interval", "until", "weekdayPositions", "weekdays"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"end", "frequency", "interval", "until", "weekdayPositions", "weekdays"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	if all.End != nil && all.End.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.End = all.End
 	if !all.Frequency.IsValid() {
 		hasInvalidField = true
 	} else {
