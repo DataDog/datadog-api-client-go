@@ -18,6 +18,10 @@ type AiGatewayRoutingRuleCreateAttributes struct {
 	// Optional human-readable name shown in place of the slug. Up to 100 characters on one line. Need not be unique.
 	// Leading and trailing spaces are trimmed, and a blank value is the same as none.
 	DisplayName datadog.NullableString `json:"display_name,omitempty"`
+	// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+	// Omit it or send an empty array to keep the default behavior, where these statuses are returned to the caller.
+	// A request that every target rejects returns the last target's response.
+	FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
 	// Reserved for initial View and Edit permissions. Supplying this attribute returns HTTP 400 and doesn't
 	// create the route. Create the route, then set its permissions through the restriction policy API.
 	InitialBindings []AiGatewayProviderInitialBinding `json:"initial_bindings,omitempty"`
@@ -127,6 +131,34 @@ func (o *AiGatewayRoutingRuleCreateAttributes) UnsetDisplayName() {
 	o.DisplayName.Unset()
 }
 
+// GetFallbackStatusCodes returns the FallbackStatusCodes field value if set, zero value otherwise.
+func (o *AiGatewayRoutingRuleCreateAttributes) GetFallbackStatusCodes() []AiGatewayRoutingRuleFallbackStatusCode {
+	if o == nil || o.FallbackStatusCodes == nil {
+		var ret []AiGatewayRoutingRuleFallbackStatusCode
+		return ret
+	}
+	return o.FallbackStatusCodes
+}
+
+// GetFallbackStatusCodesOk returns a tuple with the FallbackStatusCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRoutingRuleCreateAttributes) GetFallbackStatusCodesOk() (*[]AiGatewayRoutingRuleFallbackStatusCode, bool) {
+	if o == nil || o.FallbackStatusCodes == nil {
+		return nil, false
+	}
+	return &o.FallbackStatusCodes, true
+}
+
+// HasFallbackStatusCodes returns a boolean if a field has been set.
+func (o *AiGatewayRoutingRuleCreateAttributes) HasFallbackStatusCodes() bool {
+	return o != nil && o.FallbackStatusCodes != nil
+}
+
+// SetFallbackStatusCodes gets a reference to the given []AiGatewayRoutingRuleFallbackStatusCode and assigns it to the FallbackStatusCodes field.
+func (o *AiGatewayRoutingRuleCreateAttributes) SetFallbackStatusCodes(v []AiGatewayRoutingRuleFallbackStatusCode) {
+	o.FallbackStatusCodes = v
+}
+
 // GetInitialBindings returns the InitialBindings field value if set, zero value otherwise.
 func (o *AiGatewayRoutingRuleCreateAttributes) GetInitialBindings() []AiGatewayProviderInitialBinding {
 	if o == nil || o.InitialBindings == nil {
@@ -213,6 +245,9 @@ func (o AiGatewayRoutingRuleCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.DisplayName.IsSet() {
 		toSerialize["display_name"] = o.DisplayName.Get()
 	}
+	if o.FallbackStatusCodes != nil {
+		toSerialize["fallback_status_codes"] = o.FallbackStatusCodes
+	}
 	if o.InitialBindings != nil {
 		toSerialize["initial_bindings"] = o.InitialBindings
 	}
@@ -228,11 +263,12 @@ func (o AiGatewayRoutingRuleCreateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayRoutingRuleCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description     datadog.NullableString             `json:"description,omitempty"`
-		DisplayName     datadog.NullableString             `json:"display_name,omitempty"`
-		InitialBindings []AiGatewayProviderInitialBinding  `json:"initial_bindings,omitempty"`
-		Slug            *string                            `json:"slug"`
-		Tiers           *[]AiGatewayRoutingRuleTierRequest `json:"tiers"`
+		Description         datadog.NullableString                   `json:"description,omitempty"`
+		DisplayName         datadog.NullableString                   `json:"display_name,omitempty"`
+		FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
+		InitialBindings     []AiGatewayProviderInitialBinding        `json:"initial_bindings,omitempty"`
+		Slug                *string                                  `json:"slug"`
+		Tiers               *[]AiGatewayRoutingRuleTierRequest       `json:"tiers"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -245,12 +281,13 @@ func (o *AiGatewayRoutingRuleCreateAttributes) UnmarshalJSON(bytes []byte) (err 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "display_name", "initial_bindings", "slug", "tiers"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "display_name", "fallback_status_codes", "initial_bindings", "slug", "tiers"})
 	} else {
 		return err
 	}
 	o.Description = all.Description
 	o.DisplayName = all.DisplayName
+	o.FallbackStatusCodes = all.FallbackStatusCodes
 	o.InitialBindings = all.InitialBindings
 	o.Slug = *all.Slug
 	o.Tiers = *all.Tiers
