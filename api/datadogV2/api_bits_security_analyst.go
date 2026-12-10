@@ -10,6 +10,8 @@ import (
 	_log "log"
 	_nethttp "net/http"
 	_neturl "net/url"
+	"reflect"
+	"time"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
@@ -418,6 +420,212 @@ func (a *BitsSecurityAnalystApi) CreateSecurityAgentInvestigation(ctx _context.C
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// CreateSecurityAgentSituationalKnowledge Create a situational knowledge entry.
+// Create a situational knowledge entry. The server assigns its `knowledge_id`. A new entry's `status` must be
+// `enabled` or `disabled`.
+func (a *BitsSecurityAnalystApi) CreateSecurityAgentSituationalKnowledge(ctx _context.Context, body SecurityAgentSituationalKnowledgeRequest) (SecurityAgentSituationalKnowledgeResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPost
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeResponse
+	)
+
+	operationId := "v2.CreateSecurityAgentSituationalKnowledge"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.CreateSecurityAgentSituationalKnowledge")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	localVarPostBody = &body
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// DeleteSecurityAgentSituationalKnowledgeOptionalParameters holds optional parameters for DeleteSecurityAgentSituationalKnowledge.
+type DeleteSecurityAgentSituationalKnowledgeOptionalParameters struct {
+	ExpectedVersion *int64
+}
+
+// NewDeleteSecurityAgentSituationalKnowledgeOptionalParameters creates an empty struct for parameters.
+func NewDeleteSecurityAgentSituationalKnowledgeOptionalParameters() *DeleteSecurityAgentSituationalKnowledgeOptionalParameters {
+	this := DeleteSecurityAgentSituationalKnowledgeOptionalParameters{}
+	return &this
+}
+
+// WithExpectedVersion sets the corresponding parameter name and returns the struct.
+func (r *DeleteSecurityAgentSituationalKnowledgeOptionalParameters) WithExpectedVersion(expectedVersion int64) *DeleteSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.ExpectedVersion = &expectedVersion
+	return r
+}
+
+// DeleteSecurityAgentSituationalKnowledge Delete a situational knowledge entry.
+// Delete a situational knowledge entry and return it with status `deleted`. Deleting a deleted entry changes
+// nothing.
+func (a *BitsSecurityAnalystApi) DeleteSecurityAgentSituationalKnowledge(ctx _context.Context, knowledgeId string, o ...DeleteSecurityAgentSituationalKnowledgeOptionalParameters) (SecurityAgentSituationalKnowledgeResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodDelete
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeResponse
+		optionalParams      DeleteSecurityAgentSituationalKnowledgeOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type DeleteSecurityAgentSituationalKnowledgeOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.DeleteSecurityAgentSituationalKnowledge"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.DeleteSecurityAgentSituationalKnowledge")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{knowledge_id}", _neturl.PathEscape(datadog.ParameterToString(knowledgeId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if optionalParams.ExpectedVersion != nil {
+		localVarQueryParams.Add("expected_version", datadog.ParameterToString(*optionalParams.ExpectedVersion, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // GetSecurityAgentInvestigationOptionalParameters holds optional parameters for GetSecurityAgentInvestigation.
 type GetSecurityAgentInvestigationOptionalParameters struct {
 	FieldsInvestigations *[]SecurityAgentInvestigationField
@@ -603,6 +811,287 @@ func (a *BitsSecurityAnalystApi) GetSecurityAgentOutreachPolicy(ctx _context.Con
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
 		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// GetSecurityAgentSituationalKnowledge Get a situational knowledge entry.
+// Get one situational knowledge entry. Returns `404` for an entry the list does not return, such as a deleted
+// entry.
+func (a *BitsSecurityAnalystApi) GetSecurityAgentSituationalKnowledge(ctx _context.Context, knowledgeId string) (SecurityAgentSituationalKnowledgeResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeResponse
+	)
+
+	operationId := "v2.GetSecurityAgentSituationalKnowledge"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.GetSecurityAgentSituationalKnowledge")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{knowledge_id}", _neturl.PathEscape(datadog.ParameterToString(knowledgeId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// GetSecurityAgentSituationalKnowledgeCountsOptionalParameters holds optional parameters for GetSecurityAgentSituationalKnowledgeCounts.
+type GetSecurityAgentSituationalKnowledgeCountsOptionalParameters struct {
+	Q             *string
+	Status        *SecurityAgentSituationalKnowledgeNonDeletedStatus
+	AuthorUuid    *[]string
+	KnowledgeId   *[]string
+	ExpiresBefore *time.Time
+	ExpiresAfter  *time.Time
+}
+
+// NewGetSecurityAgentSituationalKnowledgeCountsOptionalParameters creates an empty struct for parameters.
+func NewGetSecurityAgentSituationalKnowledgeCountsOptionalParameters() *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	this := GetSecurityAgentSituationalKnowledgeCountsOptionalParameters{}
+	return &this
+}
+
+// WithQ sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithQ(q string) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.Q = &q
+	return r
+}
+
+// WithStatus sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithStatus(status SecurityAgentSituationalKnowledgeNonDeletedStatus) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.Status = &status
+	return r
+}
+
+// WithAuthorUuid sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithAuthorUuid(authorUuid []string) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.AuthorUuid = &authorUuid
+	return r
+}
+
+// WithKnowledgeId sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithKnowledgeId(knowledgeId []string) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.KnowledgeId = &knowledgeId
+	return r
+}
+
+// WithExpiresBefore sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithExpiresBefore(expiresBefore time.Time) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.ExpiresBefore = &expiresBefore
+	return r
+}
+
+// WithExpiresAfter sets the corresponding parameter name and returns the struct.
+func (r *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) WithExpiresAfter(expiresAfter time.Time) *GetSecurityAgentSituationalKnowledgeCountsOptionalParameters {
+	r.ExpiresAfter = &expiresAfter
+	return r
+}
+
+// GetSecurityAgentSituationalKnowledgeCounts Count situational knowledge entries.
+// Count the organization's situational knowledge entries that match the filters, grouped by the `group_by`
+// fields. Returns one bucket per combination of the grouped values, at most 50 buckets, largest first.
+func (a *BitsSecurityAnalystApi) GetSecurityAgentSituationalKnowledgeCounts(ctx _context.Context, groupBy []SecurityAgentSituationalKnowledgeGroupBy, o ...GetSecurityAgentSituationalKnowledgeCountsOptionalParameters) (SecurityAgentSituationalKnowledgeCountsResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeCountsResponse
+		optionalParams      GetSecurityAgentSituationalKnowledgeCountsOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type GetSecurityAgentSituationalKnowledgeCountsOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.GetSecurityAgentSituationalKnowledgeCounts"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.GetSecurityAgentSituationalKnowledgeCounts")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge/counts"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if len(groupBy) < 1 {
+		return localVarReturnValue, nil, datadog.ReportError("groupBy must have at least 1 elements")
+	}
+	t := groupBy
+	if reflect.TypeOf(t).Kind() == reflect.Slice {
+		s := reflect.ValueOf(t)
+		for i := 0; i < s.Len(); i++ {
+			localVarQueryParams.Add("group_by", datadog.ParameterToString(s.Index(i), "multi"))
+		}
+	} else {
+		localVarQueryParams.Add("group_by", datadog.ParameterToString(t, "multi"))
+	}
+	if optionalParams.Q != nil {
+		localVarQueryParams.Add("q", datadog.ParameterToString(*optionalParams.Q, ""))
+	}
+	if optionalParams.Status != nil {
+		localVarQueryParams.Add("status", datadog.ParameterToString(*optionalParams.Status, ""))
+	}
+	if optionalParams.AuthorUuid != nil {
+		t := *optionalParams.AuthorUuid
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("author_uuid", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("author_uuid", datadog.ParameterToString(t, "multi"))
+		}
+	}
+	if optionalParams.KnowledgeId != nil {
+		t := *optionalParams.KnowledgeId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("knowledge_id", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("knowledge_id", datadog.ParameterToString(t, "multi"))
+		}
+	}
+	if optionalParams.ExpiresBefore != nil {
+		localVarQueryParams.Add("expires_before", datadog.ParameterToString(*optionalParams.ExpiresBefore, ""))
+	}
+	if optionalParams.ExpiresAfter != nil {
+		localVarQueryParams.Add("expires_after", datadog.ParameterToString(*optionalParams.ExpiresAfter, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -883,6 +1372,218 @@ func (a *BitsSecurityAnalystApi) ListSecurityAgentInvestigations(ctx _context.Co
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ListSecurityAgentSituationalKnowledgeOptionalParameters holds optional parameters for ListSecurityAgentSituationalKnowledge.
+type ListSecurityAgentSituationalKnowledgeOptionalParameters struct {
+	Q             *string
+	Status        *SecurityAgentSituationalKnowledgeNonDeletedStatus
+	AuthorUuid    *[]string
+	KnowledgeId   *[]string
+	ExpiresBefore *time.Time
+	ExpiresAfter  *time.Time
+	Sort          *string
+	PageNumber    *int64
+	PageSize      *int64
+}
+
+// NewListSecurityAgentSituationalKnowledgeOptionalParameters creates an empty struct for parameters.
+func NewListSecurityAgentSituationalKnowledgeOptionalParameters() *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	this := ListSecurityAgentSituationalKnowledgeOptionalParameters{}
+	return &this
+}
+
+// WithQ sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithQ(q string) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.Q = &q
+	return r
+}
+
+// WithStatus sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithStatus(status SecurityAgentSituationalKnowledgeNonDeletedStatus) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.Status = &status
+	return r
+}
+
+// WithAuthorUuid sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithAuthorUuid(authorUuid []string) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.AuthorUuid = &authorUuid
+	return r
+}
+
+// WithKnowledgeId sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithKnowledgeId(knowledgeId []string) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.KnowledgeId = &knowledgeId
+	return r
+}
+
+// WithExpiresBefore sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithExpiresBefore(expiresBefore time.Time) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.ExpiresBefore = &expiresBefore
+	return r
+}
+
+// WithExpiresAfter sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithExpiresAfter(expiresAfter time.Time) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.ExpiresAfter = &expiresAfter
+	return r
+}
+
+// WithSort sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithSort(sort string) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.Sort = &sort
+	return r
+}
+
+// WithPageNumber sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithPageNumber(pageNumber int64) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.PageNumber = &pageNumber
+	return r
+}
+
+// WithPageSize sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithPageSize(pageSize int64) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.PageSize = &pageSize
+	return r
+}
+
+// ListSecurityAgentSituationalKnowledge List situational knowledge entries.
+// List the organization's situational knowledge: short notes that Bits Security Analyst reads in the
+// investigations they apply to. Entries are filtered, sorted, and paginated; `meta.total_count` is the size of
+// the filtered set. Deleted entries are never returned.
+func (a *BitsSecurityAnalystApi) ListSecurityAgentSituationalKnowledge(ctx _context.Context, o ...ListSecurityAgentSituationalKnowledgeOptionalParameters) (SecurityAgentSituationalKnowledgeListResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeListResponse
+		optionalParams      ListSecurityAgentSituationalKnowledgeOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListSecurityAgentSituationalKnowledgeOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.ListSecurityAgentSituationalKnowledge"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.ListSecurityAgentSituationalKnowledge")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if optionalParams.Q != nil {
+		localVarQueryParams.Add("q", datadog.ParameterToString(*optionalParams.Q, ""))
+	}
+	if optionalParams.Status != nil {
+		localVarQueryParams.Add("status", datadog.ParameterToString(*optionalParams.Status, ""))
+	}
+	if optionalParams.AuthorUuid != nil {
+		t := *optionalParams.AuthorUuid
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("author_uuid", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("author_uuid", datadog.ParameterToString(t, "multi"))
+		}
+	}
+	if optionalParams.KnowledgeId != nil {
+		t := *optionalParams.KnowledgeId
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("knowledge_id", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("knowledge_id", datadog.ParameterToString(t, "multi"))
+		}
+	}
+	if optionalParams.ExpiresBefore != nil {
+		localVarQueryParams.Add("expires_before", datadog.ParameterToString(*optionalParams.ExpiresBefore, ""))
+	}
+	if optionalParams.ExpiresAfter != nil {
+		localVarQueryParams.Add("expires_after", datadog.ParameterToString(*optionalParams.ExpiresAfter, ""))
+	}
+	if optionalParams.Sort != nil {
+		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
+	}
+	if optionalParams.PageNumber != nil {
+		localVarQueryParams.Add("page[number]", datadog.ParameterToString(*optionalParams.PageNumber, ""))
+	}
+	if optionalParams.PageSize != nil {
+		localVarQueryParams.Add("page[size]", datadog.ParameterToString(*optionalParams.PageSize, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // RemoveSecurityAgentOutreachPolicyDomain Remove an allowed outreach domain.
 // Remove one allowed email domain, by its name.
 func (a *BitsSecurityAnalystApi) RemoveSecurityAgentOutreachPolicyDomain(ctx _context.Context, domain string) (SecurityAgentOutreachPolicyResponse, *_nethttp.Response, error) {
@@ -1087,6 +1788,101 @@ func (a *BitsSecurityAnalystApi) UpdateSecurityAgentOutreachPolicyRules(ctx _con
 	}
 
 	localVarPath := localBasePath + "/api/v2/security_monitoring/security_agent/outreach_policy/rules"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	localVarPostBody = &body
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// UpdateSecurityAgentSituationalKnowledge Update a situational knowledge entry.
+// Replace a situational knowledge entry with the given fields. Each change increments `version`; sending the
+// current fields again changes nothing.
+//
+// To approve an entry Bits Security Analyst suggested (status `pending_approval`), send the reviewed fields
+// with `approve: true`, `status: enabled`, and the reviewed `expected_version`. Editing a pending entry also
+// requires `expected_version`.
+func (a *BitsSecurityAnalystApi) UpdateSecurityAgentSituationalKnowledge(ctx _context.Context, knowledgeId string, body SecurityAgentSituationalKnowledgeRequest) (SecurityAgentSituationalKnowledgeResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPut
+		localVarPostBody    interface{}
+		localVarReturnValue SecurityAgentSituationalKnowledgeResponse
+	)
+
+	operationId := "v2.UpdateSecurityAgentSituationalKnowledge"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.BitsSecurityAnalystApi.UpdateSecurityAgentSituationalKnowledge")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/analyst_situational_knowledge/{knowledge_id}"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{knowledge_id}", _neturl.PathEscape(datadog.ParameterToString(knowledgeId, "")))
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
