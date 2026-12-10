@@ -10,17 +10,18 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AssetType The asset type
+// AssetType The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
 type AssetType string
 
 // List of AssetType.
 const (
-	ASSETTYPE_REPOSITORY         AssetType = "Repository"
-	ASSETTYPE_SERVICE            AssetType = "Service"
-	ASSETTYPE_HOST               AssetType = "Host"
-	ASSETTYPE_HOSTIMAGE          AssetType = "HostImage"
-	ASSETTYPE_IMAGE              AssetType = "Image"
-	ASSETTYPE_SERVERLESSFUNCTION AssetType = "ServerlessFunction"
+	ASSETTYPE_REPOSITORY             AssetType = "Repository"
+	ASSETTYPE_SERVICE                AssetType = "Service"
+	ASSETTYPE_HOST                   AssetType = "Host"
+	ASSETTYPE_HOSTIMAGE              AssetType = "HostImage"
+	ASSETTYPE_IMAGE                  AssetType = "Image"
+	ASSETTYPE_SERVERLESSFUNCTION     AssetType = "ServerlessFunction"
+	ASSETTYPE_SERVERLESSFUNCTIONCODE AssetType = "ServerlessFunctionCode"
 )
 
 var allowedAssetTypeEnumValues = []AssetType{
@@ -30,6 +31,7 @@ var allowedAssetTypeEnumValues = []AssetType{
 	ASSETTYPE_HOSTIMAGE,
 	ASSETTYPE_IMAGE,
 	ASSETTYPE_SERVERLESSFUNCTION,
+	ASSETTYPE_SERVERLESSFUNCTIONCODE,
 }
 
 // GetAllowedValues reeturns the list of possible values.

@@ -10,6 +10,8 @@ import (
 
 // SBOMMetadataComponent The component that the BOM describes.
 type SBOMMetadataComponent struct {
+	// An identifier that can be used to reference the component elsewhere in the BOM. It is built as `<asset_type>|<asset_name>`.
+	BomRef *string `json:"bom-ref,omitempty"`
 	// The name of the component. This will often be a shortened, single name of the component.
 	Name *string `json:"name,omitempty"`
 	// Specifies the type of the component.
@@ -34,6 +36,34 @@ func NewSBOMMetadataComponent() *SBOMMetadataComponent {
 func NewSBOMMetadataComponentWithDefaults() *SBOMMetadataComponent {
 	this := SBOMMetadataComponent{}
 	return &this
+}
+
+// GetBomRef returns the BomRef field value if set, zero value otherwise.
+func (o *SBOMMetadataComponent) GetBomRef() string {
+	if o == nil || o.BomRef == nil {
+		var ret string
+		return ret
+	}
+	return *o.BomRef
+}
+
+// GetBomRefOk returns a tuple with the BomRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SBOMMetadataComponent) GetBomRefOk() (*string, bool) {
+	if o == nil || o.BomRef == nil {
+		return nil, false
+	}
+	return o.BomRef, true
+}
+
+// HasBomRef returns a boolean if a field has been set.
+func (o *SBOMMetadataComponent) HasBomRef() bool {
+	return o != nil && o.BomRef != nil
+}
+
+// SetBomRef gets a reference to the given string and assigns it to the BomRef field.
+func (o *SBOMMetadataComponent) SetBomRef(v string) {
+	o.BomRef = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -98,6 +128,9 @@ func (o SBOMMetadataComponent) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.BomRef != nil {
+		toSerialize["bom-ref"] = o.BomRef
+	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
@@ -114,18 +147,20 @@ func (o SBOMMetadataComponent) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SBOMMetadataComponent) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Name *string `json:"name,omitempty"`
-		Type *string `json:"type,omitempty"`
+		BomRef *string `json:"bom-ref,omitempty"`
+		Name   *string `json:"name,omitempty"`
+		Type   *string `json:"type,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"name", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"bom-ref", "name", "type"})
 	} else {
 		return err
 	}
+	o.BomRef = all.BomRef
 	o.Name = all.Name
 	o.Type = all.Type
 
