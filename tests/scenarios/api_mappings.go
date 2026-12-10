@@ -108,6 +108,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "OrganizationsApi": reflect.ValueOf(datadogV2.NewOrganizationsApi),
 	    "GovernanceConsoleApi": reflect.ValueOf(datadogV2.NewGovernanceConsoleApi),
 	    "TagRulesApi": reflect.ValueOf(datadogV2.NewTagRulesApi),
+	    "GPUBenchmarksApi": reflect.ValueOf(datadogV2.NewGPUBenchmarksApi),
 	    "HighAvailabilityMultiRegionApi": reflect.ValueOf(datadogV2.NewHighAvailabilityMultiRegionApi),
 	    "IdentityProvidersApi": reflect.ValueOf(datadogV2.NewIdentityProvidersApi),
 	    "EntityIntegrationConfigsApi": reflect.ValueOf(datadogV2.NewEntityIntegrationConfigsApi),
