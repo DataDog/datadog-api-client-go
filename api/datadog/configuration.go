@@ -1433,6 +1433,7 @@ func NewConfiguration() *Configuration {
 			"v2.PreviewAWSMetricNameFilter":                             false,
 			"v2.UpdateAWSAccountCCMConfig":                              false,
 			"v2.ValidateAWSCCMConfig":                                   false,
+			"v2.ValidateAWSManagedPolicy":                               false,
 			"v2.CreateJiraIssueTemplate":                                false,
 			"v2.DeleteJiraAccount":                                      false,
 			"v2.DeleteJiraIssueTemplate":                                false,

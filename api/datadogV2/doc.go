@@ -98,6 +98,7 @@
 //   - [AWSIntegrationApi.UpdateAWSAccount]
 //   - [AWSIntegrationApi.UpdateAWSAccountCCMConfig]
 //   - [AWSIntegrationApi.ValidateAWSCCMConfig]
+//   - [AWSIntegrationApi.ValidateAWSManagedPolicy]
 //   - [AWSLogsIntegrationApi.ListAWSLogsServices]
 //   - [ActionConnectionApi.CreateActionConnection]
 //   - [ActionConnectionApi.DeleteActionConnection]
