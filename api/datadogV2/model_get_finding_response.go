@@ -12,7 +12,7 @@ import (
 
 // GetFindingResponse The expected response schema when getting a finding.
 type GetFindingResponse struct {
-	// A single finding with with message and resource configuration.
+	// A single finding with message and resource configuration.
 	Data DetailedFinding `json:"data"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

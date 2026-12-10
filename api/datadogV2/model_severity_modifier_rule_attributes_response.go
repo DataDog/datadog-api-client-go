@@ -20,13 +20,13 @@ type SeverityModifierRuleAttributesResponse struct {
 	//
 	// Use `@severity_details.adjusted.value` instead, which reflects the severity before user-defined adjustments.
 	Action SeverityModifierRuleAction `json:"action"`
-	// The Unix timestamp in milliseconds when the rule was created.
+	// The Unix timestamp in milliseconds (UTC) when the rule was created.
 	CreatedAt int64 `json:"created_at"`
 	// The user or Datadog system who created the rule.
 	CreatedBy AutomationRuleCreatedBy `json:"created_by"`
 	// Whether the severity modifier rule is enabled.
 	Enabled bool `json:"enabled"`
-	// The Unix timestamp in milliseconds when the rule was last modified.
+	// The Unix timestamp in milliseconds (UTC) when the rule was last modified.
 	ModifiedAt int64 `json:"modified_at"`
 	// The user or Datadog system who last modified the rule.
 	ModifiedBy AutomationRuleModifiedBy `json:"modified_by"`
