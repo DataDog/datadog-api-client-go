@@ -16,7 +16,8 @@ type CostRecommendationDataAttributesPotentialDailySavings struct {
 	// Numeric amount of the potential daily savings.
 	Amount *float64 `json:"amount,omitempty"`
 	// ISO 4217 currency code for the amount, the organization's Cloud Cost Management display currency
-	// (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost`.
+	// (the `@potential_daily_savings_currency` attribute). It is the same currency as `daily_cost` and
+	// the monetary computes of `AggregateCostRecommendations`.
 	Currency *string `json:"currency,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

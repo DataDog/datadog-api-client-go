@@ -19,6 +19,137 @@ import (
 // CloudCostManagementApi service type
 type CloudCostManagementApi datadog.Service
 
+// AggregateCostRecommendations Aggregate cost recommendations.
+// Compute counts, sums, and other aggregations over cost recommendations, grouped by fields and
+// optionally over time. Use it for totals and breakdowns, and `SearchCostRecommendations` to list
+// the recommendations themselves.
+//
+// Recommendations are generated once a day for each organization. Each run, called a generation,
+// is a complete snapshot of the organization's recommendations, and all of its events carry the
+// time of the run. The request aggregates the events with `from` <= timestamp < `to` (returned in
+// `meta.window`). Any 24-hour range holds exactly one generation, so the default range, the last
+// 24 hours, aggregates the current recommendations. A compute without `type` is a `total`, one value
+// per bucket, unless it sets `interval` or the range holds more than one generation; then it is a
+// `timeseries`. With `interval: 1d`, the default, each point is one generation, and its `time` is
+// 00:00 UTC on the day of that generation. `interval` is a whole number of days, and a timeseries can have
+// at most 100 points. A `type: total` compute over more than one generation aggregates every
+// generation in the range, so `count` counts each recommendation once per generation it is in;
+// use `cardinality` of `@id` to count distinct recommendations.
+//
+// `@a.b` refers to the recommendation attribute `a.b` (`custom.a.b` in a search `projection`), and a
+// bare `a` refers to the tag `a` (`tag.a` in a search `projection`). Group by `@cloud_provider`
+// along with `@resource_type`, because a resource type name isn't unique across cloud providers.
+//
+// Savings and costs are daily amounts, so a `sum` over one generation, such as the default range or a
+// point with `interval: 1d`, is a daily total: multiply it by 30 for a monthly amount or by 365 for a
+// yearly amount. A `sum` over several generations adds up each generation's daily amount.
+// Any compute on `@potential_daily_savings` or `@daily_cost`, except `count` and `cardinality`, is
+// monetary. Datadog never combines amounts in different currencies, so the response also groups the
+// buckets by currency and gives it in each bucket's `currency`. Computes on other money attributes
+// aren't grouped by currency; add their currency attribute to `group_by` yourself.
+//
+// Buckets use the status recorded with each recommendation, which can take up to about 3 minutes to
+// reflect a dismissal or work item change. `meta.recently_changed` says how many matching
+// recommendations changed status in that time, so may be counted under their previous status.
+//
+// The response isn't paginated: each `group_by` field returns at most its `limit` buckets. A request
+// that doesn't complete in time returns a 504 error; retry it later.
+func (a *CloudCostManagementApi) AggregateCostRecommendations(ctx _context.Context, body RecommendationsAggregateRequest) (RecommendationsAggregateResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPost
+		localVarPostBody    interface{}
+		localVarReturnValue RecommendationsAggregateResponse
+	)
+
+	operationId := "v2.AggregateCostRecommendations"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.CloudCostManagementApi.AggregateCostRecommendations")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/cost/recommendations/aggregate"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	localVarPostBody = &body
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // CreateCostAWSCURConfig Create Cloud Cost Management AWS CUR config.
 // Create a Cloud Cost Management account for an AWS CUR config.
 func (a *CloudCostManagementApi) CreateCostAWSCURConfig(ctx _context.Context, body AwsCURConfigPostRequest) (AwsCurConfigResponse, *_nethttp.Response, error) {
@@ -6241,8 +6372,9 @@ func (r *SearchCostRecommendationsOptionalParameters) WithPageToken(pageToken st
 // returns in `tag.a`.
 //
 // Savings and costs are daily amounts in the organization's Cloud Cost Management display currency,
-// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes. Multiply them by 30
-// for a monthly amount or by 365 for a yearly amount.
+// the same amounts as the `@potential_daily_savings` and `@daily_cost` attributes and the monetary
+// computes of `AggregateCostRecommendations`. Multiply them by 30 for a monthly amount or by 365 for
+// a yearly amount.
 //
 // Status is live when the time range holds only the latest generation, as the default range does:
 // the `status` attribute, `view`, and a projected `@status` include dismissals and work item
