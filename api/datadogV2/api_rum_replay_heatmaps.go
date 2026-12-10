@@ -10,7 +10,6 @@ import (
 	_neturl "net/url"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
-	"github.com/google/uuid"
 )
 
 // RumReplayHeatmapsApi service type
@@ -168,7 +167,7 @@ func (a *RumReplayHeatmapsApi) DeleteReplayHeatmapSnapshot(ctx _context.Context,
 type ListReplayHeatmapSnapshotsOptionalParameters struct {
 	FilterDeviceType    *string
 	PageLimit           *int64
-	FilterApplicationId *uuid.UUID
+	FilterApplicationId *string
 }
 
 // NewListReplayHeatmapSnapshotsOptionalParameters creates an empty struct for parameters.
@@ -190,7 +189,7 @@ func (r *ListReplayHeatmapSnapshotsOptionalParameters) WithPageLimit(pageLimit i
 }
 
 // WithFilterApplicationId sets the corresponding parameter name and returns the struct.
-func (r *ListReplayHeatmapSnapshotsOptionalParameters) WithFilterApplicationId(filterApplicationId uuid.UUID) *ListReplayHeatmapSnapshotsOptionalParameters {
+func (r *ListReplayHeatmapSnapshotsOptionalParameters) WithFilterApplicationId(filterApplicationId string) *ListReplayHeatmapSnapshotsOptionalParameters {
 	r.FilterApplicationId = &filterApplicationId
 	return r
 }

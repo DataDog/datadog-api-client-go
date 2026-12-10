@@ -14,7 +14,7 @@ import (
 
 // RUMOperationStrongLinkCreateRequestAttributes Attributes for creating a RUM operation link.
 type RUMOperationStrongLinkCreateRequestAttributes struct {
-	// RUM application ID.
+	// The RUM application ID used when creating a stub operation from `operation_name`.
 	ApplicationId *uuid.UUID `json:"application_id,omitempty"`
 	// A description of the link.
 	Description datadog.NullableString `json:"description,omitempty"`

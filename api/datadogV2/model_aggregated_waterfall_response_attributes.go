@@ -14,7 +14,7 @@ import (
 
 // AggregatedWaterfallResponseAttributes Attributes of an aggregated waterfall response.
 type AggregatedWaterfallResponseAttributes struct {
-	// RUM application ID.
+	// The RUM application ID that was analyzed.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Performance criteria used to filter view instances by a metric threshold, or null if no
 	// criteria were applied.

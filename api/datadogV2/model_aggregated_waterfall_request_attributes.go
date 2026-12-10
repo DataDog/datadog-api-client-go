@@ -14,7 +14,7 @@ import (
 
 // AggregatedWaterfallRequestAttributes Attributes for an aggregated waterfall query.
 type AggregatedWaterfallRequestAttributes struct {
-	// RUM application ID.
+	// The RUM application ID to analyze.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Performance criteria to filter view instances by a metric threshold. When criteria are
 	// applied, specify at least one of `min` or `max`. When both are provided, `min` must be less

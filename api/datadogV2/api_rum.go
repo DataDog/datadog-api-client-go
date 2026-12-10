@@ -282,7 +282,7 @@ func (a *RUMApi) CreateRUMApplication(ctx _context.Context, body RUMApplicationC
 // Delete an existing RUM application in your organization.
 // The application is disabled and its client token is revoked, so the RUM SDK stops sending events for it. The application cannot be re-enabled through the API, and its application ID cannot be reused.
 // Deleting an application with Product Analytics enabled requires the `product_analytics_apps_write` permission.
-func (a *RUMApi) DeleteRUMApplication(ctx _context.Context, id uuid.UUID) (*_nethttp.Response, error) {
+func (a *RUMApi) DeleteRUMApplication(ctx _context.Context, id string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
@@ -744,7 +744,7 @@ func (a *RUMApi) DeleteSourcemaps(ctx _context.Context, mapkind SourcemapMapKind
 // GetRUMApplication Get a RUM application.
 // Get the RUM application with the given ID in your organization.
 // Unlike `GetRUMApplications`, the response includes the `client_token` used to initialize the RUM SDK.
-func (a *RUMApi) GetRUMApplication(ctx _context.Context, id uuid.UUID) (RUMApplicationResponse, *_nethttp.Response, error) {
+func (a *RUMApi) GetRUMApplication(ctx _context.Context, id string) (RUMApplicationResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2620,7 +2620,7 @@ func (a *RUMApi) SearchRUMEventsWithPagination(ctx _context.Context, body RUMSea
 // UpdateRUMApplication Update a RUM application.
 // Update the RUM application with the given ID in your organization.
 // This is a partial update: only the attributes present in the request are changed. `data.id` must match the `id` path parameter.
-func (a *RUMApi) UpdateRUMApplication(ctx _context.Context, id uuid.UUID, body RUMApplicationUpdateRequest) (RUMApplicationResponse, *_nethttp.Response, error) {
+func (a *RUMApi) UpdateRUMApplication(ctx _context.Context, id string, body RUMApplicationUpdateRequest) (RUMApplicationResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}

@@ -7,8 +7,6 @@ package datadogV2
 import (
 	"fmt"
 
-	"github.com/google/uuid"
-
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -20,8 +18,8 @@ type RUMApplicationListAttributes struct {
 	ApmRumFlatSamplingReplayEnabled *bool `json:"apm_rum_flat_sampling_replay_enabled,omitempty"`
 	// Fraction (0 to 1) of APM-correlated RUM sessions with Session Replay when flat sampling is enabled.
 	ApmRumFlatSamplingReplaySampleRate *float64 `json:"apm_rum_flat_sampling_replay_sample_rate,omitempty"`
-	// RUM application ID.
-	ApplicationId uuid.UUID `json:"application_id"`
+	// ID of the RUM application.
+	ApplicationId string `json:"application_id"`
 	// Timestamp in ms of the creation date.
 	CreatedAt int64 `json:"created_at"`
 	// Handle of the creator user.
@@ -71,7 +69,7 @@ type RUMApplicationListAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewRUMApplicationListAttributes(applicationId uuid.UUID, createdAt int64, createdByHandle string, name string, orgId int32, typeVar string, updatedAt int64, updatedByHandle string) *RUMApplicationListAttributes {
+func NewRUMApplicationListAttributes(applicationId string, createdAt int64, createdByHandle string, name string, orgId int32, typeVar string, updatedAt int64, updatedByHandle string) *RUMApplicationListAttributes {
 	this := RUMApplicationListAttributes{}
 	this.ApplicationId = applicationId
 	this.CreatedAt = createdAt
@@ -177,9 +175,9 @@ func (o *RUMApplicationListAttributes) SetApmRumFlatSamplingReplaySampleRate(v f
 }
 
 // GetApplicationId returns the ApplicationId field value.
-func (o *RUMApplicationListAttributes) GetApplicationId() uuid.UUID {
+func (o *RUMApplicationListAttributes) GetApplicationId() string {
 	if o == nil {
-		var ret uuid.UUID
+		var ret string
 		return ret
 	}
 	return o.ApplicationId
@@ -187,7 +185,7 @@ func (o *RUMApplicationListAttributes) GetApplicationId() uuid.UUID {
 
 // GetApplicationIdOk returns a tuple with the ApplicationId field value
 // and a boolean to check if the value has been set.
-func (o *RUMApplicationListAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
+func (o *RUMApplicationListAttributes) GetApplicationIdOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -195,7 +193,7 @@ func (o *RUMApplicationListAttributes) GetApplicationIdOk() (*uuid.UUID, bool) {
 }
 
 // SetApplicationId sets field value.
-func (o *RUMApplicationListAttributes) SetApplicationId(v uuid.UUID) {
+func (o *RUMApplicationListAttributes) SetApplicationId(v string) {
 	o.ApplicationId = v
 }
 
@@ -799,7 +797,7 @@ func (o *RUMApplicationListAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		ApiKeyId                            *int32            `json:"api_key_id,omitempty"`
 		ApmRumFlatSamplingReplayEnabled     *bool             `json:"apm_rum_flat_sampling_replay_enabled,omitempty"`
 		ApmRumFlatSamplingReplaySampleRate  *float64          `json:"apm_rum_flat_sampling_replay_sample_rate,omitempty"`
-		ApplicationId                       *uuid.UUID        `json:"application_id"`
+		ApplicationId                       *string           `json:"application_id"`
 		CreatedAt                           *int64            `json:"created_at"`
 		CreatedByHandle                     *string           `json:"created_by_handle"`
 		DisabledAt                          *int64            `json:"disabled_at,omitempty"`

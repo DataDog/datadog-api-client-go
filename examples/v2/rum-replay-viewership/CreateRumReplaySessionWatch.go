@@ -11,14 +11,13 @@ import (
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadogV2"
-	"github.com/google/uuid"
 )
 
 func main() {
 	body := datadogV2.Watch{
 		Data: datadogV2.WatchData{
 			Attributes: &datadogV2.WatchDataAttributes{
-				ApplicationId: uuid.MustParse("abcd1234-0000-0000-abcd-1234abcd5678"),
+				ApplicationId: "aaaaaaaa-1111-2222-3333-bbbbbbbbbbbb",
 				EventId:       "11111111-2222-3333-4444-555555555555",
 				Timestamp:     time.Date(2026, 1, 13, 17, 15, 53, 208340, time.UTC),
 			},

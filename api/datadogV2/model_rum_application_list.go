@@ -7,8 +7,6 @@ package datadogV2
 import (
 	"fmt"
 
-	"github.com/google/uuid"
-
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -17,7 +15,7 @@ type RUMApplicationList struct {
 	// RUM application list attributes.
 	Attributes RUMApplicationListAttributes `json:"attributes"`
 	// RUM application ID.
-	Id *uuid.UUID `json:"id,omitempty"`
+	Id *string `json:"id,omitempty"`
 	// RUM application list type.
 	Type RUMApplicationListType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -70,9 +68,9 @@ func (o *RUMApplicationList) SetAttributes(v RUMApplicationListAttributes) {
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
-func (o *RUMApplicationList) GetId() uuid.UUID {
+func (o *RUMApplicationList) GetId() string {
 	if o == nil || o.Id == nil {
-		var ret uuid.UUID
+		var ret string
 		return ret
 	}
 	return *o.Id
@@ -80,7 +78,7 @@ func (o *RUMApplicationList) GetId() uuid.UUID {
 
 // GetIdOk returns a tuple with the Id field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *RUMApplicationList) GetIdOk() (*uuid.UUID, bool) {
+func (o *RUMApplicationList) GetIdOk() (*string, bool) {
 	if o == nil || o.Id == nil {
 		return nil, false
 	}
@@ -92,8 +90,8 @@ func (o *RUMApplicationList) HasId() bool {
 	return o != nil && o.Id != nil
 }
 
-// SetId gets a reference to the given uuid.UUID and assigns it to the Id field.
-func (o *RUMApplicationList) SetId(v uuid.UUID) {
+// SetId gets a reference to the given string and assigns it to the Id field.
+func (o *RUMApplicationList) SetId(v string) {
 	o.Id = &v
 }
 
@@ -142,7 +140,7 @@ func (o RUMApplicationList) MarshalJSON() ([]byte, error) {
 func (o *RUMApplicationList) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Attributes *RUMApplicationListAttributes `json:"attributes"`
-		Id         *uuid.UUID                    `json:"id,omitempty"`
+		Id         *string                       `json:"id,omitempty"`
 		Type       *RUMApplicationListType       `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
