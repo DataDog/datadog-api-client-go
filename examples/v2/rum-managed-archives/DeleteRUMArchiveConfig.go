@@ -17,7 +17,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMManagedArchivesApi(apiClient)
-	r, err := api.DeleteRUMArchiveConfig(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"))
+	r, err := api.DeleteRUMArchiveConfig(ctx, uuid.MustParse("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMManagedArchivesApi.DeleteRUMArchiveConfig`: %v\n", err)

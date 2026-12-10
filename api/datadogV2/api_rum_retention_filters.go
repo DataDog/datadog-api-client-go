@@ -10,6 +10,7 @@ import (
 	_neturl "net/url"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+	"github.com/google/uuid"
 )
 
 // RumRetentionFiltersApi service type
@@ -18,7 +19,7 @@ type RumRetentionFiltersApi datadog.Service
 // CreateExclusionFilter Create a RUM exclusion filter.
 // Create an exclusion filter for a RUM application.
 // Returns the created exclusion filter when the request is successful.
-func (a *RumRetentionFiltersApi) CreateExclusionFilter(ctx _context.Context, appId string, body RumExclusionFilterCreateRequest) (RumExclusionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) CreateExclusionFilter(ctx _context.Context, appId uuid.UUID, body RumExclusionFilterCreateRequest) (RumExclusionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
@@ -109,7 +110,7 @@ func (a *RumRetentionFiltersApi) CreateExclusionFilter(ctx _context.Context, app
 // CreateRetentionFilter Create a RUM retention filter.
 // Create a RUM retention filter for a RUM application.
 // Returns RUM retention filter objects from the request body when the request is successful.
-func (a *RumRetentionFiltersApi) CreateRetentionFilter(ctx _context.Context, appId string, body RumRetentionFilterCreateRequest) (RumRetentionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) CreateRetentionFilter(ctx _context.Context, appId uuid.UUID, body RumRetentionFilterCreateRequest) (RumRetentionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
@@ -201,7 +202,7 @@ func (a *RumRetentionFiltersApi) CreateRetentionFilter(ctx _context.Context, app
 // Delete an exclusion filter for a RUM application.
 // The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) cannot be deleted;
 // attempting to do so returns a `405 Method Not Allowed` response.
-func (a *RumRetentionFiltersApi) DeleteExclusionFilter(ctx _context.Context, appId string, efId string) (*_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) DeleteExclusionFilter(ctx _context.Context, appId uuid.UUID, efId string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
@@ -279,7 +280,7 @@ func (a *RumRetentionFiltersApi) DeleteExclusionFilter(ctx _context.Context, app
 
 // DeleteRetentionFilter Delete a RUM retention filter.
 // Delete a RUM retention filter for a RUM application.
-func (a *RumRetentionFiltersApi) DeleteRetentionFilter(ctx _context.Context, appId string, rfId string) (*_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) DeleteRetentionFilter(ctx _context.Context, appId uuid.UUID, rfId string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
@@ -357,7 +358,7 @@ func (a *RumRetentionFiltersApi) DeleteRetentionFilter(ctx _context.Context, app
 
 // GetExclusionFilter Get a RUM exclusion filter.
 // Get a single exclusion filter for a RUM application.
-func (a *RumRetentionFiltersApi) GetExclusionFilter(ctx _context.Context, appId string, efId string) (RumExclusionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) GetExclusionFilter(ctx _context.Context, appId uuid.UUID, efId string) (RumExclusionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -445,7 +446,7 @@ func (a *RumRetentionFiltersApi) GetExclusionFilter(ctx _context.Context, appId 
 
 // GetPermanentRetentionFilter Get a permanent RUM retention filter.
 // Get a permanent RUM retention filter for a RUM application by its identifier.
-func (a *RumRetentionFiltersApi) GetPermanentRetentionFilter(ctx _context.Context, appId string, permanentRfId RumPermanentRetentionFilterID) (RumPermanentRetentionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) GetPermanentRetentionFilter(ctx _context.Context, appId uuid.UUID, permanentRfId RumPermanentRetentionFilterID) (RumPermanentRetentionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -533,7 +534,7 @@ func (a *RumRetentionFiltersApi) GetPermanentRetentionFilter(ctx _context.Contex
 
 // GetRetentionFilter Get a RUM retention filter.
 // Get a RUM retention filter for a RUM application.
-func (a *RumRetentionFiltersApi) GetRetentionFilter(ctx _context.Context, appId string, rfId string) (RumRetentionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) GetRetentionFilter(ctx _context.Context, appId uuid.UUID, rfId string) (RumRetentionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -622,7 +623,7 @@ func (a *RumRetentionFiltersApi) GetRetentionFilter(ctx _context.Context, appId 
 // ListExclusionFilters Get all RUM exclusion filters.
 // Get the list of exclusion filters for a RUM application.
 // The built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`) is always returned first.
-func (a *RumRetentionFiltersApi) ListExclusionFilters(ctx _context.Context, appId string) (RumExclusionFiltersResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) ListExclusionFilters(ctx _context.Context, appId uuid.UUID) (RumExclusionFiltersResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -711,7 +712,7 @@ func (a *RumRetentionFiltersApi) ListExclusionFilters(ctx _context.Context, appI
 // Get the list of permanent RUM retention filters for a RUM application.
 // Permanent retention filters are predefined filters that cannot be created or deleted.
 // For each filter, the `editability` block indicates which cross-product fields can be updated.
-func (a *RumRetentionFiltersApi) ListPermanentRetentionFilters(ctx _context.Context, appId string) (RumPermanentRetentionFiltersResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) ListPermanentRetentionFilters(ctx _context.Context, appId uuid.UUID) (RumPermanentRetentionFiltersResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -798,7 +799,7 @@ func (a *RumRetentionFiltersApi) ListPermanentRetentionFilters(ctx _context.Cont
 
 // ListRetentionFilters Get all RUM retention filters.
 // Get the list of RUM retention filters for a RUM application.
-func (a *RumRetentionFiltersApi) ListRetentionFilters(ctx _context.Context, appId string) (RumRetentionFiltersResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) ListRetentionFilters(ctx _context.Context, appId uuid.UUID) (RumRetentionFiltersResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -886,7 +887,7 @@ func (a *RumRetentionFiltersApi) ListRetentionFilters(ctx _context.Context, appI
 // OrderRetentionFilters Order RUM retention filters.
 // Order RUM retention filters for a RUM application.
 // Returns RUM retention filter objects without attributes from the request body when the request is successful.
-func (a *RumRetentionFiltersApi) OrderRetentionFilters(ctx _context.Context, appId string, body RumRetentionFiltersOrderRequest) (RumRetentionFiltersOrderResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) OrderRetentionFilters(ctx _context.Context, appId uuid.UUID, body RumRetentionFiltersOrderRequest) (RumRetentionFiltersOrderResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}
@@ -979,7 +980,7 @@ func (a *RumRetentionFiltersApi) OrderRetentionFilters(ctx _context.Context, app
 // For the built-in Error Tracking exclusion filter (`error_tracking_exclusion_filter`), only `enabled` can be
 // updated; `name`, `event_type`, and `query` must be omitted.
 // Returns the updated exclusion filter when the request is successful.
-func (a *RumRetentionFiltersApi) UpdateExclusionFilter(ctx _context.Context, appId string, efId string, body RumExclusionFilterUpdateRequest) (RumExclusionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) UpdateExclusionFilter(ctx _context.Context, appId uuid.UUID, efId string, body RumExclusionFilterUpdateRequest) (RumExclusionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}
@@ -1072,7 +1073,7 @@ func (a *RumRetentionFiltersApi) UpdateExclusionFilter(ctx _context.Context, app
 // Update the cross-product sampling configuration of a permanent RUM retention filter for a RUM application.
 // Only fields marked as editable in the `editability` block of the filter can be updated.
 // Updating a non-editable field returns a `400` response.
-func (a *RumRetentionFiltersApi) UpdatePermanentRetentionFilter(ctx _context.Context, appId string, permanentRfId RumPermanentRetentionFilterID, body RumPermanentRetentionFilterUpdateRequest) (RumPermanentRetentionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) UpdatePermanentRetentionFilter(ctx _context.Context, appId uuid.UUID, permanentRfId RumPermanentRetentionFilterID, body RumPermanentRetentionFilterUpdateRequest) (RumPermanentRetentionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}
@@ -1164,7 +1165,7 @@ func (a *RumRetentionFiltersApi) UpdatePermanentRetentionFilter(ctx _context.Con
 // UpdateRetentionFilter Update a RUM retention filter.
 // Update a RUM retention filter for a RUM application.
 // Returns RUM retention filter objects from the request body when the request is successful.
-func (a *RumRetentionFiltersApi) UpdateRetentionFilter(ctx _context.Context, appId string, rfId string, body RumRetentionFilterUpdateRequest) (RumRetentionFilterResponse, *_nethttp.Response, error) {
+func (a *RumRetentionFiltersApi) UpdateRetentionFilter(ctx _context.Context, appId uuid.UUID, rfId string, body RumRetentionFilterUpdateRequest) (RumRetentionFilterResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}

@@ -14,7 +14,7 @@ import (
 
 // AggregatedLongTasksResponseAttributes Attributes of an aggregated long tasks response.
 type AggregatedLongTasksResponseAttributes struct {
-	// The RUM application ID that was analyzed.
+	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Performance criteria used to filter view instances by a metric threshold, or null if no
 	// criteria were applied.

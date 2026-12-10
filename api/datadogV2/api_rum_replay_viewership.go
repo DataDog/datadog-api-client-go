@@ -10,6 +10,7 @@ import (
 	_neturl "net/url"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+	"github.com/google/uuid"
 )
 
 // RumReplayViewershipApi service type
@@ -288,7 +289,7 @@ type ListRumReplayViewershipHistorySessionsOptionalParameters struct {
 	FilterWatchedAtEnd   *int64
 	FilterSessionIds     *string
 	PageSize             *int64
-	FilterApplicationId  *string
+	FilterApplicationId  *uuid.UUID
 }
 
 // NewListRumReplayViewershipHistorySessionsOptionalParameters creates an empty struct for parameters.
@@ -334,7 +335,7 @@ func (r *ListRumReplayViewershipHistorySessionsOptionalParameters) WithPageSize(
 }
 
 // WithFilterApplicationId sets the corresponding parameter name and returns the struct.
-func (r *ListRumReplayViewershipHistorySessionsOptionalParameters) WithFilterApplicationId(filterApplicationId string) *ListRumReplayViewershipHistorySessionsOptionalParameters {
+func (r *ListRumReplayViewershipHistorySessionsOptionalParameters) WithFilterApplicationId(filterApplicationId uuid.UUID) *ListRumReplayViewershipHistorySessionsOptionalParameters {
 	r.FilterApplicationId = &filterApplicationId
 	return r
 }
