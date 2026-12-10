@@ -14,7 +14,7 @@ import (
 
 // RUMOperationRequestAttributes Attributes for creating or updating a RUM operation.
 type RUMOperationRequestAttributes struct {
-	// The RUM application ID the operation belongs to.
+	// RUM application ID.
 	ApplicationId *uuid.UUID `json:"application_id,omitempty"`
 	// The category of the RUM operation.
 	Category datadog.NullableString `json:"category,omitempty"`
