@@ -18,7 +18,7 @@ type RumArchiveSessionAttributes struct {
 	AccountId datadog.NullableString `json:"account_id"`
 	// Session anonymous id, or null when unavailable.
 	AnonymousId datadog.NullableString `json:"anonymous_id"`
-	// Application UUID.
+	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
 	// Session country, or null when unavailable.
 	Country datadog.NullableString `json:"country"`

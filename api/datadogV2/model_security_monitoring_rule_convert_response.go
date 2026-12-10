@@ -10,7 +10,7 @@ import (
 
 // SecurityMonitoringRuleConvertResponse Result of the convert rule request containing Terraform content.
 type SecurityMonitoringRuleConvertResponse struct {
-	// the ID of the rule.
+	// The ID of the rule.
 	RuleId *string `json:"ruleId,omitempty"`
 	// Terraform string as a result of converting the rule from JSON.
 	TerraformContent *string `json:"terraformContent,omitempty"`

@@ -7,6 +7,8 @@ package datadogV2
 import (
 	"fmt"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -14,8 +16,8 @@ import (
 type RumArchiveConfigUpsertData struct {
 	// Archive configuration to save. When enabled is true, retention_days is required and must be 30, 90, or 180. When disabled, retention_days can be omitted.
 	Attributes RumArchiveConfigUpsertAttributes `json:"attributes"`
-	// Resource identifier.
-	Id string `json:"id"`
+	// RUM application ID.
+	Id uuid.UUID `json:"id"`
 	// JSON:API resource type.
 	Type RumArchiveConfigType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -27,7 +29,7 @@ type RumArchiveConfigUpsertData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewRumArchiveConfigUpsertData(attributes RumArchiveConfigUpsertAttributes, id string, typeVar RumArchiveConfigType) *RumArchiveConfigUpsertData {
+func NewRumArchiveConfigUpsertData(attributes RumArchiveConfigUpsertAttributes, id uuid.UUID, typeVar RumArchiveConfigType) *RumArchiveConfigUpsertData {
 	this := RumArchiveConfigUpsertData{}
 	this.Attributes = attributes
 	this.Id = id
@@ -67,9 +69,9 @@ func (o *RumArchiveConfigUpsertData) SetAttributes(v RumArchiveConfigUpsertAttri
 }
 
 // GetId returns the Id field value.
-func (o *RumArchiveConfigUpsertData) GetId() string {
+func (o *RumArchiveConfigUpsertData) GetId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.Id
@@ -77,7 +79,7 @@ func (o *RumArchiveConfigUpsertData) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *RumArchiveConfigUpsertData) GetIdOk() (*string, bool) {
+func (o *RumArchiveConfigUpsertData) GetIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,7 +87,7 @@ func (o *RumArchiveConfigUpsertData) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value.
-func (o *RumArchiveConfigUpsertData) SetId(v string) {
+func (o *RumArchiveConfigUpsertData) SetId(v uuid.UUID) {
 	o.Id = v
 }
 
@@ -132,7 +134,7 @@ func (o RumArchiveConfigUpsertData) MarshalJSON() ([]byte, error) {
 func (o *RumArchiveConfigUpsertData) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Attributes *RumArchiveConfigUpsertAttributes `json:"attributes"`
-		Id         *string                           `json:"id"`
+		Id         *uuid.UUID                        `json:"id"`
 		Type       *RumArchiveConfigType             `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
