@@ -18,6 +18,9 @@ func main() {
 			Attributes: datadogV2.AiGatewayRoutingRuleCreateAttributes{
 				Description: *datadog.NewNullableString(datadog.PtrString("Routes coding traffic to the fastest available model.")),
 				DisplayName: *datadog.NewNullableString(datadog.PtrString("Coding fallback")),
+				FallbackStatusCodes: []datadogV2.AiGatewayRoutingRuleFallbackStatusCode{
+					datadogV2.AIGATEWAYROUTINGRULEFALLBACKSTATUSCODE_BAD_REQUEST,
+				},
 				InitialBindings: []datadogV2.AiGatewayProviderInitialBinding{
 					{
 						Principals: []string{

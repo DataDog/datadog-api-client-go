@@ -20,6 +20,9 @@ type AiGatewayRoutingRuleReplaceAttributes struct {
 	DisplayName datadog.NullableString `json:"display_name,omitempty"`
 	// Saved route revision. A mismatched value returns 409 without changes.
 	ExpectedUpdatedAt *time.Time `json:"expected_updated_at,omitempty"`
+	// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+	// Omit it or send null to keep the saved list. Send an empty array to restore the default behavior.
+	FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
 	// Parent-local saved occurrence IDs explicitly removed from the submitted tiers. IDs must be distinct, belong to this route, and not also be retained.
 	RemovedTargetIds []int64 `json:"removed_target_ids,omitempty"`
 	//
@@ -152,6 +155,35 @@ func (o *AiGatewayRoutingRuleReplaceAttributes) SetExpectedUpdatedAt(v time.Time
 	o.ExpectedUpdatedAt = &v
 }
 
+// GetFallbackStatusCodes returns the FallbackStatusCodes field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AiGatewayRoutingRuleReplaceAttributes) GetFallbackStatusCodes() []AiGatewayRoutingRuleFallbackStatusCode {
+	if o == nil {
+		var ret []AiGatewayRoutingRuleFallbackStatusCode
+		return ret
+	}
+	return o.FallbackStatusCodes
+}
+
+// GetFallbackStatusCodesOk returns a tuple with the FallbackStatusCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AiGatewayRoutingRuleReplaceAttributes) GetFallbackStatusCodesOk() (*[]AiGatewayRoutingRuleFallbackStatusCode, bool) {
+	if o == nil || o.FallbackStatusCodes == nil {
+		return nil, false
+	}
+	return &o.FallbackStatusCodes, true
+}
+
+// HasFallbackStatusCodes returns a boolean if a field has been set.
+func (o *AiGatewayRoutingRuleReplaceAttributes) HasFallbackStatusCodes() bool {
+	return o != nil && o.FallbackStatusCodes != nil
+}
+
+// SetFallbackStatusCodes gets a reference to the given []AiGatewayRoutingRuleFallbackStatusCode and assigns it to the FallbackStatusCodes field.
+func (o *AiGatewayRoutingRuleReplaceAttributes) SetFallbackStatusCodes(v []AiGatewayRoutingRuleFallbackStatusCode) {
+	o.FallbackStatusCodes = v
+}
+
 // GetRemovedTargetIds returns the RemovedTargetIds field value if set, zero value otherwise.
 func (o *AiGatewayRoutingRuleReplaceAttributes) GetRemovedTargetIds() []int64 {
 	if o == nil || o.RemovedTargetIds == nil {
@@ -227,6 +259,9 @@ func (o AiGatewayRoutingRuleReplaceAttributes) MarshalJSON() ([]byte, error) {
 			toSerialize["expected_updated_at"] = o.ExpectedUpdatedAt.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.FallbackStatusCodes != nil {
+		toSerialize["fallback_status_codes"] = o.FallbackStatusCodes
+	}
 	if o.RemovedTargetIds != nil {
 		toSerialize["removed_target_ids"] = o.RemovedTargetIds
 	}
@@ -243,24 +278,26 @@ func (o AiGatewayRoutingRuleReplaceAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayRoutingRuleReplaceAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description       datadog.NullableString            `json:"description,omitempty"`
-		DisplayName       datadog.NullableString            `json:"display_name,omitempty"`
-		ExpectedUpdatedAt *time.Time                        `json:"expected_updated_at,omitempty"`
-		RemovedTargetIds  []int64                           `json:"removed_target_ids,omitempty"`
-		Tiers             []AiGatewayRoutingRuleTierRequest `json:"tiers,omitempty"`
+		Description         datadog.NullableString                   `json:"description,omitempty"`
+		DisplayName         datadog.NullableString                   `json:"display_name,omitempty"`
+		ExpectedUpdatedAt   *time.Time                               `json:"expected_updated_at,omitempty"`
+		FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
+		RemovedTargetIds    []int64                                  `json:"removed_target_ids,omitempty"`
+		Tiers               []AiGatewayRoutingRuleTierRequest        `json:"tiers,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "display_name", "expected_updated_at", "removed_target_ids", "tiers"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "display_name", "expected_updated_at", "fallback_status_codes", "removed_target_ids", "tiers"})
 	} else {
 		return err
 	}
 	o.Description = all.Description
 	o.DisplayName = all.DisplayName
 	o.ExpectedUpdatedAt = all.ExpectedUpdatedAt
+	o.FallbackStatusCodes = all.FallbackStatusCodes
 	o.RemovedTargetIds = all.RemovedTargetIds
 	o.Tiers = all.Tiers
 
