@@ -19,6 +19,10 @@ type AiGatewayRoutingRuleAttributes struct {
 	Description *string `json:"description,omitempty"`
 	// Human-readable name of the routing rule. Absent when unset; show the slug instead.
 	DisplayName *string `json:"display_name,omitempty"`
+	// Provider statuses on which a request moves on to the rule's next target, as it does for 429 and 5xx.
+	// Empty keeps the default behavior, where these statuses are returned to the caller. Older versions of the
+	// API omit it, which also means none.
+	FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
 	// Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
 	RouteId int64 `json:"route_id"`
 	//
@@ -130,6 +134,34 @@ func (o *AiGatewayRoutingRuleAttributes) SetDisplayName(v string) {
 	o.DisplayName = &v
 }
 
+// GetFallbackStatusCodes returns the FallbackStatusCodes field value if set, zero value otherwise.
+func (o *AiGatewayRoutingRuleAttributes) GetFallbackStatusCodes() []AiGatewayRoutingRuleFallbackStatusCode {
+	if o == nil || o.FallbackStatusCodes == nil {
+		var ret []AiGatewayRoutingRuleFallbackStatusCode
+		return ret
+	}
+	return o.FallbackStatusCodes
+}
+
+// GetFallbackStatusCodesOk returns a tuple with the FallbackStatusCodes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRoutingRuleAttributes) GetFallbackStatusCodesOk() (*[]AiGatewayRoutingRuleFallbackStatusCode, bool) {
+	if o == nil || o.FallbackStatusCodes == nil {
+		return nil, false
+	}
+	return &o.FallbackStatusCodes, true
+}
+
+// HasFallbackStatusCodes returns a boolean if a field has been set.
+func (o *AiGatewayRoutingRuleAttributes) HasFallbackStatusCodes() bool {
+	return o != nil && o.FallbackStatusCodes != nil
+}
+
+// SetFallbackStatusCodes gets a reference to the given []AiGatewayRoutingRuleFallbackStatusCode and assigns it to the FallbackStatusCodes field.
+func (o *AiGatewayRoutingRuleAttributes) SetFallbackStatusCodes(v []AiGatewayRoutingRuleFallbackStatusCode) {
+	o.FallbackStatusCodes = v
+}
+
 // GetRouteId returns the RouteId field value.
 func (o *AiGatewayRoutingRuleAttributes) GetRouteId() int64 {
 	if o == nil {
@@ -216,6 +248,9 @@ func (o AiGatewayRoutingRuleAttributes) MarshalJSON() ([]byte, error) {
 	if o.DisplayName != nil {
 		toSerialize["display_name"] = o.DisplayName
 	}
+	if o.FallbackStatusCodes != nil {
+		toSerialize["fallback_status_codes"] = o.FallbackStatusCodes
+	}
 	toSerialize["route_id"] = o.RouteId
 	toSerialize["tiers"] = o.Tiers
 	if o.UpdatedAt.Nanosecond() == 0 {
@@ -233,12 +268,13 @@ func (o AiGatewayRoutingRuleAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayRoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CreatedAt   *time.Time                  `json:"created_at"`
-		Description *string                     `json:"description,omitempty"`
-		DisplayName *string                     `json:"display_name,omitempty"`
-		RouteId     *int64                      `json:"route_id"`
-		Tiers       *[]AiGatewayRoutingRuleTier `json:"tiers"`
-		UpdatedAt   *time.Time                  `json:"updated_at"`
+		CreatedAt           *time.Time                               `json:"created_at"`
+		Description         *string                                  `json:"description,omitempty"`
+		DisplayName         *string                                  `json:"display_name,omitempty"`
+		FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
+		RouteId             *int64                                   `json:"route_id"`
+		Tiers               *[]AiGatewayRoutingRuleTier              `json:"tiers"`
+		UpdatedAt           *time.Time                               `json:"updated_at"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -257,13 +293,14 @@ func (o *AiGatewayRoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "display_name", "route_id", "tiers", "updated_at"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "display_name", "fallback_status_codes", "route_id", "tiers", "updated_at"})
 	} else {
 		return err
 	}
 	o.CreatedAt = *all.CreatedAt
 	o.Description = all.Description
 	o.DisplayName = all.DisplayName
+	o.FallbackStatusCodes = all.FallbackStatusCodes
 	o.RouteId = *all.RouteId
 	o.Tiers = *all.Tiers
 	o.UpdatedAt = *all.UpdatedAt

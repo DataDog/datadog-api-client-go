@@ -14,13 +14,13 @@ import (
 type DefaultInboxRuleAttributesResponse struct {
 	// The action to take when the inbox rule matches a finding.
 	Action InboxRuleAction `json:"action"`
-	// The Unix timestamp in milliseconds when the rule definition was created. The definition is authored by Datadog.
+	// The Unix timestamp in milliseconds (UTC) when the rule definition was created. The definition is authored by Datadog.
 	CreatedAt int64 `json:"created_at"`
 	// The user or Datadog system who created the rule.
 	CreatedBy AutomationRuleCreatedBy `json:"created_by"`
 	// Whether the default inbox rule is enabled for the organization.
 	Enabled bool `json:"enabled"`
-	// The Unix timestamp in milliseconds when the rule was last modified.
+	// The Unix timestamp in milliseconds (UTC) when the rule was last modified.
 	ModifiedAt int64 `json:"modified_at"`
 	// The user or Datadog system who last modified the rule.
 	ModifiedBy AutomationRuleModifiedBy `json:"modified_by"`

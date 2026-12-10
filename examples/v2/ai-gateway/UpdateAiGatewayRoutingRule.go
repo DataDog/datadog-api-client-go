@@ -20,6 +20,9 @@ func main() {
 				Description:       *datadog.NewNullableString(datadog.PtrString("Routes coding traffic to the fastest available model.")),
 				DisplayName:       *datadog.NewNullableString(datadog.PtrString("Coding fallback")),
 				ExpectedUpdatedAt: datadog.PtrTime(time.Date(2026, 8, 24, 12, 0, 0, 0, time.UTC)),
+				FallbackStatusCodes: []datadogV2.AiGatewayRoutingRuleFallbackStatusCode{
+					datadogV2.AIGATEWAYROUTINGRULEFALLBACKSTATUSCODE_BAD_REQUEST,
+				},
 				RemovedTargetIds: []int64{
 					901,
 				},

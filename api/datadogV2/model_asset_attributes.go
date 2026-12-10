@@ -24,7 +24,7 @@ type AssetAttributes struct {
 	Risks AssetRisks `json:"risks"`
 	// List of teams that own the asset.
 	Teams []string `json:"teams,omitempty"`
-	// The asset type
+	// The asset type. `ServerlessFunction` is deprecated and no longer returned or accepted by the API; use `ServerlessFunctionCode` instead.
 	Type AssetType `json:"type"`
 	// Asset version.
 	Version *AssetVersion `json:"version,omitempty"`
