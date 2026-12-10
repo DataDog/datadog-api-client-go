@@ -1661,7 +1661,6 @@ func NewConfiguration() *Configuration {
 			"v2.ListOIDCCloudAuthPersonaMappings":                       false,
 			"v2.ListOIDCCloudAuthProviders":                             false,
 			"v2.ListTerraformCloudAuthPersonaMappings":                  false,
-			"v2.UpdateAWSCloudAuthIntakeMapping":                        false,
 		},
 		RetryConfiguration: RetryConfiguration{
 			EnableRetry:       false,

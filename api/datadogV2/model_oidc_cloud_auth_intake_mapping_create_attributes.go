@@ -14,8 +14,6 @@ import (
 
 // OIDCCloudAuthIntakeMappingCreateAttributes Attributes for creating a Custom OIDC intake mapping.
 type OIDCCloudAuthIntakeMappingCreateAttributes struct {
-	// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
-	Capabilities []string `json:"capabilities,omitempty"`
 	// Claim conditions that a token must match. Every condition must match. Provide `claim_matchers`
 	// or `identity_pattern`, but not both. You can omit this field when the provider's issuer or
 	// `required_claims` already restrict tokens to your organization.
@@ -46,34 +44,6 @@ func NewOIDCCloudAuthIntakeMappingCreateAttributes(providerId uuid.UUID) *OIDCCl
 func NewOIDCCloudAuthIntakeMappingCreateAttributesWithDefaults() *OIDCCloudAuthIntakeMappingCreateAttributes {
 	this := OIDCCloudAuthIntakeMappingCreateAttributes{}
 	return &this
-}
-
-// GetCapabilities returns the Capabilities field value if set, zero value otherwise.
-func (o *OIDCCloudAuthIntakeMappingCreateAttributes) GetCapabilities() []string {
-	if o == nil || o.Capabilities == nil {
-		var ret []string
-		return ret
-	}
-	return o.Capabilities
-}
-
-// GetCapabilitiesOk returns a tuple with the Capabilities field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *OIDCCloudAuthIntakeMappingCreateAttributes) GetCapabilitiesOk() (*[]string, bool) {
-	if o == nil || o.Capabilities == nil {
-		return nil, false
-	}
-	return &o.Capabilities, true
-}
-
-// HasCapabilities returns a boolean if a field has been set.
-func (o *OIDCCloudAuthIntakeMappingCreateAttributes) HasCapabilities() bool {
-	return o != nil && o.Capabilities != nil
-}
-
-// SetCapabilities gets a reference to the given []string and assigns it to the Capabilities field.
-func (o *OIDCCloudAuthIntakeMappingCreateAttributes) SetCapabilities(v []string) {
-	o.Capabilities = v
 }
 
 // GetClaimMatchers returns the ClaimMatchers field value if set, zero value otherwise.
@@ -161,9 +131,6 @@ func (o OIDCCloudAuthIntakeMappingCreateAttributes) MarshalJSON() ([]byte, error
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.Capabilities != nil {
-		toSerialize["capabilities"] = o.Capabilities
-	}
 	if o.ClaimMatchers != nil {
 		toSerialize["claim_matchers"] = o.ClaimMatchers
 	}
@@ -181,7 +148,6 @@ func (o OIDCCloudAuthIntakeMappingCreateAttributes) MarshalJSON() ([]byte, error
 // UnmarshalJSON deserializes the given payload.
 func (o *OIDCCloudAuthIntakeMappingCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Capabilities    []string                          `json:"capabilities,omitempty"`
 		ClaimMatchers   []OIDCCloudAuthClaimMatcherCreate `json:"claim_matchers,omitempty"`
 		IdentityPattern *string                           `json:"identity_pattern,omitempty"`
 		ProviderId      *uuid.UUID                        `json:"provider_id"`
@@ -194,11 +160,10 @@ func (o *OIDCCloudAuthIntakeMappingCreateAttributes) UnmarshalJSON(bytes []byte)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"capabilities", "claim_matchers", "identity_pattern", "provider_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"claim_matchers", "identity_pattern", "provider_id"})
 	} else {
 		return err
 	}
-	o.Capabilities = all.Capabilities
 	o.ClaimMatchers = all.ClaimMatchers
 	o.IdentityPattern = all.IdentityPattern
 	o.ProviderId = *all.ProviderId

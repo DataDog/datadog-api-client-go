@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// RetentionFilterWithoutAttributes The retention filter object .
+// RetentionFilterWithoutAttributes The retention filter object.
 type RetentionFilterWithoutAttributes struct {
 	// The ID of the retention filter.
 	Id string `json:"id"`
