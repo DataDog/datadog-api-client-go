@@ -31,7 +31,7 @@ type SLOHistoryResponseData struct {
 	//
 	// This is not included in responses for `monitor` based SLOs.
 	Series *SLOHistoryMetrics `json:"series,omitempty"`
-	// mapping of string timeframe to the SLO threshold.
+	// Mapping of string timeframe to the SLO threshold.
 	Thresholds map[string]SLOThreshold `json:"thresholds,omitempty"`
 	// The `to` timestamp in epoch seconds.
 	ToTs *int64 `json:"to_ts,omitempty"`
