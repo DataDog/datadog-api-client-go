@@ -1141,6 +1141,7 @@ func NewConfiguration() *Configuration {
 			"v2.ValidateSecurityMonitoringIntegrationConfig":            false,
 			"v2.ValidateSecurityMonitoringIntegrationCredentials":       false,
 			"v2.GetRuleBasedView":                                       false,
+			"v2.AggregateCostRecommendations":                           false,
 			"v2.CreateUnitCost":                                         false,
 			"v2.DeleteUnitCost":                                         false,
 			"v2.GetCommitmentsCommitmentList":                           false,
