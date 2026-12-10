@@ -17,7 +17,7 @@ type SpansApi datadog.Service
 
 // AggregateSpans Aggregate spans.
 // The API endpoint to aggregate spans into buckets and compute metrics and timeseries.
-// This endpoint is rate limited to `50` requests per minute per organization.
+// This endpoint is rate limited to `300` requests per minute per organization.
 //
 // A request can generate at most 10,000 groups across all `group_by` entries, or 400,000 groups
 // including time buckets when a `timeseries` compute is used. Set `limit` on each `group_by` entry
@@ -118,7 +118,7 @@ func (a *SpansApi) AggregateSpans(ctx _context.Context, body SpansAggregateReque
 // Set `sort` to `timestamp` (oldest first) or `-timestamp` (newest first).
 // Omit `page.cursor` for the first page. For subsequent pages, pass the response
 // `meta.page.after` as `page.cursor` with the same filters and sort, until no cursor is returned.
-// This endpoint is rate limited to `50` requests per minute per organization.
+// This endpoint is rate limited to `300` requests per minute per organization.
 //
 // [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 func (a *SpansApi) ListSpans(ctx _context.Context, body SpansListRequest) (SpansListResponse, *_nethttp.Response, error) {
@@ -324,7 +324,7 @@ func (r *ListSpansGetOptionalParameters) WithPageLimit(pageLimit int32) *ListSpa
 // Use this endpoint to see your latest spans.
 // Omit `page[cursor]` for the first page. For subsequent pages, pass the response
 // `meta.page.after` as `page[cursor]` with the same filters and sort, until no cursor is returned.
-// This endpoint is rate limited to `50` requests per minute per organization.
+// This endpoint is rate limited to `300` requests per minute per organization.
 //
 // [1]: /logs/guide/collect-multiple-logs-with-pagination?tab=v2api
 func (a *SpansApi) ListSpansGet(ctx _context.Context, o ...ListSpansGetOptionalParameters) (SpansListResponse, *_nethttp.Response, error) {
