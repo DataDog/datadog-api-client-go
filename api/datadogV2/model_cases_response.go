@@ -12,6 +12,8 @@ import (
 type CasesResponse struct {
 	// Work items response data
 	Data []Case `json:"data,omitempty"`
+	// Users referenced by the `assignee`, `created_by` and `modified_by` relationships of the work items, with their name, email and handle.
+	Included []CaseIncludedUser `json:"included,omitempty"`
 	// Work items response metadata
 	Meta *CasesResponseMeta `json:"meta,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -64,6 +66,34 @@ func (o *CasesResponse) SetData(v []Case) {
 	o.Data = v
 }
 
+// GetIncluded returns the Included field value if set, zero value otherwise.
+func (o *CasesResponse) GetIncluded() []CaseIncludedUser {
+	if o == nil || o.Included == nil {
+		var ret []CaseIncludedUser
+		return ret
+	}
+	return o.Included
+}
+
+// GetIncludedOk returns a tuple with the Included field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CasesResponse) GetIncludedOk() (*[]CaseIncludedUser, bool) {
+	if o == nil || o.Included == nil {
+		return nil, false
+	}
+	return &o.Included, true
+}
+
+// HasIncluded returns a boolean if a field has been set.
+func (o *CasesResponse) HasIncluded() bool {
+	return o != nil && o.Included != nil
+}
+
+// SetIncluded gets a reference to the given []CaseIncludedUser and assigns it to the Included field.
+func (o *CasesResponse) SetIncluded(v []CaseIncludedUser) {
+	o.Included = v
+}
+
 // GetMeta returns the Meta field value if set, zero value otherwise.
 func (o *CasesResponse) GetMeta() CasesResponseMeta {
 	if o == nil || o.Meta == nil {
@@ -101,6 +131,9 @@ func (o CasesResponse) MarshalJSON() ([]byte, error) {
 	if o.Data != nil {
 		toSerialize["data"] = o.Data
 	}
+	if o.Included != nil {
+		toSerialize["included"] = o.Included
+	}
 	if o.Meta != nil {
 		toSerialize["meta"] = o.Meta
 	}
@@ -114,21 +147,23 @@ func (o CasesResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CasesResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Data []Case             `json:"data,omitempty"`
-		Meta *CasesResponseMeta `json:"meta,omitempty"`
+		Data     []Case             `json:"data,omitempty"`
+		Included []CaseIncludedUser `json:"included,omitempty"`
+		Meta     *CasesResponseMeta `json:"meta,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"data", "meta"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"data", "included", "meta"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.Data = all.Data
+	o.Included = all.Included
 	if all.Meta != nil && all.Meta.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
