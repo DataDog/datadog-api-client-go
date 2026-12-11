@@ -320,6 +320,7 @@
 //   - [CSMThreatsApi.ListCSMThreatsAgentPolicies]
 //   - [CSMThreatsApi.ListCSMThreatsAgentRules]
 //   - [CSMThreatsApi.ListCloudWorkloadSecurityAgentRules]
+//   - [CSMThreatsApi.SearchCSMThreatsAgentEvents]
 //   - [CSMThreatsApi.UpdateCSMThreatsAgentPolicy]
 //   - [CSMThreatsApi.UpdateCSMThreatsAgentRule]
 //   - [CaseManagementApi.AddCaseInsights]

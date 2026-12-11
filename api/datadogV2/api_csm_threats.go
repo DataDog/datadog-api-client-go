@@ -1003,6 +1003,184 @@ func (a *CSMThreatsApi) ListCloudWorkloadSecurityAgentRules(ctx _context.Context
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// SearchCSMThreatsAgentEventsOptionalParameters holds optional parameters for SearchCSMThreatsAgentEvents.
+type SearchCSMThreatsAgentEventsOptionalParameters struct {
+	Body *CSMThreatsAgentEventsSearchRequest
+}
+
+// NewSearchCSMThreatsAgentEventsOptionalParameters creates an empty struct for parameters.
+func NewSearchCSMThreatsAgentEventsOptionalParameters() *SearchCSMThreatsAgentEventsOptionalParameters {
+	this := SearchCSMThreatsAgentEventsOptionalParameters{}
+	return &this
+}
+
+// WithBody sets the corresponding parameter name and returns the struct.
+func (r *SearchCSMThreatsAgentEventsOptionalParameters) WithBody(body CSMThreatsAgentEventsSearchRequest) *SearchCSMThreatsAgentEventsOptionalParameters {
+	r.Body = &body
+	return r
+}
+
+// SearchCSMThreatsAgentEvents Search Workload Protection agent events.
+// Search the events sent by the Workload Protection agent, as shown in the Agent Events explorer.
+// Results are paginated [similarly to logs][1]: pass `meta.page.after` from a response as `page.cursor`
+// to get the next page.
+//
+// The query is always scoped to Workload Protection agent events. Internal agent events are excluded
+// unless `filter.include_internal_events` is `true`. Results respect the caller's data access restrictions.
+//
+// [1]: https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination
+func (a *CSMThreatsApi) SearchCSMThreatsAgentEvents(ctx _context.Context, o ...SearchCSMThreatsAgentEventsOptionalParameters) (CSMThreatsAgentEventsResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPost
+		localVarPostBody    interface{}
+		localVarReturnValue CSMThreatsAgentEventsResponse
+		optionalParams      SearchCSMThreatsAgentEventsOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type SearchCSMThreatsAgentEventsOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.CSMThreatsApi.SearchCSMThreatsAgentEvents")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security_monitoring/cloud_workload_security/agent_events/search"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	if optionalParams.Body != nil {
+		localVarPostBody = &optionalParams.Body
+	}
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// SearchCSMThreatsAgentEventsWithPagination provides a paginated version of SearchCSMThreatsAgentEvents returning a channel with all items.
+func (a *CSMThreatsApi) SearchCSMThreatsAgentEventsWithPagination(ctx _context.Context, o ...SearchCSMThreatsAgentEventsOptionalParameters) (<-chan datadog.PaginationResult[CSMThreatsAgentEvent], func()) {
+	ctx, cancel := _context.WithCancel(ctx)
+	pageSize_ := int32(10)
+	if len(o) == 0 {
+		o = append(o, SearchCSMThreatsAgentEventsOptionalParameters{})
+	}
+	if o[0].Body == nil {
+		o[0].Body = NewCSMThreatsAgentEventsSearchRequest()
+	}
+	if o[0].Body.Page == nil {
+		o[0].Body.Page = NewCSMThreatsAgentEventsQueryPageOptions()
+	}
+	if o[0].Body.Page.Limit != nil {
+		pageSize_ = *o[0].Body.Page.Limit
+	}
+	o[0].Body.Page.Limit = &pageSize_
+
+	items := make(chan datadog.PaginationResult[CSMThreatsAgentEvent], pageSize_)
+	go func() {
+		for {
+			resp, _, err := a.SearchCSMThreatsAgentEvents(ctx, o...)
+			if err != nil {
+				var returnItem CSMThreatsAgentEvent
+				items <- datadog.PaginationResult[CSMThreatsAgentEvent]{Item: returnItem, Error: err}
+				break
+			}
+			respData, ok := resp.GetDataOk()
+			if !ok {
+				break
+			}
+			results := *respData
+
+			for _, item := range results {
+				select {
+				case items <- datadog.PaginationResult[CSMThreatsAgentEvent]{Item: item, Error: nil}:
+				case <-ctx.Done():
+					close(items)
+					return
+				}
+			}
+			if len(results) == 0 {
+				break
+			}
+			cursorMeta, ok := resp.GetMetaOk()
+			if !ok {
+				break
+			}
+			cursorMetaPage, ok := cursorMeta.GetPageOk()
+			if !ok {
+				break
+			}
+			cursorMetaPageAfter, ok := cursorMetaPage.GetAfterOk()
+			if !ok {
+				break
+			}
+
+			o[0].Body.Page.Cursor = cursorMetaPageAfter
+		}
+		close(items)
+	}()
+	return items, cancel
+}
+
 // UpdateCSMThreatsAgentPolicy Update a Workload Protection policy.
 // Update a specific Workload Protection policy.
 // Returns the policy object when the request is successful.
