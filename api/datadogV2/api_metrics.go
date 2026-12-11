@@ -1643,9 +1643,10 @@ func (a *MetricsApi) ListMetricAssets(ctx _context.Context, metricName string) (
 // ListMetricMetadata List metadata for multiple metrics.
 // Get metadata for up to 50 metrics in one request: type, description, units, StatsD interval, percentile and
 // historical metrics settings, how the metric is ingested, and the product that reports it.
-// Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`.
-// The request doesn't fail, and no not-found entry is returned. To find missing metrics, compare the returned `id`
-// values with the names you requested.
+// Results are returned in the order the metrics were requested. Metrics that don't exist are left out of `data`,
+// and no not-found entry is returned. To find missing metrics, compare the returned `id` values with the names you
+// requested. If the service can't check which of the requested metrics belong to your organization, the whole
+// request fails with a server error instead of leaving metrics out; retry the request.
 func (a *MetricsApi) ListMetricMetadata(ctx _context.Context, filterMetricName string) (MetricMetadataListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1711,7 +1712,7 @@ func (a *MetricsApi) ListMetricMetadata(ctx _context.Context, filterMetricName s
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 500 || localVarHTTPResponse.StatusCode == 503 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
