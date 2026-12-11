@@ -31,6 +31,10 @@ type ObservabilityPipelineConfig struct {
 	Processors []ObservabilityPipelineConfigProcessorGroup `json:"processors,omitempty"`
 	// A list of configured data sources for the pipeline.
 	Sources []ObservabilityPipelineConfigSourceItem `json:"sources"`
+	// Optional base64-encoded metadata used for UI rendering. Treat this value as opaque and do not edit it manually.
+	// Preserve the exact value returned by the API when updating a pipeline. Omit it to remove the UI rendering hints.
+	// The decoded JSON object must not exceed 10,240 bytes. Invalid metadata is discarded without rejecting an otherwise valid pipeline.
+	UiMetadata *string `json:"ui_metadata,omitempty"`
 	// Set to `true` to continue using the legacy search syntax while migrating filter queries. After migrating all queries to the new syntax, set to `false`.
 	// The legacy syntax is deprecated and will eventually be removed.
 	// Requires Observability Pipelines Worker 2.11 or later.
@@ -254,6 +258,34 @@ func (o *ObservabilityPipelineConfig) SetSources(v []ObservabilityPipelineConfig
 	o.Sources = v
 }
 
+// GetUiMetadata returns the UiMetadata field value if set, zero value otherwise.
+func (o *ObservabilityPipelineConfig) GetUiMetadata() string {
+	if o == nil || o.UiMetadata == nil {
+		var ret string
+		return ret
+	}
+	return *o.UiMetadata
+}
+
+// GetUiMetadataOk returns a tuple with the UiMetadata field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineConfig) GetUiMetadataOk() (*string, bool) {
+	if o == nil || o.UiMetadata == nil {
+		return nil, false
+	}
+	return o.UiMetadata, true
+}
+
+// HasUiMetadata returns a boolean if a field has been set.
+func (o *ObservabilityPipelineConfig) HasUiMetadata() bool {
+	return o != nil && o.UiMetadata != nil
+}
+
+// SetUiMetadata gets a reference to the given string and assigns it to the UiMetadata field.
+func (o *ObservabilityPipelineConfig) SetUiMetadata(v string) {
+	o.UiMetadata = &v
+}
+
 // GetUseLegacySearchSyntax returns the UseLegacySearchSyntax field value if set, zero value otherwise.
 func (o *ObservabilityPipelineConfig) GetUseLegacySearchSyntax() bool {
 	if o == nil || o.UseLegacySearchSyntax == nil {
@@ -305,6 +337,9 @@ func (o ObservabilityPipelineConfig) MarshalJSON() ([]byte, error) {
 		toSerialize["processors"] = o.Processors
 	}
 	toSerialize["sources"] = o.Sources
+	if o.UiMetadata != nil {
+		toSerialize["ui_metadata"] = o.UiMetadata
+	}
 	if o.UseLegacySearchSyntax != nil {
 		toSerialize["use_legacy_search_syntax"] = o.UseLegacySearchSyntax
 	}
@@ -325,6 +360,7 @@ func (o *ObservabilityPipelineConfig) UnmarshalJSON(bytes []byte) (err error) {
 		ProcessorGroups          []ObservabilityPipelineConfigProcessorGroup   `json:"processor_groups,omitempty"`
 		Processors               []ObservabilityPipelineConfigProcessorGroup   `json:"processors,omitempty"`
 		Sources                  *[]ObservabilityPipelineConfigSourceItem      `json:"sources"`
+		UiMetadata               *string                                       `json:"ui_metadata,omitempty"`
 		UseLegacySearchSyntax    *bool                                         `json:"use_legacy_search_syntax,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -338,7 +374,7 @@ func (o *ObservabilityPipelineConfig) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"anomaly_detection", "destinations", "end_to_end_acknowledgements", "pipeline_type", "processor_groups", "processors", "sources", "use_legacy_search_syntax"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"anomaly_detection", "destinations", "end_to_end_acknowledgements", "pipeline_type", "processor_groups", "processors", "sources", "ui_metadata", "use_legacy_search_syntax"})
 	} else {
 		return err
 	}
@@ -358,6 +394,7 @@ func (o *ObservabilityPipelineConfig) UnmarshalJSON(bytes []byte) (err error) {
 	o.ProcessorGroups = all.ProcessorGroups
 	o.Processors = all.Processors
 	o.Sources = *all.Sources
+	o.UiMetadata = all.UiMetadata
 	o.UseLegacySearchSyntax = all.UseLegacySearchSyntax
 
 	if len(additionalProperties) > 0 {
