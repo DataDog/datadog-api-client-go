@@ -12,11 +12,11 @@ import (
 
 // AWSAssumeRoleUpdate The definition of `AWSAssumeRoleUpdate` object.
 type AWSAssumeRoleUpdate struct {
-	// AWS account the connection is created for
+	// AWS account the connection is created for.
 	AccountId *string `json:"account_id,omitempty"`
-	// The `AWSAssumeRoleUpdate` `generate_new_external_id`.
+	// Pass true if the `external_id` should be regenerated.
 	GenerateNewExternalId *bool `json:"generate_new_external_id,omitempty"`
-	// Role to assume
+	// Role to assume.
 	Role *string `json:"role,omitempty"`
 	// The definition of `AWSAssumeRoleType` object.
 	Type AWSAssumeRoleType `json:"type"`
