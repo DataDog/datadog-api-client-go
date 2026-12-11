@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GithubAppUpdateHostname - Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+// GithubAppUpdateHostname - Override for GitHub Enterprise Server (leave blank for github.com).
 type GithubAppUpdateHostname struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference

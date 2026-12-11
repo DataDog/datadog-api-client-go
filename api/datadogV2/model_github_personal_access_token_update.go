@@ -14,7 +14,7 @@ import (
 type GithubPersonalAccessTokenUpdate struct {
 	// GitHub personal access token.
 	AccessToken *GithubPersonalAccessTokenUpdateAccessToken `json:"access_token,omitempty"`
-	// Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+	// Override for GitHub Enterprise Server (leave blank for github.com).
 	Hostname *GithubPersonalAccessTokenUpdateHostname `json:"hostname,omitempty"`
 	// The credential type for `GithubPersonalAccessToken`.
 	Type GithubPersonalAccessTokenType `json:"type"`

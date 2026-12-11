@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GithubAppUpdateGithubInstallationId - The installation ID of the GitHub App.
+// GithubAppUpdateGithubInstallationId - The installation ID from the URL after installing the app on your org: github.com/organizations/{org}/settings/installations/{id}
 type GithubAppUpdateGithubInstallationId struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference
