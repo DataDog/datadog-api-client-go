@@ -69,7 +69,6 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "CaseManagementTypeApi": reflect.ValueOf(datadogV2.NewCaseManagementTypeApi),
 	    "CaseManagementAttributeApi": reflect.ValueOf(datadogV2.NewCaseManagementAttributeApi),
 	    "SoftwareCatalogApi": reflect.ValueOf(datadogV2.NewSoftwareCatalogApi),
-	    "ChangeManagementApi": reflect.ValueOf(datadogV2.NewChangeManagementApi),
 	    "CIVisibilityGitHubAccountsApi": reflect.ValueOf(datadogV2.NewCIVisibilityGitHubAccountsApi),
 	    "CIVisibilityPipelinesApi": reflect.ValueOf(datadogV2.NewCIVisibilityPipelinesApi),
 	    "TestOptimizationApi": reflect.ValueOf(datadogV2.NewTestOptimizationApi),
