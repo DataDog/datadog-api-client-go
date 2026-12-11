@@ -14,6 +14,10 @@ import (
 type SecurityEntityRiskScoreAttributes struct {
 	// Cloud account IDs associated with the entity.
 	AccountIds []string `json:"accountIds"`
+	// Pre-modifier risk score, before any entity-level multipliers are applied.
+	BaseRiskScore *float64 `json:"baseRiskScore,omitempty"`
+	// Number of raw entities collapsed under this resolved identity. Absent on unresolved rows.
+	ChildEntityCount *int64 `json:"childEntityCount,omitempty"`
 	// Configuration risks associated with the entity
 	ConfigRisks SecurityEntityConfigRisks `json:"configRisks"`
 	// Metadata about the entity from cloud providers
@@ -32,18 +36,32 @@ type SecurityEntityRiskScoreAttributes struct {
 	EntityTypes []string `json:"entityTypes,omitempty"`
 	// Timestamp when the entity was first detected (Unix milliseconds).
 	FirstDetected int64 `json:"firstDetected"`
+	// Identity-provider attributes associated with the entity.
+	// Every field is optional and only present when the underlying identity source provides it.
+	// Array-valued fields can hold multiple values when several identity sources map to the same entity.
+	IdentityAttributes *SecurityEntityIdentityAttributes `json:"identityAttributes,omitempty"`
 	// Title of the most recent signal detected for this entity.
 	LastActivityTitle string `json:"lastActivityTitle"`
 	// Timestamp when the entity was last detected (Unix milliseconds).
 	LastDetected int64 `json:"lastDetected"`
+	// Grouping key for entities resolved against an identity provider.
+	// Set to the resolved identity (for example, an email address) for grouped rows,
+	// and absent for unresolved entities.
+	ResolvedEntityId *string `json:"resolvedEntityID,omitempty"`
+	// Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
+	ResolvedEntityName *string `json:"resolvedEntityName,omitempty"`
 	// Current risk score for the entity.
-	RiskScore int64 `json:"riskScore"`
+	RiskScore float64 `json:"riskScore"`
 	// Change in risk score compared to previous period.
-	RiskScoreEvolution int64 `json:"riskScoreEvolution"`
+	RiskScoreEvolution float64 `json:"riskScoreEvolution"`
 	// Severity level based on risk score
 	Severity SecurityEntityRiskScoreAttributesSeverity `json:"severity"`
 	// Number of risk-contributing security signals detected for this entity.
 	SignalsDetected int64 `json:"signalsDetected"`
+	// Names of the top contributing entities, ordered by contribution. Populated only in grouped-mode responses.
+	TopContributorNames []string `json:"topContributorNames,omitempty"`
+	// Risk scores of the top contributing entities, aligned by index with the top contributor names. Populated only in grouped-mode responses.
+	TopContributorScores []float64 `json:"topContributorScores,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -53,7 +71,7 @@ type SecurityEntityRiskScoreAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewSecurityEntityRiskScoreAttributes(accountIds []string, configRisks SecurityEntityConfigRisks, entityMetadata SecurityEntityMetadata, entityProviders []string, entitySubTypes []string, firstDetected int64, lastActivityTitle string, lastDetected int64, riskScore int64, riskScoreEvolution int64, severity SecurityEntityRiskScoreAttributesSeverity, signalsDetected int64) *SecurityEntityRiskScoreAttributes {
+func NewSecurityEntityRiskScoreAttributes(accountIds []string, configRisks SecurityEntityConfigRisks, entityMetadata SecurityEntityMetadata, entityProviders []string, entitySubTypes []string, firstDetected int64, lastActivityTitle string, lastDetected int64, riskScore float64, riskScoreEvolution float64, severity SecurityEntityRiskScoreAttributesSeverity, signalsDetected int64) *SecurityEntityRiskScoreAttributes {
 	this := SecurityEntityRiskScoreAttributes{}
 	this.AccountIds = accountIds
 	this.ConfigRisks = configRisks
@@ -99,6 +117,62 @@ func (o *SecurityEntityRiskScoreAttributes) GetAccountIdsOk() (*[]string, bool) 
 // SetAccountIds sets field value.
 func (o *SecurityEntityRiskScoreAttributes) SetAccountIds(v []string) {
 	o.AccountIds = v
+}
+
+// GetBaseRiskScore returns the BaseRiskScore field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetBaseRiskScore() float64 {
+	if o == nil || o.BaseRiskScore == nil {
+		var ret float64
+		return ret
+	}
+	return *o.BaseRiskScore
+}
+
+// GetBaseRiskScoreOk returns a tuple with the BaseRiskScore field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetBaseRiskScoreOk() (*float64, bool) {
+	if o == nil || o.BaseRiskScore == nil {
+		return nil, false
+	}
+	return o.BaseRiskScore, true
+}
+
+// HasBaseRiskScore returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasBaseRiskScore() bool {
+	return o != nil && o.BaseRiskScore != nil
+}
+
+// SetBaseRiskScore gets a reference to the given float64 and assigns it to the BaseRiskScore field.
+func (o *SecurityEntityRiskScoreAttributes) SetBaseRiskScore(v float64) {
+	o.BaseRiskScore = &v
+}
+
+// GetChildEntityCount returns the ChildEntityCount field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetChildEntityCount() int64 {
+	if o == nil || o.ChildEntityCount == nil {
+		var ret int64
+		return ret
+	}
+	return *o.ChildEntityCount
+}
+
+// GetChildEntityCountOk returns a tuple with the ChildEntityCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetChildEntityCountOk() (*int64, bool) {
+	if o == nil || o.ChildEntityCount == nil {
+		return nil, false
+	}
+	return o.ChildEntityCount, true
+}
+
+// HasChildEntityCount returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasChildEntityCount() bool {
+	return o != nil && o.ChildEntityCount != nil
+}
+
+// SetChildEntityCount gets a reference to the given int64 and assigns it to the ChildEntityCount field.
+func (o *SecurityEntityRiskScoreAttributes) SetChildEntityCount(v int64) {
+	o.ChildEntityCount = &v
 }
 
 // GetConfigRisks returns the ConfigRisks field value.
@@ -328,6 +402,34 @@ func (o *SecurityEntityRiskScoreAttributes) SetFirstDetected(v int64) {
 	o.FirstDetected = v
 }
 
+// GetIdentityAttributes returns the IdentityAttributes field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetIdentityAttributes() SecurityEntityIdentityAttributes {
+	if o == nil || o.IdentityAttributes == nil {
+		var ret SecurityEntityIdentityAttributes
+		return ret
+	}
+	return *o.IdentityAttributes
+}
+
+// GetIdentityAttributesOk returns a tuple with the IdentityAttributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetIdentityAttributesOk() (*SecurityEntityIdentityAttributes, bool) {
+	if o == nil || o.IdentityAttributes == nil {
+		return nil, false
+	}
+	return o.IdentityAttributes, true
+}
+
+// HasIdentityAttributes returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasIdentityAttributes() bool {
+	return o != nil && o.IdentityAttributes != nil
+}
+
+// SetIdentityAttributes gets a reference to the given SecurityEntityIdentityAttributes and assigns it to the IdentityAttributes field.
+func (o *SecurityEntityRiskScoreAttributes) SetIdentityAttributes(v SecurityEntityIdentityAttributes) {
+	o.IdentityAttributes = &v
+}
+
 // GetLastActivityTitle returns the LastActivityTitle field value.
 func (o *SecurityEntityRiskScoreAttributes) GetLastActivityTitle() string {
 	if o == nil {
@@ -374,10 +476,66 @@ func (o *SecurityEntityRiskScoreAttributes) SetLastDetected(v int64) {
 	o.LastDetected = v
 }
 
+// GetResolvedEntityId returns the ResolvedEntityId field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetResolvedEntityId() string {
+	if o == nil || o.ResolvedEntityId == nil {
+		var ret string
+		return ret
+	}
+	return *o.ResolvedEntityId
+}
+
+// GetResolvedEntityIdOk returns a tuple with the ResolvedEntityId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetResolvedEntityIdOk() (*string, bool) {
+	if o == nil || o.ResolvedEntityId == nil {
+		return nil, false
+	}
+	return o.ResolvedEntityId, true
+}
+
+// HasResolvedEntityId returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasResolvedEntityId() bool {
+	return o != nil && o.ResolvedEntityId != nil
+}
+
+// SetResolvedEntityId gets a reference to the given string and assigns it to the ResolvedEntityId field.
+func (o *SecurityEntityRiskScoreAttributes) SetResolvedEntityId(v string) {
+	o.ResolvedEntityId = &v
+}
+
+// GetResolvedEntityName returns the ResolvedEntityName field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetResolvedEntityName() string {
+	if o == nil || o.ResolvedEntityName == nil {
+		var ret string
+		return ret
+	}
+	return *o.ResolvedEntityName
+}
+
+// GetResolvedEntityNameOk returns a tuple with the ResolvedEntityName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetResolvedEntityNameOk() (*string, bool) {
+	if o == nil || o.ResolvedEntityName == nil {
+		return nil, false
+	}
+	return o.ResolvedEntityName, true
+}
+
+// HasResolvedEntityName returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasResolvedEntityName() bool {
+	return o != nil && o.ResolvedEntityName != nil
+}
+
+// SetResolvedEntityName gets a reference to the given string and assigns it to the ResolvedEntityName field.
+func (o *SecurityEntityRiskScoreAttributes) SetResolvedEntityName(v string) {
+	o.ResolvedEntityName = &v
+}
+
 // GetRiskScore returns the RiskScore field value.
-func (o *SecurityEntityRiskScoreAttributes) GetRiskScore() int64 {
+func (o *SecurityEntityRiskScoreAttributes) GetRiskScore() float64 {
 	if o == nil {
-		var ret int64
+		var ret float64
 		return ret
 	}
 	return o.RiskScore
@@ -385,7 +543,7 @@ func (o *SecurityEntityRiskScoreAttributes) GetRiskScore() int64 {
 
 // GetRiskScoreOk returns a tuple with the RiskScore field value
 // and a boolean to check if the value has been set.
-func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreOk() (*int64, bool) {
+func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -393,14 +551,14 @@ func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreOk() (*int64, bool) {
 }
 
 // SetRiskScore sets field value.
-func (o *SecurityEntityRiskScoreAttributes) SetRiskScore(v int64) {
+func (o *SecurityEntityRiskScoreAttributes) SetRiskScore(v float64) {
 	o.RiskScore = v
 }
 
 // GetRiskScoreEvolution returns the RiskScoreEvolution field value.
-func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolution() int64 {
+func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolution() float64 {
 	if o == nil {
-		var ret int64
+		var ret float64
 		return ret
 	}
 	return o.RiskScoreEvolution
@@ -408,7 +566,7 @@ func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolution() int64 {
 
 // GetRiskScoreEvolutionOk returns a tuple with the RiskScoreEvolution field value
 // and a boolean to check if the value has been set.
-func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolutionOk() (*int64, bool) {
+func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolutionOk() (*float64, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -416,7 +574,7 @@ func (o *SecurityEntityRiskScoreAttributes) GetRiskScoreEvolutionOk() (*int64, b
 }
 
 // SetRiskScoreEvolution sets field value.
-func (o *SecurityEntityRiskScoreAttributes) SetRiskScoreEvolution(v int64) {
+func (o *SecurityEntityRiskScoreAttributes) SetRiskScoreEvolution(v float64) {
 	o.RiskScoreEvolution = v
 }
 
@@ -466,6 +624,62 @@ func (o *SecurityEntityRiskScoreAttributes) SetSignalsDetected(v int64) {
 	o.SignalsDetected = v
 }
 
+// GetTopContributorNames returns the TopContributorNames field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetTopContributorNames() []string {
+	if o == nil || o.TopContributorNames == nil {
+		var ret []string
+		return ret
+	}
+	return o.TopContributorNames
+}
+
+// GetTopContributorNamesOk returns a tuple with the TopContributorNames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetTopContributorNamesOk() (*[]string, bool) {
+	if o == nil || o.TopContributorNames == nil {
+		return nil, false
+	}
+	return &o.TopContributorNames, true
+}
+
+// HasTopContributorNames returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasTopContributorNames() bool {
+	return o != nil && o.TopContributorNames != nil
+}
+
+// SetTopContributorNames gets a reference to the given []string and assigns it to the TopContributorNames field.
+func (o *SecurityEntityRiskScoreAttributes) SetTopContributorNames(v []string) {
+	o.TopContributorNames = v
+}
+
+// GetTopContributorScores returns the TopContributorScores field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetTopContributorScores() []float64 {
+	if o == nil || o.TopContributorScores == nil {
+		var ret []float64
+		return ret
+	}
+	return o.TopContributorScores
+}
+
+// GetTopContributorScoresOk returns a tuple with the TopContributorScores field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetTopContributorScoresOk() (*[]float64, bool) {
+	if o == nil || o.TopContributorScores == nil {
+		return nil, false
+	}
+	return &o.TopContributorScores, true
+}
+
+// HasTopContributorScores returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasTopContributorScores() bool {
+	return o != nil && o.TopContributorScores != nil
+}
+
+// SetTopContributorScores gets a reference to the given []float64 and assigns it to the TopContributorScores field.
+func (o *SecurityEntityRiskScoreAttributes) SetTopContributorScores(v []float64) {
+	o.TopContributorScores = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o SecurityEntityRiskScoreAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -473,6 +687,12 @@ func (o SecurityEntityRiskScoreAttributes) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["accountIds"] = o.AccountIds
+	if o.BaseRiskScore != nil {
+		toSerialize["baseRiskScore"] = o.BaseRiskScore
+	}
+	if o.ChildEntityCount != nil {
+		toSerialize["childEntityCount"] = o.ChildEntityCount
+	}
 	toSerialize["configRisks"] = o.ConfigRisks
 	toSerialize["entityMetadata"] = o.EntityMetadata
 	if o.EntityName != nil {
@@ -490,12 +710,27 @@ func (o SecurityEntityRiskScoreAttributes) MarshalJSON() ([]byte, error) {
 		toSerialize["entityTypes"] = o.EntityTypes
 	}
 	toSerialize["firstDetected"] = o.FirstDetected
+	if o.IdentityAttributes != nil {
+		toSerialize["identityAttributes"] = o.IdentityAttributes
+	}
 	toSerialize["lastActivityTitle"] = o.LastActivityTitle
 	toSerialize["lastDetected"] = o.LastDetected
+	if o.ResolvedEntityId != nil {
+		toSerialize["resolvedEntityID"] = o.ResolvedEntityId
+	}
+	if o.ResolvedEntityName != nil {
+		toSerialize["resolvedEntityName"] = o.ResolvedEntityName
+	}
 	toSerialize["riskScore"] = o.RiskScore
 	toSerialize["riskScoreEvolution"] = o.RiskScoreEvolution
 	toSerialize["severity"] = o.Severity
 	toSerialize["signalsDetected"] = o.SignalsDetected
+	if o.TopContributorNames != nil {
+		toSerialize["topContributorNames"] = o.TopContributorNames
+	}
+	if o.TopContributorScores != nil {
+		toSerialize["topContributorScores"] = o.TopContributorScores
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -506,22 +741,29 @@ func (o SecurityEntityRiskScoreAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		AccountIds         *[]string                                  `json:"accountIds"`
-		ConfigRisks        *SecurityEntityConfigRisks                 `json:"configRisks"`
-		EntityMetadata     *SecurityEntityMetadata                    `json:"entityMetadata"`
-		EntityName         *string                                    `json:"entityName,omitempty"`
-		EntityProviders    *[]string                                  `json:"entityProviders"`
-		EntityRoles        []string                                   `json:"entityRoles,omitempty"`
-		EntitySubTypes     *[]string                                  `json:"entitySubTypes"`
-		EntityType         *string                                    `json:"entityType,omitempty"`
-		EntityTypes        []string                                   `json:"entityTypes,omitempty"`
-		FirstDetected      *int64                                     `json:"firstDetected"`
-		LastActivityTitle  *string                                    `json:"lastActivityTitle"`
-		LastDetected       *int64                                     `json:"lastDetected"`
-		RiskScore          *int64                                     `json:"riskScore"`
-		RiskScoreEvolution *int64                                     `json:"riskScoreEvolution"`
-		Severity           *SecurityEntityRiskScoreAttributesSeverity `json:"severity"`
-		SignalsDetected    *int64                                     `json:"signalsDetected"`
+		AccountIds           *[]string                                  `json:"accountIds"`
+		BaseRiskScore        *float64                                   `json:"baseRiskScore,omitempty"`
+		ChildEntityCount     *int64                                     `json:"childEntityCount,omitempty"`
+		ConfigRisks          *SecurityEntityConfigRisks                 `json:"configRisks"`
+		EntityMetadata       *SecurityEntityMetadata                    `json:"entityMetadata"`
+		EntityName           *string                                    `json:"entityName,omitempty"`
+		EntityProviders      *[]string                                  `json:"entityProviders"`
+		EntityRoles          []string                                   `json:"entityRoles,omitempty"`
+		EntitySubTypes       *[]string                                  `json:"entitySubTypes"`
+		EntityType           *string                                    `json:"entityType,omitempty"`
+		EntityTypes          []string                                   `json:"entityTypes,omitempty"`
+		FirstDetected        *int64                                     `json:"firstDetected"`
+		IdentityAttributes   *SecurityEntityIdentityAttributes          `json:"identityAttributes,omitempty"`
+		LastActivityTitle    *string                                    `json:"lastActivityTitle"`
+		LastDetected         *int64                                     `json:"lastDetected"`
+		ResolvedEntityId     *string                                    `json:"resolvedEntityID,omitempty"`
+		ResolvedEntityName   *string                                    `json:"resolvedEntityName,omitempty"`
+		RiskScore            *float64                                   `json:"riskScore"`
+		RiskScoreEvolution   *float64                                   `json:"riskScoreEvolution"`
+		Severity             *SecurityEntityRiskScoreAttributesSeverity `json:"severity"`
+		SignalsDetected      *int64                                     `json:"signalsDetected"`
+		TopContributorNames  []string                                   `json:"topContributorNames,omitempty"`
+		TopContributorScores []float64                                  `json:"topContributorScores,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -564,13 +806,15 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"accountIds", "configRisks", "entityMetadata", "entityName", "entityProviders", "entityRoles", "entitySubTypes", "entityType", "entityTypes", "firstDetected", "lastActivityTitle", "lastDetected", "riskScore", "riskScoreEvolution", "severity", "signalsDetected"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"accountIds", "baseRiskScore", "childEntityCount", "configRisks", "entityMetadata", "entityName", "entityProviders", "entityRoles", "entitySubTypes", "entityType", "entityTypes", "firstDetected", "identityAttributes", "lastActivityTitle", "lastDetected", "resolvedEntityID", "resolvedEntityName", "riskScore", "riskScoreEvolution", "severity", "signalsDetected", "topContributorNames", "topContributorScores"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.AccountIds = *all.AccountIds
+	o.BaseRiskScore = all.BaseRiskScore
+	o.ChildEntityCount = all.ChildEntityCount
 	if all.ConfigRisks.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
@@ -586,8 +830,14 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 	o.EntityType = all.EntityType
 	o.EntityTypes = all.EntityTypes
 	o.FirstDetected = *all.FirstDetected
+	if all.IdentityAttributes != nil && all.IdentityAttributes.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.IdentityAttributes = all.IdentityAttributes
 	o.LastActivityTitle = *all.LastActivityTitle
 	o.LastDetected = *all.LastDetected
+	o.ResolvedEntityId = all.ResolvedEntityId
+	o.ResolvedEntityName = all.ResolvedEntityName
 	o.RiskScore = *all.RiskScore
 	o.RiskScoreEvolution = *all.RiskScoreEvolution
 	if !all.Severity.IsValid() {
@@ -596,6 +846,8 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 		o.Severity = *all.Severity
 	}
 	o.SignalsDetected = *all.SignalsDetected
+	o.TopContributorNames = all.TopContributorNames
+	o.TopContributorScores = all.TopContributorScores
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
