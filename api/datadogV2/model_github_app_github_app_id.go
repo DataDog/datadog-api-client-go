@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GithubAppGithubAppId - The numeric ID of the GitHub App.
+// GithubAppGithubAppId - The numeric ID of your GitHub App, found on the app settings page.
 type GithubAppGithubAppId struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference

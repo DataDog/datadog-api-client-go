@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GithubAppPrivateKey - PEM-encoded RSA private key for the GitHub App.
+// GithubAppPrivateKey - PEM-encoded RSA private key generated from the GitHub App settings page.
 type GithubAppPrivateKey struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference

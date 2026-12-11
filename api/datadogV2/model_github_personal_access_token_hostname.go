@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GithubPersonalAccessTokenHostname - Hostname of the GitHub Enterprise Server. Omit this field for github.com.
+// GithubPersonalAccessTokenHostname - Override for GitHub Enterprise Server (leave blank for github.com).
 type GithubPersonalAccessTokenHostname struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference
