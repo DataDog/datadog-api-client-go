@@ -4518,7 +4518,7 @@ func (a *CaseManagementApi) UnwatchCase(ctx _context.Context, caseId string, use
 }
 
 // UpdateAttributes Update case attributes.
-// Update work item attributes
+// Replace the attributes of a work item. Keys that are not in the request are removed. To change one key, get the current `attributes` with the "Get the details of a work item" endpoint and send the full map.
 func (a *CaseManagementApi) UpdateAttributes(ctx _context.Context, caseId string, body CaseUpdateAttributesRequest) (CaseResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -4871,7 +4871,7 @@ func (a *CaseManagementApi) UpdateCaseCustomAttribute(ctx _context.Context, case
 }
 
 // UpdateCaseDescription Update case description.
-// Update work item description
+// Replace the description of a work item. To add text, get the current description with the "Get the details of a work item" endpoint and send the old and new text together. To post running updates, use the "Add a comment to a work item" endpoint.
 func (a *CaseManagementApi) UpdateCaseDescription(ctx _context.Context, caseId string, body CaseUpdateDescriptionRequest) (CaseResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
