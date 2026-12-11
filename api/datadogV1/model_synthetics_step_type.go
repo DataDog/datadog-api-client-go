@@ -25,6 +25,7 @@ const (
 	SYNTHETICSSTEPTYPE_ASSERT_PAGE_CONTAINS      SyntheticsStepType = "assertPageContains"
 	SYNTHETICSSTEPTYPE_ASSERT_PAGE_LACKS         SyntheticsStepType = "assertPageLacks"
 	SYNTHETICSSTEPTYPE_ASSERT_REQUESTS           SyntheticsStepType = "assertRequests"
+	SYNTHETICSSTEPTYPE_ASSERT_VIDEO_PLAYING      SyntheticsStepType = "assertVideoPlaying"
 	SYNTHETICSSTEPTYPE_CLICK                     SyntheticsStepType = "click"
 	SYNTHETICSSTEPTYPE_DRAG                      SyntheticsStepType = "drag"
 	SYNTHETICSSTEPTYPE_DROP                      SyntheticsStepType = "drop"
@@ -57,6 +58,7 @@ var allowedSyntheticsStepTypeEnumValues = []SyntheticsStepType{
 	SYNTHETICSSTEPTYPE_ASSERT_PAGE_CONTAINS,
 	SYNTHETICSSTEPTYPE_ASSERT_PAGE_LACKS,
 	SYNTHETICSSTEPTYPE_ASSERT_REQUESTS,
+	SYNTHETICSSTEPTYPE_ASSERT_VIDEO_PLAYING,
 	SYNTHETICSSTEPTYPE_CLICK,
 	SYNTHETICSSTEPTYPE_DRAG,
 	SYNTHETICSSTEPTYPE_DROP,
