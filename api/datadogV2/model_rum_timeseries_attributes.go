@@ -16,7 +16,7 @@ type RUMTimeseriesAttributes struct {
 	Data RUMTimeseriesColumns `json:"data"`
 	// Requested timeseries name.
 	Name string `json:"name"`
-	// Stored timeseries schema (`object-v2`).
+	// Timeseries schema.
 	Schema string `json:"schema"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
