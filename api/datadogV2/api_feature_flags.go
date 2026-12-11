@@ -770,6 +770,104 @@ func (a *FeatureFlagsApi) CreateFlagSuggestion(ctx _context.Context, featureFlag
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// CreateSavedFilter Create a saved filter.
+// Creates a saved filter: a reusable set of targeting conditions that many feature flags can reference.
+// Datadog generates the saved filter ID; use the `data.id` returned in the response to reference the filter
+// from dependent operations.
+// Supports both `RULES` and `LIST` filters. Must contain at least one targeting rule.
+// Filter names are unique within an organization, so a name that is already in use returns `409 Conflict`.
+// Saved filters cannot reference other saved filters; a condition carrying a saved filter reference returns
+// `400 Bad Request`. A saved filter can be referenced from a feature flag's allocation targeting rules and
+// from experiment protocol targeting rules.
+// The optional `migration_metadata` attribute is returned by this operation and by the list operation, which
+// lets a migration tool recognize the filters it has already imported and make a re-run idempotent.
+func (a *FeatureFlagsApi) CreateSavedFilter(ctx _context.Context, body CreateSavedFilterRequest) (SavedFilterResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPost
+		localVarPostBody    interface{}
+		localVarReturnValue SavedFilterResponse
+	)
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.CreateSavedFilter")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/feature-flags/saved-filters"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	localVarPostBody = &body
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 409 {
+			var v SavedFilterJSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // CreateVariantForFeatureFlagOptionalParameters holds optional parameters for CreateVariantForFeatureFlag.
 type CreateVariantForFeatureFlagOptionalParameters struct {
 	CreationSource *FeatureFlagCreationSource
@@ -2541,6 +2639,144 @@ func (a *FeatureFlagsApi) ListFeatureFlagsEnvironments(ctx _context.Context, o .
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
 		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// ListSavedFiltersOptionalParameters holds optional parameters for ListSavedFilters.
+type ListSavedFiltersOptionalParameters struct {
+	Search          *string
+	Offset          *int64
+	IncludeArchived *bool
+	IncludeRules    *bool
+}
+
+// NewListSavedFiltersOptionalParameters creates an empty struct for parameters.
+func NewListSavedFiltersOptionalParameters() *ListSavedFiltersOptionalParameters {
+	this := ListSavedFiltersOptionalParameters{}
+	return &this
+}
+
+// WithSearch sets the corresponding parameter name and returns the struct.
+func (r *ListSavedFiltersOptionalParameters) WithSearch(search string) *ListSavedFiltersOptionalParameters {
+	r.Search = &search
+	return r
+}
+
+// WithOffset sets the corresponding parameter name and returns the struct.
+func (r *ListSavedFiltersOptionalParameters) WithOffset(offset int64) *ListSavedFiltersOptionalParameters {
+	r.Offset = &offset
+	return r
+}
+
+// WithIncludeArchived sets the corresponding parameter name and returns the struct.
+func (r *ListSavedFiltersOptionalParameters) WithIncludeArchived(includeArchived bool) *ListSavedFiltersOptionalParameters {
+	r.IncludeArchived = &includeArchived
+	return r
+}
+
+// WithIncludeRules sets the corresponding parameter name and returns the struct.
+func (r *ListSavedFiltersOptionalParameters) WithIncludeRules(includeRules bool) *ListSavedFiltersOptionalParameters {
+	r.IncludeRules = &includeRules
+	return r
+}
+
+// ListSavedFilters List saved filters.
+// Returns a page of saved filters for the organization, each with the number of feature flags that reference it.
+// Page size is fixed at 50; paginate by stepping `offset`. The `meta.total` field carries the full count.
+// Each item includes `migration_metadata` when present, which lets a migration tool match filters against its
+// source system without fetching each one individually.
+func (a *FeatureFlagsApi) ListSavedFilters(ctx _context.Context, o ...ListSavedFiltersOptionalParameters) (SavedFiltersListResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue SavedFiltersListResponse
+		optionalParams      ListSavedFiltersOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListSavedFiltersOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.FeatureFlagsApi.ListSavedFilters")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/feature-flags/saved-filters"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if optionalParams.Search != nil {
+		localVarQueryParams.Add("search", datadog.ParameterToString(*optionalParams.Search, ""))
+	}
+	if optionalParams.Offset != nil {
+		localVarQueryParams.Add("offset", datadog.ParameterToString(*optionalParams.Offset, ""))
+	}
+	if optionalParams.IncludeArchived != nil {
+		localVarQueryParams.Add("include_archived", datadog.ParameterToString(*optionalParams.IncludeArchived, ""))
+	}
+	if optionalParams.IncludeRules != nil {
+		localVarQueryParams.Add("include_rules", datadog.ParameterToString(*optionalParams.IncludeRules, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
