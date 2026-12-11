@@ -1,0 +1,38 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+
+// List of APIs:
+//   - [ProductCatalogApi.ListProductCatalogSKUs]
+//   - [SeatsApi.AssignSeatsUser]
+//   - [SeatsApi.GetSeatsUsers]
+//   - [SeatsApi.UnassignSeatsUser]
+//   - [UsageMeteringApi.CreateQuotas]
+//   - [UsageMeteringApi.CreateTemporaryGrantRequest]
+//   - [UsageMeteringApi.DeletePendingQuota]
+//   - [UsageMeteringApi.DeleteQuota]
+//   - [UsageMeteringApi.DeleteRequestedTemporaryGrant]
+//   - [UsageMeteringApi.DeleteTemporaryGrantRequest]
+//   - [UsageMeteringApi.GetActiveBillingDimensions]
+//   - [UsageMeteringApi.GetBillingDimensionMapping]
+//   - [UsageMeteringApi.GetCostByOrg]
+//   - [UsageMeteringApi.GetEstimatedCostByOrg]
+//   - [UsageMeteringApi.GetHistoricalCostByOrg]
+//   - [UsageMeteringApi.GetHourlyUsage]
+//   - [UsageMeteringApi.GetMonthlyCostAttribution]
+//   - [UsageMeteringApi.GetMyTemporaryGrantRequest]
+//   - [UsageMeteringApi.GetProjectedCost]
+//   - [UsageMeteringApi.GetQuota]
+//   - [UsageMeteringApi.GetTemporaryGrantRequest]
+//   - [UsageMeteringApi.GetUsageApplicationSecurityMonitoring]
+//   - [UsageMeteringApi.GetUsageAttributionTypes]
+//   - [UsageMeteringApi.GetUsageLambdaTracedInvocations]
+//   - [UsageMeteringApi.GetUsageMonthlyResources]
+//   - [UsageMeteringApi.GetUsageObservabilityPipelines]
+//   - [UsageMeteringApi.GetUsageSummaryAvailableFields]
+//   - [UsageMeteringApi.ListMyTemporaryGrantRequests]
+//   - [UsageMeteringApi.ListQuotas]
+//   - [UsageMeteringApi.ListTemporaryGrantRequests]
+//   - [UsageMeteringApi.UpdateQuota]
+//   - [UsageMeteringApi.UpdateTemporaryGrantRequest]
+package datadogV2
