@@ -19,6 +19,9 @@ type ApplicationSecurityApi datadog.Service
 
 // CreateApplicationSecurityWafCustomRule Create a WAF custom rule.
 // Create a new WAF custom rule with the given parameters.
+// The server generates the rule ID; any `id` sent in the request is ignored.
+// If another rule has the same name, the new rule is renamed to `<name> - N`.
+// Making a `business_logic` rule blocking returns a 403.
 func (a *ApplicationSecurityApi) CreateApplicationSecurityWafCustomRule(ctx _context.Context, body ApplicationSecurityWafCustomRuleCreateRequest) (ApplicationSecurityWafCustomRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -74,8 +77,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafCustomRule(ctx _con
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -83,8 +86,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafCustomRule(ctx _con
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -108,6 +111,7 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafCustomRule(ctx _con
 
 // CreateApplicationSecurityWafExclusionFilter Create a WAF exclusion filter.
 // Create a new WAF exclusion filter with the given parameters.
+// The server generates the exclusion filter ID; any `id` sent in the request is ignored.
 //
 // A request matched by an exclusion filter will be ignored by the Application Security WAF product.
 // Go to https://app.datadoghq.com/security/appsec/passlist to review existing exclusion filters (also called passlist entries).
@@ -166,8 +170,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafExclusionFilter(ctx
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -175,8 +179,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafExclusionFilter(ctx
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -199,7 +203,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafExclusionFilter(ctx
 }
 
 // CreateApplicationSecurityWafPolicy Create a WAF Policy.
-// Create a new WAF policy.
+// Create a new WAF policy. The server generates the policy ID; any `id` sent in the request is ignored.
+// Set `basedOn` to clone an existing policy.
 func (a *ApplicationSecurityApi) CreateApplicationSecurityWafPolicy(ctx _context.Context, body ApplicationSecurityPolicyCreateRequest) (ApplicationSecurityPolicyResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -255,8 +260,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafPolicy(ctx _context
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -264,8 +269,8 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafPolicy(ctx _context
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -341,7 +346,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafCustomRule(ctx _con
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -350,7 +355,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafCustomRule(ctx _con
 			newErr.ErrorModel = v
 			return localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -418,7 +423,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafExclusionFilter(ctx
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -427,7 +432,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafExclusionFilter(ctx
 			newErr.ErrorModel = v
 			return localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -495,7 +500,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafPolicy(ctx _context
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -504,7 +509,7 @@ func (a *ApplicationSecurityApi) DeleteApplicationSecurityWafPolicy(ctx _context
 			newErr.ErrorModel = v
 			return localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -582,7 +587,7 @@ func (a *ApplicationSecurityApi) GetApplicationSecurityWafCustomRule(ctx _contex
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -660,7 +665,7 @@ func (a *ApplicationSecurityApi) GetApplicationSecurityWafExclusionFilter(ctx _c
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -669,7 +674,7 @@ func (a *ApplicationSecurityApi) GetApplicationSecurityWafExclusionFilter(ctx _c
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -756,7 +761,7 @@ func (a *ApplicationSecurityApi) GetApplicationSecurityWafPolicy(ctx _context.Co
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -964,14 +969,46 @@ func (a *ApplicationSecurityApi) ListApplicationSecurityWAFCustomRules(ctx _cont
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ListApplicationSecurityWAFPoliciesOptionalParameters holds optional parameters for ListApplicationSecurityWAFPolicies.
+type ListApplicationSecurityWAFPoliciesOptionalParameters struct {
+	FilterEnv     *string
+	FilterService *string
+}
+
+// NewListApplicationSecurityWAFPoliciesOptionalParameters creates an empty struct for parameters.
+func NewListApplicationSecurityWAFPoliciesOptionalParameters() *ListApplicationSecurityWAFPoliciesOptionalParameters {
+	this := ListApplicationSecurityWAFPoliciesOptionalParameters{}
+	return &this
+}
+
+// WithFilterEnv sets the corresponding parameter name and returns the struct.
+func (r *ListApplicationSecurityWAFPoliciesOptionalParameters) WithFilterEnv(filterEnv string) *ListApplicationSecurityWAFPoliciesOptionalParameters {
+	r.FilterEnv = &filterEnv
+	return r
+}
+
+// WithFilterService sets the corresponding parameter name and returns the struct.
+func (r *ListApplicationSecurityWAFPoliciesOptionalParameters) WithFilterService(filterService string) *ListApplicationSecurityWAFPoliciesOptionalParameters {
+	r.FilterService = &filterService
+	return r
+}
+
 // ListApplicationSecurityWAFPolicies List all WAF policies.
 // Retrieve a list of WAF policies.
-func (a *ApplicationSecurityApi) ListApplicationSecurityWAFPolicies(ctx _context.Context) (ApplicationSecurityPolicyListResponse, *_nethttp.Response, error) {
+func (a *ApplicationSecurityApi) ListApplicationSecurityWAFPolicies(ctx _context.Context, o ...ListApplicationSecurityWAFPoliciesOptionalParameters) (ApplicationSecurityPolicyListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
 		localVarReturnValue ApplicationSecurityPolicyListResponse
+		optionalParams      ListApplicationSecurityWAFPoliciesOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListApplicationSecurityWAFPoliciesOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ApplicationSecurityApi.ListApplicationSecurityWAFPolicies")
 	if err != nil {
@@ -983,6 +1020,12 @@ func (a *ApplicationSecurityApi) ListApplicationSecurityWAFPolicies(ctx _context
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.FilterEnv != nil {
+		localVarQueryParams.Add("filter[env]", datadog.ParameterToString(*optionalParams.FilterEnv, ""))
+	}
+	if optionalParams.FilterService != nil {
+		localVarQueryParams.Add("filter[service]", datadog.ParameterToString(*optionalParams.FilterService, ""))
+	}
 	localVarHeaderParams["Accept"] = "application/json"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -1139,6 +1182,8 @@ func (a *ApplicationSecurityApi) ListApplicationSecurityWafExclusionFilters(ctx 
 // UpdateApplicationSecurityWafCustomRule Update a WAF Custom Rule.
 // Update a specific WAF custom Rule.
 // Returns the Custom Rule object when the request is successful.
+// If no custom rule has the given ID, the rule is created with that ID.
+// Making a `business_logic` rule blocking returns a 403.
 func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _context.Context, customRuleId string, body ApplicationSecurityWafCustomRuleUpdateRequest) (ApplicationSecurityWafCustomRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -1195,8 +1240,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _con
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -1204,8 +1249,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _con
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -1286,8 +1331,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafExclusionFilter(ctx
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -1295,8 +1340,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafExclusionFilter(ctx
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -1377,8 +1422,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafPolicy(ctx _context
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 {
-			var v APIErrorResponse
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr
@@ -1386,8 +1431,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafPolicy(ctx _context
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
-			var v JSONAPIErrorResponse
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
 				return localVarReturnValue, localVarHTTPResponse, newErr

@@ -19,8 +19,8 @@ func main() {
 				Description: "Policy applied to internal web applications.",
 				IsDefault:   false,
 				Name:        "Internal Network Policy",
-				ProtectionPresets: []string{
-					"attack-tools",
+				ProtectionPresets: []datadogV2.ApplicationSecurityPolicyProtectionPreset{
+					datadogV2.APPLICATIONSECURITYPOLICYPROTECTIONPRESET_ATTACK_TOOLS,
 				},
 				Rules: []datadogV2.ApplicationSecurityPolicyRuleOverride{
 					{

@@ -12,24 +12,32 @@ import (
 
 // ApplicationSecurityWafCustomRuleCreateAttributes Create a new WAF custom rule.
 type ApplicationSecurityWafCustomRuleCreateAttributes struct {
-	// The definition of `ApplicationSecurityWafCustomRuleAction` object.
+	// The action to take when the WAF custom rule blocks a request. Cannot be combined with `output`.
 	Action *ApplicationSecurityWafCustomRuleAction `json:"action,omitempty"`
-	// Indicates whether the WAF custom rule will block the request.
+	// Indicates whether the WAF custom rule will block the request. A `business_logic` rule cannot be blocking.
 	Blocking bool `json:"blocking"`
 	// Conditions for which the WAF Custom Rule will triggers, all conditions needs to match in order for the WAF
 	// rule to trigger
 	Conditions []ApplicationSecurityWafCustomRuleCondition `json:"conditions"`
 	// Indicates whether the WAF custom rule is enabled.
 	Enabled bool `json:"enabled"`
-	// The name of the WAF custom rule.
+	// The Unix timestamp, in seconds, at which the WAF custom rule expires.
+	ExpireAtSeconds *int64 `json:"expire_at_seconds,omitempty"`
+	// The name of the WAF custom rule. If another rule has the same name, the rule is renamed to `<name> - N`, with `N` the first number that makes the name unique.
 	Name string `json:"name"`
+	// What the WAF custom rule produces when it matches, instead of an action. Cannot be combined with `action`.
+	Output *ApplicationSecurityWafCustomRuleOutput `json:"output,omitempty"`
 	// The path glob for the WAF custom rule.
 	PathGlob *string `json:"path_glob,omitempty"`
+	// Per-policy settings of the WAF custom rule.
+	Policies []ApplicationSecurityWafCustomRulePolicy `json:"policies,omitempty"`
 	// The scope of the WAF custom rule.
 	Scope []ApplicationSecurityWafCustomRuleScope `json:"scope,omitempty"`
 	// Tags associated with the WAF Custom Rule. The concatenation of category and type will form the security
 	// activity field associated with the traces.
 	Tags ApplicationSecurityWafCustomRuleTags `json:"tags"`
+	// The transformers applied to the inputs before the conditions are evaluated. At most 10.
+	Transformers []ApplicationSecurityWafCustomRuleTransformer `json:"transformers,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -154,6 +162,34 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetEnabled(v bool) {
 	o.Enabled = v
 }
 
+// GetExpireAtSeconds returns the ExpireAtSeconds field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetExpireAtSeconds() int64 {
+	if o == nil || o.ExpireAtSeconds == nil {
+		var ret int64
+		return ret
+	}
+	return *o.ExpireAtSeconds
+}
+
+// GetExpireAtSecondsOk returns a tuple with the ExpireAtSeconds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetExpireAtSecondsOk() (*int64, bool) {
+	if o == nil || o.ExpireAtSeconds == nil {
+		return nil, false
+	}
+	return o.ExpireAtSeconds, true
+}
+
+// HasExpireAtSeconds returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) HasExpireAtSeconds() bool {
+	return o != nil && o.ExpireAtSeconds != nil
+}
+
+// SetExpireAtSeconds gets a reference to the given int64 and assigns it to the ExpireAtSeconds field.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetExpireAtSeconds(v int64) {
+	o.ExpireAtSeconds = &v
+}
+
 // GetName returns the Name field value.
 func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetName() string {
 	if o == nil {
@@ -175,6 +211,34 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetNameOk() (*string,
 // SetName sets field value.
 func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetName(v string) {
 	o.Name = v
+}
+
+// GetOutput returns the Output field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetOutput() ApplicationSecurityWafCustomRuleOutput {
+	if o == nil || o.Output == nil {
+		var ret ApplicationSecurityWafCustomRuleOutput
+		return ret
+	}
+	return *o.Output
+}
+
+// GetOutputOk returns a tuple with the Output field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetOutputOk() (*ApplicationSecurityWafCustomRuleOutput, bool) {
+	if o == nil || o.Output == nil {
+		return nil, false
+	}
+	return o.Output, true
+}
+
+// HasOutput returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) HasOutput() bool {
+	return o != nil && o.Output != nil
+}
+
+// SetOutput gets a reference to the given ApplicationSecurityWafCustomRuleOutput and assigns it to the Output field.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetOutput(v ApplicationSecurityWafCustomRuleOutput) {
+	o.Output = &v
 }
 
 // GetPathGlob returns the PathGlob field value if set, zero value otherwise.
@@ -203,6 +267,34 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) HasPathGlob() bool {
 // SetPathGlob gets a reference to the given string and assigns it to the PathGlob field.
 func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetPathGlob(v string) {
 	o.PathGlob = &v
+}
+
+// GetPolicies returns the Policies field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetPolicies() []ApplicationSecurityWafCustomRulePolicy {
+	if o == nil || o.Policies == nil {
+		var ret []ApplicationSecurityWafCustomRulePolicy
+		return ret
+	}
+	return o.Policies
+}
+
+// GetPoliciesOk returns a tuple with the Policies field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetPoliciesOk() (*[]ApplicationSecurityWafCustomRulePolicy, bool) {
+	if o == nil || o.Policies == nil {
+		return nil, false
+	}
+	return &o.Policies, true
+}
+
+// HasPolicies returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) HasPolicies() bool {
+	return o != nil && o.Policies != nil
+}
+
+// SetPolicies gets a reference to the given []ApplicationSecurityWafCustomRulePolicy and assigns it to the Policies field.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetPolicies(v []ApplicationSecurityWafCustomRulePolicy) {
+	o.Policies = v
 }
 
 // GetScope returns the Scope field value if set, zero value otherwise.
@@ -256,6 +348,34 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetTags(v Application
 	o.Tags = v
 }
 
+// GetTransformers returns the Transformers field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetTransformers() []ApplicationSecurityWafCustomRuleTransformer {
+	if o == nil || o.Transformers == nil {
+		var ret []ApplicationSecurityWafCustomRuleTransformer
+		return ret
+	}
+	return o.Transformers
+}
+
+// GetTransformersOk returns a tuple with the Transformers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) GetTransformersOk() (*[]ApplicationSecurityWafCustomRuleTransformer, bool) {
+	if o == nil || o.Transformers == nil {
+		return nil, false
+	}
+	return &o.Transformers, true
+}
+
+// HasTransformers returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) HasTransformers() bool {
+	return o != nil && o.Transformers != nil
+}
+
+// SetTransformers gets a reference to the given []ApplicationSecurityWafCustomRuleTransformer and assigns it to the Transformers field.
+func (o *ApplicationSecurityWafCustomRuleCreateAttributes) SetTransformers(v []ApplicationSecurityWafCustomRuleTransformer) {
+	o.Transformers = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o ApplicationSecurityWafCustomRuleCreateAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -268,14 +388,26 @@ func (o ApplicationSecurityWafCustomRuleCreateAttributes) MarshalJSON() ([]byte,
 	toSerialize["blocking"] = o.Blocking
 	toSerialize["conditions"] = o.Conditions
 	toSerialize["enabled"] = o.Enabled
+	if o.ExpireAtSeconds != nil {
+		toSerialize["expire_at_seconds"] = o.ExpireAtSeconds
+	}
 	toSerialize["name"] = o.Name
+	if o.Output != nil {
+		toSerialize["output"] = o.Output
+	}
 	if o.PathGlob != nil {
 		toSerialize["path_glob"] = o.PathGlob
+	}
+	if o.Policies != nil {
+		toSerialize["policies"] = o.Policies
 	}
 	if o.Scope != nil {
 		toSerialize["scope"] = o.Scope
 	}
 	toSerialize["tags"] = o.Tags
+	if o.Transformers != nil {
+		toSerialize["transformers"] = o.Transformers
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -286,14 +418,18 @@ func (o ApplicationSecurityWafCustomRuleCreateAttributes) MarshalJSON() ([]byte,
 // UnmarshalJSON deserializes the given payload.
 func (o *ApplicationSecurityWafCustomRuleCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Action     *ApplicationSecurityWafCustomRuleAction      `json:"action,omitempty"`
-		Blocking   *bool                                        `json:"blocking"`
-		Conditions *[]ApplicationSecurityWafCustomRuleCondition `json:"conditions"`
-		Enabled    *bool                                        `json:"enabled"`
-		Name       *string                                      `json:"name"`
-		PathGlob   *string                                      `json:"path_glob,omitempty"`
-		Scope      []ApplicationSecurityWafCustomRuleScope      `json:"scope,omitempty"`
-		Tags       *ApplicationSecurityWafCustomRuleTags        `json:"tags"`
+		Action          *ApplicationSecurityWafCustomRuleAction       `json:"action,omitempty"`
+		Blocking        *bool                                         `json:"blocking"`
+		Conditions      *[]ApplicationSecurityWafCustomRuleCondition  `json:"conditions"`
+		Enabled         *bool                                         `json:"enabled"`
+		ExpireAtSeconds *int64                                        `json:"expire_at_seconds,omitempty"`
+		Name            *string                                       `json:"name"`
+		Output          *ApplicationSecurityWafCustomRuleOutput       `json:"output,omitempty"`
+		PathGlob        *string                                       `json:"path_glob,omitempty"`
+		Policies        []ApplicationSecurityWafCustomRulePolicy      `json:"policies,omitempty"`
+		Scope           []ApplicationSecurityWafCustomRuleScope       `json:"scope,omitempty"`
+		Tags            *ApplicationSecurityWafCustomRuleTags         `json:"tags"`
+		Transformers    []ApplicationSecurityWafCustomRuleTransformer `json:"transformers,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -315,7 +451,7 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) UnmarshalJSON(bytes [
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"action", "blocking", "conditions", "enabled", "name", "path_glob", "scope", "tags"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"action", "blocking", "conditions", "enabled", "expire_at_seconds", "name", "output", "path_glob", "policies", "scope", "tags", "transformers"})
 	} else {
 		return err
 	}
@@ -328,13 +464,20 @@ func (o *ApplicationSecurityWafCustomRuleCreateAttributes) UnmarshalJSON(bytes [
 	o.Blocking = *all.Blocking
 	o.Conditions = *all.Conditions
 	o.Enabled = *all.Enabled
+	o.ExpireAtSeconds = all.ExpireAtSeconds
 	o.Name = *all.Name
+	if all.Output != nil && all.Output.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Output = all.Output
 	o.PathGlob = all.PathGlob
+	o.Policies = all.Policies
 	o.Scope = all.Scope
 	if all.Tags.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
 	o.Tags = *all.Tags
+	o.Transformers = all.Transformers
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

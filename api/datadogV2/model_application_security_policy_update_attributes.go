@@ -19,8 +19,8 @@ type ApplicationSecurityPolicyUpdateAttributes struct {
 	IsDefault bool `json:"isDefault"`
 	// The name of the WAF policy.
 	Name string `json:"name"`
-	// Presets enabled on this policy.
-	ProtectionPresets []string `json:"protectionPresets"`
+	// Presets enabled on this policy. Unknown presets are ignored.
+	ProtectionPresets []ApplicationSecurityPolicyProtectionPreset `json:"protectionPresets"`
 	// Rule overrides applied by the policy.
 	Rules []ApplicationSecurityPolicyRuleOverride `json:"rules"`
 	// Deprecated: Ruleset overrides. Use `protectionPresets` instead.
@@ -39,7 +39,7 @@ type ApplicationSecurityPolicyUpdateAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewApplicationSecurityPolicyUpdateAttributes(description string, isDefault bool, name string, protectionPresets []string, rules []ApplicationSecurityPolicyRuleOverride, scope []ApplicationSecurityPolicyScope, version int64) *ApplicationSecurityPolicyUpdateAttributes {
+func NewApplicationSecurityPolicyUpdateAttributes(description string, isDefault bool, name string, protectionPresets []ApplicationSecurityPolicyProtectionPreset, rules []ApplicationSecurityPolicyRuleOverride, scope []ApplicationSecurityPolicyScope, version int64) *ApplicationSecurityPolicyUpdateAttributes {
 	this := ApplicationSecurityPolicyUpdateAttributes{}
 	this.Description = description
 	this.IsDefault = isDefault
@@ -131,9 +131,9 @@ func (o *ApplicationSecurityPolicyUpdateAttributes) SetName(v string) {
 }
 
 // GetProtectionPresets returns the ProtectionPresets field value.
-func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresets() []string {
+func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresets() []ApplicationSecurityPolicyProtectionPreset {
 	if o == nil {
-		var ret []string
+		var ret []ApplicationSecurityPolicyProtectionPreset
 		return ret
 	}
 	return o.ProtectionPresets
@@ -141,7 +141,7 @@ func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresets() []str
 
 // GetProtectionPresetsOk returns a tuple with the ProtectionPresets field value
 // and a boolean to check if the value has been set.
-func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresetsOk() (*[]string, bool) {
+func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresetsOk() (*[]ApplicationSecurityPolicyProtectionPreset, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -149,7 +149,7 @@ func (o *ApplicationSecurityPolicyUpdateAttributes) GetProtectionPresetsOk() (*[
 }
 
 // SetProtectionPresets sets field value.
-func (o *ApplicationSecurityPolicyUpdateAttributes) SetProtectionPresets(v []string) {
+func (o *ApplicationSecurityPolicyUpdateAttributes) SetProtectionPresets(v []ApplicationSecurityPolicyProtectionPreset) {
 	o.ProtectionPresets = v
 }
 
@@ -279,14 +279,14 @@ func (o ApplicationSecurityPolicyUpdateAttributes) MarshalJSON() ([]byte, error)
 // UnmarshalJSON deserializes the given payload.
 func (o *ApplicationSecurityPolicyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description       *string                                    `json:"description"`
-		IsDefault         *bool                                      `json:"isDefault"`
-		Name              *string                                    `json:"name"`
-		ProtectionPresets *[]string                                  `json:"protectionPresets"`
-		Rules             *[]ApplicationSecurityPolicyRuleOverride   `json:"rules"`
-		Rulesets          []ApplicationSecurityPolicyRulesetOverride `json:"rulesets,omitempty"`
-		Scope             *[]ApplicationSecurityPolicyScope          `json:"scope"`
-		Version           *int64                                     `json:"version"`
+		Description       *string                                      `json:"description"`
+		IsDefault         *bool                                        `json:"isDefault"`
+		Name              *string                                      `json:"name"`
+		ProtectionPresets *[]ApplicationSecurityPolicyProtectionPreset `json:"protectionPresets"`
+		Rules             *[]ApplicationSecurityPolicyRuleOverride     `json:"rules"`
+		Rulesets          []ApplicationSecurityPolicyRulesetOverride   `json:"rulesets,omitempty"`
+		Scope             *[]ApplicationSecurityPolicyScope            `json:"scope"`
+		Version           *int64                                       `json:"version"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
