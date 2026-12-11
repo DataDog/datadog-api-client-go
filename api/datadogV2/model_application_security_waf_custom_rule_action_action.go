@@ -10,18 +10,20 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafCustomRuleActionAction Override the default action to take when the WAF custom rule would block.
+// ApplicationSecurityWafCustomRuleActionAction The type of action to take when the WAF custom rule blocks a request.
 type ApplicationSecurityWafCustomRuleActionAction string
 
 // List of ApplicationSecurityWafCustomRuleActionAction.
 const (
 	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_REDIRECT_REQUEST ApplicationSecurityWafCustomRuleActionAction = "redirect_request"
 	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_REQUEST    ApplicationSecurityWafCustomRuleActionAction = "block_request"
+	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_BY_AUTH    ApplicationSecurityWafCustomRuleActionAction = "block_by_auth"
 )
 
 var allowedApplicationSecurityWafCustomRuleActionActionEnumValues = []ApplicationSecurityWafCustomRuleActionAction{
 	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_REDIRECT_REQUEST,
 	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_REQUEST,
+	APPLICATIONSECURITYWAFCUSTOMRULEACTIONACTION_BLOCK_BY_AUTH,
 }
 
 // GetAllowedValues reeturns the list of possible values.

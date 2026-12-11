@@ -10,7 +10,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafCustomRuleConditionParametersType The type of the value to compare against. Only used with the equals and !equals operator.
+// ApplicationSecurityWafCustomRuleConditionParametersType The type of the value to compare against. Used only with the `equals`, `!equals`, `greater_than`, and
+// `lower_than` operators. The `greater_than` and `lower_than` operators accept only `signed`, `unsigned`, and
+// `float`.
 type ApplicationSecurityWafCustomRuleConditionParametersType string
 
 // List of ApplicationSecurityWafCustomRuleConditionParametersType.

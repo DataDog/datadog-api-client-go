@@ -8,10 +8,12 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafExclusionFilterRulesTarget Target WAF rules based either on an identifier or tags.
+// ApplicationSecurityWafExclusionFilterRulesTarget Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
 type ApplicationSecurityWafExclusionFilterRulesTarget struct {
 	// Target a single WAF rule based on its identifier.
 	RuleId *string `json:"rule_id,omitempty"`
+	// The name of the WAF rule targeted by `rule_id`.
+	RuleName *string `json:"rule_name,omitempty"`
 	// Target multiple WAF rules based on their tags.
 	Tags *ApplicationSecurityWafExclusionFilterRulesTargetTags `json:"tags,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -64,6 +66,34 @@ func (o *ApplicationSecurityWafExclusionFilterRulesTarget) SetRuleId(v string) {
 	o.RuleId = &v
 }
 
+// GetRuleName returns the RuleName field value if set, zero value otherwise.
+func (o *ApplicationSecurityWafExclusionFilterRulesTarget) GetRuleName() string {
+	if o == nil || o.RuleName == nil {
+		var ret string
+		return ret
+	}
+	return *o.RuleName
+}
+
+// GetRuleNameOk returns a tuple with the RuleName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ApplicationSecurityWafExclusionFilterRulesTarget) GetRuleNameOk() (*string, bool) {
+	if o == nil || o.RuleName == nil {
+		return nil, false
+	}
+	return o.RuleName, true
+}
+
+// HasRuleName returns a boolean if a field has been set.
+func (o *ApplicationSecurityWafExclusionFilterRulesTarget) HasRuleName() bool {
+	return o != nil && o.RuleName != nil
+}
+
+// SetRuleName gets a reference to the given string and assigns it to the RuleName field.
+func (o *ApplicationSecurityWafExclusionFilterRulesTarget) SetRuleName(v string) {
+	o.RuleName = &v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *ApplicationSecurityWafExclusionFilterRulesTarget) GetTags() ApplicationSecurityWafExclusionFilterRulesTargetTags {
 	if o == nil || o.Tags == nil {
@@ -101,6 +131,9 @@ func (o ApplicationSecurityWafExclusionFilterRulesTarget) MarshalJSON() ([]byte,
 	if o.RuleId != nil {
 		toSerialize["rule_id"] = o.RuleId
 	}
+	if o.RuleName != nil {
+		toSerialize["rule_name"] = o.RuleName
+	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
@@ -114,21 +147,23 @@ func (o ApplicationSecurityWafExclusionFilterRulesTarget) MarshalJSON() ([]byte,
 // UnmarshalJSON deserializes the given payload.
 func (o *ApplicationSecurityWafExclusionFilterRulesTarget) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		RuleId *string                                               `json:"rule_id,omitempty"`
-		Tags   *ApplicationSecurityWafExclusionFilterRulesTargetTags `json:"tags,omitempty"`
+		RuleId   *string                                               `json:"rule_id,omitempty"`
+		RuleName *string                                               `json:"rule_name,omitempty"`
+		Tags     *ApplicationSecurityWafExclusionFilterRulesTargetTags `json:"tags,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"rule_id", "tags"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"rule_id", "rule_name", "tags"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.RuleId = all.RuleId
+	o.RuleName = all.RuleName
 	if all.Tags != nil && all.Tags.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

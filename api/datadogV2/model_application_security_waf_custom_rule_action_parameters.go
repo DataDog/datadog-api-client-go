@@ -8,11 +8,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafCustomRuleActionParameters The definition of `ApplicationSecurityWafCustomRuleActionParameters` object.
+// ApplicationSecurityWafCustomRuleActionParameters The parameters of the action. Required when the action is `block_request` or `redirect_request`.
 type ApplicationSecurityWafCustomRuleActionParameters struct {
-	// The location to redirect to when the WAF custom rule triggers.
+	// The location to redirect to when the WAF custom rule triggers. Used only with `redirect_request`,
+	// where it is required. Must be a path starting with `/` or an `http` or `https` URL.
 	Location *string `json:"location,omitempty"`
 	// The status code to return when the WAF custom rule triggers.
+	// With `redirect_request`, it must be 301, 302, 303, or 307.
 	StatusCode *int64 `json:"status_code,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
