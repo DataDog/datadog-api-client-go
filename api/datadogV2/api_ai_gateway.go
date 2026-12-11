@@ -127,6 +127,8 @@ func (a *AIGatewayApi) BulkCreateAiGatewayModels(ctx _context.Context, providerI
 // CreateAiGatewayBudget Create an AI Gateway budget.
 // Create a spend budget. Scope tags may include provider, model, and custom dimensions.
 // Reserved metadata keys are rejected.
+// Creation uses the existing coarse configuration-write permission and standard unrestricted resource defaults.
+// Save sharing separately against the acknowledged budget UUID; create and share are not atomic.
 func (a *AIGatewayApi) CreateAiGatewayBudget(ctx _context.Context, body AiGatewayBudgetCreateRequest) (AiGatewayBudgetResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -200,7 +202,7 @@ func (a *AIGatewayApi) CreateAiGatewayBudget(ctx _context.Context, body AiGatewa
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1015,6 +1017,9 @@ func (a *AIGatewayApi) DeleteAIGatewayModelPricingByCanonical(ctx _context.Conte
 
 // DeleteAiGatewayBudget Archive an AI Gateway budget.
 // Archive a spend budget by ID while retaining its accounting history.
+// Requires parent-budget View and Edit in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403. Archiving retains the restriction policy and accounting history.
 func (a *AIGatewayApi) DeleteAiGatewayBudget(ctx _context.Context, id uuid.UUID) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
@@ -1076,7 +1081,7 @@ func (a *AIGatewayApi) DeleteAiGatewayBudget(ctx _context.Context, id uuid.UUID)
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1085,7 +1090,7 @@ func (a *AIGatewayApi) DeleteAiGatewayBudget(ctx _context.Context, id uuid.UUID)
 			newErr.ErrorModel = v
 			return localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2004,6 +2009,9 @@ func (a *AIGatewayApi) GetAIGatewayModelPricingByCanonical(ctx _context.Context,
 
 // GetAiGatewayBudget Get an AI Gateway budget.
 // Get a spend budget by ID, including its capacity, scope, reset window, warning threshold, and enforcement mode.
+// Requires parent-budget View in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503.
 func (a *AIGatewayApi) GetAiGatewayBudget(ctx _context.Context, id uuid.UUID) (AiGatewayBudgetResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2066,7 +2074,7 @@ func (a *AIGatewayApi) GetAiGatewayBudget(ctx _context.Context, id uuid.UUID) (A
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2075,7 +2083,7 @@ func (a *AIGatewayApi) GetAiGatewayBudget(ctx _context.Context, id uuid.UUID) (A
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2100,6 +2108,9 @@ func (a *AIGatewayApi) GetAiGatewayBudget(ctx _context.Context, id uuid.UUID) (A
 
 // GetAiGatewayBudgetCurrentPeriod Get an AI Gateway budget's current period.
 // Get the active accounting window, enforced capacity, and current spend.
+// Requires parent-budget View in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503.
 func (a *AIGatewayApi) GetAiGatewayBudgetCurrentPeriod(ctx _context.Context, id uuid.UUID) (AiGatewayBudgetPeriodResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2162,7 +2173,7 @@ func (a *AIGatewayApi) GetAiGatewayBudgetCurrentPeriod(ctx _context.Context, id 
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2171,7 +2182,7 @@ func (a *AIGatewayApi) GetAiGatewayBudgetCurrentPeriod(ctx _context.Context, id 
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2220,6 +2231,9 @@ func (r *GetAiGatewayBudgetInstancesSummaryOptionalParameters) WithSplitDim(spli
 
 // GetAiGatewayBudgetInstancesSummary Get an AI Gateway budget instance summary.
 // Aggregate counters for an accounting window, including total spend and the numbers of instances at or above the warning threshold and capacity. Use split_dim to aggregate only counters that match every given dimension value.
+// Requires parent-budget View in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503.
 func (a *AIGatewayApi) GetAiGatewayBudgetInstancesSummary(ctx _context.Context, id uuid.UUID, o ...GetAiGatewayBudgetInstancesSummaryOptionalParameters) (AiGatewayBudgetInstancesSummaryResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2304,7 +2318,7 @@ func (a *AIGatewayApi) GetAiGatewayBudgetInstancesSummary(ctx _context.Context, 
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -2313,7 +2327,7 @@ func (a *AIGatewayApi) GetAiGatewayBudgetInstancesSummary(ctx _context.Context, 
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3409,6 +3423,9 @@ func (r *ListAiGatewayBudgetInstanceDimensionsOptionalParameters) WithLimit(limi
 
 // ListAiGatewayBudgetInstanceDimensions List AI Gateway budget instance dimension values.
 // Search the values that a template budget's split dimensions take across its instance counters in an accounting window. Each dimension returns its top values by spend, with counter counts. Use query or value to narrow results and limit to cap them. The truncated field reports whether more values matched. Each dimension's values are counted under the other dimensions' split_dim filters, so a dimension's own filter does not hide its alternatives. Legacy fixed-scope budgets return an empty list.
+// Requires parent-budget View in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503.
 func (a *AIGatewayApi) ListAiGatewayBudgetInstanceDimensions(ctx _context.Context, id uuid.UUID, o ...ListAiGatewayBudgetInstanceDimensionsOptionalParameters) (AiGatewayBudgetInstanceDimensionListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -3521,7 +3538,7 @@ func (a *AIGatewayApi) ListAiGatewayBudgetInstanceDimensions(ctx _context.Contex
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3530,7 +3547,7 @@ func (a *AIGatewayApi) ListAiGatewayBudgetInstanceDimensions(ctx _context.Contex
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3600,6 +3617,9 @@ func (r *ListAiGatewayBudgetInstancesOptionalParameters) WithOffset(offset int64
 
 // ListAiGatewayBudgetInstances List AI Gateway budget instances.
 // List instance counters for an accounting window. Legacy fixed-scope budgets return one pooled row with an empty instance_key. Omit window to use the current window. Use split_dim to keep only counters that match every given dimension value.
+// Requires parent-budget View in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503.
 func (a *AIGatewayApi) ListAiGatewayBudgetInstances(ctx _context.Context, id uuid.UUID, o ...ListAiGatewayBudgetInstancesOptionalParameters) (AiGatewayBudgetInstanceListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -3693,7 +3713,7 @@ func (a *AIGatewayApi) ListAiGatewayBudgetInstances(ctx _context.Context, id uui
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3702,7 +3722,7 @@ func (a *AIGatewayApi) ListAiGatewayBudgetInstances(ctx _context.Context, id uui
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -3727,6 +3747,8 @@ func (a *AIGatewayApi) ListAiGatewayBudgetInstances(ctx _context.Context, id uui
 
 // ListAiGatewayBudgets List AI Gateway budgets.
 // List spend budgets for the organization, including active-window spend and effective capacity.
+// Requires `ai_gateway_config_read` and budget View. Hidden budgets are omitted before loading their detailed usage.
+// This visible collection must not be used to reconstruct complete organization spend totals.
 func (a *AIGatewayApi) ListAiGatewayBudgets(ctx _context.Context) (AiGatewayBudgetListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -3788,7 +3810,16 @@ func (a *AIGatewayApi) ListAiGatewayBudgets(ctx _context.Context) (AiGatewayBudg
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4853,6 +4884,9 @@ func (a *AIGatewayApi) ListAiGatewayRoutingRules(ctx _context.Context) (AiGatewa
 
 // OverrideAiGatewayBudgetInstanceCapacity Override a budget instance's capacity.
 // Override active-period capacity for one instance of a template budget, identified by its instance_key. Other instances and the budget's default capacity are unchanged. The override is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+// Requires parent-budget View and Edit in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
 func (a *AIGatewayApi) OverrideAiGatewayBudgetInstanceCapacity(ctx _context.Context, id uuid.UUID, body AiGatewayBudgetInstanceCapacityOverrideRequest) (AiGatewayBudgetInstanceResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -4918,7 +4952,7 @@ func (a *AIGatewayApi) OverrideAiGatewayBudgetInstanceCapacity(ctx _context.Cont
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4927,7 +4961,7 @@ func (a *AIGatewayApi) OverrideAiGatewayBudgetInstanceCapacity(ctx _context.Cont
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4952,6 +4986,9 @@ func (a *AIGatewayApi) OverrideAiGatewayBudgetInstanceCapacity(ctx _context.Cont
 
 // ResetAiGatewayBudgetInstanceSpend Reset a budget instance's spend.
 // Reset active-period spend for one instance of a template budget, identified by its instance_key. The reset is retained in the budget adjustment audit history. Returns 404 when the instance has no counter in the active period. Not supported for legacy fixed-scope budgets.
+// Requires parent-budget View and Edit in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
 func (a *AIGatewayApi) ResetAiGatewayBudgetInstanceSpend(ctx _context.Context, id uuid.UUID, body AiGatewayBudgetInstanceResetRequest) (AiGatewayBudgetInstanceResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -5017,7 +5054,7 @@ func (a *AIGatewayApi) ResetAiGatewayBudgetInstanceSpend(ctx _context.Context, i
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -5026,7 +5063,7 @@ func (a *AIGatewayApi) ResetAiGatewayBudgetInstanceSpend(ctx _context.Context, i
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -5264,6 +5301,9 @@ func (a *AIGatewayApi) UpdateAIGatewayModelPricingByCanonical(ctx _context.Conte
 // UpdateAiGatewayBudget Update an AI Gateway budget.
 // Update a budget's mutable definition. Capacity changes apply to future accounting periods
 // unless `apply_to_current_period` is true.
+// Requires parent-budget View and Edit in addition to the existing coarse permission.
+// Child counters and historical windows inherit access from the immutable parent budget UUID.
+// Hidden and absent budgets return 404; unavailable authorization returns 503. Visible budgets without Edit return 403.
 func (a *AIGatewayApi) UpdateAiGatewayBudget(ctx _context.Context, id uuid.UUID, body AiGatewayBudgetUpdateRequest) (AiGatewayBudgetResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -5329,7 +5369,7 @@ func (a *AIGatewayApi) UpdateAiGatewayBudget(ctx _context.Context, id uuid.UUID,
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -5338,7 +5378,7 @@ func (a *AIGatewayApi) UpdateAiGatewayBudget(ctx _context.Context, id uuid.UUID,
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 429 || localVarHTTPResponse.StatusCode == 503 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
