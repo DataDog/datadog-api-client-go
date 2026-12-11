@@ -182,7 +182,8 @@ func (a *PowerpackApi) DeletePowerpack(ctx _context.Context, powerpackId string)
 }
 
 // GetPowerpack Get a Powerpack.
-// Get a powerpack.
+// Get a powerpack definition by ID. Dashboard powerpack widgets already include their
+// `powerpack_id`, so you can fetch a referenced powerpack directly without listing all powerpacks.
 func (a *PowerpackApi) GetPowerpack(ctx _context.Context, powerpackId string) (PowerpackResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -293,7 +294,8 @@ func (r *ListPowerpacksOptionalParameters) WithPageOffset(pageOffset int64) *Lis
 }
 
 // ListPowerpacks Get all powerpacks.
-// Get a list of all powerpacks.
+// Get a paginated list of powerpacks in the organization. If you already have a `powerpack_id`
+// from a dashboard widget, fetch it directly with the Get a powerpack endpoint.
 func (a *PowerpackApi) ListPowerpacks(ctx _context.Context, o ...ListPowerpacksOptionalParameters) (ListPowerpacksResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
