@@ -24,7 +24,7 @@ type CaseCreateAttributes struct {
 	StatusName *string `json:"status_name,omitempty"`
 	// Title
 	Title string `json:"title"`
-	// Work item type UUID
+	// Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
 	TypeId string `json:"type_id"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
