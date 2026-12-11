@@ -17,7 +17,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMRecoveryApi(apiClient)
-	resp, r, err := api.ListRUMRecoveryBatchRequests(ctx, datadogV2.RUMRECOVERYBATCHREQUESTTYPE_BATCH, *datadogV2.NewListRUMRecoveryBatchRequestsOptionalParameters())
+	resp, r, err := api.ListRUMRecoveryBatchRequests(ctx, datadogV2.RUMRECOVERYBATCHREQUESTTYPE_BATCH, *datadogV2.NewListRUMRecoveryBatchRequestsOptionalParameters().WithFrom(1).WithTo(2).WithQuery("service:rum18600-fixture AND @usr.id:(123 OR 456)"))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMRecoveryApi.ListRUMRecoveryBatchRequests`: %v\n", err)
