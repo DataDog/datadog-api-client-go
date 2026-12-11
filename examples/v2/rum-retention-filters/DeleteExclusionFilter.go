@@ -13,6 +13,9 @@ import (
 )
 
 func main() {
+	// there is a valid "rum_application" in the system
+	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
+
 	// there is a valid "rum_exclusion_filter" in the system
 	RumExclusionFilterDataID := os.Getenv("RUM_EXCLUSION_FILTER_DATA_ID")
 
@@ -21,7 +24,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRumRetentionFiltersApi(apiClient)
-	r, err := api.DeleteExclusionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), RumExclusionFilterDataID)
+	r, err := api.DeleteExclusionFilter(ctx, RumApplicationDataID, RumExclusionFilterDataID)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RumRetentionFiltersApi.DeleteExclusionFilter`: %v\n", err)

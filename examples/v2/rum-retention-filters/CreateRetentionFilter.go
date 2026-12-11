@@ -14,6 +14,9 @@ import (
 )
 
 func main() {
+	// there is a valid "rum_application" in the system
+	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
+
 	body := datadogV2.RumRetentionFilterCreateRequest{
 		Data: datadogV2.RumRetentionFilterCreateData{
 			Type: datadogV2.RUMRETENTIONFILTERTYPE_RETENTION_FILTERS,
@@ -31,7 +34,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRumRetentionFiltersApi(apiClient)
-	resp, r, err := api.CreateRetentionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body)
+	resp, r, err := api.CreateRetentionFilter(ctx, RumApplicationDataID, body)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RumRetentionFiltersApi.CreateRetentionFilter`: %v\n", err)
