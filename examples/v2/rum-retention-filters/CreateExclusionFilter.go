@@ -14,11 +14,11 @@ import (
 )
 
 func main() {
-	body := datadogV2.RumExclusionFilterCreateRequest{
-		Data: datadogV2.RumExclusionFilterCreateData{
+	body := datadogV2.RUMExclusionFilterCreateRequest{
+		Data: datadogV2.RUMExclusionFilterCreateData{
 			Type: datadogV2.RUMEXCLUSIONFILTERTYPE_EXCLUSION_FILTERS,
-			Attributes: datadogV2.RumExclusionFilterCreateAttributes{
-				Name:      "Example-Rum-Retention-Filter",
+			Attributes: datadogV2.RUMExclusionFilterCreateAttributes{
+				Name:      "Example-RUM-Retention-Filter",
 				Enabled:   datadog.PtrBool(true),
 				EventType: datadogV2.RUMEXCLUSIONFILTEREVENTTYPE_ERROR.Ptr(),
 				Query:     datadog.PtrString("@error.message:*extension*"),
@@ -29,14 +29,14 @@ func main() {
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
-	api := datadogV2.NewRumRetentionFiltersApi(apiClient)
+	api := datadogV2.NewRUMRetentionFiltersApi(apiClient)
 	resp, r, err := api.CreateExclusionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), body)
 
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error when calling `RumRetentionFiltersApi.CreateExclusionFilter`: %v\n", err)
+		fmt.Fprintf(os.Stderr, "Error when calling `RUMRetentionFiltersApi.CreateExclusionFilter`: %v\n", err)
 		fmt.Fprintf(os.Stderr, "Full HTTP response: %v\n", r)
 	}
 
 	responseContent, _ := json.MarshalIndent(resp, "", "  ")
-	fmt.Fprintf(os.Stdout, "Response from `RumRetentionFiltersApi.CreateExclusionFilter`:\n%s\n", responseContent)
+	fmt.Fprintf(os.Stdout, "Response from `RUMRetentionFiltersApi.CreateExclusionFilter`:\n%s\n", responseContent)
 }
