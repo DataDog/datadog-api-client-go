@@ -28,7 +28,7 @@ type ApplicationSecurityPolicyAttributes struct {
 	Rulesets []ApplicationSecurityPolicyRulesetOverride `json:"rulesets,omitempty"`
 	// The scope of the WAF policy.
 	Scope []ApplicationSecurityPolicyScope `json:"scope,omitempty"`
-	// Version of the WAF ruleset maintained by Datadog used by this policy. 0 is the default value.
+	// Version of the WAF ruleset maintained by Datadog used by this policy. `0` means the latest release. Responses never return a negative version.
 	Version *int64 `json:"version,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
