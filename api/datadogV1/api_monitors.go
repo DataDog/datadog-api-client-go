@@ -600,7 +600,8 @@ func (r *GetMonitorOptionalParameters) WithWithAssets(withAssets bool) *GetMonit
 }
 
 // GetMonitor Get a monitor's details.
-// Get details about the specified monitor from your organization.
+// Get a monitor’s configuration and current status. To see when it alerted, recovered, or recorded a
+// re-notification, use the Search events endpoint and filter by `@monitor.id`.
 func (a *MonitorsApi) GetMonitor(ctx _context.Context, monitorId int64, o ...GetMonitorOptionalParameters) (Monitor, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
