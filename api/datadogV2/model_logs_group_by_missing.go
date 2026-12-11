@@ -8,7 +8,10 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// LogsGroupByMissing - The value to use for logs that don't have the facet used to group by
+// LogsGroupByMissing - The value to use for logs that don't have the facet used to group by.
+// Logs that lack the facet are left out of the results unless this is set.
+// With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+// so a combined grouping can come back empty.
 type LogsGroupByMissing struct {
 	LogsGroupByMissingString *string
 	LogsGroupByMissingNumber *float64

@@ -10,7 +10,12 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// LogsCompute A compute rule to compute metrics or timeseries
+// LogsCompute A compute rule to compute metrics or timeseries.
+// In a timeseries compute, time buckets with no matching logs are omitted rather than returned as zero,
+// and a query that matches nothing returns no bucket.
+// A measure compute over logs that do not carry the measure, including a misspelled measure name,
+// returns no bucket and no error; add a `count` compute to tell the two apart: buckets then come back
+// with their count, and the measure's value is left out of `computes` for groups that lack it.
 type LogsCompute struct {
 	// An aggregation function
 	Aggregation LogsAggregationFunction `json:"aggregation"`
