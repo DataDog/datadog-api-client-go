@@ -45,7 +45,6 @@ var apiMappings = map[string]map[string]reflect.Value{
 	},
 	"v2": {
 	    "FleetAutomationApi": reflect.ValueOf(datadogV2.NewFleetAutomationApi),
-	    "AgentObservabilityApi": reflect.ValueOf(datadogV2.NewAgentObservabilityApi),
 	    "ActionsDatastoresApi": reflect.ValueOf(datadogV2.NewActionsDatastoresApi),
 	    "ActionConnectionApi": reflect.ValueOf(datadogV2.NewActionConnectionApi),
 	    "ExecutionPolicyApi": reflect.ValueOf(datadogV2.NewExecutionPolicyApi),
@@ -144,6 +143,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "OktaIntegrationApi": reflect.ValueOf(datadogV2.NewOktaIntegrationApi),
 	    "IPAllowlistApi": reflect.ValueOf(datadogV2.NewIPAllowlistApi),
 	    "OrchestrationApi": reflect.ValueOf(datadogV2.NewOrchestrationApi),
+	    "AgentObservabilityApi": reflect.ValueOf(datadogV2.NewAgentObservabilityApi),
 	    "LogsApi": reflect.ValueOf(datadogV2.NewLogsApi),
 	    "LogsArchiveSearchesApi": reflect.ValueOf(datadogV2.NewLogsArchiveSearchesApi),
 	    "LogsArchivesApi": reflect.ValueOf(datadogV2.NewLogsArchivesApi),
