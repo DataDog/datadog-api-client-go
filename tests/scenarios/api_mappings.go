@@ -104,6 +104,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "EventsApi": reflect.ValueOf(datadogV2.NewEventsApi),
 	    "ExperimentsApi": reflect.ValueOf(datadogV2.NewExperimentsApi),
 	    "FeatureFlagsApi": reflect.ValueOf(datadogV2.NewFeatureFlagsApi),
+	    "NotebookFoldersApi": reflect.ValueOf(datadogV2.NewNotebookFoldersApi),
 	    "FormsApi": reflect.ValueOf(datadogV2.NewFormsApi),
 	    "OrganizationsApi": reflect.ValueOf(datadogV2.NewOrganizationsApi),
 	    "GovernanceConsoleApi": reflect.ValueOf(datadogV2.NewGovernanceConsoleApi),
