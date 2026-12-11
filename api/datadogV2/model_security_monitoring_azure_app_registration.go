@@ -14,6 +14,8 @@ import (
 type SecurityMonitoringAzureAppRegistration struct {
 	// The client ID of the App Registration.
 	ClientId string `json:"client_id"`
+	// The display name of the App Registration, if known.
+	DisplayName *string `json:"display_name,omitempty"`
 	// The number of errors encountered while crawling resources for this App Registration.
 	ErrorCount int64 `json:"error_count"`
 	// Whether resource collection is enabled for this App Registration.
@@ -70,6 +72,34 @@ func (o *SecurityMonitoringAzureAppRegistration) GetClientIdOk() (*string, bool)
 // SetClientId sets field value.
 func (o *SecurityMonitoringAzureAppRegistration) SetClientId(v string) {
 	o.ClientId = v
+}
+
+// GetDisplayName returns the DisplayName field value if set, zero value otherwise.
+func (o *SecurityMonitoringAzureAppRegistration) GetDisplayName() string {
+	if o == nil || o.DisplayName == nil {
+		var ret string
+		return ret
+	}
+	return *o.DisplayName
+}
+
+// GetDisplayNameOk returns a tuple with the DisplayName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityMonitoringAzureAppRegistration) GetDisplayNameOk() (*string, bool) {
+	if o == nil || o.DisplayName == nil {
+		return nil, false
+	}
+	return o.DisplayName, true
+}
+
+// HasDisplayName returns a boolean if a field has been set.
+func (o *SecurityMonitoringAzureAppRegistration) HasDisplayName() bool {
+	return o != nil && o.DisplayName != nil
+}
+
+// SetDisplayName gets a reference to the given string and assigns it to the DisplayName field.
+func (o *SecurityMonitoringAzureAppRegistration) SetDisplayName(v string) {
+	o.DisplayName = &v
 }
 
 // GetErrorCount returns the ErrorCount field value.
@@ -171,6 +201,9 @@ func (o SecurityMonitoringAzureAppRegistration) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["client_id"] = o.ClientId
+	if o.DisplayName != nil {
+		toSerialize["display_name"] = o.DisplayName
+	}
 	toSerialize["error_count"] = o.ErrorCount
 	toSerialize["resource_collection_enabled"] = o.ResourceCollectionEnabled
 	toSerialize["subscription_count"] = o.SubscriptionCount
@@ -186,6 +219,7 @@ func (o SecurityMonitoringAzureAppRegistration) MarshalJSON() ([]byte, error) {
 func (o *SecurityMonitoringAzureAppRegistration) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		ClientId                  *string `json:"client_id"`
+		DisplayName               *string `json:"display_name,omitempty"`
 		ErrorCount                *int64  `json:"error_count"`
 		ResourceCollectionEnabled *bool   `json:"resource_collection_enabled"`
 		SubscriptionCount         *int64  `json:"subscription_count"`
@@ -211,11 +245,12 @@ func (o *SecurityMonitoringAzureAppRegistration) UnmarshalJSON(bytes []byte) (er
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"client_id", "error_count", "resource_collection_enabled", "subscription_count", "tenant_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"client_id", "display_name", "error_count", "resource_collection_enabled", "subscription_count", "tenant_id"})
 	} else {
 		return err
 	}
 	o.ClientId = *all.ClientId
+	o.DisplayName = all.DisplayName
 	o.ErrorCount = *all.ErrorCount
 	o.ResourceCollectionEnabled = *all.ResourceCollectionEnabled
 	o.SubscriptionCount = *all.SubscriptionCount
