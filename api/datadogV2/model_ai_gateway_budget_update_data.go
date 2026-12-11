@@ -14,7 +14,7 @@ import (
 
 // AiGatewayBudgetUpdateData Data used to update an AI Gateway budget.
 type AiGatewayBudgetUpdateData struct {
-	// Mutable attributes of an AI Gateway budget.
+	// Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
 	Attributes AiGatewayBudgetUpdateAttributes `json:"attributes"`
 	// Resource identifier. Must match the budget ID in the path.
 	Id uuid.UUID `json:"id"`

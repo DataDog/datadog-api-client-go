@@ -37,6 +37,11 @@ type AiGatewayBudgetListAttributes struct {
 	ReportingSummary *AiGatewayBudgetReportingSummary `json:"reporting_summary,omitempty"`
 	// Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
 	ScopeRestricted bool `json:"scope_restricted"`
+	// Time when the budget's scope (its user, Team, tags, or selector values) last changed. Null if the scope
+	// has not changed since the budget was created. Send it back as `expected_scope_updated_at`, or send an empty
+	// string when it is null; the comparison uses millisecond precision, so a value that round-trips through a
+	// date type with millisecond precision still matches.
+	ScopeUpdatedAt datadog.NullableTime `json:"scope_updated_at,omitempty"`
 	// Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
 	Selector []AiGatewayBudgetSelectorEntry `json:"selector,omitempty"`
 	// Request tags that must match for the budget to apply.
@@ -353,6 +358,45 @@ func (o *AiGatewayBudgetListAttributes) SetScopeRestricted(v bool) {
 	o.ScopeRestricted = v
 }
 
+// GetScopeUpdatedAt returns the ScopeUpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AiGatewayBudgetListAttributes) GetScopeUpdatedAt() time.Time {
+	if o == nil || o.ScopeUpdatedAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ScopeUpdatedAt.Get()
+}
+
+// GetScopeUpdatedAtOk returns a tuple with the ScopeUpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AiGatewayBudgetListAttributes) GetScopeUpdatedAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ScopeUpdatedAt.Get(), o.ScopeUpdatedAt.IsSet()
+}
+
+// HasScopeUpdatedAt returns a boolean if a field has been set.
+func (o *AiGatewayBudgetListAttributes) HasScopeUpdatedAt() bool {
+	return o != nil && o.ScopeUpdatedAt.IsSet()
+}
+
+// SetScopeUpdatedAt gets a reference to the given datadog.NullableTime and assigns it to the ScopeUpdatedAt field.
+func (o *AiGatewayBudgetListAttributes) SetScopeUpdatedAt(v time.Time) {
+	o.ScopeUpdatedAt.Set(&v)
+}
+
+// SetScopeUpdatedAtNil sets the value for ScopeUpdatedAt to be an explicit nil.
+func (o *AiGatewayBudgetListAttributes) SetScopeUpdatedAtNil() {
+	o.ScopeUpdatedAt.Set(nil)
+}
+
+// UnsetScopeUpdatedAt ensures that no value is present for ScopeUpdatedAt, not even an explicit nil.
+func (o *AiGatewayBudgetListAttributes) UnsetScopeUpdatedAt() {
+	o.ScopeUpdatedAt.Unset()
+}
+
 // GetSelector returns the Selector field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *AiGatewayBudgetListAttributes) GetSelector() []AiGatewayBudgetSelectorEntry {
 	if o == nil {
@@ -599,6 +643,9 @@ func (o AiGatewayBudgetListAttributes) MarshalJSON() ([]byte, error) {
 		toSerialize["reporting_summary"] = o.ReportingSummary
 	}
 	toSerialize["scope_restricted"] = o.ScopeRestricted
+	if o.ScopeUpdatedAt.IsSet() {
+		toSerialize["scope_updated_at"] = o.ScopeUpdatedAt.Get()
+	}
 	if o.Selector != nil {
 		toSerialize["selector"] = o.Selector
 	}
@@ -647,6 +694,7 @@ func (o *AiGatewayBudgetListAttributes) UnmarshalJSON(bytes []byte) (err error) 
 		Name                            *string                          `json:"name"`
 		ReportingSummary                *AiGatewayBudgetReportingSummary `json:"reporting_summary,omitempty"`
 		ScopeRestricted                 *bool                            `json:"scope_restricted"`
+		ScopeUpdatedAt                  datadog.NullableTime             `json:"scope_updated_at,omitempty"`
 		Selector                        []AiGatewayBudgetSelectorEntry   `json:"selector,omitempty"`
 		Tags                            *map[string]string               `json:"tags"`
 		TeamId                          *uuid.UUID                       `json:"team_id,omitempty"`
@@ -710,7 +758,7 @@ func (o *AiGatewayBudgetListAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"capacity_microcents", "created_at", "created_by", "current_period_capacity_microcents", "current_spend_microcents", "enabled", "enforcement", "monitor_id", "name", "reporting_summary", "scope_restricted", "selector", "tags", "team_id", "updated_at", "user_id", "warning_threshold", "window_end", "window_policy", "window_start"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"capacity_microcents", "created_at", "created_by", "current_period_capacity_microcents", "current_spend_microcents", "enabled", "enforcement", "monitor_id", "name", "reporting_summary", "scope_restricted", "scope_updated_at", "selector", "tags", "team_id", "updated_at", "user_id", "warning_threshold", "window_end", "window_policy", "window_start"})
 	} else {
 		return err
 	}
@@ -734,6 +782,7 @@ func (o *AiGatewayBudgetListAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	o.ReportingSummary = all.ReportingSummary
 	o.ScopeRestricted = *all.ScopeRestricted
+	o.ScopeUpdatedAt = all.ScopeUpdatedAt
 	o.Selector = all.Selector
 	o.Tags = *all.Tags
 	o.TeamId = all.TeamId

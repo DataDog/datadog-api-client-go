@@ -16,18 +16,28 @@ import (
 func main() {
 	body := datadogV2.AiGatewayBudgetUpdateRequest{
 		Data: datadogV2.AiGatewayBudgetUpdateData{
+			Type: datadogV2.AIGATEWAYBUDGETTYPE_BUDGETS,
+			Id:   uuid.MustParse("11111111-1111-1111-1111-111111111111"),
 			Attributes: datadogV2.AiGatewayBudgetUpdateAttributes{
-				ApplyToCurrentPeriod: datadog.PtrBool(false),
+				Name: datadog.PtrString("Coding agents"),
+				Selector: []datadogV2.AiGatewayBudgetSelectorEntry{
+					{
+						Dim: "user_id",
+						Values: []string{
+							"11111111-1111-1111-1111-111111111111",
+							"33333333-3333-3333-3333-333333333333",
+						},
+						PerValue: true,
+					},
+				},
 				CapacityMicrocents:   datadog.PtrInt64(120000000),
-				Enabled:              datadog.PtrBool(true),
+				WarningThreshold:     datadog.PtrFloat64(0.8),
 				Enforcement:          datadogV2.AIGATEWAYBUDGETENFORCEMENT_BLOCK.Ptr(),
-				Name:                 datadog.PtrString("Coding agents"),
+				Enabled:              datadog.PtrBool(true),
+				ApplyToCurrentPeriod: datadog.PtrBool(false),
 				Reason:               datadog.PtrString("Temporary capacity increase approved for an incident"),
 				TrackExisting:        datadog.PtrBool(false),
-				WarningThreshold:     datadog.PtrFloat64(0.8),
 			},
-			Id:   uuid.MustParse("11111111-1111-1111-1111-111111111111"),
-			Type: datadogV2.AIGATEWAYBUDGETTYPE_BUDGETS,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
