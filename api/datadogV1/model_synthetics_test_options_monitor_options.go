@@ -15,10 +15,14 @@ type SyntheticsTestOptionsMonitorOptions struct {
 	EscalationMessage *string `json:"escalation_message,omitempty"`
 	// The name of the preset for the notification for the monitor.
 	NotificationPresetName *SyntheticsTestOptionsMonitorOptionsNotificationPresetName `json:"notification_preset_name,omitempty"`
-	// Time interval before renotifying if the test is still failing
-	// (in minutes).
+	// Minimum wait in minutes from the last notification. The monitor can re-notify only if its current
+	// status allows it.
+	// If the stored value is `0` or the field is absent from the stored configuration, the monitor does not
+	// re-notify.
 	RenotifyInterval *int64 `json:"renotify_interval,omitempty"`
-	// The number of times to renotify if the test is still failing.
+	// Maximum number of re-notifications for the monitor’s current status, at the configured
+	// `renotify_interval`. If this field is `0` or absent in the saved configuration, there is no cap.
+	// Re-notification requires a positive `renotify_interval`.
 	RenotifyOccurrences *int64 `json:"renotify_occurrences,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
