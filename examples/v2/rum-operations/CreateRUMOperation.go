@@ -22,7 +22,7 @@ func main() {
 				Tags: []string{
 					"team:rum-backend",
 				},
-				JourneyRum: datadogV2.RUMOperationJourneyRum{
+				JourneyRum: datadogV2.RUMOperationJourneyRUM{
 					RumSteps: *datadog.NewNullableList(&[]datadogV2.RUMOperationJourneyStep{
 						{
 							Type: datadogV2.RUMOPERATIONJOURNEYSTEPTYPE_START,
