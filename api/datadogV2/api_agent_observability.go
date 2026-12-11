@@ -6,9 +6,7 @@ package datadogV2
 
 import (
 	_context "context"
-	_fmt "fmt"
 	_io "io"
-	_log "log"
 	_nethttp "net/http"
 	_neturl "net/url"
 	"reflect"
@@ -1309,21 +1307,12 @@ func (a *AgentObservabilityApi) DeleteLLMObsCustomEvalConfig(ctx _context.Contex
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.DeleteLLMObsCustomEvalConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.DeleteLLMObsCustomEvalConfig")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+	localVarPath := localBasePath + "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
 	localVarPath = datadog.ReplacePathParameter(localVarPath, "{eval_name}", _neturl.PathEscape(datadog.ParameterToString(evalName, "")))
 
 	localVarHeaderParams := make(map[string]string)
@@ -2397,21 +2386,12 @@ func (a *AgentObservabilityApi) GetLLMObsCustomEvalConfig(ctx _context.Context, 
 		localVarReturnValue LLMObsCustomEvalConfigResponse
 	)
 
-	operationId := "v2.GetLLMObsCustomEvalConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.GetLLMObsCustomEvalConfig")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+	localVarPath := localBasePath + "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
 	localVarPath = datadog.ReplacePathParameter(localVarPath, "{eval_name}", _neturl.PathEscape(datadog.ParameterToString(evalName, "")))
 
 	localVarHeaderParams := make(map[string]string)
@@ -3031,21 +3011,12 @@ func (a *AgentObservabilityApi) ListLLMObsCustomEvalConfigs(ctx _context.Context
 		localVarReturnValue LLMObsCustomEvalConfigListResponse
 	)
 
-	operationId := "v2.ListLLMObsCustomEvalConfigs"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.ListLLMObsCustomEvalConfigs")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/unstable/llm-obs/config/evaluators/custom"
+	localVarPath := localBasePath + "/api/v2/llm-obs/v1/evaluators/custom"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
@@ -5927,21 +5898,12 @@ func (a *AgentObservabilityApi) UpdateLLMObsCustomEvalConfig(ctx _context.Contex
 		localVarPostBody   interface{}
 	)
 
-	operationId := "v2.UpdateLLMObsCustomEvalConfig"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AgentObservabilityApi.UpdateLLMObsCustomEvalConfig")
 	if err != nil {
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/unstable/llm-obs/config/evaluators/custom/{eval_name}"
+	localVarPath := localBasePath + "/api/v2/llm-obs/v1/evaluators/custom/{eval_name}"
 	localVarPath = datadog.ReplacePathParameter(localVarPath, "{eval_name}", _neturl.PathEscape(datadog.ParameterToString(evalName, "")))
 
 	localVarHeaderParams := make(map[string]string)
