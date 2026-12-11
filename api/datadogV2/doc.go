@@ -445,6 +445,7 @@
 //   - [CloudAuthenticationApi.ListOIDCCloudAuthPersonaMappings]
 //   - [CloudAuthenticationApi.ListOIDCCloudAuthProviders]
 //   - [CloudAuthenticationApi.ListTerraformCloudAuthPersonaMappings]
+//   - [CloudAuthenticationApi.UpdateAWSCloudAuthIntakeMapping]
 //   - [CloudCostManagementApi.AggregateCostRecommendations]
 //   - [CloudCostManagementApi.CreateCostAWSCURConfig]
 //   - [CloudCostManagementApi.CreateCostAzureUCConfigs]
