@@ -15,13 +15,12 @@ import (
 func main() {
 	body := datadogV2.RumRecoveryCountRequest{
 		Data: datadogV2.RumRecoveryCountRequestData{
-			Attributes: datadogV2.RumRecoveryCountAttributes{
-				From:  1789905600000,
-				Query: "service:web",
-				To:    1789992000000,
-			},
-			Id:   datadog.PtrString("11111111-1111-4111-8111-111111111111"),
 			Type: datadog.PtrString("rum_recovery_count"),
+			Attributes: datadogV2.RumRecoveryCountAttributes{
+				Query: "service:rum18600-fixture",
+				From:  1621077071000,
+				To:    1636629071000,
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

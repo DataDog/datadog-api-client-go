@@ -15,16 +15,13 @@ import (
 func main() {
 	body := datadogV2.RumArchiveSessionsSearchRequest{
 		Data: datadogV2.RumArchiveSessionsSearchData{
-			Attributes: datadogV2.RumArchiveSessionsSearchAttributes{
-				Cursor:       datadog.PtrString("example"),
-				From:         1789905600000,
-				HideRetained: datadog.PtrBool(false),
-				Limit:        datadog.PtrInt32(0),
-				Query:        "service:web",
-				To:           1789992000000,
-			},
-			Id:   datadog.PtrString("11111111-1111-4111-8111-111111111111"),
 			Type: datadog.PtrString("rum_archive_sessions_request"),
+			Attributes: datadogV2.RumArchiveSessionsSearchAttributes{
+				Query: "service:rum18600-fixture",
+				From:  1636024271000,
+				To:    1636629071000,
+				Limit: datadog.PtrInt32(1),
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
