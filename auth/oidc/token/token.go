@@ -2,7 +2,7 @@
 // This product includes software developed at Datadog (https://www.datadoghq.com/).
 // Copyright 2019-Present Datadog, Inc.
 
-// Package oidctoken reads and scope-checks custom OIDC workload tokens; it imports only the standard library so callers need not link the API client.
+// Package oidctoken acquires, reads and scope-checks custom OIDC workload tokens; it imports only the standard library so callers need not link the API client.
 package oidctoken
 
 import (

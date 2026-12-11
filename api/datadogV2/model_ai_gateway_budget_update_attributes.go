@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AiGatewayBudgetUpdateAttributes Mutable attributes of an AI Gateway budget.
+// AiGatewayBudgetUpdateAttributes Mutable attributes of an AI Gateway budget. Only the attributes sent are changed.
 type AiGatewayBudgetUpdateAttributes struct {
 	// Whether a capacity change also applies to the active accounting period. Requires capacity_microcents. Unsupported for template budgets.
 	ApplyToCurrentPeriod *bool `json:"apply_to_current_period,omitempty"`
@@ -18,12 +18,42 @@ type AiGatewayBudgetUpdateAttributes struct {
 	Enabled *bool `json:"enabled,omitempty"`
 	// Action taken when spend exceeds the budget.
 	Enforcement *AiGatewayBudgetEnforcement `json:"enforcement,omitempty"`
+	// The `scope_updated_at` value the client last read, in RFC 3339 format, or an empty string if the scope has
+	// never changed. Omit to skip the check. The comparison uses millisecond precision, so a value that
+	// round-trips through a date type with millisecond precision still matches. When the update sends a scope
+	// attribute or sets `track_existing` to `true`, and the saved scope has changed since, the update returns 409.
+	// The check detects only scope changes whose timestamps differ at millisecond precision.
+	ExpectedScopeUpdatedAt *string `json:"expected_scope_updated_at,omitempty"`
 	// Human-readable resource name.
 	Name *string `json:"name,omitempty"`
 	// Optional reason recorded with an active-period capacity adjustment.
 	Reason *string `json:"reason,omitempty"`
-	// Initialize current-period spend from historical priced LLM Observability spans. Defaults to false. Unsupported for template budgets; failures can be retried with an update.
+	// Replaces the selector of a template budget. Applies only to budgets with a selector. Send the same
+	// dimensions with the same `per_value` flags as the saved selector; only the `values` of each entry can
+	// change. An entry with `per_value` set to `true` can switch between a list and any value (`values`
+	// omitted), and its list must keep at least two values. An entry with `per_value` set to `false` that lists
+	// values must keep a list. Omit to keep the current selector.
+	Selector []AiGatewayBudgetSelectorEntry `json:"selector,omitempty"`
+	// Replaces all scope tags of a budget without a selector. An empty object clears them. Omit to keep the
+	// current tags. Keys must be nonempty and at most 256 characters, and reserved metadata keys are rejected.
+	Tags map[string]string `json:"tags,omitempty"`
+	// Replaces the Datadog Team scope with a Team UUID. An empty string clears it. Omit to keep the current
+	// Team scope. Applies only to budgets without a selector.
+	TeamId *string `json:"team_id,omitempty"`
+	// Recount current-period spend from historical priced LLM Observability spans. Each counter is adjusted by
+	// the difference between the spend that matches the budget's current scope this period and the spend already
+	// charged to the budget, and never goes below zero. Charges recorded after the recount starts are kept. After
+	// a scope change, the recount adds earlier spend that now matches and removes spend that no longer matches,
+	// down to zero when the new scope has none. For a template budget, each counter is recounted. Defaults to
+	// false. When false, spend already counted in the current period is kept. The response's
+	// `track_existing_status` reports whether the recount succeeded. To retry a failed recount, including one that
+	// followed a scope change, send an update with `track_existing` set to `true` and the `scope_updated_at` from
+	// the failed recount's response as `expected_scope_updated_at`, so the retry recounts the same scope. A 409
+	// means the scope changed since; read the budget again before retrying.
 	TrackExisting *bool `json:"track_existing,omitempty"`
+	// Replaces the user scope with a user UUID. An empty string clears it. Omit to keep the current user scope.
+	// Applies only to budgets without a selector.
+	UserId *string `json:"user_id,omitempty"`
 	// Fraction of capacity at which to issue a warning.
 	WarningThreshold *float64 `json:"warning_threshold,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -168,6 +198,34 @@ func (o *AiGatewayBudgetUpdateAttributes) SetEnforcement(v AiGatewayBudgetEnforc
 	o.Enforcement = &v
 }
 
+// GetExpectedScopeUpdatedAt returns the ExpectedScopeUpdatedAt field value if set, zero value otherwise.
+func (o *AiGatewayBudgetUpdateAttributes) GetExpectedScopeUpdatedAt() string {
+	if o == nil || o.ExpectedScopeUpdatedAt == nil {
+		var ret string
+		return ret
+	}
+	return *o.ExpectedScopeUpdatedAt
+}
+
+// GetExpectedScopeUpdatedAtOk returns a tuple with the ExpectedScopeUpdatedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetUpdateAttributes) GetExpectedScopeUpdatedAtOk() (*string, bool) {
+	if o == nil || o.ExpectedScopeUpdatedAt == nil {
+		return nil, false
+	}
+	return o.ExpectedScopeUpdatedAt, true
+}
+
+// HasExpectedScopeUpdatedAt returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasExpectedScopeUpdatedAt() bool {
+	return o != nil && o.ExpectedScopeUpdatedAt != nil
+}
+
+// SetExpectedScopeUpdatedAt gets a reference to the given string and assigns it to the ExpectedScopeUpdatedAt field.
+func (o *AiGatewayBudgetUpdateAttributes) SetExpectedScopeUpdatedAt(v string) {
+	o.ExpectedScopeUpdatedAt = &v
+}
+
 // GetName returns the Name field value if set, zero value otherwise.
 func (o *AiGatewayBudgetUpdateAttributes) GetName() string {
 	if o == nil || o.Name == nil {
@@ -224,6 +282,90 @@ func (o *AiGatewayBudgetUpdateAttributes) SetReason(v string) {
 	o.Reason = &v
 }
 
+// GetSelector returns the Selector field value if set, zero value otherwise.
+func (o *AiGatewayBudgetUpdateAttributes) GetSelector() []AiGatewayBudgetSelectorEntry {
+	if o == nil || o.Selector == nil {
+		var ret []AiGatewayBudgetSelectorEntry
+		return ret
+	}
+	return o.Selector
+}
+
+// GetSelectorOk returns a tuple with the Selector field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetUpdateAttributes) GetSelectorOk() (*[]AiGatewayBudgetSelectorEntry, bool) {
+	if o == nil || o.Selector == nil {
+		return nil, false
+	}
+	return &o.Selector, true
+}
+
+// HasSelector returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasSelector() bool {
+	return o != nil && o.Selector != nil
+}
+
+// SetSelector gets a reference to the given []AiGatewayBudgetSelectorEntry and assigns it to the Selector field.
+func (o *AiGatewayBudgetUpdateAttributes) SetSelector(v []AiGatewayBudgetSelectorEntry) {
+	o.Selector = v
+}
+
+// GetTags returns the Tags field value if set, zero value otherwise.
+func (o *AiGatewayBudgetUpdateAttributes) GetTags() map[string]string {
+	if o == nil || o.Tags == nil {
+		var ret map[string]string
+		return ret
+	}
+	return o.Tags
+}
+
+// GetTagsOk returns a tuple with the Tags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetUpdateAttributes) GetTagsOk() (*map[string]string, bool) {
+	if o == nil || o.Tags == nil {
+		return nil, false
+	}
+	return &o.Tags, true
+}
+
+// HasTags returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasTags() bool {
+	return o != nil && o.Tags != nil
+}
+
+// SetTags gets a reference to the given map[string]string and assigns it to the Tags field.
+func (o *AiGatewayBudgetUpdateAttributes) SetTags(v map[string]string) {
+	o.Tags = v
+}
+
+// GetTeamId returns the TeamId field value if set, zero value otherwise.
+func (o *AiGatewayBudgetUpdateAttributes) GetTeamId() string {
+	if o == nil || o.TeamId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TeamId
+}
+
+// GetTeamIdOk returns a tuple with the TeamId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetUpdateAttributes) GetTeamIdOk() (*string, bool) {
+	if o == nil || o.TeamId == nil {
+		return nil, false
+	}
+	return o.TeamId, true
+}
+
+// HasTeamId returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasTeamId() bool {
+	return o != nil && o.TeamId != nil
+}
+
+// SetTeamId gets a reference to the given string and assigns it to the TeamId field.
+func (o *AiGatewayBudgetUpdateAttributes) SetTeamId(v string) {
+	o.TeamId = &v
+}
+
 // GetTrackExisting returns the TrackExisting field value if set, zero value otherwise.
 func (o *AiGatewayBudgetUpdateAttributes) GetTrackExisting() bool {
 	if o == nil || o.TrackExisting == nil {
@@ -250,6 +392,34 @@ func (o *AiGatewayBudgetUpdateAttributes) HasTrackExisting() bool {
 // SetTrackExisting gets a reference to the given bool and assigns it to the TrackExisting field.
 func (o *AiGatewayBudgetUpdateAttributes) SetTrackExisting(v bool) {
 	o.TrackExisting = &v
+}
+
+// GetUserId returns the UserId field value if set, zero value otherwise.
+func (o *AiGatewayBudgetUpdateAttributes) GetUserId() string {
+	if o == nil || o.UserId == nil {
+		var ret string
+		return ret
+	}
+	return *o.UserId
+}
+
+// GetUserIdOk returns a tuple with the UserId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetUpdateAttributes) GetUserIdOk() (*string, bool) {
+	if o == nil || o.UserId == nil {
+		return nil, false
+	}
+	return o.UserId, true
+}
+
+// HasUserId returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasUserId() bool {
+	return o != nil && o.UserId != nil
+}
+
+// SetUserId gets a reference to the given string and assigns it to the UserId field.
+func (o *AiGatewayBudgetUpdateAttributes) SetUserId(v string) {
+	o.UserId = &v
 }
 
 // GetWarningThreshold returns the WarningThreshold field value if set, zero value otherwise.
@@ -298,14 +468,29 @@ func (o AiGatewayBudgetUpdateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Enforcement != nil {
 		toSerialize["enforcement"] = o.Enforcement
 	}
+	if o.ExpectedScopeUpdatedAt != nil {
+		toSerialize["expected_scope_updated_at"] = o.ExpectedScopeUpdatedAt
+	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
 	if o.Reason != nil {
 		toSerialize["reason"] = o.Reason
 	}
+	if o.Selector != nil {
+		toSerialize["selector"] = o.Selector
+	}
+	if o.Tags != nil {
+		toSerialize["tags"] = o.Tags
+	}
+	if o.TeamId != nil {
+		toSerialize["team_id"] = o.TeamId
+	}
 	if o.TrackExisting != nil {
 		toSerialize["track_existing"] = o.TrackExisting
+	}
+	if o.UserId != nil {
+		toSerialize["user_id"] = o.UserId
 	}
 	if o.WarningThreshold != nil {
 		toSerialize["warning_threshold"] = o.WarningThreshold
@@ -320,21 +505,26 @@ func (o AiGatewayBudgetUpdateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayBudgetUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplyToCurrentPeriod *bool                       `json:"apply_to_current_period,omitempty"`
-		CapacityMicrocents   *int64                      `json:"capacity_microcents,omitempty"`
-		Enabled              *bool                       `json:"enabled,omitempty"`
-		Enforcement          *AiGatewayBudgetEnforcement `json:"enforcement,omitempty"`
-		Name                 *string                     `json:"name,omitempty"`
-		Reason               *string                     `json:"reason,omitempty"`
-		TrackExisting        *bool                       `json:"track_existing,omitempty"`
-		WarningThreshold     *float64                    `json:"warning_threshold,omitempty"`
+		ApplyToCurrentPeriod   *bool                          `json:"apply_to_current_period,omitempty"`
+		CapacityMicrocents     *int64                         `json:"capacity_microcents,omitempty"`
+		Enabled                *bool                          `json:"enabled,omitempty"`
+		Enforcement            *AiGatewayBudgetEnforcement    `json:"enforcement,omitempty"`
+		ExpectedScopeUpdatedAt *string                        `json:"expected_scope_updated_at,omitempty"`
+		Name                   *string                        `json:"name,omitempty"`
+		Reason                 *string                        `json:"reason,omitempty"`
+		Selector               []AiGatewayBudgetSelectorEntry `json:"selector,omitempty"`
+		Tags                   map[string]string              `json:"tags,omitempty"`
+		TeamId                 *string                        `json:"team_id,omitempty"`
+		TrackExisting          *bool                          `json:"track_existing,omitempty"`
+		UserId                 *string                        `json:"user_id,omitempty"`
+		WarningThreshold       *float64                       `json:"warning_threshold,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"apply_to_current_period", "capacity_microcents", "enabled", "enforcement", "name", "reason", "track_existing", "warning_threshold"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"apply_to_current_period", "capacity_microcents", "enabled", "enforcement", "expected_scope_updated_at", "name", "reason", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold"})
 	} else {
 		return err
 	}
@@ -348,9 +538,14 @@ func (o *AiGatewayBudgetUpdateAttributes) UnmarshalJSON(bytes []byte) (err error
 	} else {
 		o.Enforcement = all.Enforcement
 	}
+	o.ExpectedScopeUpdatedAt = all.ExpectedScopeUpdatedAt
 	o.Name = all.Name
 	o.Reason = all.Reason
+	o.Selector = all.Selector
+	o.Tags = all.Tags
+	o.TeamId = all.TeamId
 	o.TrackExisting = all.TrackExisting
+	o.UserId = all.UserId
 	o.WarningThreshold = all.WarningThreshold
 
 	if len(additionalProperties) > 0 {
