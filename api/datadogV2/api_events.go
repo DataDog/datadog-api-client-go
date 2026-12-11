@@ -435,6 +435,12 @@ func (r *SearchEventsOptionalParameters) WithBody(body EventsListRequest) *Searc
 // [Results are paginated similarly to logs](https://docs.datadoghq.com/logs/guide/collect-multiple-logs-with-pagination).
 //
 // Use this endpoint to build complex events filtering and search.
+//
+// To find a monitor’s events, set `filter.query` to `@monitor.id:<monitor_id>` and specify the time range
+// with `filter.from` and `filter.to`. A value of `renotify` in
+// `data[].attributes.attributes.monitor.transition.transition_type` identifies a re-notification event.
+// When present, `data[].attributes.attributes.monitor_notifications` lists the destinations recorded for
+// the event. Confirm delivery separately.
 func (a *EventsApi) SearchEvents(ctx _context.Context, o ...SearchEventsOptionalParameters) (EventsListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
