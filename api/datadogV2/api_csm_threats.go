@@ -115,7 +115,8 @@ func (a *CSMThreatsApi) CreateCSMThreatsAgentPolicy(ctx _context.Context, body C
 // If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
 // To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
 //
-// This endpoint does not accept `kill` or `network_filter` actions, or `blocking` policies. A request that contains them returns a `400` error.
+// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
+// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
 func (a *CSMThreatsApi) CreateCSMThreatsAgentRule(ctx _context.Context, body CloudWorkloadSecurityAgentRuleCreateRequest) (CloudWorkloadSecurityAgentRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -1118,7 +1119,8 @@ func (r *UpdateCSMThreatsAgentRuleOptionalParameters) WithPolicyId(policyId stri
 // The `expression` attribute is written in the Security Agent Expression Language (SECL).
 // See [Agent expressions](https://docs.datadoghq.com/security/workload_protection/agent_expressions/) for the syntax.
 //
-// This endpoint does not accept `kill` or `network_filter` actions, or `blocking` policies. A request that contains them returns a `400` error.
+// To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
+// Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
 func (a *CSMThreatsApi) UpdateCSMThreatsAgentRule(ctx _context.Context, agentRuleId string, body CloudWorkloadSecurityAgentRuleUpdateRequest, o ...UpdateCSMThreatsAgentRuleOptionalParameters) (CloudWorkloadSecurityAgentRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
