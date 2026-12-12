@@ -7,6 +7,8 @@ package datadogV2
 import (
 	"fmt"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -16,7 +18,7 @@ type RUMRetentionQuotaConfigUpdateData struct {
 	Attributes RUMRetentionQuotaConfigUpdateAttributes `json:"attributes"`
 	// The identifier of the scope the retention quota configuration applies to.
 	// Must match `scope_id` in the path.
-	Id string `json:"id"`
+	Id uuid.UUID `json:"id"`
 	// The type of the resource, always `rum_quota_config`.
 	Type RUMRetentionQuotaConfigType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -28,7 +30,7 @@ type RUMRetentionQuotaConfigUpdateData struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewRUMRetentionQuotaConfigUpdateData(attributes RUMRetentionQuotaConfigUpdateAttributes, id string, typeVar RUMRetentionQuotaConfigType) *RUMRetentionQuotaConfigUpdateData {
+func NewRUMRetentionQuotaConfigUpdateData(attributes RUMRetentionQuotaConfigUpdateAttributes, id uuid.UUID, typeVar RUMRetentionQuotaConfigType) *RUMRetentionQuotaConfigUpdateData {
 	this := RUMRetentionQuotaConfigUpdateData{}
 	this.Attributes = attributes
 	this.Id = id
@@ -70,9 +72,9 @@ func (o *RUMRetentionQuotaConfigUpdateData) SetAttributes(v RUMRetentionQuotaCon
 }
 
 // GetId returns the Id field value.
-func (o *RUMRetentionQuotaConfigUpdateData) GetId() string {
+func (o *RUMRetentionQuotaConfigUpdateData) GetId() uuid.UUID {
 	if o == nil {
-		var ret string
+		var ret uuid.UUID
 		return ret
 	}
 	return o.Id
@@ -80,7 +82,7 @@ func (o *RUMRetentionQuotaConfigUpdateData) GetId() string {
 
 // GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
-func (o *RUMRetentionQuotaConfigUpdateData) GetIdOk() (*string, bool) {
+func (o *RUMRetentionQuotaConfigUpdateData) GetIdOk() (*uuid.UUID, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -88,7 +90,7 @@ func (o *RUMRetentionQuotaConfigUpdateData) GetIdOk() (*string, bool) {
 }
 
 // SetId sets field value.
-func (o *RUMRetentionQuotaConfigUpdateData) SetId(v string) {
+func (o *RUMRetentionQuotaConfigUpdateData) SetId(v uuid.UUID) {
 	o.Id = v
 }
 
@@ -135,7 +137,7 @@ func (o RUMRetentionQuotaConfigUpdateData) MarshalJSON() ([]byte, error) {
 func (o *RUMRetentionQuotaConfigUpdateData) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Attributes *RUMRetentionQuotaConfigUpdateAttributes `json:"attributes"`
-		Id         *string                                  `json:"id"`
+		Id         *uuid.UUID                               `json:"id"`
 		Type       *RUMRetentionQuotaConfigType             `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {

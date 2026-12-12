@@ -79,7 +79,19 @@ func (p operationParameter) Resolve(t gobdd.StepTest, ctx gobdd.Context, tp refl
 		return v.Elem()
 	}
 	v, _ := tests.LookupStringI(GetData(ctx), *p.Source)
-	return v.Convert(tp)
+	if v.Type().ConvertibleTo(tp) {
+		return v.Convert(tp)
+	}
+	// Types such as uuid.UUID only unmarshal from their JSON form.
+	raw, err := datadog.Marshal(v.Interface())
+	if err != nil {
+		t.Fatalf("can't marshal parameter source for %s: %v", p.Name, err)
+	}
+	out := reflect.New(tp)
+	if err := datadog.Unmarshal(raw, out.Interface()); err != nil {
+		t.Fatalf("can't unmarshal parameter source for %s: %v", p.Name, err)
+	}
+	return out.Elem()
 }
 
 // GivenStep defines a step.
