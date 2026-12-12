@@ -16,8 +16,6 @@ type CloudWorkloadSecurityAgentRuleAttributes struct {
 	AgentConstraint *string `json:"agentConstraint,omitempty"`
 	// The version constraint of the Datadog Agent the rule applies to
 	AgentVersion *string `json:"agent_version,omitempty"`
-	// The blocking policies that the rule belongs to
-	Blocking []string `json:"blocking,omitempty"`
 	// The category of the Agent rule
 	Category *string `json:"category,omitempty"`
 	// The ID of the user who created the rule
@@ -165,34 +163,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) HasAgentVersion() bool {
 // SetAgentVersion gets a reference to the given string and assigns it to the AgentVersion field.
 func (o *CloudWorkloadSecurityAgentRuleAttributes) SetAgentVersion(v string) {
 	o.AgentVersion = &v
-}
-
-// GetBlocking returns the Blocking field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) GetBlocking() []string {
-	if o == nil || o.Blocking == nil {
-		var ret []string
-		return ret
-	}
-	return o.Blocking
-}
-
-// GetBlockingOk returns a tuple with the Blocking field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) GetBlockingOk() (*[]string, bool) {
-	if o == nil || o.Blocking == nil {
-		return nil, false
-	}
-	return &o.Blocking, true
-}
-
-// HasBlocking returns a boolean if a field has been set.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) HasBlocking() bool {
-	return o != nil && o.Blocking != nil
-}
-
-// SetBlocking gets a reference to the given []string and assigns it to the Blocking field.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) SetBlocking(v []string) {
-	o.Blocking = v
 }
 
 // GetCategory returns the Category field value if set, zero value otherwise.
@@ -798,9 +768,6 @@ func (o CloudWorkloadSecurityAgentRuleAttributes) MarshalJSON() ([]byte, error) 
 	if o.AgentVersion != nil {
 		toSerialize["agent_version"] = o.AgentVersion
 	}
-	if o.Blocking != nil {
-		toSerialize["blocking"] = o.Blocking
-	}
 	if o.Category != nil {
 		toSerialize["category"] = o.Category
 	}
@@ -877,7 +844,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 		Actions            []CloudWorkloadSecurityAgentRuleAction           `json:"actions,omitempty"`
 		AgentConstraint    *string                                          `json:"agentConstraint,omitempty"`
 		AgentVersion       *string                                          `json:"agent_version,omitempty"`
-		Blocking           []string                                         `json:"blocking,omitempty"`
 		Category           *string                                          `json:"category,omitempty"`
 		CreationAuthorUuId *string                                          `json:"creationAuthorUuId,omitempty"`
 		CreationDate       *int64                                           `json:"creationDate,omitempty"`
@@ -905,7 +871,7 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agentConstraint", "agent_version", "blocking", "category", "creationAuthorUuId", "creationDate", "creator", "defaultRule", "description", "disabled", "enabled", "every", "expression", "filters", "group_id", "monitoring", "name", "product_tags", "silent", "updateAuthorUuId", "updateDate", "updatedAt", "updater", "version"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agentConstraint", "agent_version", "category", "creationAuthorUuId", "creationDate", "creator", "defaultRule", "description", "disabled", "enabled", "every", "expression", "filters", "group_id", "monitoring", "name", "product_tags", "silent", "updateAuthorUuId", "updateDate", "updatedAt", "updater", "version"})
 	} else {
 		return err
 	}
@@ -914,7 +880,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 	o.Actions = all.Actions
 	o.AgentConstraint = all.AgentConstraint
 	o.AgentVersion = all.AgentVersion
-	o.Blocking = all.Blocking
 	o.Category = all.Category
 	o.CreationAuthorUuId = all.CreationAuthorUuId
 	o.CreationDate = all.CreationDate

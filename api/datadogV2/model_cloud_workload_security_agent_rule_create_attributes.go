@@ -16,8 +16,6 @@ type CloudWorkloadSecurityAgentRuleCreateAttributes struct {
 	Actions []CloudWorkloadSecurityAgentRuleAction `json:"actions,omitempty"`
 	// Constrain the rule to specific versions of the Datadog Agent.
 	AgentVersion *string `json:"agent_version,omitempty"`
-	// The blocking policies that the rule belongs to.
-	Blocking []string `json:"blocking,omitempty"`
 	// The description of the Agent rule.
 	Description *string `json:"description,omitempty"`
 	// The disabled policies that the rule belongs to.
@@ -117,34 +115,6 @@ func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) HasAgentVersion() bool 
 // SetAgentVersion gets a reference to the given string and assigns it to the AgentVersion field.
 func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) SetAgentVersion(v string) {
 	o.AgentVersion = &v
-}
-
-// GetBlocking returns the Blocking field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) GetBlocking() []string {
-	if o == nil || o.Blocking == nil {
-		var ret []string
-		return ret
-	}
-	return o.Blocking
-}
-
-// GetBlockingOk returns a tuple with the Blocking field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) GetBlockingOk() (*[]string, bool) {
-	if o == nil || o.Blocking == nil {
-		return nil, false
-	}
-	return &o.Blocking, true
-}
-
-// HasBlocking returns a boolean if a field has been set.
-func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) HasBlocking() bool {
-	return o != nil && o.Blocking != nil
-}
-
-// SetBlocking gets a reference to the given []string and assigns it to the Blocking field.
-func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) SetBlocking(v []string) {
-	o.Blocking = v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -429,9 +399,6 @@ func (o CloudWorkloadSecurityAgentRuleCreateAttributes) MarshalJSON() ([]byte, e
 	if o.AgentVersion != nil {
 		toSerialize["agent_version"] = o.AgentVersion
 	}
-	if o.Blocking != nil {
-		toSerialize["blocking"] = o.Blocking
-	}
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
@@ -470,7 +437,6 @@ func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) UnmarshalJSON(bytes []b
 	all := struct {
 		Actions      []CloudWorkloadSecurityAgentRuleAction `json:"actions,omitempty"`
 		AgentVersion *string                                `json:"agent_version,omitempty"`
-		Blocking     []string                               `json:"blocking,omitempty"`
 		Description  *string                                `json:"description,omitempty"`
 		Disabled     []string                               `json:"disabled,omitempty"`
 		Enabled      *bool                                  `json:"enabled,omitempty"`
@@ -493,13 +459,12 @@ func (o *CloudWorkloadSecurityAgentRuleCreateAttributes) UnmarshalJSON(bytes []b
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agent_version", "blocking", "description", "disabled", "enabled", "expression", "filters", "monitoring", "name", "policy_id", "product_tags", "silent"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agent_version", "description", "disabled", "enabled", "expression", "filters", "monitoring", "name", "policy_id", "product_tags", "silent"})
 	} else {
 		return err
 	}
 	o.Actions = all.Actions
 	o.AgentVersion = all.AgentVersion
-	o.Blocking = all.Blocking
 	o.Description = all.Description
 	o.Disabled = all.Disabled
 	o.Enabled = all.Enabled
