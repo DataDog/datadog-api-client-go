@@ -15,12 +15,13 @@ import (
 func main() {
 	body := datadogV2.ProjectCreateRequest{
 		Data: datadogV2.ProjectCreate{
-			Attributes: datadogV2.ProjectCreateAttributes{
-				EnabledCustomCaseTypes: []string{},
-				Key:                    "SEC",
-				Name:                   "Security Investigation",
-			},
 			Type: datadogV2.PROJECTRESOURCETYPE_PROJECT,
+			Attributes: datadogV2.ProjectCreateAttributes{
+				Name:                   "Security Investigation",
+				Key:                    "SEC",
+				EnabledCustomCaseTypes: []string{},
+				DefaultWorkTypeId:      datadog.PtrString("00000000-0000-0000-0000-000000000001"),
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
