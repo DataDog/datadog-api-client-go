@@ -14,7 +14,7 @@ import (
 type CustomAttributeValue struct {
 	// If true, value must be an array
 	IsMulti bool `json:"is_multi"`
-	// The data type of the custom attribute, which determines the allowed values and UI input control.
+	// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
 	Type CustomAttributeType `json:"type"`
 	// The value of a custom attribute. The accepted format depends on the attribute's type and whether it accepts multiple values.
 	Value CustomAttributeValuesUnion `json:"value"`
