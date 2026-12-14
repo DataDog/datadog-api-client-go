@@ -12,6 +12,8 @@ import (
 
 // CaseCreateAttributes Work item creation attributes
 type CaseCreateAttributes struct {
+	// Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
+	Attributes map[string][]string `json:"attributes,omitempty"`
 	// Work item custom attributes
 	CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 	// Description
@@ -24,7 +26,7 @@ type CaseCreateAttributes struct {
 	StatusName *string `json:"status_name,omitempty"`
 	// Title
 	Title string `json:"title"`
-	// Work item type UUID
+	// Work item type UUID. Use the project's `default_work_type_id` (from the project endpoints) when there is no preference.
 	TypeId string `json:"type_id"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -52,6 +54,34 @@ func NewCaseCreateAttributesWithDefaults() *CaseCreateAttributes {
 	var priority CasePriority = CASEPRIORITY_NOT_DEFINED
 	this.Priority = &priority
 	return &this
+}
+
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *CaseCreateAttributes) GetAttributes() map[string][]string {
+	if o == nil || o.Attributes == nil {
+		var ret map[string][]string
+		return ret
+	}
+	return o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseCreateAttributes) GetAttributesOk() (*map[string][]string, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return &o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *CaseCreateAttributes) HasAttributes() bool {
+	return o != nil && o.Attributes != nil
+}
+
+// SetAttributes gets a reference to the given map[string][]string and assigns it to the Attributes field.
+func (o *CaseCreateAttributes) SetAttributes(v map[string][]string) {
+	o.Attributes = v
 }
 
 // GetCustomAttributes returns the CustomAttributes field value if set, zero value otherwise.
@@ -246,6 +276,9 @@ func (o CaseCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
+	}
 	if o.CustomAttributes != nil {
 		toSerialize["custom_attributes"] = o.CustomAttributes
 	}
@@ -273,6 +306,7 @@ func (o CaseCreateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CaseCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Attributes       map[string][]string             `json:"attributes,omitempty"`
 		CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 		Description      *string                         `json:"description,omitempty"`
 		Insights         []CaseInsight                   `json:"insights,omitempty"`
@@ -292,12 +326,13 @@ func (o *CaseCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"custom_attributes", "description", "insights", "priority", "status_name", "title", "type_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "custom_attributes", "description", "insights", "priority", "status_name", "title", "type_id"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.Attributes = all.Attributes
 	o.CustomAttributes = all.CustomAttributes
 	o.Description = all.Description
 	o.Insights = all.Insights

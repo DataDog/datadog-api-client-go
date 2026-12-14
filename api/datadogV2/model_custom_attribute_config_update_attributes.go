@@ -16,7 +16,7 @@ type CustomAttributeConfigUpdateAttributes struct {
 	DisplayName *string `json:"display_name,omitempty"`
 	// An external field identifier to auto-populate this attribute from (used for integrations with external systems).
 	MapFrom *string `json:"map_from,omitempty"`
-	// The data type of the custom attribute, which determines the allowed values and UI input control.
+	// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
 	Type *CustomAttributeType `json:"type,omitempty"`
 	// Type-specific configuration for the custom attribute. For SELECT-type attributes, this contains the list of allowed options.
 	TypeData *CustomAttributeTypeData `json:"type_data,omitempty"`

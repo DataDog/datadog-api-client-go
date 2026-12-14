@@ -12,6 +12,8 @@ import (
 
 // ProjectCreateAttributes Project creation attributes.
 type ProjectCreateAttributes struct {
+	// The project's default work item type ID. Must be the Standard work item type ID (`00000000-0000-0000-0000-000000000001`) or one of `enabled_custom_case_types`. Defaults to the Standard type ID when omitted.
+	DefaultWorkTypeId *string `json:"default_work_type_id,omitempty"`
 	// List of enabled custom work item type IDs.
 	EnabledCustomCaseTypes []string `json:"enabled_custom_case_types,omitempty"`
 	// Project's key. Cannot be "CASE".
@@ -42,6 +44,34 @@ func NewProjectCreateAttributes(key string, name string) *ProjectCreateAttribute
 func NewProjectCreateAttributesWithDefaults() *ProjectCreateAttributes {
 	this := ProjectCreateAttributes{}
 	return &this
+}
+
+// GetDefaultWorkTypeId returns the DefaultWorkTypeId field value if set, zero value otherwise.
+func (o *ProjectCreateAttributes) GetDefaultWorkTypeId() string {
+	if o == nil || o.DefaultWorkTypeId == nil {
+		var ret string
+		return ret
+	}
+	return *o.DefaultWorkTypeId
+}
+
+// GetDefaultWorkTypeIdOk returns a tuple with the DefaultWorkTypeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ProjectCreateAttributes) GetDefaultWorkTypeIdOk() (*string, bool) {
+	if o == nil || o.DefaultWorkTypeId == nil {
+		return nil, false
+	}
+	return o.DefaultWorkTypeId, true
+}
+
+// HasDefaultWorkTypeId returns a boolean if a field has been set.
+func (o *ProjectCreateAttributes) HasDefaultWorkTypeId() bool {
+	return o != nil && o.DefaultWorkTypeId != nil
+}
+
+// SetDefaultWorkTypeId gets a reference to the given string and assigns it to the DefaultWorkTypeId field.
+func (o *ProjectCreateAttributes) SetDefaultWorkTypeId(v string) {
+	o.DefaultWorkTypeId = &v
 }
 
 // GetEnabledCustomCaseTypes returns the EnabledCustomCaseTypes field value if set, zero value otherwise.
@@ -152,6 +182,9 @@ func (o ProjectCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.DefaultWorkTypeId != nil {
+		toSerialize["default_work_type_id"] = o.DefaultWorkTypeId
+	}
 	if o.EnabledCustomCaseTypes != nil {
 		toSerialize["enabled_custom_case_types"] = o.EnabledCustomCaseTypes
 	}
@@ -170,6 +203,7 @@ func (o ProjectCreateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ProjectCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		DefaultWorkTypeId      *string  `json:"default_work_type_id,omitempty"`
 		EnabledCustomCaseTypes []string `json:"enabled_custom_case_types,omitempty"`
 		Key                    *string  `json:"key"`
 		Name                   *string  `json:"name"`
@@ -186,10 +220,11 @@ func (o *ProjectCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"enabled_custom_case_types", "key", "name", "team_uuid"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"default_work_type_id", "enabled_custom_case_types", "key", "name", "team_uuid"})
 	} else {
 		return err
 	}
+	o.DefaultWorkTypeId = all.DefaultWorkTypeId
 	o.EnabledCustomCaseTypes = all.EnabledCustomCaseTypes
 	o.Key = *all.Key
 	o.Name = *all.Name

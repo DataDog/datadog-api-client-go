@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CustomAttributeConfig A custom attribute configuration that defines an organization-specific metadata field on work items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers, or predefined select options.
+// CustomAttributeConfig A custom attribute configuration that defines an organization-specific metadata field on work items. Custom attributes are scoped to a work item type and can hold text, URLs, numbers, predefined select options, or a user UUID.
 type CustomAttributeConfig struct {
 	// Attributes of a custom attribute configuration, defining an organization-specific metadata field that can be added to work items of a given type.
 	Attributes *CustomAttributeConfigResourceAttributes `json:"attributes,omitempty"`
