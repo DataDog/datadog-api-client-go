@@ -77,7 +77,7 @@ func (a *ApplicationSecurityApi) CreateApplicationSecurityWafCustomRule(ctx _con
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1183,6 +1183,7 @@ func (a *ApplicationSecurityApi) ListApplicationSecurityWafExclusionFilters(ctx 
 // Update a specific WAF custom Rule.
 // Returns the Custom Rule object when the request is successful.
 // If no custom rule has the given ID, the rule is created with that ID.
+// Creating it this way with an unknown policy identifier returns a 404.
 // Making a `business_logic` rule blocking returns a 403.
 func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _context.Context, customRuleId string, body ApplicationSecurityWafCustomRuleUpdateRequest) (ApplicationSecurityWafCustomRuleResponse, *_nethttp.Response, error) {
 	var (
@@ -1240,7 +1241,7 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _con
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1274,6 +1275,8 @@ func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafCustomRule(ctx _con
 
 // UpdateApplicationSecurityWafExclusionFilter Update a WAF exclusion filter.
 // Update a specific WAF exclusion filter using its identifier.
+// The request body replaces the whole exclusion filter: attributes left out are cleared, and the identifier
+// in the path is used instead of `data.id`. The creation metadata is kept.
 // Returns the exclusion filter object when the request is successful.
 func (a *ApplicationSecurityApi) UpdateApplicationSecurityWafExclusionFilter(ctx _context.Context, exclusionFilterId string, body ApplicationSecurityWafExclusionFilterUpdateRequest) (ApplicationSecurityWafExclusionFilterResponse, *_nethttp.Response, error) {
 	var (

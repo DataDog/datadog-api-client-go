@@ -12,7 +12,7 @@ import (
 
 // ApplicationSecurityPolicyScope The scope of the WAF policy.
 type ApplicationSecurityPolicyScope struct {
-	// The environment scope for the WAF policy.
+	// The environment scope for the WAF policy. Responses return `none` for a scope entry without an environment.
 	Env string `json:"env"`
 	// The service scope for the WAF policy.
 	Service string `json:"service"`
