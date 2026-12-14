@@ -14,28 +14,46 @@ import (
 type CaseAttributes struct {
 	// Timestamp of when the work item was archived
 	ArchivedAt datadog.NullableTime `json:"archived_at,omitempty"`
+	// Identifier of the agent assigned to the work item. Omitted when no agent is assigned.
+	AssignedAgentId *string `json:"assigned_agent_id,omitempty"`
 	// Key-value pairs of work item attributes. Each key maps to an array of string values, used for flexible metadata such as labels or tags.
 	Attributes map[string][]string `json:"attributes,omitempty"`
 	// Timestamp of when the work item was closed
 	ClosedAt datadog.NullableTime `json:"closed_at,omitempty"`
 	// Timestamp of when the work item was created
 	CreatedAt *time.Time `json:"created_at,omitempty"`
+	// How the work item was created, for example `MANUAL` or `MCP_DATADOG`.
+	CreationSource *string `json:"creation_source,omitempty"`
 	// Work item custom attributes
 	CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
 	// Description
 	Description *string `json:"description,omitempty"`
+	// Due date of the work item in `YYYY-MM-DD` format. Omitted when no due date is set.
+	DueDate *string `json:"due_date,omitempty"`
+	// Identifier of the incident linked to the work item. Omitted when no incident is linked.
+	IncidentId *string `json:"incident_id,omitempty"`
 	// Insights attached to the work item.
 	Insights []CaseInsight `json:"insights,omitempty"`
 	// Jira issue attached to work item
 	JiraIssue NullableJiraIssue `json:"jira_issue,omitempty"`
 	// Key
 	Key *string `json:"key,omitempty"`
+	// Linear issue attached to work item.
+	LinearIssue NullableLinearIssue `json:"linear_issue,omitempty"`
+	// Merge status of the work item, for example `NOT_MERGED`.
+	MergeStatus *string `json:"merge_status,omitempty"`
 	// Timestamp of when the work item was last modified
 	ModifiedAt datadog.NullableTime `json:"modified_at,omitempty"`
 	// Work item priority
 	Priority *CasePriority `json:"priority,omitempty"`
+	// Deprecated numeric identifier of the work item, as a string.
+	PublicId *string `json:"public_id,omitempty"`
+	// Reason a security work item was resolved. Only returned for security work items that have a resolution reason.
+	SecurityResolvedReason *string `json:"security_resolved_reason,omitempty"`
 	// ServiceNow ticket attached to work item
 	ServiceNowTicket NullableServiceNowTicket `json:"service_now_ticket,omitempty"`
+	// ServiceNow ticket attached to work item
+	ServicenowTicket NullableServiceNowTicket `json:"servicenow_ticket,omitempty"`
 	// Deprecated way of representing the work item status, which only supports OPEN, IN_PROGRESS, and CLOSED statuses. Use `status_name` instead.
 	// Deprecated
 	Status *CaseStatus `json:"status,omitempty"`
@@ -113,6 +131,34 @@ func (o *CaseAttributes) SetArchivedAtNil() {
 // UnsetArchivedAt ensures that no value is present for ArchivedAt, not even an explicit nil.
 func (o *CaseAttributes) UnsetArchivedAt() {
 	o.ArchivedAt.Unset()
+}
+
+// GetAssignedAgentId returns the AssignedAgentId field value if set, zero value otherwise.
+func (o *CaseAttributes) GetAssignedAgentId() string {
+	if o == nil || o.AssignedAgentId == nil {
+		var ret string
+		return ret
+	}
+	return *o.AssignedAgentId
+}
+
+// GetAssignedAgentIdOk returns a tuple with the AssignedAgentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetAssignedAgentIdOk() (*string, bool) {
+	if o == nil || o.AssignedAgentId == nil {
+		return nil, false
+	}
+	return o.AssignedAgentId, true
+}
+
+// HasAssignedAgentId returns a boolean if a field has been set.
+func (o *CaseAttributes) HasAssignedAgentId() bool {
+	return o != nil && o.AssignedAgentId != nil
+}
+
+// SetAssignedAgentId gets a reference to the given string and assigns it to the AssignedAgentId field.
+func (o *CaseAttributes) SetAssignedAgentId(v string) {
+	o.AssignedAgentId = &v
 }
 
 // GetAttributes returns the Attributes field value if set, zero value otherwise.
@@ -210,6 +256,34 @@ func (o *CaseAttributes) SetCreatedAt(v time.Time) {
 	o.CreatedAt = &v
 }
 
+// GetCreationSource returns the CreationSource field value if set, zero value otherwise.
+func (o *CaseAttributes) GetCreationSource() string {
+	if o == nil || o.CreationSource == nil {
+		var ret string
+		return ret
+	}
+	return *o.CreationSource
+}
+
+// GetCreationSourceOk returns a tuple with the CreationSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetCreationSourceOk() (*string, bool) {
+	if o == nil || o.CreationSource == nil {
+		return nil, false
+	}
+	return o.CreationSource, true
+}
+
+// HasCreationSource returns a boolean if a field has been set.
+func (o *CaseAttributes) HasCreationSource() bool {
+	return o != nil && o.CreationSource != nil
+}
+
+// SetCreationSource gets a reference to the given string and assigns it to the CreationSource field.
+func (o *CaseAttributes) SetCreationSource(v string) {
+	o.CreationSource = &v
+}
+
 // GetCustomAttributes returns the CustomAttributes field value if set, zero value otherwise.
 func (o *CaseAttributes) GetCustomAttributes() map[string]CustomAttributeValue {
 	if o == nil || o.CustomAttributes == nil {
@@ -264,6 +338,62 @@ func (o *CaseAttributes) HasDescription() bool {
 // SetDescription gets a reference to the given string and assigns it to the Description field.
 func (o *CaseAttributes) SetDescription(v string) {
 	o.Description = &v
+}
+
+// GetDueDate returns the DueDate field value if set, zero value otherwise.
+func (o *CaseAttributes) GetDueDate() string {
+	if o == nil || o.DueDate == nil {
+		var ret string
+		return ret
+	}
+	return *o.DueDate
+}
+
+// GetDueDateOk returns a tuple with the DueDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetDueDateOk() (*string, bool) {
+	if o == nil || o.DueDate == nil {
+		return nil, false
+	}
+	return o.DueDate, true
+}
+
+// HasDueDate returns a boolean if a field has been set.
+func (o *CaseAttributes) HasDueDate() bool {
+	return o != nil && o.DueDate != nil
+}
+
+// SetDueDate gets a reference to the given string and assigns it to the DueDate field.
+func (o *CaseAttributes) SetDueDate(v string) {
+	o.DueDate = &v
+}
+
+// GetIncidentId returns the IncidentId field value if set, zero value otherwise.
+func (o *CaseAttributes) GetIncidentId() string {
+	if o == nil || o.IncidentId == nil {
+		var ret string
+		return ret
+	}
+	return *o.IncidentId
+}
+
+// GetIncidentIdOk returns a tuple with the IncidentId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetIncidentIdOk() (*string, bool) {
+	if o == nil || o.IncidentId == nil {
+		return nil, false
+	}
+	return o.IncidentId, true
+}
+
+// HasIncidentId returns a boolean if a field has been set.
+func (o *CaseAttributes) HasIncidentId() bool {
+	return o != nil && o.IncidentId != nil
+}
+
+// SetIncidentId gets a reference to the given string and assigns it to the IncidentId field.
+func (o *CaseAttributes) SetIncidentId(v string) {
+	o.IncidentId = &v
 }
 
 // GetInsights returns the Insights field value if set, zero value otherwise.
@@ -361,6 +491,73 @@ func (o *CaseAttributes) SetKey(v string) {
 	o.Key = &v
 }
 
+// GetLinearIssue returns the LinearIssue field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CaseAttributes) GetLinearIssue() LinearIssue {
+	if o == nil || o.LinearIssue.Get() == nil {
+		var ret LinearIssue
+		return ret
+	}
+	return *o.LinearIssue.Get()
+}
+
+// GetLinearIssueOk returns a tuple with the LinearIssue field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *CaseAttributes) GetLinearIssueOk() (*LinearIssue, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LinearIssue.Get(), o.LinearIssue.IsSet()
+}
+
+// HasLinearIssue returns a boolean if a field has been set.
+func (o *CaseAttributes) HasLinearIssue() bool {
+	return o != nil && o.LinearIssue.IsSet()
+}
+
+// SetLinearIssue gets a reference to the given NullableLinearIssue and assigns it to the LinearIssue field.
+func (o *CaseAttributes) SetLinearIssue(v LinearIssue) {
+	o.LinearIssue.Set(&v)
+}
+
+// SetLinearIssueNil sets the value for LinearIssue to be an explicit nil.
+func (o *CaseAttributes) SetLinearIssueNil() {
+	o.LinearIssue.Set(nil)
+}
+
+// UnsetLinearIssue ensures that no value is present for LinearIssue, not even an explicit nil.
+func (o *CaseAttributes) UnsetLinearIssue() {
+	o.LinearIssue.Unset()
+}
+
+// GetMergeStatus returns the MergeStatus field value if set, zero value otherwise.
+func (o *CaseAttributes) GetMergeStatus() string {
+	if o == nil || o.MergeStatus == nil {
+		var ret string
+		return ret
+	}
+	return *o.MergeStatus
+}
+
+// GetMergeStatusOk returns a tuple with the MergeStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetMergeStatusOk() (*string, bool) {
+	if o == nil || o.MergeStatus == nil {
+		return nil, false
+	}
+	return o.MergeStatus, true
+}
+
+// HasMergeStatus returns a boolean if a field has been set.
+func (o *CaseAttributes) HasMergeStatus() bool {
+	return o != nil && o.MergeStatus != nil
+}
+
+// SetMergeStatus gets a reference to the given string and assigns it to the MergeStatus field.
+func (o *CaseAttributes) SetMergeStatus(v string) {
+	o.MergeStatus = &v
+}
+
 // GetModifiedAt returns the ModifiedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CaseAttributes) GetModifiedAt() time.Time {
 	if o == nil || o.ModifiedAt.Get() == nil {
@@ -428,6 +625,62 @@ func (o *CaseAttributes) SetPriority(v CasePriority) {
 	o.Priority = &v
 }
 
+// GetPublicId returns the PublicId field value if set, zero value otherwise.
+func (o *CaseAttributes) GetPublicId() string {
+	if o == nil || o.PublicId == nil {
+		var ret string
+		return ret
+	}
+	return *o.PublicId
+}
+
+// GetPublicIdOk returns a tuple with the PublicId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetPublicIdOk() (*string, bool) {
+	if o == nil || o.PublicId == nil {
+		return nil, false
+	}
+	return o.PublicId, true
+}
+
+// HasPublicId returns a boolean if a field has been set.
+func (o *CaseAttributes) HasPublicId() bool {
+	return o != nil && o.PublicId != nil
+}
+
+// SetPublicId gets a reference to the given string and assigns it to the PublicId field.
+func (o *CaseAttributes) SetPublicId(v string) {
+	o.PublicId = &v
+}
+
+// GetSecurityResolvedReason returns the SecurityResolvedReason field value if set, zero value otherwise.
+func (o *CaseAttributes) GetSecurityResolvedReason() string {
+	if o == nil || o.SecurityResolvedReason == nil {
+		var ret string
+		return ret
+	}
+	return *o.SecurityResolvedReason
+}
+
+// GetSecurityResolvedReasonOk returns a tuple with the SecurityResolvedReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseAttributes) GetSecurityResolvedReasonOk() (*string, bool) {
+	if o == nil || o.SecurityResolvedReason == nil {
+		return nil, false
+	}
+	return o.SecurityResolvedReason, true
+}
+
+// HasSecurityResolvedReason returns a boolean if a field has been set.
+func (o *CaseAttributes) HasSecurityResolvedReason() bool {
+	return o != nil && o.SecurityResolvedReason != nil
+}
+
+// SetSecurityResolvedReason gets a reference to the given string and assigns it to the SecurityResolvedReason field.
+func (o *CaseAttributes) SetSecurityResolvedReason(v string) {
+	o.SecurityResolvedReason = &v
+}
+
 // GetServiceNowTicket returns the ServiceNowTicket field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *CaseAttributes) GetServiceNowTicket() ServiceNowTicket {
 	if o == nil || o.ServiceNowTicket.Get() == nil {
@@ -465,6 +718,45 @@ func (o *CaseAttributes) SetServiceNowTicketNil() {
 // UnsetServiceNowTicket ensures that no value is present for ServiceNowTicket, not even an explicit nil.
 func (o *CaseAttributes) UnsetServiceNowTicket() {
 	o.ServiceNowTicket.Unset()
+}
+
+// GetServicenowTicket returns the ServicenowTicket field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *CaseAttributes) GetServicenowTicket() ServiceNowTicket {
+	if o == nil || o.ServicenowTicket.Get() == nil {
+		var ret ServiceNowTicket
+		return ret
+	}
+	return *o.ServicenowTicket.Get()
+}
+
+// GetServicenowTicketOk returns a tuple with the ServicenowTicket field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *CaseAttributes) GetServicenowTicketOk() (*ServiceNowTicket, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ServicenowTicket.Get(), o.ServicenowTicket.IsSet()
+}
+
+// HasServicenowTicket returns a boolean if a field has been set.
+func (o *CaseAttributes) HasServicenowTicket() bool {
+	return o != nil && o.ServicenowTicket.IsSet()
+}
+
+// SetServicenowTicket gets a reference to the given NullableServiceNowTicket and assigns it to the ServicenowTicket field.
+func (o *CaseAttributes) SetServicenowTicket(v ServiceNowTicket) {
+	o.ServicenowTicket.Set(&v)
+}
+
+// SetServicenowTicketNil sets the value for ServicenowTicket to be an explicit nil.
+func (o *CaseAttributes) SetServicenowTicketNil() {
+	o.ServicenowTicket.Set(nil)
+}
+
+// UnsetServicenowTicket ensures that no value is present for ServicenowTicket, not even an explicit nil.
+func (o *CaseAttributes) UnsetServicenowTicket() {
+	o.ServicenowTicket.Unset()
 }
 
 // GetStatus returns the Status field value if set, zero value otherwise.
@@ -650,6 +942,9 @@ func (o CaseAttributes) MarshalJSON() ([]byte, error) {
 	if o.ArchivedAt.IsSet() {
 		toSerialize["archived_at"] = o.ArchivedAt.Get()
 	}
+	if o.AssignedAgentId != nil {
+		toSerialize["assigned_agent_id"] = o.AssignedAgentId
+	}
 	if o.Attributes != nil {
 		toSerialize["attributes"] = o.Attributes
 	}
@@ -663,11 +958,20 @@ func (o CaseAttributes) MarshalJSON() ([]byte, error) {
 			toSerialize["created_at"] = o.CreatedAt.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.CreationSource != nil {
+		toSerialize["creation_source"] = o.CreationSource
+	}
 	if o.CustomAttributes != nil {
 		toSerialize["custom_attributes"] = o.CustomAttributes
 	}
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
+	}
+	if o.DueDate != nil {
+		toSerialize["due_date"] = o.DueDate
+	}
+	if o.IncidentId != nil {
+		toSerialize["incident_id"] = o.IncidentId
 	}
 	if o.Insights != nil {
 		toSerialize["insights"] = o.Insights
@@ -678,14 +982,29 @@ func (o CaseAttributes) MarshalJSON() ([]byte, error) {
 	if o.Key != nil {
 		toSerialize["key"] = o.Key
 	}
+	if o.LinearIssue.IsSet() {
+		toSerialize["linear_issue"] = o.LinearIssue.Get()
+	}
+	if o.MergeStatus != nil {
+		toSerialize["merge_status"] = o.MergeStatus
+	}
 	if o.ModifiedAt.IsSet() {
 		toSerialize["modified_at"] = o.ModifiedAt.Get()
 	}
 	if o.Priority != nil {
 		toSerialize["priority"] = o.Priority
 	}
+	if o.PublicId != nil {
+		toSerialize["public_id"] = o.PublicId
+	}
+	if o.SecurityResolvedReason != nil {
+		toSerialize["security_resolved_reason"] = o.SecurityResolvedReason
+	}
 	if o.ServiceNowTicket.IsSet() {
 		toSerialize["service_now_ticket"] = o.ServiceNowTicket.Get()
+	}
+	if o.ServicenowTicket.IsSet() {
+		toSerialize["servicenow_ticket"] = o.ServicenowTicket.Get()
 	}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
@@ -715,52 +1034,70 @@ func (o CaseAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CaseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ArchivedAt       datadog.NullableTime            `json:"archived_at,omitempty"`
-		Attributes       map[string][]string             `json:"attributes,omitempty"`
-		ClosedAt         datadog.NullableTime            `json:"closed_at,omitempty"`
-		CreatedAt        *time.Time                      `json:"created_at,omitempty"`
-		CustomAttributes map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
-		Description      *string                         `json:"description,omitempty"`
-		Insights         []CaseInsight                   `json:"insights,omitempty"`
-		JiraIssue        NullableJiraIssue               `json:"jira_issue,omitempty"`
-		Key              *string                         `json:"key,omitempty"`
-		ModifiedAt       datadog.NullableTime            `json:"modified_at,omitempty"`
-		Priority         *CasePriority                   `json:"priority,omitempty"`
-		ServiceNowTicket NullableServiceNowTicket        `json:"service_now_ticket,omitempty"`
-		Status           *CaseStatus                     `json:"status,omitempty"`
-		StatusGroup      *CaseStatusGroup                `json:"status_group,omitempty"`
-		StatusName       *string                         `json:"status_name,omitempty"`
-		Title            *string                         `json:"title,omitempty"`
-		Type             *CaseType                       `json:"type,omitempty"`
-		TypeId           *string                         `json:"type_id,omitempty"`
+		ArchivedAt             datadog.NullableTime            `json:"archived_at,omitempty"`
+		AssignedAgentId        *string                         `json:"assigned_agent_id,omitempty"`
+		Attributes             map[string][]string             `json:"attributes,omitempty"`
+		ClosedAt               datadog.NullableTime            `json:"closed_at,omitempty"`
+		CreatedAt              *time.Time                      `json:"created_at,omitempty"`
+		CreationSource         *string                         `json:"creation_source,omitempty"`
+		CustomAttributes       map[string]CustomAttributeValue `json:"custom_attributes,omitempty"`
+		Description            *string                         `json:"description,omitempty"`
+		DueDate                *string                         `json:"due_date,omitempty"`
+		IncidentId             *string                         `json:"incident_id,omitempty"`
+		Insights               []CaseInsight                   `json:"insights,omitempty"`
+		JiraIssue              NullableJiraIssue               `json:"jira_issue,omitempty"`
+		Key                    *string                         `json:"key,omitempty"`
+		LinearIssue            NullableLinearIssue             `json:"linear_issue,omitempty"`
+		MergeStatus            *string                         `json:"merge_status,omitempty"`
+		ModifiedAt             datadog.NullableTime            `json:"modified_at,omitempty"`
+		Priority               *CasePriority                   `json:"priority,omitempty"`
+		PublicId               *string                         `json:"public_id,omitempty"`
+		SecurityResolvedReason *string                         `json:"security_resolved_reason,omitempty"`
+		ServiceNowTicket       NullableServiceNowTicket        `json:"service_now_ticket,omitempty"`
+		ServicenowTicket       NullableServiceNowTicket        `json:"servicenow_ticket,omitempty"`
+		Status                 *CaseStatus                     `json:"status,omitempty"`
+		StatusGroup            *CaseStatusGroup                `json:"status_group,omitempty"`
+		StatusName             *string                         `json:"status_name,omitempty"`
+		Title                  *string                         `json:"title,omitempty"`
+		Type                   *CaseType                       `json:"type,omitempty"`
+		TypeId                 *string                         `json:"type_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "attributes", "closed_at", "created_at", "custom_attributes", "description", "insights", "jira_issue", "key", "modified_at", "priority", "service_now_ticket", "status", "status_group", "status_name", "title", "type", "type_id"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "assigned_agent_id", "attributes", "closed_at", "created_at", "creation_source", "custom_attributes", "description", "due_date", "incident_id", "insights", "jira_issue", "key", "linear_issue", "merge_status", "modified_at", "priority", "public_id", "security_resolved_reason", "service_now_ticket", "servicenow_ticket", "status", "status_group", "status_name", "title", "type", "type_id"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.ArchivedAt = all.ArchivedAt
+	o.AssignedAgentId = all.AssignedAgentId
 	o.Attributes = all.Attributes
 	o.ClosedAt = all.ClosedAt
 	o.CreatedAt = all.CreatedAt
+	o.CreationSource = all.CreationSource
 	o.CustomAttributes = all.CustomAttributes
 	o.Description = all.Description
+	o.DueDate = all.DueDate
+	o.IncidentId = all.IncidentId
 	o.Insights = all.Insights
 	o.JiraIssue = all.JiraIssue
 	o.Key = all.Key
+	o.LinearIssue = all.LinearIssue
+	o.MergeStatus = all.MergeStatus
 	o.ModifiedAt = all.ModifiedAt
 	if all.Priority != nil && !all.Priority.IsValid() {
 		hasInvalidField = true
 	} else {
 		o.Priority = all.Priority
 	}
+	o.PublicId = all.PublicId
+	o.SecurityResolvedReason = all.SecurityResolvedReason
 	o.ServiceNowTicket = all.ServiceNowTicket
+	o.ServicenowTicket = all.ServicenowTicket
 	if all.Status != nil && !all.Status.IsValid() {
 		hasInvalidField = true
 	} else {
