@@ -10,6 +10,7 @@ import (
 	_neturl "net/url"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+	"github.com/google/uuid"
 )
 
 // RUMRetentionQuotasApi service type
@@ -17,7 +18,7 @@ type RUMRetentionQuotasApi datadog.Service
 
 // DeleteRUMQuotaConfig Delete a RUM retention quota configuration.
 // Delete the RUM retention quota configuration for a given scope.
-func (a *RUMRetentionQuotasApi) DeleteRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId string) (*_nethttp.Response, error) {
+func (a *RUMRetentionQuotasApi) DeleteRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId uuid.UUID) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
@@ -86,7 +87,7 @@ func (a *RUMRetentionQuotasApi) DeleteRUMQuotaConfig(ctx _context.Context, scope
 
 // GetRUMQuotaConfig Get a RUM retention quota configuration.
 // Get the RUM retention quota configuration for a given scope.
-func (a *RUMRetentionQuotasApi) GetRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId string) (RUMRetentionQuotaConfigResponse, *_nethttp.Response, error) {
+func (a *RUMRetentionQuotasApi) GetRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId uuid.UUID) (RUMRetentionQuotaConfigResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -166,7 +167,7 @@ func (a *RUMRetentionQuotasApi) GetRUMQuotaConfig(ctx _context.Context, scopeTyp
 // UpsertRUMQuotaConfig Create or update a RUM retention quota config.
 // Create or update the RUM retention quota configuration for a given scope.
 // Returns the retention quota configuration object when the request is successful.
-func (a *RUMRetentionQuotasApi) UpsertRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId string, body RUMRetentionQuotaConfigUpdateRequest) (RUMRetentionQuotaConfigResponse, *_nethttp.Response, error) {
+func (a *RUMRetentionQuotasApi) UpsertRUMQuotaConfig(ctx _context.Context, scopeType RUMRetentionQuotaScopeType, scopeId uuid.UUID, body RUMRetentionQuotaConfigUpdateRequest) (RUMRetentionQuotaConfigResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
 		localVarPostBody    interface{}
