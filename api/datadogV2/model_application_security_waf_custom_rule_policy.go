@@ -16,7 +16,7 @@ type ApplicationSecurityWafCustomRulePolicy struct {
 	Blocking *bool `json:"blocking,omitempty"`
 	// Indicates whether the WAF custom rule is enabled in this policy.
 	Enabled *bool `json:"enabled,omitempty"`
-	// The identifier of an existing WAF policy.
+	// The identifier of an existing WAF policy. Creating a WAF custom rule with an unknown identifier returns a `404` error. Updating an existing WAF custom rule does not check the identifier.
 	PolicyId string `json:"policy_id"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

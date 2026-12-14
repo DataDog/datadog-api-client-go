@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// ApplicationSecurityWafExclusionFilterRulesTarget Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored.
+// ApplicationSecurityWafExclusionFilterRulesTarget Target WAF rules based either on an identifier or tags. When `rule_id` is set, `tags` is ignored. An item with neither `rule_id` nor `tags` returns a `400` error.
 type ApplicationSecurityWafExclusionFilterRulesTarget struct {
 	// Target a single WAF rule based on its identifier.
 	RuleId *string `json:"rule_id,omitempty"`
