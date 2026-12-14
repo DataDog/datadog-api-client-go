@@ -111,7 +111,13 @@ func (a *RUMApi) AggregateRUMEvents(ctx _context.Context, body RUMAggregateReque
 }
 
 // AggregateRUMTimeseries Aggregate RUM session timeseries.
-// Compute min, max, avg, and sum over the samples in an inclusive time window for one RUM application, session, and timeseries name. The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+// Compute min, max, avg, and sum over samples for the requested RUM Performance Timeseries signal from one
+// RUM application and session within an inclusive time window.
+//
+// The count is the number of included timestamps. Empty columns have null aggregation values. Invalid stored
+// events and batches with incompatible value columns are skipped. If no valid events match, the result is
+// empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors`
+// array.
 func (a *RUMApi) AggregateRUMTimeseries(ctx _context.Context, sessionId uuid.UUID, applicationId uuid.UUID, timeseriesName RUMTimeseriesName, from int64, to int64, aggregations []RUMTimeseriesAggregation) (RUMTimeseriesAggregateResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1987,7 +1993,13 @@ func (a *RUMApi) ListSourcemaps(ctx _context.Context, o ...ListSourcemapsOptiona
 }
 
 // QueryRUMTimeseries Query RUM session timeseries.
-// Return `object-v2` samples in an inclusive time window for one RUM application, session, and timeseries name. The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy string errors in the `errors` array.
+// Return samples for the requested RUM Performance Timeseries signal from one RUM application and session
+// within an inclusive time window.
+//
+// The value columns are aligned with timestamps returned as decimal strings in Unix nanoseconds to preserve
+// browser precision. Invalid stored events and batches with incompatible value columns are skipped. If no valid
+// events match, the result is empty. Duplicate timestamps are retained. Permission checks may return legacy
+// string errors in the `errors` array.
 func (a *RUMApi) QueryRUMTimeseries(ctx _context.Context, sessionId uuid.UUID, applicationId uuid.UUID, timeseriesName RUMTimeseriesName, from int64, to int64) (RUMTimeseriesResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
