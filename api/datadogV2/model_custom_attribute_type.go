@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CustomAttributeType The data type of the custom attribute, which determines the allowed values and UI input control.
+// CustomAttributeType The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
 type CustomAttributeType string
 
 // List of CustomAttributeType.
@@ -19,6 +19,7 @@ const (
 	CUSTOMATTRIBUTETYPE_TEXT   CustomAttributeType = "TEXT"
 	CUSTOMATTRIBUTETYPE_NUMBER CustomAttributeType = "NUMBER"
 	CUSTOMATTRIBUTETYPE_SELECT CustomAttributeType = "SELECT"
+	CUSTOMATTRIBUTETYPE_USER   CustomAttributeType = "USER"
 )
 
 var allowedCustomAttributeTypeEnumValues = []CustomAttributeType{
@@ -26,6 +27,7 @@ var allowedCustomAttributeTypeEnumValues = []CustomAttributeType{
 	CUSTOMATTRIBUTETYPE_TEXT,
 	CUSTOMATTRIBUTETYPE_NUMBER,
 	CUSTOMATTRIBUTETYPE_SELECT,
+	CUSTOMATTRIBUTETYPE_USER,
 }
 
 // GetAllowedValues reeturns the list of possible values.

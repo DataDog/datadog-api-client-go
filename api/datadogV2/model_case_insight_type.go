@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CaseInsightType The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
+// CaseInsightType The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
 type CaseInsightType string
 
 // List of CaseInsightType.
@@ -32,6 +32,10 @@ const (
 	CASEINSIGHTTYPE_SCM_URL                         CaseInsightType = "SCM_URL"
 	CASEINSIGHTTYPE_PROFILING_DOWNSIZING_EXPERIMENT CaseInsightType = "PROFILING_DOWNSIZING_EXPERIMENT"
 	CASEINSIGHTTYPE_EXTERNAL_URL                    CaseInsightType = "EXTERNAL_URL"
+	CASEINSIGHTTYPE_GOVERNANCE                      CaseInsightType = "GOVERNANCE"
+	CASEINSIGHTTYPE_DD_DEFAULT                      CaseInsightType = "DD_DEFAULT"
+	CASEINSIGHTTYPE_REMEDIATION_GROUP               CaseInsightType = "REMEDIATION_GROUP"
+	CASEINSIGHTTYPE_RUM_RECOMMENDATION              CaseInsightType = "RUM_RECOMMENDATION"
 )
 
 var allowedCaseInsightTypeEnumValues = []CaseInsightType{
@@ -52,6 +56,10 @@ var allowedCaseInsightTypeEnumValues = []CaseInsightType{
 	CASEINSIGHTTYPE_SCM_URL,
 	CASEINSIGHTTYPE_PROFILING_DOWNSIZING_EXPERIMENT,
 	CASEINSIGHTTYPE_EXTERNAL_URL,
+	CASEINSIGHTTYPE_GOVERNANCE,
+	CASEINSIGHTTYPE_DD_DEFAULT,
+	CASEINSIGHTTYPE_REMEDIATION_GROUP,
+	CASEINSIGHTTYPE_RUM_RECOMMENDATION,
 }
 
 // GetAllowedValues reeturns the list of possible values.

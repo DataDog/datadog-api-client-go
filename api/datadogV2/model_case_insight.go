@@ -18,11 +18,14 @@ type CaseInsight struct {
 	// `/error-tracking/issue/<issue_id>`, or `/monitors/<monitor_id>`), or an absolute URL
 	// for `EXTERNAL_URL` insights.
 	Ref string `json:"ref"`
-	// The ID of the resource in its own product, for example a security signal ID, an Error Tracking issue ID,
-	// or a monitor ID.
-	// Products that link their resources back to the work item find it through this ID.
+	// The ID of the resource in its own product, for example a security signal ID, an Error Tracking issue UUID
+	// (required to be a UUID for `ERROR_TRACKING`), or a monitor ID.
+	// For `EXTERNAL_URL` or `DD_DEFAULT` insights without a separate product ID, pass the URL or path from `ref`.
+	// When removing an insight, use its stored `resource_id`.
+	// Products that link their resources back to the work item find it through this ID, and `type` + `resource_id`
+	// identify the insight for deduplication and removal.
 	ResourceId string `json:"resource_id"`
-	// The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident).
+	// The type of Datadog resource linked to the work item as contextual evidence. Each type corresponds to a different Datadog product signal (for example, a security finding, a monitor alert, or an incident). Use `DD_DEFAULT` for general Datadog resource links. `SCM_URL` and `RUM_RECOMMENDATION` are deprecated and retained for compatibility with existing work items.
 	Type CaseInsightType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
