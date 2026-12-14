@@ -16,6 +16,8 @@ type APIKeyUpdateAttributes struct {
 	Category *string `json:"category,omitempty"`
 	// Name of the API key.
 	Name string `json:"name"`
+	// Whether the API key can enroll a Private Action Runner.
+	PrivateActionRunnerEnrollEnabled *bool `json:"private_action_runner_enroll_enabled,omitempty"`
 	// The APIKeyUpdateAttributes remote_config_read_enabled.
 	RemoteConfigReadEnabled *bool `json:"remote_config_read_enabled,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -92,6 +94,34 @@ func (o *APIKeyUpdateAttributes) SetName(v string) {
 	o.Name = v
 }
 
+// GetPrivateActionRunnerEnrollEnabled returns the PrivateActionRunnerEnrollEnabled field value if set, zero value otherwise.
+func (o *APIKeyUpdateAttributes) GetPrivateActionRunnerEnrollEnabled() bool {
+	if o == nil || o.PrivateActionRunnerEnrollEnabled == nil {
+		var ret bool
+		return ret
+	}
+	return *o.PrivateActionRunnerEnrollEnabled
+}
+
+// GetPrivateActionRunnerEnrollEnabledOk returns a tuple with the PrivateActionRunnerEnrollEnabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *APIKeyUpdateAttributes) GetPrivateActionRunnerEnrollEnabledOk() (*bool, bool) {
+	if o == nil || o.PrivateActionRunnerEnrollEnabled == nil {
+		return nil, false
+	}
+	return o.PrivateActionRunnerEnrollEnabled, true
+}
+
+// HasPrivateActionRunnerEnrollEnabled returns a boolean if a field has been set.
+func (o *APIKeyUpdateAttributes) HasPrivateActionRunnerEnrollEnabled() bool {
+	return o != nil && o.PrivateActionRunnerEnrollEnabled != nil
+}
+
+// SetPrivateActionRunnerEnrollEnabled gets a reference to the given bool and assigns it to the PrivateActionRunnerEnrollEnabled field.
+func (o *APIKeyUpdateAttributes) SetPrivateActionRunnerEnrollEnabled(v bool) {
+	o.PrivateActionRunnerEnrollEnabled = &v
+}
+
 // GetRemoteConfigReadEnabled returns the RemoteConfigReadEnabled field value if set, zero value otherwise.
 func (o *APIKeyUpdateAttributes) GetRemoteConfigReadEnabled() bool {
 	if o == nil || o.RemoteConfigReadEnabled == nil {
@@ -130,6 +160,9 @@ func (o APIKeyUpdateAttributes) MarshalJSON() ([]byte, error) {
 		toSerialize["category"] = o.Category
 	}
 	toSerialize["name"] = o.Name
+	if o.PrivateActionRunnerEnrollEnabled != nil {
+		toSerialize["private_action_runner_enroll_enabled"] = o.PrivateActionRunnerEnrollEnabled
+	}
 	if o.RemoteConfigReadEnabled != nil {
 		toSerialize["remote_config_read_enabled"] = o.RemoteConfigReadEnabled
 	}
@@ -143,9 +176,10 @@ func (o APIKeyUpdateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *APIKeyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Category                *string `json:"category,omitempty"`
-		Name                    *string `json:"name"`
-		RemoteConfigReadEnabled *bool   `json:"remote_config_read_enabled,omitempty"`
+		Category                         *string `json:"category,omitempty"`
+		Name                             *string `json:"name"`
+		PrivateActionRunnerEnrollEnabled *bool   `json:"private_action_runner_enroll_enabled,omitempty"`
+		RemoteConfigReadEnabled          *bool   `json:"remote_config_read_enabled,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -155,12 +189,13 @@ func (o *APIKeyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"category", "name", "remote_config_read_enabled"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"category", "name", "private_action_runner_enroll_enabled", "remote_config_read_enabled"})
 	} else {
 		return err
 	}
 	o.Category = all.Category
 	o.Name = *all.Name
+	o.PrivateActionRunnerEnrollEnabled = all.PrivateActionRunnerEnrollEnabled
 	o.RemoteConfigReadEnabled = all.RemoteConfigReadEnabled
 
 	if len(additionalProperties) > 0 {

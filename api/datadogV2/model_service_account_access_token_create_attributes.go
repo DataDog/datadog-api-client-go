@@ -14,7 +14,7 @@ import (
 // ServiceAccountAccessTokenCreateAttributes Attributes used to create a service account access token.
 type ServiceAccountAccessTokenCreateAttributes struct {
 	// Expiration date of the access token. Optional for service account tokens.
-	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+	ExpiresAt datadog.NullableTime `json:"expires_at,omitempty"`
 	// Name of the access token.
 	Name string `json:"name"`
 	// Array of scopes to grant the access token.
@@ -43,32 +43,43 @@ func NewServiceAccountAccessTokenCreateAttributesWithDefaults() *ServiceAccountA
 	return &this
 }
 
-// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise.
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *ServiceAccountAccessTokenCreateAttributes) GetExpiresAt() time.Time {
-	if o == nil || o.ExpiresAt == nil {
+	if o == nil || o.ExpiresAt.Get() == nil {
 		var ret time.Time
 		return ret
 	}
-	return *o.ExpiresAt
+	return *o.ExpiresAt.Get()
 }
 
 // GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *ServiceAccountAccessTokenCreateAttributes) GetExpiresAtOk() (*time.Time, bool) {
-	if o == nil || o.ExpiresAt == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.ExpiresAt, true
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
 }
 
 // HasExpiresAt returns a boolean if a field has been set.
 func (o *ServiceAccountAccessTokenCreateAttributes) HasExpiresAt() bool {
-	return o != nil && o.ExpiresAt != nil
+	return o != nil && o.ExpiresAt.IsSet()
 }
 
-// SetExpiresAt gets a reference to the given time.Time and assigns it to the ExpiresAt field.
+// SetExpiresAt gets a reference to the given datadog.NullableTime and assigns it to the ExpiresAt field.
 func (o *ServiceAccountAccessTokenCreateAttributes) SetExpiresAt(v time.Time) {
-	o.ExpiresAt = &v
+	o.ExpiresAt.Set(&v)
+}
+
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil.
+func (o *ServiceAccountAccessTokenCreateAttributes) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil.
+func (o *ServiceAccountAccessTokenCreateAttributes) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
 }
 
 // GetName returns the Name field value.
@@ -123,12 +134,8 @@ func (o ServiceAccountAccessTokenCreateAttributes) MarshalJSON() ([]byte, error)
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.ExpiresAt != nil {
-		if o.ExpiresAt.Nanosecond() == 0 {
-			toSerialize["expires_at"] = o.ExpiresAt.Format("2006-01-02T15:04:05Z07:00")
-		} else {
-			toSerialize["expires_at"] = o.ExpiresAt.Format("2006-01-02T15:04:05.000Z07:00")
-		}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expires_at"] = o.ExpiresAt.Get()
 	}
 	toSerialize["name"] = o.Name
 	toSerialize["scopes"] = o.Scopes
@@ -142,9 +149,9 @@ func (o ServiceAccountAccessTokenCreateAttributes) MarshalJSON() ([]byte, error)
 // UnmarshalJSON deserializes the given payload.
 func (o *ServiceAccountAccessTokenCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ExpiresAt *time.Time `json:"expires_at,omitempty"`
-		Name      *string    `json:"name"`
-		Scopes    *[]string  `json:"scopes"`
+		ExpiresAt datadog.NullableTime `json:"expires_at,omitempty"`
+		Name      *string              `json:"name"`
+		Scopes    *[]string            `json:"scopes"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
