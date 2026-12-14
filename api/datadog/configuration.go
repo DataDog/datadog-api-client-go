@@ -1069,6 +1069,7 @@ func NewConfiguration() *Configuration {
 			"v2.GetHistoricalJob":                                       false,
 			"v2.GetIndicatorOfCompromise":                               false,
 			"v2.GetMatchingSignals":                                     false,
+			"v2.GetRemediationGroup":                                    false,
 			"v2.GetSecretsRules":                                        false,
 			"v2.GetSecurityFindingsAutomationDefaultInboxRule":          false,
 			"v2.GetSecurityFindingsAutomationDueDateRule":               false,

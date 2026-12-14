@@ -1514,6 +1514,7 @@
 //   - [SecurityMonitoringApi.GetIndicatorOfCompromise]
 //   - [SecurityMonitoringApi.GetInvestigationLogQueriesMatchingSignal]
 //   - [SecurityMonitoringApi.GetMatchingSignals]
+//   - [SecurityMonitoringApi.GetRemediationGroup]
 //   - [SecurityMonitoringApi.GetResourceEvaluationFilters]
 //   - [SecurityMonitoringApi.GetRuleVersionHistory]
 //   - [SecurityMonitoringApi.GetSBOM]

@@ -13,13 +13,13 @@ import (
 // RemediationGroupOwners Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,
 // and their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.
 type RemediationGroupOwners struct {
-	// Owners of the group's open findings. `items` lists at most 5 owners, the owners of the most findings first,
-	// then by name. `total` counts every distinct owner, so the list is cut when `total` is larger than the number
-	// of items.
+	// Owners of the group's open findings. `items` lists at most 5 owners in a search and at most 100 when you get
+	// one group, the owners of the most findings first, then by name. `total` counts every distinct owner, so the
+	// list is cut when `total` is larger than the number of items.
 	Codeowners RemediationGroupOwnerList `json:"codeowners"`
-	// Owners of the group's open findings. `items` lists at most 5 owners, the owners of the most findings first,
-	// then by name. `total` counts every distinct owner, so the list is cut when `total` is larger than the number
-	// of items.
+	// Owners of the group's open findings. `items` lists at most 5 owners in a search and at most 100 when you get
+	// one group, the owners of the most findings first, then by name. `total` counts every distinct owner, so the
+	// list is cut when `total` is larger than the number of items.
 	Teams RemediationGroupOwnerList `json:"teams"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
