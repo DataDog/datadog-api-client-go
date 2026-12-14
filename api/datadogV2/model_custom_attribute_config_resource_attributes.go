@@ -22,7 +22,7 @@ type CustomAttributeConfigResourceAttributes struct {
 	IsMulti bool `json:"is_multi"`
 	// The programmatic key used to reference this custom attribute in search queries and API calls.
 	Key string `json:"key"`
-	// The data type of the custom attribute, which determines the allowed values and UI input control.
+	// The data type of the custom attribute, which determines the allowed values and UI input control. `USER` attributes accept a single user UUID (`is_multi: false`).
 	Type CustomAttributeType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
