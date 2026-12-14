@@ -750,6 +750,7 @@
 //   - [FeatureFlagsApi.ApplyFlagSuggestion]
 //   - [FeatureFlagsApi.ApproveFlagSuggestion]
 //   - [FeatureFlagsApi.ArchiveFeatureFlag]
+//   - [FeatureFlagsApi.ArchiveSavedFilter]
 //   - [FeatureFlagsApi.CreateAllocationsForFeatureFlagInEnvironment]
 //   - [FeatureFlagsApi.CreateFeatureFlag]
 //   - [FeatureFlagsApi.CreateFeatureFlagsEnvironment]
