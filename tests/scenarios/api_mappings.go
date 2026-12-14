@@ -120,6 +120,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "ElasticCloudIntegrationApi": reflect.ValueOf(datadogV2.NewElasticCloudIntegrationApi),
 	    "GitHubCostsIntegrationApi": reflect.ValueOf(datadogV2.NewGitHubCostsIntegrationApi),
 	    "NebiusCloudIntegrationApi": reflect.ValueOf(datadogV2.NewNebiusCloudIntegrationApi),
+	    "OpenAIAuditLogsIntegrationApi": reflect.ValueOf(datadogV2.NewOpenAIAuditLogsIntegrationApi),
 	    "OpenAICodexIntegrationApi": reflect.ValueOf(datadogV2.NewOpenAICodexIntegrationApi),
 	    "SnowflakeIntegrationApi": reflect.ValueOf(datadogV2.NewSnowflakeIntegrationApi),
 	    "TemporalCloudOpenMetricsIntegrationApi": reflect.ValueOf(datadogV2.NewTemporalCloudOpenMetricsIntegrationApi),
