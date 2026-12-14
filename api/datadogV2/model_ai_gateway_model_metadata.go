@@ -40,6 +40,8 @@ type AiGatewayModelMetadata struct {
 	ReferencePricing []AiGatewayModelReferencePrice `json:"reference_pricing,omitempty"`
 	// Model release date.
 	ReleaseDate *string `json:"release_date,omitempty"`
+	// Day, in UTC, the serving provider says it stops serving the model. Present only when the provider's own API publishes one.
+	RetirementDate *string `json:"retirement_date,omitempty"`
 	// Provenance for model metadata enrichment.
 	Source AiGatewayModelMetadataSource `json:"source"`
 	// Completeness of the matched source record. Partial also identifies metadata from a base model for a dated snapshot or from a shared canonical-model fallback.
@@ -448,6 +450,34 @@ func (o *AiGatewayModelMetadata) SetReleaseDate(v string) {
 	o.ReleaseDate = &v
 }
 
+// GetRetirementDate returns the RetirementDate field value if set, zero value otherwise.
+func (o *AiGatewayModelMetadata) GetRetirementDate() string {
+	if o == nil || o.RetirementDate == nil {
+		var ret string
+		return ret
+	}
+	return *o.RetirementDate
+}
+
+// GetRetirementDateOk returns a tuple with the RetirementDate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayModelMetadata) GetRetirementDateOk() (*string, bool) {
+	if o == nil || o.RetirementDate == nil {
+		return nil, false
+	}
+	return o.RetirementDate, true
+}
+
+// HasRetirementDate returns a boolean if a field has been set.
+func (o *AiGatewayModelMetadata) HasRetirementDate() bool {
+	return o != nil && o.RetirementDate != nil
+}
+
+// SetRetirementDate gets a reference to the given string and assigns it to the RetirementDate field.
+func (o *AiGatewayModelMetadata) SetRetirementDate(v string) {
+	o.RetirementDate = &v
+}
+
 // GetSource returns the Source field value.
 func (o *AiGatewayModelMetadata) GetSource() AiGatewayModelMetadataSource {
 	if o == nil {
@@ -536,6 +566,9 @@ func (o AiGatewayModelMetadata) MarshalJSON() ([]byte, error) {
 	if o.ReleaseDate != nil {
 		toSerialize["release_date"] = o.ReleaseDate
 	}
+	if o.RetirementDate != nil {
+		toSerialize["retirement_date"] = o.RetirementDate
+	}
 	toSerialize["source"] = o.Source
 	toSerialize["status"] = o.Status
 
@@ -562,6 +595,7 @@ func (o *AiGatewayModelMetadata) UnmarshalJSON(bytes []byte) (err error) {
 		Reasoning        *AiGatewayModelReasoning         `json:"reasoning,omitempty"`
 		ReferencePricing []AiGatewayModelReferencePrice   `json:"reference_pricing,omitempty"`
 		ReleaseDate      *string                          `json:"release_date,omitempty"`
+		RetirementDate   *string                          `json:"retirement_date,omitempty"`
 		Source           *AiGatewayModelMetadataSource    `json:"source"`
 		Status           *AiGatewayModelMetadataStatus    `json:"status"`
 	}{}
@@ -585,7 +619,7 @@ func (o *AiGatewayModelMetadata) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"capabilities", "description", "display_name", "family", "kind", "knowledge_cutoff", "last_updated", "lifecycle", "limits", "modalities", "open_weights", "reasoning", "reference_pricing", "release_date", "source", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"capabilities", "description", "display_name", "family", "kind", "knowledge_cutoff", "last_updated", "lifecycle", "limits", "modalities", "open_weights", "reasoning", "reference_pricing", "release_date", "retirement_date", "source", "status"})
 	} else {
 		return err
 	}
@@ -625,6 +659,7 @@ func (o *AiGatewayModelMetadata) UnmarshalJSON(bytes []byte) (err error) {
 	o.Reasoning = all.Reasoning
 	o.ReferencePricing = all.ReferencePricing
 	o.ReleaseDate = all.ReleaseDate
+	o.RetirementDate = all.RetirementDate
 	if all.Source.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
