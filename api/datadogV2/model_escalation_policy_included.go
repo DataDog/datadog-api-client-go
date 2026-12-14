@@ -10,11 +10,12 @@ import (
 
 // EscalationPolicyIncluded - Represents included related resources when retrieving an escalation policy, such as teams, steps, or targets.
 type EscalationPolicyIncluded struct {
-	EscalationPolicyStep *EscalationPolicyStep
-	EscalationPolicyUser *EscalationPolicyUser
-	ScheduleData         *ScheduleData
-	ConfiguredSchedule   *ConfiguredSchedule
-	TeamReference        *TeamReference
+	EscalationPolicyStep  *EscalationPolicyStep
+	EscalationPolicyUser  *EscalationPolicyUser
+	ScheduleData          *ScheduleData
+	ConfiguredSchedule    *ConfiguredSchedule
+	TeamReference         *TeamReference
+	EscalationPolicyAgent *EscalationPolicyAgent
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -43,6 +44,11 @@ func ConfiguredScheduleAsEscalationPolicyIncluded(v *ConfiguredSchedule) Escalat
 // TeamReferenceAsEscalationPolicyIncluded is a convenience function that returns TeamReference wrapped in EscalationPolicyIncluded.
 func TeamReferenceAsEscalationPolicyIncluded(v *TeamReference) EscalationPolicyIncluded {
 	return EscalationPolicyIncluded{TeamReference: v}
+}
+
+// EscalationPolicyAgentAsEscalationPolicyIncluded is a convenience function that returns EscalationPolicyAgent wrapped in EscalationPolicyIncluded.
+func EscalationPolicyAgentAsEscalationPolicyIncluded(v *EscalationPolicyAgent) EscalationPolicyIncluded {
+	return EscalationPolicyIncluded{EscalationPolicyAgent: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -134,6 +140,23 @@ func (obj *EscalationPolicyIncluded) UnmarshalJSON(data []byte) error {
 		obj.TeamReference = nil
 	}
 
+	// try to unmarshal data into EscalationPolicyAgent
+	err = datadog.Unmarshal(data, &obj.EscalationPolicyAgent)
+	if err == nil {
+		if obj.EscalationPolicyAgent != nil && obj.EscalationPolicyAgent.UnparsedObject == nil {
+			jsonEscalationPolicyAgent, _ := datadog.Marshal(obj.EscalationPolicyAgent)
+			if string(jsonEscalationPolicyAgent) == "{}" { // empty struct
+				obj.EscalationPolicyAgent = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.EscalationPolicyAgent = nil
+		}
+	} else {
+		obj.EscalationPolicyAgent = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.EscalationPolicyStep = nil
@@ -141,6 +164,7 @@ func (obj *EscalationPolicyIncluded) UnmarshalJSON(data []byte) error {
 		obj.ScheduleData = nil
 		obj.ConfiguredSchedule = nil
 		obj.TeamReference = nil
+		obj.EscalationPolicyAgent = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -166,6 +190,10 @@ func (obj EscalationPolicyIncluded) MarshalJSON() ([]byte, error) {
 
 	if obj.TeamReference != nil {
 		return datadog.Marshal(&obj.TeamReference)
+	}
+
+	if obj.EscalationPolicyAgent != nil {
+		return datadog.Marshal(&obj.EscalationPolicyAgent)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -194,6 +222,10 @@ func (obj *EscalationPolicyIncluded) GetActualInstance() interface{} {
 
 	if obj.TeamReference != nil {
 		return obj.TeamReference
+	}
+
+	if obj.EscalationPolicyAgent != nil {
+		return obj.EscalationPolicyAgent
 	}
 
 	// all schemas are nil

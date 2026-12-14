@@ -8,13 +8,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// EscalationPolicyStepTarget Defines a single escalation target within a step for an escalation policy creation request. Contains `id`, `type`, and optional `config`.
+// EscalationPolicyStepTarget Defines a single escalation target within a step for an escalation policy creation or update request. Contains `id`, `type`, and optional `config`. For preview agent targets, `id` can be omitted; the server generates an identifier. Agent targets are in preview and are subject to change. Contact [Datadog Support](https://docs.datadoghq.com/help/) for access.
 type EscalationPolicyStepTarget struct {
 	// Configuration for an escalation target, such as schedule position.
 	Config *EscalationPolicyStepTargetConfig `json:"config,omitempty"`
 	// Specifies the unique identifier for this target.
 	Id *string `json:"id,omitempty"`
-	// Specifies the type of escalation target (example `users`, `schedules`, or `teams`).
+	// Specifies the type of escalation target: `users`, `schedules`, `teams`, or `agent`. The `agent` target is in preview and is subject to change. Contact [Datadog Support](https://docs.datadoghq.com/help/) for access. An agent must be the only target in the first step and must be followed by a human escalation step.
 	Type *EscalationPolicyStepTargetType `json:"type,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
