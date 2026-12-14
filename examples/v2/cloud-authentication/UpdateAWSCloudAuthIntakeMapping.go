@@ -15,14 +15,15 @@ import (
 func main() {
 	body := datadogV2.AWSCloudAuthIntakeMappingUpdateRequest{
 		Data: datadogV2.AWSCloudAuthIntakeMappingUpdateData{
+			Id:   datadog.PtrString("c5c758c6-18c2-4484-ae3f-46b84128404a"),
+			Type: datadogV2.AWSCLOUDAUTHINTAKEMAPPINGTYPE_AWS_CLOUD_AUTH_INTAKE_MAPPING,
 			Attributes: datadogV2.AWSCloudAuthIntakeMappingUpdateAttributes{
 				ArnPattern: datadog.PtrString("arn:aws:sts::123456789012:assumed-role/DatadogAgentRole/*"),
 				Capabilities: []string{
 					"par_enrollment",
+					"remote_config",
 				},
 			},
-			Id:   datadog.PtrString("c5c758c6-18c2-4484-ae3f-46b84128404a"),
-			Type: datadogV2.AWSCLOUDAUTHINTAKEMAPPINGTYPE_AWS_CLOUD_AUTH_INTAKE_MAPPING,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

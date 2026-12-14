@@ -14,7 +14,7 @@ import (
 
 // OIDCCloudAuthIntakeMappingCreateAttributes Attributes for creating a Custom OIDC intake mapping.
 type OIDCCloudAuthIntakeMappingCreateAttributes struct {
-	// Workload capabilities enabled on the intake mapping. The only supported value is `par_enrollment`, which allows Private Action Runner enrollment through this mapping. Adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping. If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
+	// Workload capabilities enabled on the intake mapping. Supported values are `par_enrollment` (Private Action Runner enrollment; adding or removing it requires the `on_prem_runner_write` permission in addition to the permission to edit the mapping) and `remote_config` (ordinary Agent Remote Configuration, distinct from Remote Configuration Secrets; adding or removing it requires the permission to edit the mapping only). Private Action Runner requires Remote Configuration, so include `remote_config` when enabling `par_enrollment`. Removing a capability stops new workload token issuance for that capability once observed, while already-issued workload tokens for that capability remain valid until expiry (up to 5 minutes). If you omit this field when you create a mapping, no capabilities are enabled. The API rejects unknown and duplicate values.
 	Capabilities []string `json:"capabilities,omitempty"`
 	// Claim conditions that a token must match. Every condition must match. Provide `claim_matchers`
 	// or `identity_pattern`, but not both. You can omit this field when the provider's issuer or
