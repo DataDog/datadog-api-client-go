@@ -22,6 +22,8 @@ type LLMObsSpanEvaluationMetric struct {
 	EvalScope *string `json:"eval_scope,omitempty"`
 	// Version of the custom evaluator configuration that produced this result.
 	EvalVersion *string `json:"eval_version,omitempty"`
+	// Whether a higher numeric score is better. Absent when the metric has no score direction.
+	HigherIsBetter *bool `json:"higher_is_better,omitempty"`
 	// Raw output from the LLM call used to determine the evaluation result.
 	LlmOutput *string `json:"llm_output,omitempty"`
 	// Arbitrary JSON data associated with the evaluation.
@@ -224,6 +226,34 @@ func (o *LLMObsSpanEvaluationMetric) SetEvalVersion(v string) {
 	o.EvalVersion = &v
 }
 
+// GetHigherIsBetter returns the HigherIsBetter field value if set, zero value otherwise.
+func (o *LLMObsSpanEvaluationMetric) GetHigherIsBetter() bool {
+	if o == nil || o.HigherIsBetter == nil {
+		var ret bool
+		return ret
+	}
+	return *o.HigherIsBetter
+}
+
+// GetHigherIsBetterOk returns a tuple with the HigherIsBetter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *LLMObsSpanEvaluationMetric) GetHigherIsBetterOk() (*bool, bool) {
+	if o == nil || o.HigherIsBetter == nil {
+		return nil, false
+	}
+	return o.HigherIsBetter, true
+}
+
+// HasHigherIsBetter returns a boolean if a field has been set.
+func (o *LLMObsSpanEvaluationMetric) HasHigherIsBetter() bool {
+	return o != nil && o.HigherIsBetter != nil
+}
+
+// SetHigherIsBetter gets a reference to the given bool and assigns it to the HigherIsBetter field.
+func (o *LLMObsSpanEvaluationMetric) SetHigherIsBetter(v bool) {
+	o.HigherIsBetter = &v
+}
+
 // GetLlmOutput returns the LlmOutput field value if set, zero value otherwise.
 func (o *LLMObsSpanEvaluationMetric) GetLlmOutput() string {
 	if o == nil || o.LlmOutput == nil {
@@ -416,6 +446,9 @@ func (o LLMObsSpanEvaluationMetric) MarshalJSON() ([]byte, error) {
 	if o.EvalVersion != nil {
 		toSerialize["eval_version"] = o.EvalVersion
 	}
+	if o.HigherIsBetter != nil {
+		toSerialize["higher_is_better"] = o.HigherIsBetter
+	}
 	if o.LlmOutput != nil {
 		toSerialize["llm_output"] = o.LlmOutput
 	}
@@ -450,6 +483,7 @@ func (o *LLMObsSpanEvaluationMetric) UnmarshalJSON(bytes []byte) (err error) {
 		EvalMetricType *string                          `json:"eval_metric_type,omitempty"`
 		EvalScope      *string                          `json:"eval_scope,omitempty"`
 		EvalVersion    *string                          `json:"eval_version,omitempty"`
+		HigherIsBetter *bool                            `json:"higher_is_better,omitempty"`
 		LlmOutput      *string                          `json:"llm_output,omitempty"`
 		Metadata       map[string]interface{}           `json:"metadata,omitempty"`
 		Reasoning      *string                          `json:"reasoning,omitempty"`
@@ -462,7 +496,7 @@ func (o *LLMObsSpanEvaluationMetric) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"action", "assessment", "error", "eval_metric_type", "eval_scope", "eval_version", "llm_output", "metadata", "reasoning", "status", "tags", "value"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"action", "assessment", "error", "eval_metric_type", "eval_scope", "eval_version", "higher_is_better", "llm_output", "metadata", "reasoning", "status", "tags", "value"})
 	} else {
 		return err
 	}
@@ -477,6 +511,7 @@ func (o *LLMObsSpanEvaluationMetric) UnmarshalJSON(bytes []byte) (err error) {
 	o.EvalMetricType = all.EvalMetricType
 	o.EvalScope = all.EvalScope
 	o.EvalVersion = all.EvalVersion
+	o.HigherIsBetter = all.HigherIsBetter
 	o.LlmOutput = all.LlmOutput
 	o.Metadata = all.Metadata
 	o.Reasoning = all.Reasoning
