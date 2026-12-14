@@ -1560,6 +1560,7 @@ func NewConfiguration() *Configuration {
 			"v2.QueryAggregatedLongTasks":                               false,
 			"v2.QueryAggregatedWaterfall":                               false,
 			"v2.CreateScorecardOutcomesBatch":                           false,
+			"v2.GetEntityRiskContributors":                              false,
 			"v2.GetEntityRiskScore":                                     false,
 			"v2.ListEntityRiskScores":                                   false,
 			"v2.CreateSecurityIaCCustomRule":                            false,

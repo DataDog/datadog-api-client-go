@@ -649,6 +649,7 @@
 //   - [EntityIntegrationConfigsApi.DeleteEntityIntegrationConfig]
 //   - [EntityIntegrationConfigsApi.GetEntityIntegrationConfig]
 //   - [EntityIntegrationConfigsApi.UpdateEntityIntegrationConfig]
+//   - [EntityRiskScoresApi.GetEntityRiskContributors]
 //   - [EntityRiskScoresApi.GetEntityRiskScore]
 //   - [EntityRiskScoresApi.ListEntityRiskScores]
 //   - [ErrorTrackingApi.DeleteIssueAssignee]
