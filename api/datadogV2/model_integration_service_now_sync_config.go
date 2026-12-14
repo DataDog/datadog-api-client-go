@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationServiceNowSyncConfig Synchronization configuration for ServiceNow integration.
+// IntegrationServiceNowSyncConfig Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
+//
+// Deprecated: This model is deprecated.
 type IntegrationServiceNowSyncConfig struct {
 	// Whether ServiceNow synchronization is enabled.
 	Enabled *bool `json:"enabled,omitempty"`

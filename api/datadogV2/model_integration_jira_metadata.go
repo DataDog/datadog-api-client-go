@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationJiraMetadata Metadata for connecting a Work Management project to a Jira project.
+// IntegrationJiraMetadata Deprecated: Metadata for connecting a Work Management project to a Jira project. Use `template_id` and integration templates instead.
+//
+// Deprecated: This model is deprecated.
 type IntegrationJiraMetadata struct {
 	// The Jira account identifier.
 	AccountId *string `json:"account_id,omitempty"`

@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationJiraAutoCreation Auto-creation settings for Jira issues from work items.
+// IntegrationJiraAutoCreation Deprecated: Auto-creation settings for Jira issues from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+//
+// Deprecated: This model is deprecated.
 type IntegrationJiraAutoCreation struct {
 	// Whether automatic Jira issue creation is enabled.
 	Enabled *bool `json:"enabled,omitempty"`

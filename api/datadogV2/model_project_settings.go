@@ -16,13 +16,13 @@ type ProjectSettings struct {
 	AutoTransitionAssignedCases *AutoTransitionAssignedCases `json:"auto_transition_assigned_cases,omitempty"`
 	// Incident integration settings.
 	IntegrationIncident *IntegrationIncident `json:"integration_incident,omitempty"`
-	// Jira integration settings.
+	// Jira integration settings. Use `template_id` and `inbound_creation`; legacy sync fields are deprecated.
 	IntegrationJira *IntegrationJira `json:"integration_jira,omitempty"`
 	// Monitor integration settings.
 	IntegrationMonitor *IntegrationMonitor `json:"integration_monitor,omitempty"`
 	// On-Call integration settings.
 	IntegrationOnCall *IntegrationOnCall `json:"integration_on_call,omitempty"`
-	// ServiceNow integration settings.
+	// ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
 	IntegrationServiceNow *IntegrationServiceNow `json:"integration_service_now,omitempty"`
 	// Project notification settings.
 	Notification *ProjectNotificationSettings `json:"notification,omitempty"`

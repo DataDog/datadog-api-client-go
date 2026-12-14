@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationServiceNowAutoCreation Auto-creation settings for ServiceNow incidents from work items.
+// IntegrationServiceNowAutoCreation Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+//
+// Deprecated: This model is deprecated.
 type IntegrationServiceNowAutoCreation struct {
 	// Whether automatic ServiceNow incident creation is enabled.
 	Enabled *bool `json:"enabled,omitempty"`

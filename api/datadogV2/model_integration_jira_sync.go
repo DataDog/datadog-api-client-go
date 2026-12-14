@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationJiraSync Synchronization configuration for Jira integration.
+// IntegrationJiraSync Deprecated: Synchronization configuration for Jira integration. Use `template_id` and integration templates instead.
+//
+// Deprecated: This model is deprecated.
 type IntegrationJiraSync struct {
 	// Whether Jira field synchronization is enabled.
 	Enabled *bool `json:"enabled,omitempty"`

@@ -8,18 +8,25 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationServiceNow ServiceNow integration settings.
+// IntegrationServiceNow ServiceNow integration settings. Use `template_id`; legacy sync fields are deprecated.
 type IntegrationServiceNow struct {
-	// Assignment group.
+	// Deprecated: Assignment group. Use `template_id` and integration templates instead.
+	// Deprecated
 	AssignmentGroup *string `json:"assignment_group,omitempty"`
-	// Auto-creation settings for ServiceNow incidents from work items.
+	// Deprecated: Auto-creation settings for ServiceNow incidents from work items. Use automation rules with `ROUTE_TO_INTEGRATION` instead.
+	// Deprecated
 	AutoCreation *IntegrationServiceNowAutoCreation `json:"auto_creation,omitempty"`
-	// Whether ServiceNow integration is enabled.
+	// Deprecated: Whether ServiceNow integration is enabled. Use `template_id` and integration templates instead.
+	// Deprecated
 	Enabled *bool `json:"enabled,omitempty"`
-	// ServiceNow instance name.
+	// Deprecated: ServiceNow instance name. Use `template_id` and integration templates instead.
+	// Deprecated
 	InstanceName *string `json:"instance_name,omitempty"`
-	// Synchronization configuration for ServiceNow integration.
+	// Deprecated: Synchronization configuration for ServiceNow integration. Use `template_id` and integration templates instead.
+	// Deprecated
 	SyncConfig *IntegrationServiceNowSyncConfig `json:"sync_config,omitempty"`
+	// Identifier of the ServiceNow integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+	TemplateId *string `json:"template_id,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -43,6 +50,7 @@ func NewIntegrationServiceNowWithDefaults() *IntegrationServiceNow {
 }
 
 // GetAssignmentGroup returns the AssignmentGroup field value if set, zero value otherwise.
+// Deprecated
 func (o *IntegrationServiceNow) GetAssignmentGroup() string {
 	if o == nil || o.AssignmentGroup == nil {
 		var ret string
@@ -53,6 +61,7 @@ func (o *IntegrationServiceNow) GetAssignmentGroup() string {
 
 // GetAssignmentGroupOk returns a tuple with the AssignmentGroup field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *IntegrationServiceNow) GetAssignmentGroupOk() (*string, bool) {
 	if o == nil || o.AssignmentGroup == nil {
 		return nil, false
@@ -66,11 +75,13 @@ func (o *IntegrationServiceNow) HasAssignmentGroup() bool {
 }
 
 // SetAssignmentGroup gets a reference to the given string and assigns it to the AssignmentGroup field.
+// Deprecated
 func (o *IntegrationServiceNow) SetAssignmentGroup(v string) {
 	o.AssignmentGroup = &v
 }
 
 // GetAutoCreation returns the AutoCreation field value if set, zero value otherwise.
+// Deprecated
 func (o *IntegrationServiceNow) GetAutoCreation() IntegrationServiceNowAutoCreation {
 	if o == nil || o.AutoCreation == nil {
 		var ret IntegrationServiceNowAutoCreation
@@ -81,6 +92,7 @@ func (o *IntegrationServiceNow) GetAutoCreation() IntegrationServiceNowAutoCreat
 
 // GetAutoCreationOk returns a tuple with the AutoCreation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *IntegrationServiceNow) GetAutoCreationOk() (*IntegrationServiceNowAutoCreation, bool) {
 	if o == nil || o.AutoCreation == nil {
 		return nil, false
@@ -94,11 +106,13 @@ func (o *IntegrationServiceNow) HasAutoCreation() bool {
 }
 
 // SetAutoCreation gets a reference to the given IntegrationServiceNowAutoCreation and assigns it to the AutoCreation field.
+// Deprecated
 func (o *IntegrationServiceNow) SetAutoCreation(v IntegrationServiceNowAutoCreation) {
 	o.AutoCreation = &v
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
+// Deprecated
 func (o *IntegrationServiceNow) GetEnabled() bool {
 	if o == nil || o.Enabled == nil {
 		var ret bool
@@ -109,6 +123,7 @@ func (o *IntegrationServiceNow) GetEnabled() bool {
 
 // GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *IntegrationServiceNow) GetEnabledOk() (*bool, bool) {
 	if o == nil || o.Enabled == nil {
 		return nil, false
@@ -122,11 +137,13 @@ func (o *IntegrationServiceNow) HasEnabled() bool {
 }
 
 // SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
+// Deprecated
 func (o *IntegrationServiceNow) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
 // GetInstanceName returns the InstanceName field value if set, zero value otherwise.
+// Deprecated
 func (o *IntegrationServiceNow) GetInstanceName() string {
 	if o == nil || o.InstanceName == nil {
 		var ret string
@@ -137,6 +154,7 @@ func (o *IntegrationServiceNow) GetInstanceName() string {
 
 // GetInstanceNameOk returns a tuple with the InstanceName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *IntegrationServiceNow) GetInstanceNameOk() (*string, bool) {
 	if o == nil || o.InstanceName == nil {
 		return nil, false
@@ -150,11 +168,13 @@ func (o *IntegrationServiceNow) HasInstanceName() bool {
 }
 
 // SetInstanceName gets a reference to the given string and assigns it to the InstanceName field.
+// Deprecated
 func (o *IntegrationServiceNow) SetInstanceName(v string) {
 	o.InstanceName = &v
 }
 
 // GetSyncConfig returns the SyncConfig field value if set, zero value otherwise.
+// Deprecated
 func (o *IntegrationServiceNow) GetSyncConfig() IntegrationServiceNowSyncConfig {
 	if o == nil || o.SyncConfig == nil {
 		var ret IntegrationServiceNowSyncConfig
@@ -165,6 +185,7 @@ func (o *IntegrationServiceNow) GetSyncConfig() IntegrationServiceNowSyncConfig 
 
 // GetSyncConfigOk returns a tuple with the SyncConfig field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *IntegrationServiceNow) GetSyncConfigOk() (*IntegrationServiceNowSyncConfig, bool) {
 	if o == nil || o.SyncConfig == nil {
 		return nil, false
@@ -178,8 +199,37 @@ func (o *IntegrationServiceNow) HasSyncConfig() bool {
 }
 
 // SetSyncConfig gets a reference to the given IntegrationServiceNowSyncConfig and assigns it to the SyncConfig field.
+// Deprecated
 func (o *IntegrationServiceNow) SetSyncConfig(v IntegrationServiceNowSyncConfig) {
 	o.SyncConfig = &v
+}
+
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *IntegrationServiceNow) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
+		return ret
+	}
+	return *o.TemplateId
+}
+
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IntegrationServiceNow) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
+		return nil, false
+	}
+	return o.TemplateId, true
+}
+
+// HasTemplateId returns a boolean if a field has been set.
+func (o *IntegrationServiceNow) HasTemplateId() bool {
+	return o != nil && o.TemplateId != nil
+}
+
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *IntegrationServiceNow) SetTemplateId(v string) {
+	o.TemplateId = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -203,6 +253,9 @@ func (o IntegrationServiceNow) MarshalJSON() ([]byte, error) {
 	if o.SyncConfig != nil {
 		toSerialize["sync_config"] = o.SyncConfig
 	}
+	if o.TemplateId != nil {
+		toSerialize["template_id"] = o.TemplateId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -218,13 +271,14 @@ func (o *IntegrationServiceNow) UnmarshalJSON(bytes []byte) (err error) {
 		Enabled         *bool                              `json:"enabled,omitempty"`
 		InstanceName    *string                            `json:"instance_name,omitempty"`
 		SyncConfig      *IntegrationServiceNowSyncConfig   `json:"sync_config,omitempty"`
+		TemplateId      *string                            `json:"template_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"assignment_group", "auto_creation", "enabled", "instance_name", "sync_config"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"assignment_group", "auto_creation", "enabled", "instance_name", "sync_config", "template_id"})
 	} else {
 		return err
 	}
@@ -241,6 +295,7 @@ func (o *IntegrationServiceNow) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.SyncConfig = all.SyncConfig
+	o.TemplateId = all.TemplateId
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
