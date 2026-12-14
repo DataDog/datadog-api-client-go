@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// EscalationPolicyStepTargetType Specifies the type of escalation target (example `users`, `schedules`, or `teams`).
+// EscalationPolicyStepTargetType Specifies the type of escalation target: `users`, `schedules`, `teams`, or `agent`. The `agent` target is in preview and is subject to change. Contact [Datadog Support](https://docs.datadoghq.com/help/) for access. An agent must be the only target in the first step and must be followed by a human escalation step.
 type EscalationPolicyStepTargetType string
 
 // List of EscalationPolicyStepTargetType.
@@ -18,12 +18,14 @@ const (
 	ESCALATIONPOLICYSTEPTARGETTYPE_USERS     EscalationPolicyStepTargetType = "users"
 	ESCALATIONPOLICYSTEPTARGETTYPE_SCHEDULES EscalationPolicyStepTargetType = "schedules"
 	ESCALATIONPOLICYSTEPTARGETTYPE_TEAMS     EscalationPolicyStepTargetType = "teams"
+	ESCALATIONPOLICYSTEPTARGETTYPE_AGENT     EscalationPolicyStepTargetType = "agent"
 )
 
 var allowedEscalationPolicyStepTargetTypeEnumValues = []EscalationPolicyStepTargetType{
 	ESCALATIONPOLICYSTEPTARGETTYPE_USERS,
 	ESCALATIONPOLICYSTEPTARGETTYPE_SCHEDULES,
 	ESCALATIONPOLICYSTEPTARGETTYPE_TEAMS,
+	ESCALATIONPOLICYSTEPTARGETTYPE_AGENT,
 }
 
 // GetAllowedValues reeturns the list of possible values.

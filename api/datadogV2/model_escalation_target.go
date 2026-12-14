@@ -8,12 +8,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// EscalationTarget - Represents an escalation target, which can be a team, user, schedule, or configured schedule target.
+// EscalationTarget - Represents an escalation target, which can be a team, user, schedule, configured schedule target, or agent target. Agent targets are in preview and are subject to change. Contact [Datadog Support](https://docs.datadoghq.com/help/) for access.
 type EscalationTarget struct {
 	TeamTarget               *TeamTarget
 	UserTarget               *UserTarget
 	ScheduleTarget           *ScheduleTarget
 	ConfiguredScheduleTarget *ConfiguredScheduleTarget
+	AgentTarget              *AgentTarget
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -37,6 +38,11 @@ func ScheduleTargetAsEscalationTarget(v *ScheduleTarget) EscalationTarget {
 // ConfiguredScheduleTargetAsEscalationTarget is a convenience function that returns ConfiguredScheduleTarget wrapped in EscalationTarget.
 func ConfiguredScheduleTargetAsEscalationTarget(v *ConfiguredScheduleTarget) EscalationTarget {
 	return EscalationTarget{ConfiguredScheduleTarget: v}
+}
+
+// AgentTargetAsEscalationTarget is a convenience function that returns AgentTarget wrapped in EscalationTarget.
+func AgentTargetAsEscalationTarget(v *AgentTarget) EscalationTarget {
+	return EscalationTarget{AgentTarget: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -111,12 +117,30 @@ func (obj *EscalationTarget) UnmarshalJSON(data []byte) error {
 		obj.ConfiguredScheduleTarget = nil
 	}
 
+	// try to unmarshal data into AgentTarget
+	err = datadog.Unmarshal(data, &obj.AgentTarget)
+	if err == nil {
+		if obj.AgentTarget != nil && obj.AgentTarget.UnparsedObject == nil {
+			jsonAgentTarget, _ := datadog.Marshal(obj.AgentTarget)
+			if string(jsonAgentTarget) == "{}" { // empty struct
+				obj.AgentTarget = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.AgentTarget = nil
+		}
+	} else {
+		obj.AgentTarget = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.TeamTarget = nil
 		obj.UserTarget = nil
 		obj.ScheduleTarget = nil
 		obj.ConfiguredScheduleTarget = nil
+		obj.AgentTarget = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -138,6 +162,10 @@ func (obj EscalationTarget) MarshalJSON() ([]byte, error) {
 
 	if obj.ConfiguredScheduleTarget != nil {
 		return datadog.Marshal(&obj.ConfiguredScheduleTarget)
+	}
+
+	if obj.AgentTarget != nil {
+		return datadog.Marshal(&obj.AgentTarget)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -162,6 +190,10 @@ func (obj *EscalationTarget) GetActualInstance() interface{} {
 
 	if obj.ConfiguredScheduleTarget != nil {
 		return obj.ConfiguredScheduleTarget
+	}
+
+	if obj.AgentTarget != nil {
+		return obj.AgentTarget
 	}
 
 	// all schemas are nil
