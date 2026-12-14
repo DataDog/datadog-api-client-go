@@ -5,13 +5,15 @@
 package datadogV2
 
 import (
+	"fmt"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
 // TimelineCellContentComment The content of a comment timeline cell.
 type TimelineCellContentComment struct {
 	// The text content of the comment. Supports Markdown formatting.
-	Message *string `json:"message,omitempty"`
+	Message string `json:"message"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -21,8 +23,9 @@ type TimelineCellContentComment struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewTimelineCellContentComment() *TimelineCellContentComment {
+func NewTimelineCellContentComment(message string) *TimelineCellContentComment {
 	this := TimelineCellContentComment{}
+	this.Message = message
 	return &this
 }
 
@@ -34,32 +37,27 @@ func NewTimelineCellContentCommentWithDefaults() *TimelineCellContentComment {
 	return &this
 }
 
-// GetMessage returns the Message field value if set, zero value otherwise.
+// GetMessage returns the Message field value.
 func (o *TimelineCellContentComment) GetMessage() string {
-	if o == nil || o.Message == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Message
+	return o.Message
 }
 
-// GetMessageOk returns a tuple with the Message field value if set, nil otherwise
+// GetMessageOk returns a tuple with the Message field value
 // and a boolean to check if the value has been set.
 func (o *TimelineCellContentComment) GetMessageOk() (*string, bool) {
-	if o == nil || o.Message == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Message, true
+	return &o.Message, true
 }
 
-// HasMessage returns a boolean if a field has been set.
-func (o *TimelineCellContentComment) HasMessage() bool {
-	return o != nil && o.Message != nil
-}
-
-// SetMessage gets a reference to the given string and assigns it to the Message field.
+// SetMessage sets field value.
 func (o *TimelineCellContentComment) SetMessage(v string) {
-	o.Message = &v
+	o.Message = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -68,9 +66,7 @@ func (o TimelineCellContentComment) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.Message != nil {
-		toSerialize["message"] = o.Message
-	}
+	toSerialize["message"] = o.Message
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -81,10 +77,13 @@ func (o TimelineCellContentComment) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *TimelineCellContentComment) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Message *string `json:"message,omitempty"`
+		Message *string `json:"message"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	if all.Message == nil {
+		return fmt.Errorf("required field message missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
@@ -92,7 +91,7 @@ func (o *TimelineCellContentComment) UnmarshalJSON(bytes []byte) (err error) {
 	} else {
 		return err
 	}
-	o.Message = all.Message
+	o.Message = *all.Message
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

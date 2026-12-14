@@ -14,7 +14,7 @@ import (
 type TimelineCell struct {
 	// The author of the timeline cell. Currently only user authors are supported.
 	Author *TimelineCellAuthor `json:"author,omitempty"`
-	// The content payload of a timeline cell, varying by cell type.
+	// The content payload of a timeline cell, varying by cell type. Cell types without a typed payload do not match any of these schemas, so strictly typed clients receive their `cell_content` unparsed.
 	CellContent *TimelineCellContent `json:"cell_content,omitempty"`
 	// Timestamp of when the cell was created
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -22,7 +22,7 @@ type TimelineCell struct {
 	DeletedAt *time.Time `json:"deleted_at,omitempty"`
 	// Timestamp of when the cell was last modified
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
-	// The type of content in the timeline cell. Currently only `COMMENT` is supported in this endpoint.
+	// The type of the timeline event. `COMMENT` cells carry a comment message, `CASE_CREATED` the work item's initial fields, `CASE_LIFECYCLE` a status change, `ATTRIBUTE_UPDATE` and `CUSTOM_ATTRIBUTE_UPDATED` a field change. The other types have no typed content, so strictly typed clients receive their `cell_content` unparsed.
 	Type *TimelineCellType `json:"type,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
