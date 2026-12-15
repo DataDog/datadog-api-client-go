@@ -12,11 +12,11 @@ import (
 type MonitorThresholds struct {
 	// The monitor `CRITICAL` threshold.
 	Critical *float64 `json:"critical,omitempty"`
-	// Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+	// Query evaluated as a dynamic `CRITICAL` threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
 	CriticalQuery *string `json:"critical_query,omitempty"`
 	// The monitor `CRITICAL` recovery threshold.
 	CriticalRecovery datadog.NullableFloat64 `json:"critical_recovery,omitempty"`
-	// Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds. This field is in preview.
+	// Query evaluated as a dynamic `CRITICAL` recovery threshold. Only supported on metric monitors with a formula query and options['variables']. Cannot be combined with static thresholds.
 	CriticalRecoveryQuery *string `json:"critical_recovery_query,omitempty"`
 	// The monitor `OK` threshold.
 	Ok datadog.NullableFloat64 `json:"ok,omitempty"`
