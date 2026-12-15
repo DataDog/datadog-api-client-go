@@ -22,6 +22,14 @@ type ObservabilityPipelineHttpServerSource struct {
 	CustomKey *string `json:"custom_key,omitempty"`
 	// The decoding format used to interpret incoming logs.
 	Decoding ObservabilityPipelineDecoding `json:"decoding"`
+	// Exact HTTP request header names whose values are copied onto each log event, as top-level fields
+	// named after the header. Names are matched case-insensitively. A field that already exists on the
+	// event is kept, and a header missing from the request sets its field to `null`.
+	//
+	// Header values become event data: they are sent to downstream destinations and appear in Live
+	// Capture samples. Credential headers, such as `Authorization` and the source's own token headers,
+	// are rejected.
+	Headers []string `json:"headers,omitempty"`
 	// Unique ID for the HTTP server source.
 	Id string `json:"id"`
 	// Name of the environment variable or secret that holds the password (used when `auth_strategy` is `plain`).
@@ -164,6 +172,34 @@ func (o *ObservabilityPipelineHttpServerSource) GetDecodingOk() (*ObservabilityP
 // SetDecoding sets field value.
 func (o *ObservabilityPipelineHttpServerSource) SetDecoding(v ObservabilityPipelineDecoding) {
 	o.Decoding = v
+}
+
+// GetHeaders returns the Headers field value if set, zero value otherwise.
+func (o *ObservabilityPipelineHttpServerSource) GetHeaders() []string {
+	if o == nil || o.Headers == nil {
+		var ret []string
+		return ret
+	}
+	return o.Headers
+}
+
+// GetHeadersOk returns a tuple with the Headers field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineHttpServerSource) GetHeadersOk() (*[]string, bool) {
+	if o == nil || o.Headers == nil {
+		return nil, false
+	}
+	return &o.Headers, true
+}
+
+// HasHeaders returns a boolean if a field has been set.
+func (o *ObservabilityPipelineHttpServerSource) HasHeaders() bool {
+	return o != nil && o.Headers != nil
+}
+
+// SetHeaders gets a reference to the given []string and assigns it to the Headers field.
+func (o *ObservabilityPipelineHttpServerSource) SetHeaders(v []string) {
+	o.Headers = v
 }
 
 // GetId returns the Id field value.
@@ -338,6 +374,9 @@ func (o ObservabilityPipelineHttpServerSource) MarshalJSON() ([]byte, error) {
 		toSerialize["custom_key"] = o.CustomKey
 	}
 	toSerialize["decoding"] = o.Decoding
+	if o.Headers != nil {
+		toSerialize["headers"] = o.Headers
+	}
 	toSerialize["id"] = o.Id
 	if o.PasswordKey != nil {
 		toSerialize["password_key"] = o.PasswordKey
@@ -366,6 +405,7 @@ func (o *ObservabilityPipelineHttpServerSource) UnmarshalJSON(bytes []byte) (err
 		AuthStrategy *ObservabilityPipelineHttpServerSourceAuthStrategy `json:"auth_strategy"`
 		CustomKey    *string                                            `json:"custom_key,omitempty"`
 		Decoding     *ObservabilityPipelineDecoding                     `json:"decoding"`
+		Headers      []string                                           `json:"headers,omitempty"`
 		Id           *string                                            `json:"id"`
 		PasswordKey  *string                                            `json:"password_key,omitempty"`
 		Tls          *ObservabilityPipelineMtlsServerTls                `json:"tls,omitempty"`
@@ -390,7 +430,7 @@ func (o *ObservabilityPipelineHttpServerSource) UnmarshalJSON(bytes []byte) (err
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"address_key", "auth_strategy", "custom_key", "decoding", "id", "password_key", "tls", "type", "username_key", "valid_tokens"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"address_key", "auth_strategy", "custom_key", "decoding", "headers", "id", "password_key", "tls", "type", "username_key", "valid_tokens"})
 	} else {
 		return err
 	}
@@ -408,6 +448,7 @@ func (o *ObservabilityPipelineHttpServerSource) UnmarshalJSON(bytes []byte) (err
 	} else {
 		o.Decoding = *all.Decoding
 	}
+	o.Headers = all.Headers
 	o.Id = *all.Id
 	o.PasswordKey = all.PasswordKey
 	if all.Tls != nil && all.Tls.UnparsedObject != nil && o.UnparsedObject == nil {

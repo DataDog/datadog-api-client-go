@@ -16,6 +16,9 @@ import (
 type ObservabilityPipelineOpentelemetrySource struct {
 	// Environment variable name containing the gRPC server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
 	GrpcAddressKey *string `json:"grpc_address_key,omitempty"`
+	// Settings for the HTTP listener of the `opentelemetry` source. Only supported in logs pipelines;
+	// does not apply to OTLP over gRPC. Requires Observability Pipelines Worker 2.27.0 or later.
+	Http *ObservabilityPipelineOpentelemetrySourceHttp `json:"http,omitempty"`
 	// Environment variable name containing the HTTP server address for receiving OTLP data. Must be a valid environment variable name (alphanumeric characters and underscores only).
 	HttpAddressKey *string `json:"http_address_key,omitempty"`
 	// The unique identifier for this component. Used in other parts of the pipeline to reference this component (for example, as the `input` to downstream components).
@@ -76,6 +79,34 @@ func (o *ObservabilityPipelineOpentelemetrySource) HasGrpcAddressKey() bool {
 // SetGrpcAddressKey gets a reference to the given string and assigns it to the GrpcAddressKey field.
 func (o *ObservabilityPipelineOpentelemetrySource) SetGrpcAddressKey(v string) {
 	o.GrpcAddressKey = &v
+}
+
+// GetHttp returns the Http field value if set, zero value otherwise.
+func (o *ObservabilityPipelineOpentelemetrySource) GetHttp() ObservabilityPipelineOpentelemetrySourceHttp {
+	if o == nil || o.Http == nil {
+		var ret ObservabilityPipelineOpentelemetrySourceHttp
+		return ret
+	}
+	return *o.Http
+}
+
+// GetHttpOk returns a tuple with the Http field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineOpentelemetrySource) GetHttpOk() (*ObservabilityPipelineOpentelemetrySourceHttp, bool) {
+	if o == nil || o.Http == nil {
+		return nil, false
+	}
+	return o.Http, true
+}
+
+// HasHttp returns a boolean if a field has been set.
+func (o *ObservabilityPipelineOpentelemetrySource) HasHttp() bool {
+	return o != nil && o.Http != nil
+}
+
+// SetHttp gets a reference to the given ObservabilityPipelineOpentelemetrySourceHttp and assigns it to the Http field.
+func (o *ObservabilityPipelineOpentelemetrySource) SetHttp(v ObservabilityPipelineOpentelemetrySourceHttp) {
+	o.Http = &v
 }
 
 // GetHttpAddressKey returns the HttpAddressKey field value if set, zero value otherwise.
@@ -189,6 +220,9 @@ func (o ObservabilityPipelineOpentelemetrySource) MarshalJSON() ([]byte, error) 
 	if o.GrpcAddressKey != nil {
 		toSerialize["grpc_address_key"] = o.GrpcAddressKey
 	}
+	if o.Http != nil {
+		toSerialize["http"] = o.Http
+	}
 	if o.HttpAddressKey != nil {
 		toSerialize["http_address_key"] = o.HttpAddressKey
 	}
@@ -208,6 +242,7 @@ func (o ObservabilityPipelineOpentelemetrySource) MarshalJSON() ([]byte, error) 
 func (o *ObservabilityPipelineOpentelemetrySource) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		GrpcAddressKey *string                                       `json:"grpc_address_key,omitempty"`
+		Http           *ObservabilityPipelineOpentelemetrySourceHttp `json:"http,omitempty"`
 		HttpAddressKey *string                                       `json:"http_address_key,omitempty"`
 		Id             *string                                       `json:"id"`
 		Tls            *ObservabilityPipelineMtlsServerTls           `json:"tls,omitempty"`
@@ -224,13 +259,17 @@ func (o *ObservabilityPipelineOpentelemetrySource) UnmarshalJSON(bytes []byte) (
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"grpc_address_key", "http_address_key", "id", "tls", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"grpc_address_key", "http", "http_address_key", "id", "tls", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.GrpcAddressKey = all.GrpcAddressKey
+	if all.Http != nil && all.Http.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Http = all.Http
 	o.HttpAddressKey = all.HttpAddressKey
 	o.Id = *all.Id
 	if all.Tls != nil && all.Tls.UnparsedObject != nil && o.UnparsedObject == nil {
