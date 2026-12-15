@@ -10,8 +10,9 @@ import (
 
 // APIKeyResponseIncludedItem - An object related to an API key.
 type APIKeyResponseIncludedItem struct {
-	User      *User
-	LeakedKey *LeakedKey
+	User               *User
+	LeakedKey          *LeakedKey
+	APIKeyIncludedHost *APIKeyIncludedHost
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -25,6 +26,11 @@ func UserAsAPIKeyResponseIncludedItem(v *User) APIKeyResponseIncludedItem {
 // LeakedKeyAsAPIKeyResponseIncludedItem is a convenience function that returns LeakedKey wrapped in APIKeyResponseIncludedItem.
 func LeakedKeyAsAPIKeyResponseIncludedItem(v *LeakedKey) APIKeyResponseIncludedItem {
 	return APIKeyResponseIncludedItem{LeakedKey: v}
+}
+
+// APIKeyIncludedHostAsAPIKeyResponseIncludedItem is a convenience function that returns APIKeyIncludedHost wrapped in APIKeyResponseIncludedItem.
+func APIKeyIncludedHostAsAPIKeyResponseIncludedItem(v *APIKeyIncludedHost) APIKeyResponseIncludedItem {
+	return APIKeyResponseIncludedItem{APIKeyIncludedHost: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -65,10 +71,28 @@ func (obj *APIKeyResponseIncludedItem) UnmarshalJSON(data []byte) error {
 		obj.LeakedKey = nil
 	}
 
+	// try to unmarshal data into APIKeyIncludedHost
+	err = datadog.Unmarshal(data, &obj.APIKeyIncludedHost)
+	if err == nil {
+		if obj.APIKeyIncludedHost != nil && obj.APIKeyIncludedHost.UnparsedObject == nil {
+			jsonAPIKeyIncludedHost, _ := datadog.Marshal(obj.APIKeyIncludedHost)
+			if string(jsonAPIKeyIncludedHost) == "{}" { // empty struct
+				obj.APIKeyIncludedHost = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.APIKeyIncludedHost = nil
+		}
+	} else {
+		obj.APIKeyIncludedHost = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.User = nil
 		obj.LeakedKey = nil
+		obj.APIKeyIncludedHost = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -82,6 +106,10 @@ func (obj APIKeyResponseIncludedItem) MarshalJSON() ([]byte, error) {
 
 	if obj.LeakedKey != nil {
 		return datadog.Marshal(&obj.LeakedKey)
+	}
+
+	if obj.APIKeyIncludedHost != nil {
+		return datadog.Marshal(&obj.APIKeyIncludedHost)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -98,6 +126,10 @@ func (obj *APIKeyResponseIncludedItem) GetActualInstance() interface{} {
 
 	if obj.LeakedKey != nil {
 		return obj.LeakedKey
+	}
+
+	if obj.APIKeyIncludedHost != nil {
+		return obj.APIKeyIncludedHost
 	}
 
 	// all schemas are nil
