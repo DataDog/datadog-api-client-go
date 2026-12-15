@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AutomationRuleTriggerType The work item event that activates the automation rule.
+// AutomationRuleTriggerType The work item event that activates the automation rule. `CASE_UPDATED` is supported with `ROUTE_TO_INTEGRATION` rules.
 type AutomationRuleTriggerType string
 
 // List of AutomationRuleTriggerType.
@@ -21,6 +21,8 @@ const (
 	AUTOMATIONRULETRIGGERTYPE_EVENT_CORRELATION_SIGNAL_CORRELATED AutomationRuleTriggerType = "EVENT_CORRELATION_SIGNAL_CORRELATED"
 	AUTOMATIONRULETRIGGERTYPE_CASE_REVIEW_APPROVED                AutomationRuleTriggerType = "CASE_REVIEW_APPROVED"
 	AUTOMATIONRULETRIGGERTYPE_COMMENT_ADDED                       AutomationRuleTriggerType = "COMMENT_ADDED"
+	AUTOMATIONRULETRIGGERTYPE_CASE_MOVED_TO_PROJECT               AutomationRuleTriggerType = "CASE_MOVED_TO_PROJECT"
+	AUTOMATIONRULETRIGGERTYPE_CASE_UPDATED                        AutomationRuleTriggerType = "CASE_UPDATED"
 )
 
 var allowedAutomationRuleTriggerTypeEnumValues = []AutomationRuleTriggerType{
@@ -30,6 +32,8 @@ var allowedAutomationRuleTriggerTypeEnumValues = []AutomationRuleTriggerType{
 	AUTOMATIONRULETRIGGERTYPE_EVENT_CORRELATION_SIGNAL_CORRELATED,
 	AUTOMATIONRULETRIGGERTYPE_CASE_REVIEW_APPROVED,
 	AUTOMATIONRULETRIGGERTYPE_COMMENT_ADDED,
+	AUTOMATIONRULETRIGGERTYPE_CASE_MOVED_TO_PROJECT,
+	AUTOMATIONRULETRIGGERTYPE_CASE_UPDATED,
 }
 
 // GetAllowedValues reeturns the list of possible values.

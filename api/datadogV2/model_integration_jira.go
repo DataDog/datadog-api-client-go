@@ -10,14 +10,10 @@ import (
 
 // IntegrationJira Jira integration settings.
 type IntegrationJira struct {
-	// Auto-creation settings for Jira issues from work items.
-	AutoCreation *IntegrationJiraAutoCreation `json:"auto_creation,omitempty"`
-	// Whether Jira integration is enabled.
-	Enabled *bool `json:"enabled,omitempty"`
-	// Metadata for connecting a Work Management project to a Jira project.
-	Metadata *IntegrationJiraMetadata `json:"metadata,omitempty"`
-	// Synchronization configuration for Jira integration.
-	Sync *IntegrationJiraSync `json:"sync,omitempty"`
+	// Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+	InboundCreation *IntegrationJiraInboundCreation `json:"inbound_creation,omitempty"`
+	// Identifier of the Jira integration template pinned to this project as its default destination. Set to an empty string on update to clear the pin.
+	TemplateId *string `json:"template_id,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -40,116 +36,60 @@ func NewIntegrationJiraWithDefaults() *IntegrationJira {
 	return &this
 }
 
-// GetAutoCreation returns the AutoCreation field value if set, zero value otherwise.
-func (o *IntegrationJira) GetAutoCreation() IntegrationJiraAutoCreation {
-	if o == nil || o.AutoCreation == nil {
-		var ret IntegrationJiraAutoCreation
+// GetInboundCreation returns the InboundCreation field value if set, zero value otherwise.
+func (o *IntegrationJira) GetInboundCreation() IntegrationJiraInboundCreation {
+	if o == nil || o.InboundCreation == nil {
+		var ret IntegrationJiraInboundCreation
 		return ret
 	}
-	return *o.AutoCreation
+	return *o.InboundCreation
 }
 
-// GetAutoCreationOk returns a tuple with the AutoCreation field value if set, nil otherwise
+// GetInboundCreationOk returns a tuple with the InboundCreation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IntegrationJira) GetAutoCreationOk() (*IntegrationJiraAutoCreation, bool) {
-	if o == nil || o.AutoCreation == nil {
+func (o *IntegrationJira) GetInboundCreationOk() (*IntegrationJiraInboundCreation, bool) {
+	if o == nil || o.InboundCreation == nil {
 		return nil, false
 	}
-	return o.AutoCreation, true
+	return o.InboundCreation, true
 }
 
-// HasAutoCreation returns a boolean if a field has been set.
-func (o *IntegrationJira) HasAutoCreation() bool {
-	return o != nil && o.AutoCreation != nil
+// HasInboundCreation returns a boolean if a field has been set.
+func (o *IntegrationJira) HasInboundCreation() bool {
+	return o != nil && o.InboundCreation != nil
 }
 
-// SetAutoCreation gets a reference to the given IntegrationJiraAutoCreation and assigns it to the AutoCreation field.
-func (o *IntegrationJira) SetAutoCreation(v IntegrationJiraAutoCreation) {
-	o.AutoCreation = &v
+// SetInboundCreation gets a reference to the given IntegrationJiraInboundCreation and assigns it to the InboundCreation field.
+func (o *IntegrationJira) SetInboundCreation(v IntegrationJiraInboundCreation) {
+	o.InboundCreation = &v
 }
 
-// GetEnabled returns the Enabled field value if set, zero value otherwise.
-func (o *IntegrationJira) GetEnabled() bool {
-	if o == nil || o.Enabled == nil {
-		var ret bool
+// GetTemplateId returns the TemplateId field value if set, zero value otherwise.
+func (o *IntegrationJira) GetTemplateId() string {
+	if o == nil || o.TemplateId == nil {
+		var ret string
 		return ret
 	}
-	return *o.Enabled
+	return *o.TemplateId
 }
 
-// GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
+// GetTemplateIdOk returns a tuple with the TemplateId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IntegrationJira) GetEnabledOk() (*bool, bool) {
-	if o == nil || o.Enabled == nil {
+func (o *IntegrationJira) GetTemplateIdOk() (*string, bool) {
+	if o == nil || o.TemplateId == nil {
 		return nil, false
 	}
-	return o.Enabled, true
+	return o.TemplateId, true
 }
 
-// HasEnabled returns a boolean if a field has been set.
-func (o *IntegrationJira) HasEnabled() bool {
-	return o != nil && o.Enabled != nil
+// HasTemplateId returns a boolean if a field has been set.
+func (o *IntegrationJira) HasTemplateId() bool {
+	return o != nil && o.TemplateId != nil
 }
 
-// SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
-func (o *IntegrationJira) SetEnabled(v bool) {
-	o.Enabled = &v
-}
-
-// GetMetadata returns the Metadata field value if set, zero value otherwise.
-func (o *IntegrationJira) GetMetadata() IntegrationJiraMetadata {
-	if o == nil || o.Metadata == nil {
-		var ret IntegrationJiraMetadata
-		return ret
-	}
-	return *o.Metadata
-}
-
-// GetMetadataOk returns a tuple with the Metadata field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *IntegrationJira) GetMetadataOk() (*IntegrationJiraMetadata, bool) {
-	if o == nil || o.Metadata == nil {
-		return nil, false
-	}
-	return o.Metadata, true
-}
-
-// HasMetadata returns a boolean if a field has been set.
-func (o *IntegrationJira) HasMetadata() bool {
-	return o != nil && o.Metadata != nil
-}
-
-// SetMetadata gets a reference to the given IntegrationJiraMetadata and assigns it to the Metadata field.
-func (o *IntegrationJira) SetMetadata(v IntegrationJiraMetadata) {
-	o.Metadata = &v
-}
-
-// GetSync returns the Sync field value if set, zero value otherwise.
-func (o *IntegrationJira) GetSync() IntegrationJiraSync {
-	if o == nil || o.Sync == nil {
-		var ret IntegrationJiraSync
-		return ret
-	}
-	return *o.Sync
-}
-
-// GetSyncOk returns a tuple with the Sync field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *IntegrationJira) GetSyncOk() (*IntegrationJiraSync, bool) {
-	if o == nil || o.Sync == nil {
-		return nil, false
-	}
-	return o.Sync, true
-}
-
-// HasSync returns a boolean if a field has been set.
-func (o *IntegrationJira) HasSync() bool {
-	return o != nil && o.Sync != nil
-}
-
-// SetSync gets a reference to the given IntegrationJiraSync and assigns it to the Sync field.
-func (o *IntegrationJira) SetSync(v IntegrationJiraSync) {
-	o.Sync = &v
+// SetTemplateId gets a reference to the given string and assigns it to the TemplateId field.
+func (o *IntegrationJira) SetTemplateId(v string) {
+	o.TemplateId = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -158,17 +98,11 @@ func (o IntegrationJira) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.AutoCreation != nil {
-		toSerialize["auto_creation"] = o.AutoCreation
+	if o.InboundCreation != nil {
+		toSerialize["inbound_creation"] = o.InboundCreation
 	}
-	if o.Enabled != nil {
-		toSerialize["enabled"] = o.Enabled
-	}
-	if o.Metadata != nil {
-		toSerialize["metadata"] = o.Metadata
-	}
-	if o.Sync != nil {
-		toSerialize["sync"] = o.Sync
+	if o.TemplateId != nil {
+		toSerialize["template_id"] = o.TemplateId
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -180,35 +114,25 @@ func (o IntegrationJira) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *IntegrationJira) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		AutoCreation *IntegrationJiraAutoCreation `json:"auto_creation,omitempty"`
-		Enabled      *bool                        `json:"enabled,omitempty"`
-		Metadata     *IntegrationJiraMetadata     `json:"metadata,omitempty"`
-		Sync         *IntegrationJiraSync         `json:"sync,omitempty"`
+		InboundCreation *IntegrationJiraInboundCreation `json:"inbound_creation,omitempty"`
+		TemplateId      *string                         `json:"template_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"auto_creation", "enabled", "metadata", "sync"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"inbound_creation", "template_id"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
-	if all.AutoCreation != nil && all.AutoCreation.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.InboundCreation != nil && all.InboundCreation.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.AutoCreation = all.AutoCreation
-	o.Enabled = all.Enabled
-	if all.Metadata != nil && all.Metadata.UnparsedObject != nil && o.UnparsedObject == nil {
-		hasInvalidField = true
-	}
-	o.Metadata = all.Metadata
-	if all.Sync != nil && all.Sync.UnparsedObject != nil && o.UnparsedObject == nil {
-		hasInvalidField = true
-	}
-	o.Sync = all.Sync
+	o.InboundCreation = all.InboundCreation
+	o.TemplateId = all.TemplateId
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
