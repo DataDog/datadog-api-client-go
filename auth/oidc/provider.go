@@ -19,26 +19,21 @@ import (
 // ProviderName is the DelegatedTokenConfig.Provider value for this package.
 const ProviderName = "oidc"
 
-const maxResponseSize = 1 << 20
+const (
+	proofPrefix     = "oidc-"
+	maxResponseSize = 1 << 20
+)
 
 // Option configures a Provider.
 type Option func(*Provider) error
 
-func withTokenOption(option oidctoken.Option) Option {
-	return func(provider *Provider) error {
-		provider.tokenOptions = append(provider.tokenOptions, option)
-		return nil
-	}
-}
-
-// WithHTTPClient sets the client used to obtain workload tokens and for the Datadog delegated-token exchange;
-// redirects are never followed.
+// WithHTTPClient sets the client used for the Datadog delegated-token exchange; redirects are never followed.
 func WithHTTPClient(client *http.Client) Option {
 	return func(provider *Provider) error {
-		if client != nil {
-			provider.httpClient = withoutRedirects(client)
+		if client == nil {
+			return errors.New("HTTP client must not be nil")
 		}
-		provider.tokenOptions = append(provider.tokenOptions, oidctoken.WithHTTPClient(client))
+		provider.httpClient = withoutRedirects(client)
 		return nil
 	}
 }
@@ -54,16 +49,17 @@ func withoutRedirects(client *http.Client) *http.Client {
 
 // Provider implements datadog.DelegatedTokenProvider for custom OIDC workload identity tokens.
 type Provider struct {
-	tokens       *oidctoken.Provider
-	httpClient   *http.Client
-	tokenOptions []oidctoken.Option
+	tokenFile  string
+	tokenEnv   string
+	httpClient *http.Client
+	now        func() time.Time
 }
 
 var _ datadog.DelegatedTokenProvider = (*Provider)(nil)
 
-// New creates a custom OIDC delegated-token provider; exactly one token source option is required.
+// New creates a custom OIDC delegated-token provider; exactly one token source is required.
 func New(options ...Option) (*Provider, error) {
-	provider := &Provider{httpClient: withoutRedirects(&http.Client{Timeout: 30 * time.Second})}
+	provider := &Provider{httpClient: withoutRedirects(&http.Client{Timeout: 30 * time.Second}), now: time.Now}
 	for _, option := range options {
 		if option == nil {
 			continue
@@ -72,12 +68,9 @@ func New(options ...Option) (*Provider, error) {
 			return nil, err
 		}
 	}
-	tokens, err := oidctoken.New(provider.tokenOptions...)
-	if err != nil {
-		return nil, err
+	if (provider.tokenFile == "") == (provider.tokenEnv == "") {
+		return nil, errors.New("exactly one of WithTokenFile or WithTokenEnv is required")
 	}
-	provider.tokens = tokens
-	provider.tokenOptions = nil
 	return provider, nil
 }
 
@@ -86,7 +79,7 @@ func (provider *Provider) Authenticate(ctx context.Context, config *datadog.Dele
 	if config == nil {
 		return nil, errors.New("missing delegated token configuration")
 	}
-	proof, err := provider.ProofContext(ctx, config.OrgUUID)
+	proof, err := provider.Proof(config.OrgUUID)
 	if err != nil {
 		return nil, err
 	}
@@ -102,15 +95,29 @@ func (provider *Provider) Authenticate(ctx context.Context, config *datadog.Dele
 	return credentials, nil
 }
 
-// Proof is ProofContext with a background context.
+// Proof reads the workload token, refuses it unless it is Datadog-scoped, and returns the Delegated proof.
 func (provider *Provider) Proof(orgUUID string) (string, error) {
-	return provider.tokens.Proof(orgUUID)
+	if orgUUID == "" {
+		return "", errors.New("missing org UUID in delegated token configuration")
+	}
+	token, err := provider.readToken()
+	if err != nil {
+		return "", err
+	}
+	// The token must never reach Datadog unless it is addressed only to Datadog.
+	if err := oidctoken.CheckDatadogScoped(token, orgUUID, provider.now()); err != nil {
+		return "", err
+	}
+	return proofPrefix + token, nil
 }
 
-// ProofContext obtains the workload token, refuses it unless it is scoped to orgUUID, and returns the Delegated proof.
-// Callers that run their own Datadog exchange can also use auth/oidc/token directly without linking api/datadog.
-func (provider *Provider) ProofContext(ctx context.Context, orgUUID string) (string, error) {
-	return provider.tokens.ProofContext(ctx, orgUUID)
+// readToken obtains the workload token from the configured source and refuses malformed values.
+func (provider *Provider) readToken() (string, error) {
+	raw, err := provider.rawToken()
+	if err != nil {
+		return "", err
+	}
+	return oidctoken.Normalize(raw)
 }
 
 // Deprecated: use oidctoken.TokenScopeError.
