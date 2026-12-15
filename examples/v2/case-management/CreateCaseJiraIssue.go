@@ -14,13 +14,13 @@ import (
 func main() {
 	body := datadogV2.JiraIssueCreateRequest{
 		Data: datadogV2.JiraIssueCreateData{
-			Attributes: datadogV2.JiraIssueCreateAttributes{
-				Fields:        map[string]interface{}{},
-				IssueTypeId:   "10001",
-				JiraAccountId: "1234",
-				ProjectId:     "5678",
-			},
 			Type: datadogV2.JIRAISSUERESOURCETYPE_ISSUES,
+			Attributes: datadogV2.JiraIssueCreateAttributes{
+				JiraAccountId: datadog.PtrString("1234"),
+				ProjectId:     datadog.PtrString("5678"),
+				IssueTypeId:   datadog.PtrString("10001"),
+				Fields:        map[string]interface{}{},
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

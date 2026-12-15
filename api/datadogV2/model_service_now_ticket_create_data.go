@@ -12,7 +12,7 @@ import (
 
 // ServiceNowTicketCreateData ServiceNow ticket creation data
 type ServiceNowTicketCreateData struct {
-	// ServiceNow ticket creation attributes
+	// ServiceNow ticket creation attributes. Either set `template_id`, or set `instance_name`.
 	Attributes ServiceNowTicketCreateAttributes `json:"attributes"`
 	// ServiceNow ticket resource type
 	Type ServiceNowTicketResourceType `json:"type"`

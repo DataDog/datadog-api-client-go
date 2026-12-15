@@ -14,11 +14,11 @@ import (
 func main() {
 	body := datadogV2.ServiceNowTicketCreateRequest{
 		Data: datadogV2.ServiceNowTicketCreateData{
-			Attributes: datadogV2.ServiceNowTicketCreateAttributes{
-				AssignmentGroup: datadog.PtrString("IT Support"),
-				InstanceName:    "my-instance",
-			},
 			Type: datadogV2.SERVICENOWTICKETRESOURCETYPE_TICKETS,
+			Attributes: datadogV2.ServiceNowTicketCreateAttributes{
+				InstanceName:    datadog.PtrString("my-instance"),
+				AssignmentGroup: datadog.PtrString("IT Support"),
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
