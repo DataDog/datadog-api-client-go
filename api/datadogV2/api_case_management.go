@@ -98,14 +98,46 @@ func (a *CaseManagementApi) AddCaseInsights(ctx _context.Context, caseId string,
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// AggregateCasesOptionalParameters holds optional parameters for AggregateCases.
+type AggregateCasesOptionalParameters struct {
+	From *int64
+	To   *int64
+}
+
+// NewAggregateCasesOptionalParameters creates an empty struct for parameters.
+func NewAggregateCasesOptionalParameters() *AggregateCasesOptionalParameters {
+	this := AggregateCasesOptionalParameters{}
+	return &this
+}
+
+// WithFrom sets the corresponding parameter name and returns the struct.
+func (r *AggregateCasesOptionalParameters) WithFrom(from int64) *AggregateCasesOptionalParameters {
+	r.From = &from
+	return r
+}
+
+// WithTo sets the corresponding parameter name and returns the struct.
+func (r *AggregateCasesOptionalParameters) WithTo(to int64) *AggregateCasesOptionalParameters {
+	r.To = &to
+	return r
+}
+
 // AggregateCases Aggregate cases.
 // Performs an aggregation query over work items, grouping results by specified fields and returning counts per group along with a total. Useful for dashboards and analytics.
-func (a *CaseManagementApi) AggregateCases(ctx _context.Context, body CaseAggregateRequest) (CaseAggregateResponse, *_nethttp.Response, error) {
+func (a *CaseManagementApi) AggregateCases(ctx _context.Context, body CaseAggregateRequest, o ...AggregateCasesOptionalParameters) (CaseAggregateResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue CaseAggregateResponse
+		optionalParams      AggregateCasesOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type AggregateCasesOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.CaseManagementApi.AggregateCases")
 	if err != nil {
@@ -117,6 +149,12 @@ func (a *CaseManagementApi) AggregateCases(ctx _context.Context, body CaseAggreg
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.From != nil {
+		localVarQueryParams.Add("from", datadog.ParameterToString(*optionalParams.From, ""))
+	}
+	if optionalParams.To != nil {
+		localVarQueryParams.Add("to", datadog.ParameterToString(*optionalParams.To, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 

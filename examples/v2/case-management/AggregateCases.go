@@ -22,7 +22,7 @@ func main() {
 					},
 					Limit: 14,
 				},
-				QueryFilter: "service:case-api",
+				QueryFilter: "status:OPEN",
 			},
 			Type: datadogV2.CASEAGGREGATERESOURCETYPE_AGGREGATE,
 		},
@@ -32,7 +32,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewCaseManagementApi(apiClient)
-	resp, r, err := api.AggregateCases(ctx, body)
+	resp, r, err := api.AggregateCases(ctx, body, *datadogV2.NewAggregateCasesOptionalParameters().WithFrom(1636625471000).WithTo(1636629071000))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `CaseManagementApi.AggregateCases`: %v\n", err)
