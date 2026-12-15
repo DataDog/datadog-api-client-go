@@ -34,9 +34,6 @@ func main() {
 						JobType:      "databricks.job",
 						QueryDialect: "aastra",
 						RunFilter:    datadog.PtrString("env:prod"),
-						MonitorOptions: &datadogV1.MonitorFormulaAndFunctionDataJobsMonitorOptions{
-							AlertOnEveryFailure: datadog.PtrBool(true),
-						},
 					}},
 			},
 		},
