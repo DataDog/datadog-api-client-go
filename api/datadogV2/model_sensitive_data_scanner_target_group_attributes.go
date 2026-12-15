@@ -16,8 +16,13 @@ type SensitiveDataScannerTargetGroupAttributes struct {
 	Description string `json:"description"`
 	// Whether or not the group is enabled.
 	IsEnabled bool `json:"is_enabled"`
+	// How the rules of the scanning group are managed. A `managed` group includes every library rule
+	// with one of its subscribed rule labels. A `user` group only includes the rules added to it.
+	ManagementMode *SensitiveDataScannerGroupManagementMode `json:"management_mode,omitempty"`
 	// Name of the group.
 	Name string `json:"name"`
+	// Labels of the library rules included in a managed group. Empty for a user group.
+	SubscribedRuleLabels []string `json:"subscribed_rule_labels,omitempty"`
 	// Targets the scanning group applies to. A scanning group has a single target for now.
 	Targets []SensitiveDataScannerGroupTarget `json:"targets"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -92,6 +97,34 @@ func (o *SensitiveDataScannerTargetGroupAttributes) SetIsEnabled(v bool) {
 	o.IsEnabled = v
 }
 
+// GetManagementMode returns the ManagementMode field value if set, zero value otherwise.
+func (o *SensitiveDataScannerTargetGroupAttributes) GetManagementMode() SensitiveDataScannerGroupManagementMode {
+	if o == nil || o.ManagementMode == nil {
+		var ret SensitiveDataScannerGroupManagementMode
+		return ret
+	}
+	return *o.ManagementMode
+}
+
+// GetManagementModeOk returns a tuple with the ManagementMode field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SensitiveDataScannerTargetGroupAttributes) GetManagementModeOk() (*SensitiveDataScannerGroupManagementMode, bool) {
+	if o == nil || o.ManagementMode == nil {
+		return nil, false
+	}
+	return o.ManagementMode, true
+}
+
+// HasManagementMode returns a boolean if a field has been set.
+func (o *SensitiveDataScannerTargetGroupAttributes) HasManagementMode() bool {
+	return o != nil && o.ManagementMode != nil
+}
+
+// SetManagementMode gets a reference to the given SensitiveDataScannerGroupManagementMode and assigns it to the ManagementMode field.
+func (o *SensitiveDataScannerTargetGroupAttributes) SetManagementMode(v SensitiveDataScannerGroupManagementMode) {
+	o.ManagementMode = &v
+}
+
 // GetName returns the Name field value.
 func (o *SensitiveDataScannerTargetGroupAttributes) GetName() string {
 	if o == nil {
@@ -113,6 +146,34 @@ func (o *SensitiveDataScannerTargetGroupAttributes) GetNameOk() (*string, bool) 
 // SetName sets field value.
 func (o *SensitiveDataScannerTargetGroupAttributes) SetName(v string) {
 	o.Name = v
+}
+
+// GetSubscribedRuleLabels returns the SubscribedRuleLabels field value if set, zero value otherwise.
+func (o *SensitiveDataScannerTargetGroupAttributes) GetSubscribedRuleLabels() []string {
+	if o == nil || o.SubscribedRuleLabels == nil {
+		var ret []string
+		return ret
+	}
+	return o.SubscribedRuleLabels
+}
+
+// GetSubscribedRuleLabelsOk returns a tuple with the SubscribedRuleLabels field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SensitiveDataScannerTargetGroupAttributes) GetSubscribedRuleLabelsOk() (*[]string, bool) {
+	if o == nil || o.SubscribedRuleLabels == nil {
+		return nil, false
+	}
+	return &o.SubscribedRuleLabels, true
+}
+
+// HasSubscribedRuleLabels returns a boolean if a field has been set.
+func (o *SensitiveDataScannerTargetGroupAttributes) HasSubscribedRuleLabels() bool {
+	return o != nil && o.SubscribedRuleLabels != nil
+}
+
+// SetSubscribedRuleLabels gets a reference to the given []string and assigns it to the SubscribedRuleLabels field.
+func (o *SensitiveDataScannerTargetGroupAttributes) SetSubscribedRuleLabels(v []string) {
+	o.SubscribedRuleLabels = v
 }
 
 // GetTargets returns the Targets field value.
@@ -146,7 +207,13 @@ func (o SensitiveDataScannerTargetGroupAttributes) MarshalJSON() ([]byte, error)
 	}
 	toSerialize["description"] = o.Description
 	toSerialize["is_enabled"] = o.IsEnabled
+	if o.ManagementMode != nil {
+		toSerialize["management_mode"] = o.ManagementMode
+	}
 	toSerialize["name"] = o.Name
+	if o.SubscribedRuleLabels != nil {
+		toSerialize["subscribed_rule_labels"] = o.SubscribedRuleLabels
+	}
 	toSerialize["targets"] = o.Targets
 
 	for key, value := range o.AdditionalProperties {
@@ -158,10 +225,12 @@ func (o SensitiveDataScannerTargetGroupAttributes) MarshalJSON() ([]byte, error)
 // UnmarshalJSON deserializes the given payload.
 func (o *SensitiveDataScannerTargetGroupAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description *string                            `json:"description"`
-		IsEnabled   *bool                              `json:"is_enabled"`
-		Name        *string                            `json:"name"`
-		Targets     *[]SensitiveDataScannerGroupTarget `json:"targets"`
+		Description          *string                                  `json:"description"`
+		IsEnabled            *bool                                    `json:"is_enabled"`
+		ManagementMode       *SensitiveDataScannerGroupManagementMode `json:"management_mode,omitempty"`
+		Name                 *string                                  `json:"name"`
+		SubscribedRuleLabels []string                                 `json:"subscribed_rule_labels,omitempty"`
+		Targets              *[]SensitiveDataScannerGroupTarget       `json:"targets"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -180,17 +249,29 @@ func (o *SensitiveDataScannerTargetGroupAttributes) UnmarshalJSON(bytes []byte) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "is_enabled", "name", "targets"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "is_enabled", "management_mode", "name", "subscribed_rule_labels", "targets"})
 	} else {
 		return err
 	}
+
+	hasInvalidField := false
 	o.Description = *all.Description
 	o.IsEnabled = *all.IsEnabled
+	if all.ManagementMode != nil && !all.ManagementMode.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.ManagementMode = all.ManagementMode
+	}
 	o.Name = *all.Name
+	o.SubscribedRuleLabels = all.SubscribedRuleLabels
 	o.Targets = *all.Targets
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
+	}
+
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
