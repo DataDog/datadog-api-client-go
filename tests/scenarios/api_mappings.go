@@ -113,6 +113,7 @@ var apiMappings = map[string]map[string]reflect.Value{
 	    "EntityIntegrationConfigsApi": reflect.ValueOf(datadogV2.NewEntityIntegrationConfigsApi),
 	    "IncidentsApi": reflect.ValueOf(datadogV2.NewIncidentsApi),
 	    "AnthropicUsageAndCostsIntegrationApi": reflect.ValueOf(datadogV2.NewAnthropicUsageAndCostsIntegrationApi),
+	    "AzureOpenAIIntegrationApi": reflect.ValueOf(datadogV2.NewAzureOpenAIIntegrationApi),
 	    "ChatGPTEnterpriseIntegrationApi": reflect.ValueOf(datadogV2.NewChatGPTEnterpriseIntegrationApi),
 	    "ClaudeComplianceIntegrationApi": reflect.ValueOf(datadogV2.NewClaudeComplianceIntegrationApi),
 	    "CoreWeaveIntegrationApi": reflect.ValueOf(datadogV2.NewCoreWeaveIntegrationApi),
