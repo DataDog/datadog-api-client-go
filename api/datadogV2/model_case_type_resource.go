@@ -10,7 +10,7 @@ import (
 
 // CaseTypeResource A work item type that defines a classification category for work items. Each work item type can have its own custom attributes, statuses, and automation rules.
 type CaseTypeResource struct {
-	// Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+	// Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
 	Attributes *CaseTypeResourceAttributes `json:"attributes,omitempty"`
 	// Work item type's identifier
 	Id *string `json:"id,omitempty"`

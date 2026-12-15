@@ -11,7 +11,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CaseTypeResourceAttributes Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+// CaseTypeResourceAttributes Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
 type CaseTypeResourceAttributes struct {
 	// Timestamp when the work item type was marked as deleted. A null value indicates the work item type is active.
 	DeletedAt datadog.NullableTime `json:"deleted_at,omitempty"`
