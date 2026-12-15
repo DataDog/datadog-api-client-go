@@ -13,12 +13,22 @@ import (
 )
 
 func main() {
+	// there is a valid "current_user" in the system
+
 	body := datadogV2.AiGatewayBudgetCreateRequest{
 		Data: datadogV2.AiGatewayBudgetCreateData{
 			Attributes: datadogV2.AiGatewayBudgetCreateAttributes{
+				Bindings: []datadogV2.AiGatewayBudgetInitialBinding{
+					{
+						Principals: []string{
+							"user:string",
+						},
+						Relation: datadogV2.AIGATEWAYBUDGETINITIALRELATION_EDITOR,
+					},
+				},
 				CapacityMicrocents: 100000000,
 				Enforcement:        datadogV2.AIGATEWAYBUDGETENFORCEMENT_BLOCK,
-				Name:               "Coding agents",
+				Name:               "Example-AI-Gateway",
 				Selector: []datadogV2.AiGatewayBudgetSelectorEntry{
 					{
 						Dim:      "user_id",

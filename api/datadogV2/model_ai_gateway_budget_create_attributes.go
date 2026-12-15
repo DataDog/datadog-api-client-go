@@ -14,6 +14,10 @@ import (
 
 // AiGatewayBudgetCreateAttributes Attributes used to create an AI Gateway budget.
 type AiGatewayBudgetCreateAttributes struct {
+	// Optional initial View/Edit grants, saved before the budget is created. A failed policy write creates
+	// no budget. Omit or send an empty list to use default access. The caller must retain Edit access.
+	// Each relation may appear only once.
+	Bindings []AiGatewayBudgetInitialBinding `json:"bindings,omitempty"`
 	// Budget capacity in microcents.
 	CapacityMicrocents int64 `json:"capacity_microcents"`
 	// Action taken when spend exceeds the budget.
@@ -68,6 +72,34 @@ func NewAiGatewayBudgetCreateAttributesWithDefaults() *AiGatewayBudgetCreateAttr
 	var warningThreshold float64 = 0.9
 	this.WarningThreshold = &warningThreshold
 	return &this
+}
+
+// GetBindings returns the Bindings field value if set, zero value otherwise.
+func (o *AiGatewayBudgetCreateAttributes) GetBindings() []AiGatewayBudgetInitialBinding {
+	if o == nil || o.Bindings == nil {
+		var ret []AiGatewayBudgetInitialBinding
+		return ret
+	}
+	return o.Bindings
+}
+
+// GetBindingsOk returns a tuple with the Bindings field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetCreateAttributes) GetBindingsOk() (*[]AiGatewayBudgetInitialBinding, bool) {
+	if o == nil || o.Bindings == nil {
+		return nil, false
+	}
+	return &o.Bindings, true
+}
+
+// HasBindings returns a boolean if a field has been set.
+func (o *AiGatewayBudgetCreateAttributes) HasBindings() bool {
+	return o != nil && o.Bindings != nil
+}
+
+// SetBindings gets a reference to the given []AiGatewayBudgetInitialBinding and assigns it to the Bindings field.
+func (o *AiGatewayBudgetCreateAttributes) SetBindings(v []AiGatewayBudgetInitialBinding) {
+	o.Bindings = v
 }
 
 // GetCapacityMicrocents returns the CapacityMicrocents field value.
@@ -337,6 +369,9 @@ func (o AiGatewayBudgetCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Bindings != nil {
+		toSerialize["bindings"] = o.Bindings
+	}
 	toSerialize["capacity_microcents"] = o.CapacityMicrocents
 	toSerialize["enforcement"] = o.Enforcement
 	toSerialize["name"] = o.Name
@@ -369,16 +404,17 @@ func (o AiGatewayBudgetCreateAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayBudgetCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CapacityMicrocents *int64                         `json:"capacity_microcents"`
-		Enforcement        *AiGatewayBudgetEnforcement    `json:"enforcement"`
-		Name               *string                        `json:"name"`
-		Selector           []AiGatewayBudgetSelectorEntry `json:"selector,omitempty"`
-		Tags               map[string]string              `json:"tags,omitempty"`
-		TeamId             *uuid.UUID                     `json:"team_id,omitempty"`
-		TrackExisting      *bool                          `json:"track_existing,omitempty"`
-		UserId             *uuid.UUID                     `json:"user_id,omitempty"`
-		WarningThreshold   *float64                       `json:"warning_threshold,omitempty"`
-		WindowPolicy       *AiGatewayBudgetWindowPolicy   `json:"window_policy"`
+		Bindings           []AiGatewayBudgetInitialBinding `json:"bindings,omitempty"`
+		CapacityMicrocents *int64                          `json:"capacity_microcents"`
+		Enforcement        *AiGatewayBudgetEnforcement     `json:"enforcement"`
+		Name               *string                         `json:"name"`
+		Selector           []AiGatewayBudgetSelectorEntry  `json:"selector,omitempty"`
+		Tags               map[string]string               `json:"tags,omitempty"`
+		TeamId             *uuid.UUID                      `json:"team_id,omitempty"`
+		TrackExisting      *bool                           `json:"track_existing,omitempty"`
+		UserId             *uuid.UUID                      `json:"user_id,omitempty"`
+		WarningThreshold   *float64                        `json:"warning_threshold,omitempty"`
+		WindowPolicy       *AiGatewayBudgetWindowPolicy    `json:"window_policy"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -397,12 +433,13 @@ func (o *AiGatewayBudgetCreateAttributes) UnmarshalJSON(bytes []byte) (err error
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"capacity_microcents", "enforcement", "name", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold", "window_policy"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"bindings", "capacity_microcents", "enforcement", "name", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold", "window_policy"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.Bindings = all.Bindings
 	o.CapacityMicrocents = *all.CapacityMicrocents
 	if !all.Enforcement.IsValid() {
 		hasInvalidField = true
