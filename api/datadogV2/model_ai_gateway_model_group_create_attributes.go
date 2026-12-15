@@ -6,6 +6,7 @@ package datadogV2
 
 import (
 	"fmt"
+	"time"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
@@ -16,6 +17,9 @@ type AiGatewayModelGroupCreateAttributes struct {
 	AllowFastMode *bool `json:"allow_fast_mode,omitempty"`
 	// Optional initial model-group access bindings.
 	Bindings []AiGatewayModelGroupBinding `json:"bindings,omitempty"`
+	// Optional time when the model group stops granting access, for a time-limited trial. Must be in the
+	// future. Stored in UTC at whole-second precision. Omit for a model group that never expires.
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
 	// Maximum reasoning level permitted by a model group.
 	MaxReasoningLevel *AiGatewayMaxReasoningLevel `json:"max_reasoning_level,omitempty"`
 	// Model catalog IDs to select. New selections require provider View.
@@ -107,6 +111,34 @@ func (o *AiGatewayModelGroupCreateAttributes) HasBindings() bool {
 // SetBindings gets a reference to the given []AiGatewayModelGroupBinding and assigns it to the Bindings field.
 func (o *AiGatewayModelGroupCreateAttributes) SetBindings(v []AiGatewayModelGroupBinding) {
 	o.Bindings = v
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise.
+func (o *AiGatewayModelGroupCreateAttributes) GetExpiresAt() time.Time {
+	if o == nil || o.ExpiresAt == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ExpiresAt
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayModelGroupCreateAttributes) GetExpiresAtOk() (*time.Time, bool) {
+	if o == nil || o.ExpiresAt == nil {
+		return nil, false
+	}
+	return o.ExpiresAt, true
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *AiGatewayModelGroupCreateAttributes) HasExpiresAt() bool {
+	return o != nil && o.ExpiresAt != nil
+}
+
+// SetExpiresAt gets a reference to the given time.Time and assigns it to the ExpiresAt field.
+func (o *AiGatewayModelGroupCreateAttributes) SetExpiresAt(v time.Time) {
+	o.ExpiresAt = &v
 }
 
 // GetMaxReasoningLevel returns the MaxReasoningLevel field value if set, zero value otherwise.
@@ -256,6 +288,13 @@ func (o AiGatewayModelGroupCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Bindings != nil {
 		toSerialize["bindings"] = o.Bindings
 	}
+	if o.ExpiresAt != nil {
+		if o.ExpiresAt.Nanosecond() == 0 {
+			toSerialize["expires_at"] = o.ExpiresAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["expires_at"] = o.ExpiresAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
+	}
 	if o.MaxReasoningLevel != nil {
 		toSerialize["max_reasoning_level"] = o.MaxReasoningLevel
 	}
@@ -281,6 +320,7 @@ func (o *AiGatewayModelGroupCreateAttributes) UnmarshalJSON(bytes []byte) (err e
 	all := struct {
 		AllowFastMode     *bool                        `json:"allow_fast_mode,omitempty"`
 		Bindings          []AiGatewayModelGroupBinding `json:"bindings,omitempty"`
+		ExpiresAt         *time.Time                   `json:"expires_at,omitempty"`
 		MaxReasoningLevel *AiGatewayMaxReasoningLevel  `json:"max_reasoning_level,omitempty"`
 		ModelIds          []int64                      `json:"model_ids,omitempty"`
 		Name              *string                      `json:"name"`
@@ -295,7 +335,7 @@ func (o *AiGatewayModelGroupCreateAttributes) UnmarshalJSON(bytes []byte) (err e
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"allow_fast_mode", "bindings", "max_reasoning_level", "model_ids", "name", "provider_ids", "routing_rule_slugs"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"allow_fast_mode", "bindings", "expires_at", "max_reasoning_level", "model_ids", "name", "provider_ids", "routing_rule_slugs"})
 	} else {
 		return err
 	}
@@ -303,6 +343,7 @@ func (o *AiGatewayModelGroupCreateAttributes) UnmarshalJSON(bytes []byte) (err e
 	hasInvalidField := false
 	o.AllowFastMode = all.AllowFastMode
 	o.Bindings = all.Bindings
+	o.ExpiresAt = all.ExpiresAt
 	if all.MaxReasoningLevel != nil && !all.MaxReasoningLevel.IsValid() {
 		hasInvalidField = true
 	} else {
