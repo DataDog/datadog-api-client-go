@@ -12,7 +12,7 @@ import (
 
 // CaseTypeUpdate Data object for updating a work item type.
 type CaseTypeUpdate struct {
-	// Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident, Bug Report, Change Request).
+	// Attributes of a work item type, which define a classification category for work items. Organizations use work item types to model different workflows (for example, Security Incident or Bug Report).
 	Attributes *CaseTypeResourceAttributes `json:"attributes,omitempty"`
 	// JSON:API resource type for work item types.
 	Type CaseTypeResourceType `json:"type"`
