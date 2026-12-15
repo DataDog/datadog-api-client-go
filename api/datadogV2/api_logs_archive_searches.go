@@ -6,8 +6,6 @@ package datadogV2
 
 import (
 	_context "context"
-	_fmt "fmt"
-	_log "log"
 	_nethttp "net/http"
 	_neturl "net/url"
 
@@ -26,15 +24,6 @@ func (a *LogsArchiveSearchesApi) CancelArchiveSearch(ctx _context.Context, archi
 		localVarPostBody    interface{}
 		localVarReturnValue ArchiveSearchResponse
 	)
-
-	operationId := "v2.CancelArchiveSearch"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.LogsArchiveSearchesApi.CancelArchiveSearch")
 	if err != nil {
@@ -116,6 +105,9 @@ func (a *LogsArchiveSearchesApi) CancelArchiveSearch(ctx _context.Context, archi
 // After the search completes, use the [Get an Archive Search][1]
 // endpoint to retrieve the final `bytes_scanned` and `events_scanned` totals, which report the actual data scanned.
 //
+// The request returns `412 Precondition Failed` when the organization has reached the maximum number of running
+// Archive Searches, or when the requested rehydration tier is not available for it.
+//
 // [1]: https://docs.datadoghq.com/api/latest/logs-archive-searches/get-an-archive-search/
 func (a *LogsArchiveSearchesApi) CreateArchiveSearch(ctx _context.Context, body ArchiveSearchCreateRequest) (ArchiveSearchResponse, *_nethttp.Response, error) {
 	var (
@@ -123,15 +115,6 @@ func (a *LogsArchiveSearchesApi) CreateArchiveSearch(ctx _context.Context, body 
 		localVarPostBody    interface{}
 		localVarReturnValue ArchiveSearchResponse
 	)
-
-	operationId := "v2.CreateArchiveSearch"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.LogsArchiveSearchesApi.CreateArchiveSearch")
 	if err != nil {
@@ -181,7 +164,7 @@ func (a *LogsArchiveSearchesApi) CreateArchiveSearch(ctx _context.Context, body 
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 412 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -212,15 +195,6 @@ func (a *LogsArchiveSearchesApi) GetArchiveSearch(ctx _context.Context, archiveS
 		localVarPostBody    interface{}
 		localVarReturnValue ArchiveSearchResponse
 	)
-
-	operationId := "v2.GetArchiveSearch"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.LogsArchiveSearchesApi.GetArchiveSearch")
 	if err != nil {
@@ -301,15 +275,6 @@ func (a *LogsArchiveSearchesApi) ListArchiveSearches(ctx _context.Context) (Arch
 		localVarReturnValue ArchiveSearchListResponse
 	)
 
-	operationId := "v2.ListArchiveSearches"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
-
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.LogsArchiveSearchesApi.ListArchiveSearches")
 	if err != nil {
 		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
@@ -388,15 +353,6 @@ func (a *LogsArchiveSearchesApi) RehydrateArchiveSearch(ctx _context.Context, ar
 		localVarPostBody    interface{}
 		localVarReturnValue ArchiveSearchResponse
 	)
-
-	operationId := "v2.RehydrateArchiveSearch"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.LogsArchiveSearchesApi.RehydrateArchiveSearch")
 	if err != nil {
