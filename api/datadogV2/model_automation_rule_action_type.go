@@ -10,18 +10,20 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AutomationRuleActionType The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item.
+// AutomationRuleActionType The type of automated action to perform when the rule triggers. `EXECUTE_WORKFLOW` runs a Datadog workflow; `ASSIGN_AGENT` assigns an AI agent to the work item; `ROUTE_TO_INTEGRATION` routes the work item to a third-party ticket using an integration template.
 type AutomationRuleActionType string
 
 // List of AutomationRuleActionType.
 const (
-	AUTOMATIONRULEACTIONTYPE_EXECUTE_WORKFLOW AutomationRuleActionType = "EXECUTE_WORKFLOW"
-	AUTOMATIONRULEACTIONTYPE_ASSIGN_AGENT     AutomationRuleActionType = "ASSIGN_AGENT"
+	AUTOMATIONRULEACTIONTYPE_EXECUTE_WORKFLOW     AutomationRuleActionType = "EXECUTE_WORKFLOW"
+	AUTOMATIONRULEACTIONTYPE_ASSIGN_AGENT         AutomationRuleActionType = "ASSIGN_AGENT"
+	AUTOMATIONRULEACTIONTYPE_ROUTE_TO_INTEGRATION AutomationRuleActionType = "ROUTE_TO_INTEGRATION"
 )
 
 var allowedAutomationRuleActionTypeEnumValues = []AutomationRuleActionType{
 	AUTOMATIONRULEACTIONTYPE_EXECUTE_WORKFLOW,
 	AUTOMATIONRULEACTIONTYPE_ASSIGN_AGENT,
+	AUTOMATIONRULEACTIONTYPE_ROUTE_TO_INTEGRATION,
 }
 
 // GetAllowedValues reeturns the list of possible values.

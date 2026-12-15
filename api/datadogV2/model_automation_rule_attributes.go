@@ -21,6 +21,8 @@ type AutomationRuleAttributes struct {
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
 	// A human-readable name for the automation rule, used to identify the rule in the UI and API responses.
 	Name string `json:"name"`
+	// Optional Datadog search query that filters which work items trigger the rule.
+	Query *string `json:"query,omitempty"`
 	// Whether the automation rule is active. Enabled rules trigger on matching work item events; disabled rules are inactive but preserve their configuration.
 	State CaseAutomationRuleState `json:"state"`
 	// Defines when the rule activates. Combines a trigger type (the work item event to listen for) with optional trigger data (conditions that narrow when the trigger fires).
@@ -149,6 +151,34 @@ func (o *AutomationRuleAttributes) SetName(v string) {
 	o.Name = v
 }
 
+// GetQuery returns the Query field value if set, zero value otherwise.
+func (o *AutomationRuleAttributes) GetQuery() string {
+	if o == nil || o.Query == nil {
+		var ret string
+		return ret
+	}
+	return *o.Query
+}
+
+// GetQueryOk returns a tuple with the Query field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AutomationRuleAttributes) GetQueryOk() (*string, bool) {
+	if o == nil || o.Query == nil {
+		return nil, false
+	}
+	return o.Query, true
+}
+
+// HasQuery returns a boolean if a field has been set.
+func (o *AutomationRuleAttributes) HasQuery() bool {
+	return o != nil && o.Query != nil
+}
+
+// SetQuery gets a reference to the given string and assigns it to the Query field.
+func (o *AutomationRuleAttributes) SetQuery(v string) {
+	o.Query = &v
+}
+
 // GetState returns the State field value.
 func (o *AutomationRuleAttributes) GetState() CaseAutomationRuleState {
 	if o == nil {
@@ -215,6 +245,9 @@ func (o AutomationRuleAttributes) MarshalJSON() ([]byte, error) {
 		}
 	}
 	toSerialize["name"] = o.Name
+	if o.Query != nil {
+		toSerialize["query"] = o.Query
+	}
 	toSerialize["state"] = o.State
 	toSerialize["trigger"] = o.Trigger
 
@@ -231,6 +264,7 @@ func (o *AutomationRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		CreatedAt  *time.Time               `json:"created_at"`
 		ModifiedAt *time.Time               `json:"modified_at,omitempty"`
 		Name       *string                  `json:"name"`
+		Query      *string                  `json:"query,omitempty"`
 		State      *CaseAutomationRuleState `json:"state"`
 		Trigger    *AutomationRuleTrigger   `json:"trigger"`
 	}{}
@@ -254,7 +288,7 @@ func (o *AutomationRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"action", "created_at", "modified_at", "name", "state", "trigger"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"action", "created_at", "modified_at", "name", "query", "state", "trigger"})
 	} else {
 		return err
 	}
@@ -267,6 +301,7 @@ func (o *AutomationRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.CreatedAt = *all.CreatedAt
 	o.ModifiedAt = all.ModifiedAt
 	o.Name = *all.Name
+	o.Query = all.Query
 	if !all.State.IsValid() {
 		hasInvalidField = true
 	} else {

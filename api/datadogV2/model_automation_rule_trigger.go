@@ -14,7 +14,7 @@ import (
 type AutomationRuleTrigger struct {
 	// Additional configuration for the trigger, dependent on the trigger type. For `STATUS_TRANSITIONED` triggers, specify `from_status_name` and `to_status_name`. For `ATTRIBUTE_VALUE_CHANGED` triggers, specify `field` and `change_type`.
 	Data *AutomationRuleTriggerData `json:"data,omitempty"`
-	// The work item event that activates the automation rule.
+	// The work item event that activates the automation rule. `CASE_UPDATED` is supported with `ROUTE_TO_INTEGRATION` rules.
 	Type AutomationRuleTriggerType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

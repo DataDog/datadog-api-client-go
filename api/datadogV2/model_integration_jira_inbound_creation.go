@@ -8,36 +8,36 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// IntegrationJiraSync Synchronization configuration for Jira integration.
-type IntegrationJiraSync struct {
-	// Whether Jira field synchronization is enabled.
+// IntegrationJiraInboundCreation Configuration for creating Datadog work items from incoming Jira issues using the project's pinned Jira integration template.
+type IntegrationJiraInboundCreation struct {
+	// Whether inbound Jira issue creation is enabled for this project.
 	Enabled *bool `json:"enabled,omitempty"`
-	// Field synchronization properties for Jira integration.
-	Properties *IntegrationJiraSyncProperties `json:"properties,omitempty"`
+	// Work item type identifier assigned to work items created from Jira issues.
+	WorkTypeId *string `json:"work_type_id,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
 }
 
-// NewIntegrationJiraSync instantiates a new IntegrationJiraSync object.
+// NewIntegrationJiraInboundCreation instantiates a new IntegrationJiraInboundCreation object.
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewIntegrationJiraSync() *IntegrationJiraSync {
-	this := IntegrationJiraSync{}
+func NewIntegrationJiraInboundCreation() *IntegrationJiraInboundCreation {
+	this := IntegrationJiraInboundCreation{}
 	return &this
 }
 
-// NewIntegrationJiraSyncWithDefaults instantiates a new IntegrationJiraSync object.
+// NewIntegrationJiraInboundCreationWithDefaults instantiates a new IntegrationJiraInboundCreation object.
 // This constructor will only assign default values to properties that have it defined,
 // but it doesn't guarantee that properties required by API are set.
-func NewIntegrationJiraSyncWithDefaults() *IntegrationJiraSync {
-	this := IntegrationJiraSync{}
+func NewIntegrationJiraInboundCreationWithDefaults() *IntegrationJiraInboundCreation {
+	this := IntegrationJiraInboundCreation{}
 	return &this
 }
 
 // GetEnabled returns the Enabled field value if set, zero value otherwise.
-func (o *IntegrationJiraSync) GetEnabled() bool {
+func (o *IntegrationJiraInboundCreation) GetEnabled() bool {
 	if o == nil || o.Enabled == nil {
 		var ret bool
 		return ret
@@ -47,7 +47,7 @@ func (o *IntegrationJiraSync) GetEnabled() bool {
 
 // GetEnabledOk returns a tuple with the Enabled field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IntegrationJiraSync) GetEnabledOk() (*bool, bool) {
+func (o *IntegrationJiraInboundCreation) GetEnabledOk() (*bool, bool) {
 	if o == nil || o.Enabled == nil {
 		return nil, false
 	}
@@ -55,45 +55,45 @@ func (o *IntegrationJiraSync) GetEnabledOk() (*bool, bool) {
 }
 
 // HasEnabled returns a boolean if a field has been set.
-func (o *IntegrationJiraSync) HasEnabled() bool {
+func (o *IntegrationJiraInboundCreation) HasEnabled() bool {
 	return o != nil && o.Enabled != nil
 }
 
 // SetEnabled gets a reference to the given bool and assigns it to the Enabled field.
-func (o *IntegrationJiraSync) SetEnabled(v bool) {
+func (o *IntegrationJiraInboundCreation) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
-// GetProperties returns the Properties field value if set, zero value otherwise.
-func (o *IntegrationJiraSync) GetProperties() IntegrationJiraSyncProperties {
-	if o == nil || o.Properties == nil {
-		var ret IntegrationJiraSyncProperties
+// GetWorkTypeId returns the WorkTypeId field value if set, zero value otherwise.
+func (o *IntegrationJiraInboundCreation) GetWorkTypeId() string {
+	if o == nil || o.WorkTypeId == nil {
+		var ret string
 		return ret
 	}
-	return *o.Properties
+	return *o.WorkTypeId
 }
 
-// GetPropertiesOk returns a tuple with the Properties field value if set, nil otherwise
+// GetWorkTypeIdOk returns a tuple with the WorkTypeId field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *IntegrationJiraSync) GetPropertiesOk() (*IntegrationJiraSyncProperties, bool) {
-	if o == nil || o.Properties == nil {
+func (o *IntegrationJiraInboundCreation) GetWorkTypeIdOk() (*string, bool) {
+	if o == nil || o.WorkTypeId == nil {
 		return nil, false
 	}
-	return o.Properties, true
+	return o.WorkTypeId, true
 }
 
-// HasProperties returns a boolean if a field has been set.
-func (o *IntegrationJiraSync) HasProperties() bool {
-	return o != nil && o.Properties != nil
+// HasWorkTypeId returns a boolean if a field has been set.
+func (o *IntegrationJiraInboundCreation) HasWorkTypeId() bool {
+	return o != nil && o.WorkTypeId != nil
 }
 
-// SetProperties gets a reference to the given IntegrationJiraSyncProperties and assigns it to the Properties field.
-func (o *IntegrationJiraSync) SetProperties(v IntegrationJiraSyncProperties) {
-	o.Properties = &v
+// SetWorkTypeId gets a reference to the given string and assigns it to the WorkTypeId field.
+func (o *IntegrationJiraInboundCreation) SetWorkTypeId(v string) {
+	o.WorkTypeId = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
-func (o IntegrationJiraSync) MarshalJSON() ([]byte, error) {
+func (o IntegrationJiraInboundCreation) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
@@ -101,8 +101,8 @@ func (o IntegrationJiraSync) MarshalJSON() ([]byte, error) {
 	if o.Enabled != nil {
 		toSerialize["enabled"] = o.Enabled
 	}
-	if o.Properties != nil {
-		toSerialize["properties"] = o.Properties
+	if o.WorkTypeId != nil {
+		toSerialize["work_type_id"] = o.WorkTypeId
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -112,34 +112,25 @@ func (o IntegrationJiraSync) MarshalJSON() ([]byte, error) {
 }
 
 // UnmarshalJSON deserializes the given payload.
-func (o *IntegrationJiraSync) UnmarshalJSON(bytes []byte) (err error) {
+func (o *IntegrationJiraInboundCreation) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Enabled    *bool                          `json:"enabled,omitempty"`
-		Properties *IntegrationJiraSyncProperties `json:"properties,omitempty"`
+		Enabled    *bool   `json:"enabled,omitempty"`
+		WorkTypeId *string `json:"work_type_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"enabled", "properties"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"enabled", "work_type_id"})
 	} else {
 		return err
 	}
-
-	hasInvalidField := false
 	o.Enabled = all.Enabled
-	if all.Properties != nil && all.Properties.UnparsedObject != nil && o.UnparsedObject == nil {
-		hasInvalidField = true
-	}
-	o.Properties = all.Properties
+	o.WorkTypeId = all.WorkTypeId
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
-	}
-
-	if hasInvalidField {
-		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
