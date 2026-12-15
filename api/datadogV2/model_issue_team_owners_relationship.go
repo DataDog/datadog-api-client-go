@@ -12,7 +12,8 @@ import (
 
 // IssueTeamOwnersRelationship Relationship between the issue and teams.
 type IssueTeamOwnersRelationship struct {
-	// Array of teams that are owners of the issue.
+	// Array of teams that own the issue. The team that owns the issue's `service` is not listed; look it up in the
+	// Software Catalog.
 	Data []IssueTeamReference `json:"data"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
