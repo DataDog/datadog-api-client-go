@@ -12,7 +12,7 @@ import (
 
 // JiraIssueCreateData Jira issue creation data
 type JiraIssueCreateData struct {
-	// Jira issue creation attributes
+	// Jira issue creation attributes. Either set `template_id`, or set `jira_account_id`, `project_id`, and `issue_type_id`.
 	Attributes JiraIssueCreateAttributes `json:"attributes"`
 	// Jira issue resource type
 	Type JiraIssueResourceType `json:"type"`
