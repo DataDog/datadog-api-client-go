@@ -5,8 +5,6 @@
 package datadogV2
 
 import (
-	"fmt"
-
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -15,7 +13,7 @@ type APIKeyUpdateAttributes struct {
 	// The APIKeyUpdateAttributes category.
 	Category *string `json:"category,omitempty"`
 	// Name of the API key.
-	Name string `json:"name"`
+	Name *string `json:"name,omitempty"`
 	// Whether the API key can enroll a Private Action Runner.
 	PrivateActionRunnerEnrollEnabled *bool `json:"private_action_runner_enroll_enabled,omitempty"`
 	// The APIKeyUpdateAttributes remote_config_read_enabled.
@@ -29,9 +27,8 @@ type APIKeyUpdateAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewAPIKeyUpdateAttributes(name string) *APIKeyUpdateAttributes {
+func NewAPIKeyUpdateAttributes() *APIKeyUpdateAttributes {
 	this := APIKeyUpdateAttributes{}
-	this.Name = name
 	return &this
 }
 
@@ -71,27 +68,32 @@ func (o *APIKeyUpdateAttributes) SetCategory(v string) {
 	o.Category = &v
 }
 
-// GetName returns the Name field value.
+// GetName returns the Name field value if set, zero value otherwise.
 func (o *APIKeyUpdateAttributes) GetName() string {
-	if o == nil {
+	if o == nil || o.Name == nil {
 		var ret string
 		return ret
 	}
-	return o.Name
+	return *o.Name
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *APIKeyUpdateAttributes) GetNameOk() (*string, bool) {
-	if o == nil {
+	if o == nil || o.Name == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name, true
 }
 
-// SetName sets field value.
+// HasName returns a boolean if a field has been set.
+func (o *APIKeyUpdateAttributes) HasName() bool {
+	return o != nil && o.Name != nil
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
 func (o *APIKeyUpdateAttributes) SetName(v string) {
-	o.Name = v
+	o.Name = &v
 }
 
 // GetPrivateActionRunnerEnrollEnabled returns the PrivateActionRunnerEnrollEnabled field value if set, zero value otherwise.
@@ -159,7 +161,9 @@ func (o APIKeyUpdateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Category != nil {
 		toSerialize["category"] = o.Category
 	}
-	toSerialize["name"] = o.Name
+	if o.Name != nil {
+		toSerialize["name"] = o.Name
+	}
 	if o.PrivateActionRunnerEnrollEnabled != nil {
 		toSerialize["private_action_runner_enroll_enabled"] = o.PrivateActionRunnerEnrollEnabled
 	}
@@ -177,15 +181,12 @@ func (o APIKeyUpdateAttributes) MarshalJSON() ([]byte, error) {
 func (o *APIKeyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Category                         *string `json:"category,omitempty"`
-		Name                             *string `json:"name"`
+		Name                             *string `json:"name,omitempty"`
 		PrivateActionRunnerEnrollEnabled *bool   `json:"private_action_runner_enroll_enabled,omitempty"`
 		RemoteConfigReadEnabled          *bool   `json:"remote_config_read_enabled,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
-	}
-	if all.Name == nil {
-		return fmt.Errorf("required field name missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
@@ -194,7 +195,7 @@ func (o *APIKeyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		return err
 	}
 	o.Category = all.Category
-	o.Name = *all.Name
+	o.Name = all.Name
 	o.PrivateActionRunnerEnrollEnabled = all.PrivateActionRunnerEnrollEnabled
 	o.RemoteConfigReadEnabled = all.RemoteConfigReadEnabled
 

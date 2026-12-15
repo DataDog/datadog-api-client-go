@@ -21,7 +21,7 @@ func main() {
 			Type: datadogV2.APIKEYSTYPE_API_KEYS,
 			Id:   APIKeyDataID,
 			Attributes: datadogV2.APIKeyUpdateAttributes{
-				Name: "Example-Key-Management",
+				Name: datadog.PtrString("Example-Key-Management"),
 			},
 		},
 	}
