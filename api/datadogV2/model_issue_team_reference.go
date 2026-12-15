@@ -14,6 +14,8 @@ import (
 type IssueTeamReference struct {
 	// Team identifier.
 	Id string `json:"id"`
+	// Details of the team's ownership of the issue.
+	Meta *IssueTeamReferenceMeta `json:"meta,omitempty"`
 	// Type of the object.
 	Type IssueTeamType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -63,6 +65,34 @@ func (o *IssueTeamReference) SetId(v string) {
 	o.Id = v
 }
 
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *IssueTeamReference) GetMeta() IssueTeamReferenceMeta {
+	if o == nil || o.Meta == nil {
+		var ret IssueTeamReferenceMeta
+		return ret
+	}
+	return *o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IssueTeamReference) GetMetaOk() (*IssueTeamReferenceMeta, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *IssueTeamReference) HasMeta() bool {
+	return o != nil && o.Meta != nil
+}
+
+// SetMeta gets a reference to the given IssueTeamReferenceMeta and assigns it to the Meta field.
+func (o *IssueTeamReference) SetMeta(v IssueTeamReferenceMeta) {
+	o.Meta = &v
+}
+
 // GetType returns the Type field value.
 func (o *IssueTeamReference) GetType() IssueTeamType {
 	if o == nil {
@@ -93,6 +123,9 @@ func (o IssueTeamReference) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["id"] = o.Id
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -104,8 +137,9 @@ func (o IssueTeamReference) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *IssueTeamReference) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Id   *string        `json:"id"`
-		Type *IssueTeamType `json:"type"`
+		Id   *string                 `json:"id"`
+		Meta *IssueTeamReferenceMeta `json:"meta,omitempty"`
+		Type *IssueTeamType          `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -118,13 +152,17 @@ func (o *IssueTeamReference) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"id", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"id", "meta", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.Id = *all.Id
+	if all.Meta != nil && all.Meta.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Meta = all.Meta
 	if !all.Type.IsValid() {
 		hasInvalidField = true
 	} else {
