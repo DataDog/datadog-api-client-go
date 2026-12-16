@@ -15,17 +15,21 @@ type MonitorNotificationRuleResponseAttributes struct {
 	// Use bundle config to enable alert bundling to reduce monitor signal noises. **Note**: This feature is in preview and is subject to change.
 	// If you have any feedback, contact [Datadog support](https://docs.datadoghq.com/help/).
 	BundleConfig *MonitorNotificationRuleBundleConfig `json:"bundle_config,omitempty"`
-	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients`.
+	// Use conditional recipients to define different recipients for different situations. Cannot be used with `recipients` or `dynamic_recipients`.
 	ConditionalRecipients *MonitorNotificationRuleConditionalRecipients `json:"conditional_recipients,omitempty"`
 	// Creation time of the monitor notification rule.
 	Created *time.Time `json:"created,omitempty"`
+	// Use dynamic recipients to route notifications to the owners of the team or service
+	// tagged on the monitor alert, instead of a fixed list of recipients.
+	// Cannot be used with `recipients` or `conditional_recipients`, or with an enabled `bundle_config`.
+	DynamicRecipients *MonitorNotificationRuleDynamicRecipients `json:"dynamic_recipients,omitempty"`
 	// Specifies the matching criteria for monitor notifications.
 	Filter *MonitorNotificationRuleFilter `json:"filter,omitempty"`
 	// Time the monitor notification rule was last modified.
 	Modified *time.Time `json:"modified,omitempty"`
 	// The name of the monitor notification rule.
 	Name *string `json:"name,omitempty"`
-	// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+	// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
 	Recipients []string `json:"recipients,omitempty"`
 	// Additional options for the monitor notification rule.
 	RuleOptions *MonitorNotificationRuleOptions `json:"rule_options,omitempty"`
@@ -133,6 +137,34 @@ func (o *MonitorNotificationRuleResponseAttributes) HasCreated() bool {
 // SetCreated gets a reference to the given time.Time and assigns it to the Created field.
 func (o *MonitorNotificationRuleResponseAttributes) SetCreated(v time.Time) {
 	o.Created = &v
+}
+
+// GetDynamicRecipients returns the DynamicRecipients field value if set, zero value otherwise.
+func (o *MonitorNotificationRuleResponseAttributes) GetDynamicRecipients() MonitorNotificationRuleDynamicRecipients {
+	if o == nil || o.DynamicRecipients == nil {
+		var ret MonitorNotificationRuleDynamicRecipients
+		return ret
+	}
+	return *o.DynamicRecipients
+}
+
+// GetDynamicRecipientsOk returns a tuple with the DynamicRecipients field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MonitorNotificationRuleResponseAttributes) GetDynamicRecipientsOk() (*MonitorNotificationRuleDynamicRecipients, bool) {
+	if o == nil || o.DynamicRecipients == nil {
+		return nil, false
+	}
+	return o.DynamicRecipients, true
+}
+
+// HasDynamicRecipients returns a boolean if a field has been set.
+func (o *MonitorNotificationRuleResponseAttributes) HasDynamicRecipients() bool {
+	return o != nil && o.DynamicRecipients != nil
+}
+
+// SetDynamicRecipients gets a reference to the given MonitorNotificationRuleDynamicRecipients and assigns it to the DynamicRecipients field.
+func (o *MonitorNotificationRuleResponseAttributes) SetDynamicRecipients(v MonitorNotificationRuleDynamicRecipients) {
+	o.DynamicRecipients = &v
 }
 
 // GetFilter returns the Filter field value if set, zero value otherwise.
@@ -294,6 +326,9 @@ func (o MonitorNotificationRuleResponseAttributes) MarshalJSON() ([]byte, error)
 			toSerialize["created"] = o.Created.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.DynamicRecipients != nil {
+		toSerialize["dynamic_recipients"] = o.DynamicRecipients
+	}
 	if o.Filter != nil {
 		toSerialize["filter"] = o.Filter
 	}
@@ -326,6 +361,7 @@ func (o *MonitorNotificationRuleResponseAttributes) UnmarshalJSON(bytes []byte) 
 		BundleConfig          *MonitorNotificationRuleBundleConfig          `json:"bundle_config,omitempty"`
 		ConditionalRecipients *MonitorNotificationRuleConditionalRecipients `json:"conditional_recipients,omitempty"`
 		Created               *time.Time                                    `json:"created,omitempty"`
+		DynamicRecipients     *MonitorNotificationRuleDynamicRecipients     `json:"dynamic_recipients,omitempty"`
 		Filter                *MonitorNotificationRuleFilter                `json:"filter,omitempty"`
 		Modified              *time.Time                                    `json:"modified,omitempty"`
 		Name                  *string                                       `json:"name,omitempty"`
@@ -337,7 +373,7 @@ func (o *MonitorNotificationRuleResponseAttributes) UnmarshalJSON(bytes []byte) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"bundle_config", "conditional_recipients", "created", "filter", "modified", "name", "recipients", "rule_options"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"bundle_config", "conditional_recipients", "created", "dynamic_recipients", "filter", "modified", "name", "recipients", "rule_options"})
 	} else {
 		return err
 	}
@@ -352,6 +388,10 @@ func (o *MonitorNotificationRuleResponseAttributes) UnmarshalJSON(bytes []byte) 
 	}
 	o.ConditionalRecipients = all.ConditionalRecipients
 	o.Created = all.Created
+	if all.DynamicRecipients != nil && all.DynamicRecipients.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.DynamicRecipients = all.DynamicRecipients
 	o.Filter = all.Filter
 	o.Modified = all.Modified
 	o.Name = all.Name
