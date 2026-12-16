@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AiGatewayMetadataCaptureItem An item Metadata-only capture can add to LLM Observability spans. Each is structure or a number, never conversation text. `tool_usage` adds tool call and result counts; `tool_output_size` adds estimated tool output tokens, total and average; `tool_names` adds each tool call and result with its name, ID and type; `conversation_shape` adds every message with its role and no text; `input_size_by_role` adds estimated input tokens per role; `available_tools` adds the names of the tools the request offered; `generation_settings` adds numeric and enumerated settings such as temperature and the finish reason.
+// AiGatewayMetadataCaptureItem An item Metadata-only capture can enable. Each span item is structure or a number, never conversation text. `tool_usage` adds tool call and result counts; `tool_output_size` adds estimated tool output tokens, total and average; `tool_names` adds each tool call and result with its name, ID and type; `conversation_shape` adds every message with its role and no text; `input_size_by_role` adds estimated input tokens per role; `available_tools` adds the names of the tools the request offered; `generation_settings` adds numeric and enumerated settings such as temperature and the finish reason. `turn_classification` writes transient coding-agent turn records for task classification and adds nothing to spans.
 type AiGatewayMetadataCaptureItem string
 
 // List of AiGatewayMetadataCaptureItem.
@@ -22,6 +22,7 @@ const (
 	AIGATEWAYMETADATACAPTUREITEM_INPUT_SIZE_BY_ROLE  AiGatewayMetadataCaptureItem = "input_size_by_role"
 	AIGATEWAYMETADATACAPTUREITEM_AVAILABLE_TOOLS     AiGatewayMetadataCaptureItem = "available_tools"
 	AIGATEWAYMETADATACAPTUREITEM_GENERATION_SETTINGS AiGatewayMetadataCaptureItem = "generation_settings"
+	AIGATEWAYMETADATACAPTUREITEM_TURN_CLASSIFICATION AiGatewayMetadataCaptureItem = "turn_classification"
 )
 
 var allowedAiGatewayMetadataCaptureItemEnumValues = []AiGatewayMetadataCaptureItem{
@@ -32,6 +33,7 @@ var allowedAiGatewayMetadataCaptureItemEnumValues = []AiGatewayMetadataCaptureIt
 	AIGATEWAYMETADATACAPTUREITEM_INPUT_SIZE_BY_ROLE,
 	AIGATEWAYMETADATACAPTUREITEM_AVAILABLE_TOOLS,
 	AIGATEWAYMETADATACAPTUREITEM_GENERATION_SETTINGS,
+	AIGATEWAYMETADATACAPTUREITEM_TURN_CLASSIFICATION,
 }
 
 // GetAllowedValues reeturns the list of possible values.
