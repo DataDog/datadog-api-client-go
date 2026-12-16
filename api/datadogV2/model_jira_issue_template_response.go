@@ -14,8 +14,8 @@ import (
 type JiraIssueTemplateResponse struct {
 	// Data object for a Jira issue template
 	Data JiraIssueTemplateData `json:"data"`
-	// Array of Jira account data objects
-	Included []JiraAccountData `json:"included,omitempty"`
+	// Array of Jira account references included in the response
+	Included []JiraAccountReference `json:"included,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -63,9 +63,9 @@ func (o *JiraIssueTemplateResponse) SetData(v JiraIssueTemplateData) {
 }
 
 // GetIncluded returns the Included field value if set, zero value otherwise.
-func (o *JiraIssueTemplateResponse) GetIncluded() []JiraAccountData {
+func (o *JiraIssueTemplateResponse) GetIncluded() []JiraAccountReference {
 	if o == nil || o.Included == nil {
-		var ret []JiraAccountData
+		var ret []JiraAccountReference
 		return ret
 	}
 	return o.Included
@@ -73,7 +73,7 @@ func (o *JiraIssueTemplateResponse) GetIncluded() []JiraAccountData {
 
 // GetIncludedOk returns a tuple with the Included field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *JiraIssueTemplateResponse) GetIncludedOk() (*[]JiraAccountData, bool) {
+func (o *JiraIssueTemplateResponse) GetIncludedOk() (*[]JiraAccountReference, bool) {
 	if o == nil || o.Included == nil {
 		return nil, false
 	}
@@ -85,8 +85,8 @@ func (o *JiraIssueTemplateResponse) HasIncluded() bool {
 	return o != nil && o.Included != nil
 }
 
-// SetIncluded gets a reference to the given []JiraAccountData and assigns it to the Included field.
-func (o *JiraIssueTemplateResponse) SetIncluded(v []JiraAccountData) {
+// SetIncluded gets a reference to the given []JiraAccountReference and assigns it to the Included field.
+func (o *JiraIssueTemplateResponse) SetIncluded(v []JiraAccountReference) {
 	o.Included = v
 }
 
@@ -111,7 +111,7 @@ func (o JiraIssueTemplateResponse) MarshalJSON() ([]byte, error) {
 func (o *JiraIssueTemplateResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Data     *JiraIssueTemplateData `json:"data"`
-		Included []JiraAccountData      `json:"included,omitempty"`
+		Included []JiraAccountReference `json:"included,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
