@@ -17,6 +17,7 @@ func main() {
 		Data: datadogV2.AiGatewayModelGroupUpdateData{
 			Attributes: datadogV2.AiGatewayModelGroupUpdateAttributes{
 				AllowFastMode:     datadog.PtrBool(true),
+				ExpiresAt:         *datadog.NewNullableTime(nil),
 				MaxReasoningLevel: *datadogV2.NewNullableAiGatewayNullableMaxReasoningLevel(datadogV2.AIGATEWAYNULLABLEMAXREASONINGLEVEL_HIGH.Ptr()),
 				ModelIds: []int64{
 					101,

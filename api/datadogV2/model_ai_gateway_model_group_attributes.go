@@ -17,6 +17,12 @@ type AiGatewayModelGroupAttributes struct {
 	AllowFastMode bool `json:"allow_fast_mode"`
 	// Time when the resource was created.
 	CreatedAt time.Time `json:"created_at"`
+	// Whether `expires_at` has passed. An expired model group grants no access until its expiry is moved or
+	// removed; its members fall back to their other model groups or the default model group.
+	Expired *bool `json:"expired,omitempty"`
+	// Time when the model group stops granting access, for a time-limited trial. Null means the model group never
+	// expires. Always null for the default model group.
+	ExpiresAt datadog.NullableTime `json:"expires_at,omitempty"`
 	// Maximum reasoning level permitted by a model group.
 	MaxReasoningLevel NullableAiGatewayNullableMaxReasoningLevel `json:"max_reasoning_level"`
 	// Saved model catalog IDs whose providers the caller can view. Hidden identities are omitted. The
@@ -119,6 +125,73 @@ func (o *AiGatewayModelGroupAttributes) GetCreatedAtOk() (*time.Time, bool) {
 // SetCreatedAt sets field value.
 func (o *AiGatewayModelGroupAttributes) SetCreatedAt(v time.Time) {
 	o.CreatedAt = v
+}
+
+// GetExpired returns the Expired field value if set, zero value otherwise.
+func (o *AiGatewayModelGroupAttributes) GetExpired() bool {
+	if o == nil || o.Expired == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Expired
+}
+
+// GetExpiredOk returns a tuple with the Expired field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayModelGroupAttributes) GetExpiredOk() (*bool, bool) {
+	if o == nil || o.Expired == nil {
+		return nil, false
+	}
+	return o.Expired, true
+}
+
+// HasExpired returns a boolean if a field has been set.
+func (o *AiGatewayModelGroupAttributes) HasExpired() bool {
+	return o != nil && o.Expired != nil
+}
+
+// SetExpired gets a reference to the given bool and assigns it to the Expired field.
+func (o *AiGatewayModelGroupAttributes) SetExpired(v bool) {
+	o.Expired = &v
+}
+
+// GetExpiresAt returns the ExpiresAt field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AiGatewayModelGroupAttributes) GetExpiresAt() time.Time {
+	if o == nil || o.ExpiresAt.Get() == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ExpiresAt.Get()
+}
+
+// GetExpiresAtOk returns a tuple with the ExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AiGatewayModelGroupAttributes) GetExpiresAtOk() (*time.Time, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ExpiresAt.Get(), o.ExpiresAt.IsSet()
+}
+
+// HasExpiresAt returns a boolean if a field has been set.
+func (o *AiGatewayModelGroupAttributes) HasExpiresAt() bool {
+	return o != nil && o.ExpiresAt.IsSet()
+}
+
+// SetExpiresAt gets a reference to the given datadog.NullableTime and assigns it to the ExpiresAt field.
+func (o *AiGatewayModelGroupAttributes) SetExpiresAt(v time.Time) {
+	o.ExpiresAt.Set(&v)
+}
+
+// SetExpiresAtNil sets the value for ExpiresAt to be an explicit nil.
+func (o *AiGatewayModelGroupAttributes) SetExpiresAtNil() {
+	o.ExpiresAt.Set(nil)
+}
+
+// UnsetExpiresAt ensures that no value is present for ExpiresAt, not even an explicit nil.
+func (o *AiGatewayModelGroupAttributes) UnsetExpiresAt() {
+	o.ExpiresAt.Unset()
 }
 
 // GetMaxReasoningLevel returns the MaxReasoningLevel field value.
@@ -431,6 +504,12 @@ func (o AiGatewayModelGroupAttributes) MarshalJSON() ([]byte, error) {
 	} else {
 		toSerialize["created_at"] = o.CreatedAt.Format("2006-01-02T15:04:05.000Z07:00")
 	}
+	if o.Expired != nil {
+		toSerialize["expired"] = o.Expired
+	}
+	if o.ExpiresAt.IsSet() {
+		toSerialize["expires_at"] = o.ExpiresAt.Get()
+	}
 	toSerialize["max_reasoning_level"] = o.MaxReasoningLevel.Get()
 	toSerialize["model_ids"] = o.ModelIds
 	toSerialize["models"] = o.Models
@@ -467,6 +546,8 @@ func (o *AiGatewayModelGroupAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	all := struct {
 		AllowFastMode          *bool                                      `json:"allow_fast_mode"`
 		CreatedAt              *time.Time                                 `json:"created_at"`
+		Expired                *bool                                      `json:"expired,omitempty"`
+		ExpiresAt              datadog.NullableTime                       `json:"expires_at,omitempty"`
 		MaxReasoningLevel      NullableAiGatewayNullableMaxReasoningLevel `json:"max_reasoning_level"`
 		ModelIds               *[]int64                                   `json:"model_ids"`
 		Models                 *[]AiGatewayModelGroupModel                `json:"models"`
@@ -515,7 +596,7 @@ func (o *AiGatewayModelGroupAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"allow_fast_mode", "created_at", "max_reasoning_level", "model_ids", "models", "models_restricted", "name", "provider_ids", "providers", "providers_restricted", "revision", "routing_rules", "routing_rules_restricted", "updated_at"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"allow_fast_mode", "created_at", "expired", "expires_at", "max_reasoning_level", "model_ids", "models", "models_restricted", "name", "provider_ids", "providers", "providers_restricted", "revision", "routing_rules", "routing_rules_restricted", "updated_at"})
 	} else {
 		return err
 	}
@@ -523,6 +604,8 @@ func (o *AiGatewayModelGroupAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	hasInvalidField := false
 	o.AllowFastMode = *all.AllowFastMode
 	o.CreatedAt = *all.CreatedAt
+	o.Expired = all.Expired
+	o.ExpiresAt = all.ExpiresAt
 	if all.MaxReasoningLevel.Get() != nil && !all.MaxReasoningLevel.Get().IsValid() {
 		hasInvalidField = true
 	} else {
