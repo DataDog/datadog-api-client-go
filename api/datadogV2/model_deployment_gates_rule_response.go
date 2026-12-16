@@ -18,6 +18,11 @@ type DeploymentGatesRuleResponse struct {
 	Name *string `json:"name,omitempty"`
 	// The reason for the rule result, if applicable.
 	Reason *string `json:"reason,omitempty"`
+	// The follow-up action suggested for a failed Bits Deployment Analysis rule.
+	// Only set when a Bits Deployment Analysis rule fails, including in dry-run mode.
+	// Recommendations from dry-run rules or gates are informational; check both
+	// the rule-level and gate-level `dry_run` flags before acting on the action.
+	Recommendation *DeploymentGatesRuleRecommendation `json:"recommendation,omitempty"`
 	// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
 	RelevantSignals []string `json:"relevant_signals,omitempty"`
 	// The recorded result of a gate or rule evaluation.
@@ -159,6 +164,34 @@ func (o *DeploymentGatesRuleResponse) SetReason(v string) {
 	o.Reason = &v
 }
 
+// GetRecommendation returns the Recommendation field value if set, zero value otherwise.
+func (o *DeploymentGatesRuleResponse) GetRecommendation() DeploymentGatesRuleRecommendation {
+	if o == nil || o.Recommendation == nil {
+		var ret DeploymentGatesRuleRecommendation
+		return ret
+	}
+	return *o.Recommendation
+}
+
+// GetRecommendationOk returns a tuple with the Recommendation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGatesRuleResponse) GetRecommendationOk() (*DeploymentGatesRuleRecommendation, bool) {
+	if o == nil || o.Recommendation == nil {
+		return nil, false
+	}
+	return o.Recommendation, true
+}
+
+// HasRecommendation returns a boolean if a field has been set.
+func (o *DeploymentGatesRuleResponse) HasRecommendation() bool {
+	return o != nil && o.Recommendation != nil
+}
+
+// SetRecommendation gets a reference to the given DeploymentGatesRuleRecommendation and assigns it to the Recommendation field.
+func (o *DeploymentGatesRuleResponse) SetRecommendation(v DeploymentGatesRuleRecommendation) {
+	o.Recommendation = &v
+}
+
 // GetRelevantSignals returns the RelevantSignals field value if set, zero value otherwise.
 func (o *DeploymentGatesRuleResponse) GetRelevantSignals() []string {
 	if o == nil || o.RelevantSignals == nil {
@@ -233,6 +266,9 @@ func (o DeploymentGatesRuleResponse) MarshalJSON() ([]byte, error) {
 	if o.Reason != nil {
 		toSerialize["reason"] = o.Reason
 	}
+	if o.Recommendation != nil {
+		toSerialize["recommendation"] = o.Recommendation
+	}
 	if o.RelevantSignals != nil {
 		toSerialize["relevant_signals"] = o.RelevantSignals
 	}
@@ -253,6 +289,7 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 		Evidence        []DeploymentGateRuleFailureEvidence                          `json:"evidence,omitempty"`
 		Name            *string                                                      `json:"name,omitempty"`
 		Reason          *string                                                      `json:"reason,omitempty"`
+		Recommendation  *DeploymentGatesRuleRecommendation                           `json:"recommendation,omitempty"`
 		RelevantSignals []string                                                     `json:"relevant_signals,omitempty"`
 		Status          *DeploymentGatesEvaluationResultResponseAttributesGateStatus `json:"status,omitempty"`
 	}{}
@@ -261,7 +298,7 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "evidence", "name", "reason", "relevant_signals", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "evidence", "name", "reason", "recommendation", "relevant_signals", "status"})
 	} else {
 		return err
 	}
@@ -271,6 +308,10 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	o.Evidence = all.Evidence
 	o.Name = all.Name
 	o.Reason = all.Reason
+	if all.Recommendation != nil && all.Recommendation.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Recommendation = all.Recommendation
 	o.RelevantSignals = all.RelevantSignals
 	if all.Status != nil && !all.Status.IsValid() {
 		hasInvalidField = true
