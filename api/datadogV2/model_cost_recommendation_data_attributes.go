@@ -61,6 +61,9 @@ type CostRecommendationDataAttributes struct {
 	// Time of the generation this row comes from. Recommendations are generated once a day, so a
 	// request over several days returns one row per recommendation per generation.
 	Timestamp *time.Time `json:"timestamp,omitempty"`
+	// The Cloud Cost Management work item tracking the recommendation. Omitted when the recommendation
+	// has no work item. Use its `key` with the Case Management API to read or update the work item.
+	WorkItem *CostRecommendationWorkItem `json:"work_item,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -534,6 +537,34 @@ func (o *CostRecommendationDataAttributes) SetTimestamp(v time.Time) {
 	o.Timestamp = &v
 }
 
+// GetWorkItem returns the WorkItem field value if set, zero value otherwise.
+func (o *CostRecommendationDataAttributes) GetWorkItem() CostRecommendationWorkItem {
+	if o == nil || o.WorkItem == nil {
+		var ret CostRecommendationWorkItem
+		return ret
+	}
+	return *o.WorkItem
+}
+
+// GetWorkItemOk returns a tuple with the WorkItem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CostRecommendationDataAttributes) GetWorkItemOk() (*CostRecommendationWorkItem, bool) {
+	if o == nil || o.WorkItem == nil {
+		return nil, false
+	}
+	return o.WorkItem, true
+}
+
+// HasWorkItem returns a boolean if a field has been set.
+func (o *CostRecommendationDataAttributes) HasWorkItem() bool {
+	return o != nil && o.WorkItem != nil
+}
+
+// SetWorkItem gets a reference to the given CostRecommendationWorkItem and assigns it to the WorkItem field.
+func (o *CostRecommendationDataAttributes) SetWorkItem(v CostRecommendationWorkItem) {
+	o.WorkItem = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o CostRecommendationDataAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -592,6 +623,9 @@ func (o CostRecommendationDataAttributes) MarshalJSON() ([]byte, error) {
 			toSerialize["timestamp"] = o.Timestamp.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.WorkItem != nil {
+		toSerialize["work_item"] = o.WorkItem
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -618,13 +652,14 @@ func (o *CostRecommendationDataAttributes) UnmarshalJSON(bytes []byte) (err erro
 		Tag                   map[string][]string                                    `json:"tag,omitempty"`
 		Tags                  []string                                               `json:"tags,omitempty"`
 		Timestamp             *time.Time                                             `json:"timestamp,omitempty"`
+		WorkItem              *CostRecommendationWorkItem                            `json:"work_item,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cloud_provider", "custom", "daily_cost", "dd_resource_key", "effort", "extra_fields", "potential_daily_savings", "recommendation_type", "recommender_id", "resource_id", "resource_type", "risk", "status", "tag", "tags", "timestamp"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cloud_provider", "custom", "daily_cost", "dd_resource_key", "effort", "extra_fields", "potential_daily_savings", "recommendation_type", "recommender_id", "resource_id", "resource_type", "risk", "status", "tag", "tags", "timestamp", "work_item"})
 	} else {
 		return err
 	}
@@ -652,6 +687,10 @@ func (o *CostRecommendationDataAttributes) UnmarshalJSON(bytes []byte) (err erro
 	o.Tag = all.Tag
 	o.Tags = all.Tags
 	o.Timestamp = all.Timestamp
+	if all.WorkItem != nil && all.WorkItem.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.WorkItem = all.WorkItem
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
