@@ -6847,6 +6847,9 @@ func (a *SecurityMonitoringApi) ExportSecurityMonitoringTerraformResource(ctx _c
 // whether users have been collected from them. Collected users are a prerequisite for creating or enabling the
 // AWS IAM Identity Center entity context sync configuration. The accounts include AWS Organization management
 // accounts and any accounts that users were collected from.
+//
+// This endpoint requires the `aws_configuration_read` permission and either the `siem_entities_read` or
+// `siem_entities_admin` permission.
 func (a *SecurityMonitoringApi) GetAWSIdentityCenterAWSAccounts(ctx _context.Context) (SecurityMonitoringAWSIdentityCenterAWSAccountsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -7566,6 +7569,9 @@ func (a *SecurityMonitoringApi) GetEntityContextRecentlyUpdated(ctx _context.Con
 // GetEntraIdAzureAppRegistrations Get Entra ID Azure App Registration prerequisites.
 // Get the Azure App Registrations discovered for the organization and whether at least one of them has
 // resource collection enabled, which is a prerequisite for activating the Entra ID entity context sync integration.
+//
+// This endpoint requires the `azure_configuration_read` permission and either the `siem_entities_read` or
+// `siem_entities_admin` permission.
 func (a *SecurityMonitoringApi) GetEntraIdAzureAppRegistrations(ctx _context.Context) (SecurityMonitoringEntraIdAzureAppRegistrationsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
