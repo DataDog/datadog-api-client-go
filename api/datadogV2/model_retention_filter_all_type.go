@@ -15,15 +15,17 @@ type RetentionFilterAllType string
 
 // List of RetentionFilterAllType.
 const (
-	RETENTIONFILTERALLTYPE_SPANS_SAMPLING_PROCESSOR        RetentionFilterAllType = "spans-sampling-processor"
-	RETENTIONFILTERALLTYPE_SPANS_ERRORS_SAMPLING_PROCESSOR RetentionFilterAllType = "spans-errors-sampling-processor"
-	RETENTIONFILTERALLTYPE_SPANS_APPSEC_SAMPLING_PROCESSOR RetentionFilterAllType = "spans-appsec-sampling-processor"
+	RETENTIONFILTERALLTYPE_SPANS_SAMPLING_PROCESSOR         RetentionFilterAllType = "spans-sampling-processor"
+	RETENTIONFILTERALLTYPE_SPANS_ERRORS_SAMPLING_PROCESSOR  RetentionFilterAllType = "spans-errors-sampling-processor"
+	RETENTIONFILTERALLTYPE_SPANS_APPSEC_SAMPLING_PROCESSOR  RetentionFilterAllType = "spans-appsec-sampling-processor"
+	RETENTIONFILTERALLTYPE_SPANS_AIGUARD_SAMPLING_PROCESSOR RetentionFilterAllType = "spans-aiguard-sampling-processor"
 )
 
 var allowedRetentionFilterAllTypeEnumValues = []RetentionFilterAllType{
 	RETENTIONFILTERALLTYPE_SPANS_SAMPLING_PROCESSOR,
 	RETENTIONFILTERALLTYPE_SPANS_ERRORS_SAMPLING_PROCESSOR,
 	RETENTIONFILTERALLTYPE_SPANS_APPSEC_SAMPLING_PROCESSOR,
+	RETENTIONFILTERALLTYPE_SPANS_AIGUARD_SAMPLING_PROCESSOR,
 }
 
 // GetAllowedValues reeturns the list of possible values.
