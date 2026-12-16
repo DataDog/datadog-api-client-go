@@ -13,7 +13,7 @@ import (
 // MonitorNotificationRuleCondition A conditional recipient rule composed of a `scope` (the matching condition) and
 // `recipients` (who to notify when it matches).
 type MonitorNotificationRuleCondition struct {
-	// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients`.
+	// A list of recipients to notify. Uses the same format as the monitor `message` field. Must not start with an '@'. Cannot be used with `conditional_recipients` or `dynamic_recipients`.
 	Recipients []string `json:"recipients"`
 	// Defines the condition under which the recipients are notified. Supported formats:
 	// - Monitor status condition using `transition_type:<status>`, for example `transition_type:is_alert`.
