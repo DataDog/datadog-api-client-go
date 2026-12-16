@@ -2387,7 +2387,14 @@ func (a *SyntheticsApi) ListTestsWithPagination(ctx _context.Context, o ...ListT
 }
 
 // PatchTest Patch a Synthetic test.
-// Apply JSON Patch operations to specific fields of a saved Synthetic test.
+// Update and return a saved Synthetic test using JSON Patch.
+// Use API field names in patch paths.
+//
+// To pause or resume scheduled runs without changing other fields, use the
+// Pause or start a test endpoint. To change the run interval and resume
+// scheduled runs in one request, replace `/options/tick_every` and set
+// `/status` to `live` in the same `data` array.
+//
 // Before editing an assertion or step by array index, retrieve the current
 // test configuration to identify the entry you want to change.
 func (a *SyntheticsApi) PatchTest(ctx _context.Context, publicId string, body SyntheticsPatchTestBody) (SyntheticsTestDetails, *_nethttp.Response, error) {
@@ -2836,8 +2843,12 @@ func (a *SyntheticsApi) TriggerTests(ctx _context.Context, body SyntheticsTrigge
 }
 
 // UpdateAPITest Edit an API test.
-// Update the configuration of a saved Synthetic API test. To change
-// specific fields, use the Patch a Synthetic test endpoint.
+// Save and return the updated configuration of a Synthetic API test.
+// Include all required configuration fields, even if they are unchanged.
+// To change specific fields, use the Patch a Synthetic test endpoint.
+//
+// To accept several HTTP status codes, use a `statusCode` assertion with
+// `matches` and a string pattern.
 func (a *SyntheticsApi) UpdateAPITest(ctx _context.Context, publicId string, body SyntheticsAPITest) (SyntheticsAPITest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -2927,8 +2938,13 @@ func (a *SyntheticsApi) UpdateAPITest(ctx _context.Context, publicId string, bod
 }
 
 // UpdateBrowserTest Edit a browser test.
-// Update the configuration of a saved Synthetic browser test. To change
-// specific fields, use the Patch a Synthetic test endpoint.
+// Save and return the updated configuration of a Synthetic browser test.
+// Include all required configuration fields, even if they are unchanged.
+// To change specific fields, use the Patch a Synthetic test endpoint.
+//
+// Omit `steps` to keep the current steps. If you include `steps`, send
+// the full list of steps you want to save. Send `steps: []` to clear all
+// steps.
 func (a *SyntheticsApi) UpdateBrowserTest(ctx _context.Context, publicId string, body SyntheticsBrowserTest) (SyntheticsBrowserTest, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
