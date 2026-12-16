@@ -12,6 +12,8 @@ import (
 type TeamRoutingRulesRequestDataAttributes struct {
 	// A list of routing rule items that define how incoming Pages should be handled.
 	Rules []TeamRoutingRulesRequestRule `json:"rules,omitempty"`
+	// Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule, which runs before the configured routing rules, and are limited to five per rule.
+	Transformations []RoutingRuleTransformation `json:"transformations,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -62,6 +64,34 @@ func (o *TeamRoutingRulesRequestDataAttributes) SetRules(v []TeamRoutingRulesReq
 	o.Rules = v
 }
 
+// GetTransformations returns the Transformations field value if set, zero value otherwise.
+func (o *TeamRoutingRulesRequestDataAttributes) GetTransformations() []RoutingRuleTransformation {
+	if o == nil || o.Transformations == nil {
+		var ret []RoutingRuleTransformation
+		return ret
+	}
+	return o.Transformations
+}
+
+// GetTransformationsOk returns a tuple with the Transformations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TeamRoutingRulesRequestDataAttributes) GetTransformationsOk() (*[]RoutingRuleTransformation, bool) {
+	if o == nil || o.Transformations == nil {
+		return nil, false
+	}
+	return &o.Transformations, true
+}
+
+// HasTransformations returns a boolean if a field has been set.
+func (o *TeamRoutingRulesRequestDataAttributes) HasTransformations() bool {
+	return o != nil && o.Transformations != nil
+}
+
+// SetTransformations gets a reference to the given []RoutingRuleTransformation and assigns it to the Transformations field.
+func (o *TeamRoutingRulesRequestDataAttributes) SetTransformations(v []RoutingRuleTransformation) {
+	o.Transformations = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o TeamRoutingRulesRequestDataAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -70,6 +100,9 @@ func (o TeamRoutingRulesRequestDataAttributes) MarshalJSON() ([]byte, error) {
 	}
 	if o.Rules != nil {
 		toSerialize["rules"] = o.Rules
+	}
+	if o.Transformations != nil {
+		toSerialize["transformations"] = o.Transformations
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -81,18 +114,20 @@ func (o TeamRoutingRulesRequestDataAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *TeamRoutingRulesRequestDataAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Rules []TeamRoutingRulesRequestRule `json:"rules,omitempty"`
+		Rules           []TeamRoutingRulesRequestRule `json:"rules,omitempty"`
+		Transformations []RoutingRuleTransformation   `json:"transformations,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"rules"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"rules", "transformations"})
 	} else {
 		return err
 	}
 	o.Rules = all.Rules
+	o.Transformations = all.Transformations
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

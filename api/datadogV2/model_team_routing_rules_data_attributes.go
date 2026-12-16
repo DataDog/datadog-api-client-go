@@ -1,0 +1,102 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+
+package datadogV2
+
+import (
+	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+)
+
+// TeamRoutingRulesDataAttributes Attributes for the team routing-rules entry-point rule.
+type TeamRoutingRulesDataAttributes struct {
+	// Transformations to apply to every Page routed to this team. These transformations are part of the entry-point rule and are limited to five per rule.
+	Transformations []RoutingRuleTransformation `json:"transformations,omitempty"`
+	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
+	UnparsedObject       map[string]interface{} `json:"-"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// NewTeamRoutingRulesDataAttributes instantiates a new TeamRoutingRulesDataAttributes object.
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed.
+func NewTeamRoutingRulesDataAttributes() *TeamRoutingRulesDataAttributes {
+	this := TeamRoutingRulesDataAttributes{}
+	return &this
+}
+
+// NewTeamRoutingRulesDataAttributesWithDefaults instantiates a new TeamRoutingRulesDataAttributes object.
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set.
+func NewTeamRoutingRulesDataAttributesWithDefaults() *TeamRoutingRulesDataAttributes {
+	this := TeamRoutingRulesDataAttributes{}
+	return &this
+}
+
+// GetTransformations returns the Transformations field value if set, zero value otherwise.
+func (o *TeamRoutingRulesDataAttributes) GetTransformations() []RoutingRuleTransformation {
+	if o == nil || o.Transformations == nil {
+		var ret []RoutingRuleTransformation
+		return ret
+	}
+	return o.Transformations
+}
+
+// GetTransformationsOk returns a tuple with the Transformations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TeamRoutingRulesDataAttributes) GetTransformationsOk() (*[]RoutingRuleTransformation, bool) {
+	if o == nil || o.Transformations == nil {
+		return nil, false
+	}
+	return &o.Transformations, true
+}
+
+// HasTransformations returns a boolean if a field has been set.
+func (o *TeamRoutingRulesDataAttributes) HasTransformations() bool {
+	return o != nil && o.Transformations != nil
+}
+
+// SetTransformations gets a reference to the given []RoutingRuleTransformation and assigns it to the Transformations field.
+func (o *TeamRoutingRulesDataAttributes) SetTransformations(v []RoutingRuleTransformation) {
+	o.Transformations = v
+}
+
+// MarshalJSON serializes the struct using spec logic.
+func (o TeamRoutingRulesDataAttributes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.UnparsedObject != nil {
+		return datadog.Marshal(o.UnparsedObject)
+	}
+	if o.Transformations != nil {
+		toSerialize["transformations"] = o.Transformations
+	}
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+	return datadog.Marshal(toSerialize)
+}
+
+// UnmarshalJSON deserializes the given payload.
+func (o *TeamRoutingRulesDataAttributes) UnmarshalJSON(bytes []byte) (err error) {
+	all := struct {
+		Transformations []RoutingRuleTransformation `json:"transformations,omitempty"`
+	}{}
+	if err = datadog.Unmarshal(bytes, &all); err != nil {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	additionalProperties := make(map[string]interface{})
+	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
+		datadog.DeleteKeys(additionalProperties, &[]string{"transformations"})
+	} else {
+		return err
+	}
+	o.Transformations = all.Transformations
+
+	if len(additionalProperties) > 0 {
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return nil
+}

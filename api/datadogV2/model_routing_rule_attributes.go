@@ -16,6 +16,8 @@ type RoutingRuleAttributes struct {
 	Query *string `json:"query,omitempty"`
 	// Time restrictions during which the routing rule is active. Outside of these hours, the rule does not match and routing continues to subsequent rules. This is mutually exclusive with the action-level `support_hours` field.
 	TimeRestriction *TimeRestrictions `json:"time_restriction,omitempty"`
+	// Transformations to apply when this routing rule matches. A rule can include up to five transformations.
+	Transformations []RoutingRuleTransformation `json:"transformations,omitempty"`
 	// Specifies the level of urgency for a routing rule (low, high, or dynamic).
 	Urgency *Urgency `json:"urgency,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -124,6 +126,34 @@ func (o *RoutingRuleAttributes) SetTimeRestriction(v TimeRestrictions) {
 	o.TimeRestriction = &v
 }
 
+// GetTransformations returns the Transformations field value if set, zero value otherwise.
+func (o *RoutingRuleAttributes) GetTransformations() []RoutingRuleTransformation {
+	if o == nil || o.Transformations == nil {
+		var ret []RoutingRuleTransformation
+		return ret
+	}
+	return o.Transformations
+}
+
+// GetTransformationsOk returns a tuple with the Transformations field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RoutingRuleAttributes) GetTransformationsOk() (*[]RoutingRuleTransformation, bool) {
+	if o == nil || o.Transformations == nil {
+		return nil, false
+	}
+	return &o.Transformations, true
+}
+
+// HasTransformations returns a boolean if a field has been set.
+func (o *RoutingRuleAttributes) HasTransformations() bool {
+	return o != nil && o.Transformations != nil
+}
+
+// SetTransformations gets a reference to the given []RoutingRuleTransformation and assigns it to the Transformations field.
+func (o *RoutingRuleAttributes) SetTransformations(v []RoutingRuleTransformation) {
+	o.Transformations = v
+}
+
 // GetUrgency returns the Urgency field value if set, zero value otherwise.
 func (o *RoutingRuleAttributes) GetUrgency() Urgency {
 	if o == nil || o.Urgency == nil {
@@ -167,6 +197,9 @@ func (o RoutingRuleAttributes) MarshalJSON() ([]byte, error) {
 	if o.TimeRestriction != nil {
 		toSerialize["time_restriction"] = o.TimeRestriction
 	}
+	if o.Transformations != nil {
+		toSerialize["transformations"] = o.Transformations
+	}
 	if o.Urgency != nil {
 		toSerialize["urgency"] = o.Urgency
 	}
@@ -180,17 +213,18 @@ func (o RoutingRuleAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *RoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Actions         []RoutingRuleAction `json:"actions,omitempty"`
-		Query           *string             `json:"query,omitempty"`
-		TimeRestriction *TimeRestrictions   `json:"time_restriction,omitempty"`
-		Urgency         *Urgency            `json:"urgency,omitempty"`
+		Actions         []RoutingRuleAction         `json:"actions,omitempty"`
+		Query           *string                     `json:"query,omitempty"`
+		TimeRestriction *TimeRestrictions           `json:"time_restriction,omitempty"`
+		Transformations []RoutingRuleTransformation `json:"transformations,omitempty"`
+		Urgency         *Urgency                    `json:"urgency,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "query", "time_restriction", "urgency"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "query", "time_restriction", "transformations", "urgency"})
 	} else {
 		return err
 	}
@@ -202,6 +236,7 @@ func (o *RoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.TimeRestriction = all.TimeRestriction
+	o.Transformations = all.Transformations
 	if all.Urgency != nil && !all.Urgency.IsValid() {
 		hasInvalidField = true
 	} else {

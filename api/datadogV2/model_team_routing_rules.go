@@ -10,7 +10,7 @@ import (
 
 // TeamRoutingRules Represents a complete set of team routing rules, including data and optionally included related resources.
 type TeamRoutingRules struct {
-	// Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+	// Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
 	Data *TeamRoutingRulesData `json:"data,omitempty"`
 	// Provides related routing rules or other included resources.
 	Included []TeamRoutingRulesIncluded `json:"included,omitempty"`

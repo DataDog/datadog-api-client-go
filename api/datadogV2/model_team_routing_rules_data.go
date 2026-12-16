@@ -10,8 +10,10 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TeamRoutingRulesData Represents the top-level data object for team routing rules, containing the ID, relationships, and resource type.
+// TeamRoutingRulesData Represents the top-level data object for team routing rules, containing the ID, attributes, relationships, and resource type.
 type TeamRoutingRulesData struct {
+	// Attributes for the team routing-rules entry-point rule.
+	Attributes *TeamRoutingRulesDataAttributes `json:"attributes,omitempty"`
 	// Specifies the unique identifier of this team routing rules record.
 	Id *string `json:"id,omitempty"`
 	// Specifies relationships for team routing rules, including rule references.
@@ -41,6 +43,34 @@ func NewTeamRoutingRulesDataWithDefaults() *TeamRoutingRulesData {
 	var typeVar TeamRoutingRulesDataType = TEAMROUTINGRULESDATATYPE_TEAM_ROUTING_RULES
 	this.Type = typeVar
 	return &this
+}
+
+// GetAttributes returns the Attributes field value if set, zero value otherwise.
+func (o *TeamRoutingRulesData) GetAttributes() TeamRoutingRulesDataAttributes {
+	if o == nil || o.Attributes == nil {
+		var ret TeamRoutingRulesDataAttributes
+		return ret
+	}
+	return *o.Attributes
+}
+
+// GetAttributesOk returns a tuple with the Attributes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TeamRoutingRulesData) GetAttributesOk() (*TeamRoutingRulesDataAttributes, bool) {
+	if o == nil || o.Attributes == nil {
+		return nil, false
+	}
+	return o.Attributes, true
+}
+
+// HasAttributes returns a boolean if a field has been set.
+func (o *TeamRoutingRulesData) HasAttributes() bool {
+	return o != nil && o.Attributes != nil
+}
+
+// SetAttributes gets a reference to the given TeamRoutingRulesDataAttributes and assigns it to the Attributes field.
+func (o *TeamRoutingRulesData) SetAttributes(v TeamRoutingRulesDataAttributes) {
+	o.Attributes = &v
 }
 
 // GetId returns the Id field value if set, zero value otherwise.
@@ -128,6 +158,9 @@ func (o TeamRoutingRulesData) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Attributes != nil {
+		toSerialize["attributes"] = o.Attributes
+	}
 	if o.Id != nil {
 		toSerialize["id"] = o.Id
 	}
@@ -145,6 +178,7 @@ func (o TeamRoutingRulesData) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *TeamRoutingRulesData) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Attributes    *TeamRoutingRulesDataAttributes    `json:"attributes,omitempty"`
 		Id            *string                            `json:"id,omitempty"`
 		Relationships *TeamRoutingRulesDataRelationships `json:"relationships,omitempty"`
 		Type          *TeamRoutingRulesDataType          `json:"type"`
@@ -157,12 +191,16 @@ func (o *TeamRoutingRulesData) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"id", "relationships", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "id", "relationships", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	if all.Attributes != nil && all.Attributes.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Attributes = all.Attributes
 	o.Id = all.Id
 	if all.Relationships != nil && all.Relationships.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
