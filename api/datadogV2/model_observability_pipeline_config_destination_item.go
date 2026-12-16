@@ -36,6 +36,7 @@ type ObservabilityPipelineConfigDestinationItem struct {
 	ObservabilityPipelineSumoLogicDestination              *ObservabilityPipelineSumoLogicDestination
 	ObservabilityPipelineSyslogNgDestination               *ObservabilityPipelineSyslogNgDestination
 	ObservabilityPipelineDatabricksZerobusDestination      *ObservabilityPipelineDatabricksZerobusDestination
+	ObservabilityPipelineXsiamDestination                  *ObservabilityPipelineXsiamDestination
 	ObservabilityPipelineDatadogMetricsDestination         *ObservabilityPipelineDatadogMetricsDestination
 	ObservabilityPipelinePrometheusRemoteWriteDestination  *ObservabilityPipelinePrometheusRemoteWriteDestination
 	ObservabilityPipelineSplunkHecMetricsDestination       *ObservabilityPipelineSplunkHecMetricsDestination
@@ -174,6 +175,11 @@ func ObservabilityPipelineSyslogNgDestinationAsObservabilityPipelineConfigDestin
 // ObservabilityPipelineDatabricksZerobusDestinationAsObservabilityPipelineConfigDestinationItem is a convenience function that returns ObservabilityPipelineDatabricksZerobusDestination wrapped in ObservabilityPipelineConfigDestinationItem.
 func ObservabilityPipelineDatabricksZerobusDestinationAsObservabilityPipelineConfigDestinationItem(v *ObservabilityPipelineDatabricksZerobusDestination) ObservabilityPipelineConfigDestinationItem {
 	return ObservabilityPipelineConfigDestinationItem{ObservabilityPipelineDatabricksZerobusDestination: v}
+}
+
+// ObservabilityPipelineXsiamDestinationAsObservabilityPipelineConfigDestinationItem is a convenience function that returns ObservabilityPipelineXsiamDestination wrapped in ObservabilityPipelineConfigDestinationItem.
+func ObservabilityPipelineXsiamDestinationAsObservabilityPipelineConfigDestinationItem(v *ObservabilityPipelineXsiamDestination) ObservabilityPipelineConfigDestinationItem {
+	return ObservabilityPipelineConfigDestinationItem{ObservabilityPipelineXsiamDestination: v}
 }
 
 // ObservabilityPipelineDatadogMetricsDestinationAsObservabilityPipelineConfigDestinationItem is a convenience function that returns ObservabilityPipelineDatadogMetricsDestination wrapped in ObservabilityPipelineConfigDestinationItem.
@@ -647,6 +653,23 @@ func (obj *ObservabilityPipelineConfigDestinationItem) UnmarshalJSON(data []byte
 		obj.ObservabilityPipelineDatabricksZerobusDestination = nil
 	}
 
+	// try to unmarshal data into ObservabilityPipelineXsiamDestination
+	err = datadog.Unmarshal(data, &obj.ObservabilityPipelineXsiamDestination)
+	if err == nil {
+		if obj.ObservabilityPipelineXsiamDestination != nil && obj.ObservabilityPipelineXsiamDestination.UnparsedObject == nil {
+			jsonObservabilityPipelineXsiamDestination, _ := datadog.Marshal(obj.ObservabilityPipelineXsiamDestination)
+			if string(jsonObservabilityPipelineXsiamDestination) == "{}" { // empty struct
+				obj.ObservabilityPipelineXsiamDestination = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.ObservabilityPipelineXsiamDestination = nil
+		}
+	} else {
+		obj.ObservabilityPipelineXsiamDestination = nil
+	}
+
 	// try to unmarshal data into ObservabilityPipelineDatadogMetricsDestination
 	err = datadog.Unmarshal(data, &obj.ObservabilityPipelineDatadogMetricsDestination)
 	if err == nil {
@@ -760,6 +783,7 @@ func (obj *ObservabilityPipelineConfigDestinationItem) UnmarshalJSON(data []byte
 		obj.ObservabilityPipelineSumoLogicDestination = nil
 		obj.ObservabilityPipelineSyslogNgDestination = nil
 		obj.ObservabilityPipelineDatabricksZerobusDestination = nil
+		obj.ObservabilityPipelineXsiamDestination = nil
 		obj.ObservabilityPipelineDatadogMetricsDestination = nil
 		obj.ObservabilityPipelinePrometheusRemoteWriteDestination = nil
 		obj.ObservabilityPipelineSplunkHecMetricsDestination = nil
@@ -874,6 +898,10 @@ func (obj ObservabilityPipelineConfigDestinationItem) MarshalJSON() ([]byte, err
 
 	if obj.ObservabilityPipelineDatabricksZerobusDestination != nil {
 		return datadog.Marshal(&obj.ObservabilityPipelineDatabricksZerobusDestination)
+	}
+
+	if obj.ObservabilityPipelineXsiamDestination != nil {
+		return datadog.Marshal(&obj.ObservabilityPipelineXsiamDestination)
 	}
 
 	if obj.ObservabilityPipelineDatadogMetricsDestination != nil {
@@ -1006,6 +1034,10 @@ func (obj *ObservabilityPipelineConfigDestinationItem) GetActualInstance() inter
 
 	if obj.ObservabilityPipelineDatabricksZerobusDestination != nil {
 		return obj.ObservabilityPipelineDatabricksZerobusDestination
+	}
+
+	if obj.ObservabilityPipelineXsiamDestination != nil {
+		return obj.ObservabilityPipelineXsiamDestination
 	}
 
 	if obj.ObservabilityPipelineDatadogMetricsDestination != nil {
