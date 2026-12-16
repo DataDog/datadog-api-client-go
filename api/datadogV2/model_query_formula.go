@@ -16,6 +16,8 @@ type QueryFormula struct {
 	Formula string `json:"formula"`
 	// Message for specifying limits to the number of values returned by a query.
 	// This limit is only for scalar queries and has no effect on timeseries queries.
+	// There is no default limit: without one, every group is returned, which can be very large
+	// for a high-cardinality tag.
 	Limit *FormulaLimit `json:"limit,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
