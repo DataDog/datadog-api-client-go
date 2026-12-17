@@ -16,7 +16,7 @@ import (
 type IPAllowlistApi datadog.Service
 
 // GetIPAllowlist Get IP Allowlist.
-// Returns the IP allowlist and its enabled or disabled state.
+// Returns the IP allowlist and its current enabled or disabled state.
 func (a *IPAllowlistApi) GetIPAllowlist(ctx _context.Context) (IPAllowlistResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
