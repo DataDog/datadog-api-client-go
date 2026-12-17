@@ -13,13 +13,16 @@ import (
 )
 
 func main() {
+	// there is a valid "valid_finding_notification_rule" in the system
+	ValidFindingNotificationRuleDataID := os.Getenv("VALID_FINDING_NOTIFICATION_RULE_DATA_ID")
+
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
 	configuration.SetUnstableOperationEnabled("v2.GetSecurityFindingsNotificationRule", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewSecurityMonitoringApi(apiClient)
-	resp, r, err := api.GetSecurityFindingsNotificationRule(ctx, "aaa-bbb-ccc")
+	resp, r, err := api.GetSecurityFindingsNotificationRule(ctx, ValidFindingNotificationRuleDataID)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `SecurityMonitoringApi.GetSecurityFindingsNotificationRule`: %v\n", err)
