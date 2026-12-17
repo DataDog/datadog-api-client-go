@@ -25,6 +25,9 @@ type DeploymentGatesRuleResponse struct {
 	Recommendation *DeploymentGatesRuleRecommendation `json:"recommendation,omitempty"`
 	// Summaries of the signals that Bits Deployment Analysis found relevant to the rule evaluation.
 	RelevantSignals []string `json:"relevant_signals,omitempty"`
+	// The causes of a failed Bits Deployment Analysis rule, as attributed by the evaluation.
+	// Only set when a Bits Deployment Analysis rule fails and names at least one cause.
+	RootCause []DeploymentGatesRuleRootCause `json:"root_cause,omitempty"`
 	// The recorded result of a gate or rule evaluation.
 	// - `in_progress`: The evaluation is still running.
 	// - `pass`: All rules passed successfully.
@@ -220,6 +223,34 @@ func (o *DeploymentGatesRuleResponse) SetRelevantSignals(v []string) {
 	o.RelevantSignals = v
 }
 
+// GetRootCause returns the RootCause field value if set, zero value otherwise.
+func (o *DeploymentGatesRuleResponse) GetRootCause() []DeploymentGatesRuleRootCause {
+	if o == nil || o.RootCause == nil {
+		var ret []DeploymentGatesRuleRootCause
+		return ret
+	}
+	return o.RootCause
+}
+
+// GetRootCauseOk returns a tuple with the RootCause field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DeploymentGatesRuleResponse) GetRootCauseOk() (*[]DeploymentGatesRuleRootCause, bool) {
+	if o == nil || o.RootCause == nil {
+		return nil, false
+	}
+	return &o.RootCause, true
+}
+
+// HasRootCause returns a boolean if a field has been set.
+func (o *DeploymentGatesRuleResponse) HasRootCause() bool {
+	return o != nil && o.RootCause != nil
+}
+
+// SetRootCause gets a reference to the given []DeploymentGatesRuleRootCause and assigns it to the RootCause field.
+func (o *DeploymentGatesRuleResponse) SetRootCause(v []DeploymentGatesRuleRootCause) {
+	o.RootCause = v
+}
+
 // GetStatus returns the Status field value if set, zero value otherwise.
 func (o *DeploymentGatesRuleResponse) GetStatus() DeploymentGatesEvaluationResultResponseAttributesGateStatus {
 	if o == nil || o.Status == nil {
@@ -272,6 +303,9 @@ func (o DeploymentGatesRuleResponse) MarshalJSON() ([]byte, error) {
 	if o.RelevantSignals != nil {
 		toSerialize["relevant_signals"] = o.RelevantSignals
 	}
+	if o.RootCause != nil {
+		toSerialize["root_cause"] = o.RootCause
+	}
 	if o.Status != nil {
 		toSerialize["status"] = o.Status
 	}
@@ -291,6 +325,7 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 		Reason          *string                                                      `json:"reason,omitempty"`
 		Recommendation  *DeploymentGatesRuleRecommendation                           `json:"recommendation,omitempty"`
 		RelevantSignals []string                                                     `json:"relevant_signals,omitempty"`
+		RootCause       []DeploymentGatesRuleRootCause                               `json:"root_cause,omitempty"`
 		Status          *DeploymentGatesEvaluationResultResponseAttributesGateStatus `json:"status,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -298,7 +333,7 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "evidence", "name", "reason", "recommendation", "relevant_signals", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "evidence", "name", "reason", "recommendation", "relevant_signals", "root_cause", "status"})
 	} else {
 		return err
 	}
@@ -313,6 +348,7 @@ func (o *DeploymentGatesRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	o.Recommendation = all.Recommendation
 	o.RelevantSignals = all.RelevantSignals
+	o.RootCause = all.RootCause
 	if all.Status != nil && !all.Status.IsValid() {
 		hasInvalidField = true
 	} else {
