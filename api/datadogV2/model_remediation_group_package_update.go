@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// RemediationGroupPackageUpdate A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+// RemediationGroupPackageUpdate A package to update in a repository, for a group of library vulnerabilities. The group
 // gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
 // `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
 type RemediationGroupPackageUpdate struct {

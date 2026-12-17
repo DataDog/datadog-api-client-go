@@ -8218,13 +8218,17 @@ func (a *SecurityMonitoringApi) GetMatchingSignals(ctx _context.Context, eventId
 // Get a remediation group of your organization. A remediation group gathers the security findings that one
 // change fixes, such as updating a package in a repository or upgrading an image.
 //
+// To identify the group, use the `id` that the
+// [search remediation groups endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-remediation-groups)
+// returns for it.
+//
 // The group has the same attributes as in a search, with these differences:
 //
 //   - The group's case is always added to `included`.
 //   - Its owner lists list up to 100 owners instead of 5.
-//   - When the group has no open findings left, its counts and its kind object cover its auto-closed findings.
+//   - When the group has no open findings left, its counts and its details object cover its auto-closed findings.
 //   - When the group has no findings left, open or auto-closed, but has a case, it is returned with zero counts.
-//     Its kind object has zero counts and no `target_version`.
+//     Its details object has zero counts and no `target_version`.
 //   - When the group has neither findings nor a case, the request returns 404.
 //
 // This endpoint requires the `cases_read` permission and one of the permissions listed below.
@@ -18348,18 +18352,14 @@ func (r *SearchRemediationGroupsOptionalParameters) WithInclude(include Remediat
 // Search the remediation groups of your organization. A remediation group gathers the open security findings
 // that one change fixes, such as updating a package in a repository or upgrading an image.
 //
-// Each group comes from a grouping definition, which sets the finding type it covers and the remediation kind
-// object the group returns:
-//
-// | Grouping definition    | Finding type                       | Remediation kind object |
-// | ---------------------- | ---------------------------------- | ----------------------- |
-// | `sca.package_update`   | `library_vulnerability`            | `package_update`        |
-// | `cloudvm.image_update` | `host_and_container_vulnerability` | `image_update`          |
+// Each group includes one remediation details object, which describes the change to make: `package_update` for
+// library vulnerabilities (`library_vulnerability`), or `image_update` for host and container vulnerabilities
+// (`host_and_container_vulnerability`).
 //
 // Groups are computed from the attributes of security findings, described in the
 // [security findings schema](https://docs.datadoghq.com/security/guide/findings-schema/). The description of
-// each remediation kind object lists the findings its grouping definition reads and the attribute each field
-// comes from.
+// each remediation details object lists the findings that the group gathers and the attribute each field comes
+// from.
 //
 // For a closed group with no open findings, the counts and query cover its auto-closed findings.
 //
