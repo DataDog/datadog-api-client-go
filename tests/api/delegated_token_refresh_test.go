@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -17,6 +18,7 @@ import (
 
 type refreshTestProvider struct {
 	calls    atomic.Int32
+	failures atomic.Int32
 	failing  atomic.Bool
 	release  chan struct{}
 	lifetime time.Duration
@@ -32,6 +34,7 @@ func (provider *refreshTestProvider) Authenticate(ctx context.Context, config *d
 		}
 	}
 	if provider.failing.Load() {
+		provider.failures.Add(1)
 		return nil, errors.New("token exchange unavailable")
 	}
 	return &datadog.DelegatedTokenCredentials{
@@ -86,15 +89,35 @@ func refreshTestClient(api *refreshTestAPI, provider datadog.DelegatedTokenProvi
 	return datadogV2.NewUsersApi(datadog.NewAPIClient(configuration)), ctx
 }
 
+// waitForBearer repeats requests until one's authorization starts with want, since refreshes inside the window run in the background.
+func waitForBearer(t *testing.T, users *datadogV2.UsersApi, ctx context.Context, api *refreshTestAPI, want string) {
+	t.Helper()
+	deadline := time.Now().Add(5 * time.Second)
+	for {
+		if _, _, err := users.GetCurrentUser(ctx); err != nil {
+			t.Fatalf("API call: %v", err)
+		}
+		if strings.HasPrefix(api.lastBearer(), want) {
+			return
+		}
+		if time.Now().After(deadline) {
+			t.Fatalf("authorization = %q, want %q after the background refresh", api.lastBearer(), want)
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+}
+
 func TestDelegatedTokenRefreshesBeforeExpiry(t *testing.T) {
 	tests := []struct {
 		name        string
 		remaining   time.Duration
+		wantFirst   string
 		wantRefresh bool
 	}{
-		{name: "well before expiry", remaining: 10 * time.Minute},
-		{name: "inside the refresh window", remaining: time.Minute, wantRefresh: true},
-		{name: "expired", remaining: -time.Second, wantRefresh: true},
+		{name: "well before expiry", remaining: 10 * time.Minute, wantFirst: "Bearer current-token"},
+		// The still-valid token is used while the refresh runs in the background.
+		{name: "inside the refresh window", remaining: time.Minute, wantFirst: "Bearer current-token", wantRefresh: true},
+		{name: "expired", remaining: -time.Second, wantFirst: "Bearer refreshed-token-1", wantRefresh: true},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -106,12 +129,16 @@ func TestDelegatedTokenRefreshesBeforeExpiry(t *testing.T) {
 			if _, _, err := users.GetCurrentUser(ctx); err != nil {
 				t.Fatalf("API call: %v", err)
 			}
-			want, wantCalls := "Bearer current-token", int32(0)
-			if test.wantRefresh {
-				want, wantCalls = "Bearer refreshed-token-1", 1
+			if got := api.lastBearer(); got != test.wantFirst {
+				t.Fatalf("authorization = %q, want %q", got, test.wantFirst)
 			}
-			if got := api.lastBearer(); got != want || provider.calls.Load() != wantCalls {
-				t.Fatalf("authorization = %q with %d refreshes, want %q with %d", got, provider.calls.Load(), want, wantCalls)
+			wantCalls := int32(0)
+			if test.wantRefresh {
+				waitForBearer(t, users, ctx, api, "Bearer refreshed-token-1")
+				wantCalls = 1
+			}
+			if provider.calls.Load() != wantCalls {
+				t.Fatalf("%d refreshes, want %d", provider.calls.Load(), wantCalls)
 			}
 		})
 	}
@@ -133,11 +160,9 @@ func TestDelegatedTokenShortLivedTokenIsReusedUntilItsLastQuarter(t *testing.T) 
 	}
 
 	time.Sleep(1700 * time.Millisecond)
-	if _, _, err := users.GetCurrentUser(ctx); err != nil {
-		t.Fatalf("API call in the last quarter: %v", err)
-	}
-	if provider.calls.Load() != 2 || api.lastBearer() != "Bearer refreshed-token-2" {
-		t.Fatalf("%d exchanges after the token entered its last quarter, want a refresh", provider.calls.Load())
+	waitForBearer(t, users, ctx, api, "Bearer refreshed-token-2")
+	if provider.calls.Load() != 2 {
+		t.Fatalf("%d exchanges after the token entered its last quarter, want one refresh", provider.calls.Load())
 	}
 }
 
@@ -189,16 +214,69 @@ func TestDelegatedTokenKeepsValidTokenWhenRefreshFails(t *testing.T) {
 	if _, _, err := users.GetCurrentUser(ctx); err != nil {
 		t.Fatalf("API call with a still-valid token: %v", err)
 	}
-	if got := api.lastBearer(); got != "Bearer current-token" || provider.calls.Load() != 1 {
-		t.Fatalf("authorization = %q after %d refreshes, want the current token after one failed refresh", got, provider.calls.Load())
+	if got := api.lastBearer(); got != "Bearer current-token" {
+		t.Fatalf("authorization = %q, want the current token while it refreshes", got)
+	}
+	for deadline := time.Now().Add(5 * time.Second); provider.failures.Load() == 0; time.Sleep(10 * time.Millisecond) {
+		if time.Now().After(deadline) {
+			t.Fatal("the background refresh never ran")
+		}
+	}
+	if _, _, err := users.GetCurrentUser(ctx); err != nil || api.lastBearer() != "Bearer current-token" {
+		t.Fatalf("authorization = %q (error %v), want the current token after a failed refresh", api.lastBearer(), err)
 	}
 
 	provider.failing.Store(false)
-	if _, _, err := users.GetCurrentUser(ctx); err != nil {
-		t.Fatalf("API call after the provider recovered: %v", err)
+	waitForBearer(t, users, ctx, api, "Bearer refreshed-token-")
+}
+
+// stallingDelegatedTokenProvider blocks until released and ignores its context, like an exchange without a deadline.
+type stallingDelegatedTokenProvider struct {
+	calls   atomic.Int32
+	release chan struct{}
+}
+
+func (provider *stallingDelegatedTokenProvider) Authenticate(context.Context, *datadog.DelegatedTokenConfig) (*datadog.DelegatedTokenCredentials, error) {
+	provider.calls.Add(1)
+	<-provider.release
+	return nil, errors.New("released")
+}
+
+func TestDelegatedTokenStalledRefreshDoesNotHoldUpValidToken(t *testing.T) {
+	api := newRefreshTestAPI(t)
+	provider := &stallingDelegatedTokenProvider{release: make(chan struct{})}
+	t.Cleanup(func() { close(provider.release) })
+	credentials := &datadog.DelegatedTokenCredentials{DelegatedToken: "current-token", Expiration: time.Now().Add(time.Minute)}
+	users, ctx := refreshTestClient(api, provider, credentials)
+
+	for i := 0; i < 5; i++ {
+		requestCtx, cancel := context.WithTimeout(ctx, 2*time.Second)
+		_, _, err := users.GetCurrentUser(requestCtx)
+		cancel()
+		if err != nil || api.lastBearer() != "Bearer current-token" {
+			t.Fatalf("request %d: authorization = %q (error %v), want the valid token despite the stalled refresh", i, api.lastBearer(), err)
+		}
 	}
-	if got := api.lastBearer(); got != "Bearer refreshed-token-2" {
-		t.Fatalf("authorization = %q, want the token from the next successful refresh", got)
+	if provider.calls.Load() != 1 {
+		t.Fatalf("%d refreshes started, want requests to share the one in flight", provider.calls.Load())
+	}
+}
+
+func TestGetDelegatedTokenHonorsContextDeadline(t *testing.T) {
+	release := make(chan struct{})
+	server := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { <-release }))
+	t.Cleanup(server.Close)
+	t.Cleanup(func() { close(release) })
+
+	ctx, cancel := context.WithTimeout(delegatedTokenContext(server.URL), 200*time.Millisecond)
+	defer cancel()
+	start := time.Now()
+	_, err := datadog.GetDelegatedToken(ctx, testOrgUUID, "proof")
+	if !errors.Is(err, context.DeadlineExceeded) {
+		t.Fatalf("error = %v, want the context deadline", err)
+	}
+	if elapsed := time.Since(start); elapsed > 5*time.Second {
+		t.Fatalf("GetDelegatedToken returned after %s, want it bounded by the context", elapsed)
 	}
 }
 
