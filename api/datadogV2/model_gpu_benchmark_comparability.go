@@ -10,18 +10,20 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GpuBenchmarkComparability Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count.
+// GpuBenchmarkComparability Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
 type GpuBenchmarkComparability string
 
 // List of GpuBenchmarkComparability.
 const (
 	GPUBENCHMARKCOMPARABILITY_COMPARABLE       GpuBenchmarkComparability = "comparable"
 	GPUBENCHMARKCOMPARABILITY_SETTINGS_CHANGED GpuBenchmarkComparability = "settings_changed"
+	GPUBENCHMARKCOMPARABILITY_SOURCE_CHANGED   GpuBenchmarkComparability = "source_changed"
 )
 
 var allowedGpuBenchmarkComparabilityEnumValues = []GpuBenchmarkComparability{
 	GPUBENCHMARKCOMPARABILITY_COMPARABLE,
 	GPUBENCHMARKCOMPARABILITY_SETTINGS_CHANGED,
+	GPUBENCHMARKCOMPARABILITY_SOURCE_CHANGED,
 }
 
 // GetAllowedValues reeturns the list of possible values.

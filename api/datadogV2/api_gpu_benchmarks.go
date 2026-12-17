@@ -1632,6 +1632,149 @@ func (a *GPUBenchmarksApi) GetGPUBenchmarkSweep(ctx _context.Context, sweepId uu
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ImportGPUBenchmarkRunOptionalParameters holds optional parameters for ImportGPUBenchmarkRun.
+type ImportGPUBenchmarkRunOptionalParameters struct {
+	File *_io.Reader
+}
+
+// NewImportGPUBenchmarkRunOptionalParameters creates an empty struct for parameters.
+func NewImportGPUBenchmarkRunOptionalParameters() *ImportGPUBenchmarkRunOptionalParameters {
+	this := ImportGPUBenchmarkRunOptionalParameters{}
+	return &this
+}
+
+// WithFile sets the corresponding parameter name and returns the struct.
+func (r *ImportGPUBenchmarkRunOptionalParameters) WithFile(file _io.Reader) *ImportGPUBenchmarkRunOptionalParameters {
+	r.File = &file
+	return r
+}
+
+// ImportGPUBenchmarkRun Import a GPU benchmark run.
+// Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
+// Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
+// at most 16 MiB. The run is recorded as `completed` on the benchmark's current definition, with
+// `source` set to `imported`. Its `created_at` and `finished_at` are the file's `start_time` and
+// `end_time`. Imported runs have the summary's numbers only: no metrics during the run, request
+// distributions or captured deployment configuration. When the run settings match, comparing an
+// imported run with a run that was not imported reports `source_changed`, because they were
+// measured from different networks.
+//
+// The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
+// request, or ends in the future. An organization can import the same file only once: importing it
+// again returns 409.
+func (a *GPUBenchmarksApi) ImportGPUBenchmarkRun(ctx _context.Context, benchmarkId uuid.UUID, o ...ImportGPUBenchmarkRunOptionalParameters) (GpuBenchmarkRunResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPost
+		localVarPostBody    interface{}
+		localVarReturnValue GpuBenchmarkRunResponse
+		optionalParams      ImportGPUBenchmarkRunOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ImportGPUBenchmarkRunOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.ImportGPUBenchmarkRun"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.GPUBenchmarksApi.ImportGPUBenchmarkRun")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/gpu/benchmarks/{benchmark_id}/runs/import"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{benchmark_id}", _neturl.PathEscape(datadog.ParameterToString(benchmarkId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "multipart/form-data"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	formFile := datadog.FormFile{}
+	formFile.FormFileName = "file"
+	var localVarFile _io.Reader
+	if optionalParams.File != nil {
+		localVarFile = *optionalParams.File
+	}
+	if localVarFile != nil {
+		fbs, _ := _io.ReadAll(localVarFile)
+		formFile.FileBytes = fbs
+	}
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, &formFile)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 413 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // ListGPUBenchmarkDatasetsOptionalParameters holds optional parameters for ListGPUBenchmarkDatasets.
 type ListGPUBenchmarkDatasetsOptionalParameters struct {
 	PageLimit  *int64

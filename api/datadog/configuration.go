@@ -1282,6 +1282,7 @@ func NewConfiguration() *Configuration {
 			"v2.GetGPUBenchmarkDataset":                                 false,
 			"v2.GetGPUBenchmarkRun":                                     false,
 			"v2.GetGPUBenchmarkSweep":                                   false,
+			"v2.ImportGPUBenchmarkRun":                                  false,
 			"v2.ListGPUBenchmarkDatasets":                               false,
 			"v2.ListGPUBenchmarkRuns":                                   false,
 			"v2.ListGPUBenchmarks":                                      false,

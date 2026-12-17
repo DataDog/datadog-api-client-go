@@ -862,6 +862,7 @@
 //   - [GPUBenchmarksApi.GetGPUBenchmarkDataset]
 //   - [GPUBenchmarksApi.GetGPUBenchmarkRun]
 //   - [GPUBenchmarksApi.GetGPUBenchmarkSweep]
+//   - [GPUBenchmarksApi.ImportGPUBenchmarkRun]
 //   - [GPUBenchmarksApi.ListGPUBenchmarkDatasets]
 //   - [GPUBenchmarksApi.ListGPUBenchmarkRuns]
 //   - [GPUBenchmarksApi.ListGPUBenchmarkSweeps]

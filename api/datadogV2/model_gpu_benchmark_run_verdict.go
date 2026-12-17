@@ -14,7 +14,7 @@ import (
 
 // GpuBenchmarkRunVerdict The run compared with its benchmark's baseline or previous run. Only returned with a single run that has results.
 type GpuBenchmarkRunVerdict struct {
-	// Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count.
+	// Whether two runs measure the same thing. `settings_changed`: a field of the run definition differs; across benchmarks, only the workload and the request body count. `source_changed`: the settings match, but only one of the runs was imported, so they were measured from different networks.
 	Comparability GpuBenchmarkComparability `json:"comparability"`
 	// The run compared with.
 	ComparedWithRunId uuid.UUID `json:"compared_with_run_id"`
