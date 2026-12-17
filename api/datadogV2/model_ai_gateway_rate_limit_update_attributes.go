@@ -18,6 +18,8 @@ type AiGatewayRateLimitUpdateAttributes struct {
 	InputTokensPerMinute datadog.NullableInt64 `json:"input_tokens_per_minute,omitempty"`
 	// Action taken when request rate exceeds the limit.
 	Mode *AiGatewayRateLimitMode `json:"mode,omitempty"`
+	// Replaces the tags added to the rate limit's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+	MonitorTags datadog.NullableList[string] `json:"monitor_tags,omitempty"`
 	// Rate limit name.
 	Name *string `json:"name,omitempty"`
 	// Set to 0 to remove the output token limit. Null is ignored. At least one limit, per-minute or in `window_limits`, must remain.
@@ -186,6 +188,45 @@ func (o *AiGatewayRateLimitUpdateAttributes) HasMode() bool {
 // SetMode gets a reference to the given AiGatewayRateLimitMode and assigns it to the Mode field.
 func (o *AiGatewayRateLimitUpdateAttributes) SetMode(v AiGatewayRateLimitMode) {
 	o.Mode = &v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AiGatewayRateLimitUpdateAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags.Get() == nil {
+		var ret []string
+		return ret
+	}
+	return *o.MonitorTags.Get()
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AiGatewayRateLimitUpdateAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MonitorTags.Get(), o.MonitorTags.IsSet()
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitUpdateAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags.IsSet()
+}
+
+// SetMonitorTags gets a reference to the given datadog.NullableList[string] and assigns it to the MonitorTags field.
+func (o *AiGatewayRateLimitUpdateAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags.Set(&v)
+}
+
+// SetMonitorTagsNil sets the value for MonitorTags to be an explicit nil.
+func (o *AiGatewayRateLimitUpdateAttributes) SetMonitorTagsNil() {
+	o.MonitorTags.Set(nil)
+}
+
+// UnsetMonitorTags ensures that no value is present for MonitorTags, not even an explicit nil.
+func (o *AiGatewayRateLimitUpdateAttributes) UnsetMonitorTags() {
+	o.MonitorTags.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -448,6 +489,9 @@ func (o AiGatewayRateLimitUpdateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Mode != nil {
 		toSerialize["mode"] = o.Mode
 	}
+	if o.MonitorTags.IsSet() {
+		toSerialize["monitor_tags"] = o.MonitorTags.Get()
+	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
@@ -483,6 +527,7 @@ func (o *AiGatewayRateLimitUpdateAttributes) UnmarshalJSON(bytes []byte) (err er
 		Enabled                 *bool                           `json:"enabled,omitempty"`
 		InputTokensPerMinute    datadog.NullableInt64           `json:"input_tokens_per_minute,omitempty"`
 		Mode                    *AiGatewayRateLimitMode         `json:"mode,omitempty"`
+		MonitorTags             datadog.NullableList[string]    `json:"monitor_tags,omitempty"`
 		Name                    *string                         `json:"name,omitempty"`
 		OutputTokensPerMinute   datadog.NullableInt64           `json:"output_tokens_per_minute,omitempty"`
 		RequestsPerMinute       datadog.NullableInt64           `json:"requests_per_minute,omitempty"`
@@ -496,7 +541,7 @@ func (o *AiGatewayRateLimitUpdateAttributes) UnmarshalJSON(bytes []byte) (err er
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "enabled", "input_tokens_per_minute", "mode", "name", "output_tokens_per_minute", "requests_per_minute", "tags", "team_id", "user_id", "window_limits"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "enabled", "input_tokens_per_minute", "mode", "monitor_tags", "name", "output_tokens_per_minute", "requests_per_minute", "tags", "team_id", "user_id", "window_limits"})
 	} else {
 		return err
 	}
@@ -510,6 +555,7 @@ func (o *AiGatewayRateLimitUpdateAttributes) UnmarshalJSON(bytes []byte) (err er
 	} else {
 		o.Mode = all.Mode
 	}
+	o.MonitorTags = all.MonitorTags
 	o.Name = all.Name
 	o.OutputTokensPerMinute = all.OutputTokensPerMinute
 	o.RequestsPerMinute = all.RequestsPerMinute
