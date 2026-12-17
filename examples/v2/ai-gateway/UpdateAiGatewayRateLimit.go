@@ -20,11 +20,15 @@ func main() {
 				CostMicrocentsPerMinute: *datadog.NewNullableInt64(nil),
 				InputTokensPerMinute:    *datadog.NewNullableInt64(nil),
 				Mode:                    datadogV2.AIGATEWAYRATELIMITMODE_ALERT.Ptr(),
-				OutputTokensPerMinute:   *datadog.NewNullableInt64(nil),
-				RequestsPerMinute:       *datadog.NewNullableInt64(nil),
-				Tags:                    nil,
-				TeamId:                  *datadog.NewNullableString(nil),
-				UserId:                  *datadog.NewNullableString(nil),
+				MonitorTags: *datadog.NewNullableList(&[]string{
+					"team:ml-platform",
+					"env:prod",
+				}),
+				OutputTokensPerMinute: *datadog.NewNullableInt64(nil),
+				RequestsPerMinute:     *datadog.NewNullableInt64(nil),
+				Tags:                  nil,
+				TeamId:                *datadog.NewNullableString(nil),
+				UserId:                *datadog.NewNullableString(nil),
 				WindowLimits: []datadogV2.AiGatewayRateLimitWindowLimit{
 					{
 						Amount: 2000000000,

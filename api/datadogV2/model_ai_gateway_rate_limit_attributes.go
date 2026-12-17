@@ -31,6 +31,8 @@ type AiGatewayRateLimitAttributes struct {
 	Mode AiGatewayRateLimitMode `json:"mode"`
 	// Datadog monitor that alerts on this rule. Null until one is provisioned.
 	MonitorId datadog.NullableInt64 `json:"monitor_id,omitempty"`
+	// Tags added to the rate limit's Datadog monitor. Empty when there are none.
+	MonitorTags []string `json:"monitor_tags,omitempty"`
 	// Rate limit name.
 	Name string `json:"name"`
 	// Maximum output tokens per rolling minute shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit output tokens.
@@ -321,6 +323,34 @@ func (o *AiGatewayRateLimitAttributes) SetMonitorIdNil() {
 // UnsetMonitorId ensures that no value is present for MonitorId, not even an explicit nil.
 func (o *AiGatewayRateLimitAttributes) UnsetMonitorId() {
 	o.MonitorId.Unset()
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags == nil {
+		var ret []string
+		return ret
+	}
+	return o.MonitorTags
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil || o.MonitorTags == nil {
+		return nil, false
+	}
+	return &o.MonitorTags, true
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags != nil
+}
+
+// SetMonitorTags gets a reference to the given []string and assigns it to the MonitorTags field.
+func (o *AiGatewayRateLimitAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags = v
 }
 
 // GetName returns the Name field value.
@@ -721,6 +751,9 @@ func (o AiGatewayRateLimitAttributes) MarshalJSON() ([]byte, error) {
 	if o.MonitorId.IsSet() {
 		toSerialize["monitor_id"] = o.MonitorId.Get()
 	}
+	if o.MonitorTags != nil {
+		toSerialize["monitor_tags"] = o.MonitorTags
+	}
 	toSerialize["name"] = o.Name
 	if o.OutputTokensPerMinute.IsSet() {
 		toSerialize["output_tokens_per_minute"] = o.OutputTokensPerMinute.Get()
@@ -768,6 +801,7 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		IsTemplate              *bool                             `json:"is_template"`
 		Mode                    *AiGatewayRateLimitMode           `json:"mode"`
 		MonitorId               datadog.NullableInt64             `json:"monitor_id,omitempty"`
+		MonitorTags             []string                          `json:"monitor_tags,omitempty"`
 		Name                    *string                           `json:"name"`
 		OutputTokensPerMinute   datadog.NullableInt64             `json:"output_tokens_per_minute,omitempty"`
 		RequestsPerMinute       datadog.NullableInt64             `json:"requests_per_minute,omitempty"`
@@ -823,7 +857,7 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "monitor_tags", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
 	} else {
 		return err
 	}
@@ -841,6 +875,7 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		o.Mode = *all.Mode
 	}
 	o.MonitorId = all.MonitorId
+	o.MonitorTags = all.MonitorTags
 	o.Name = *all.Name
 	o.OutputTokensPerMinute = all.OutputTokensPerMinute
 	o.RequestsPerMinute = all.RequestsPerMinute
