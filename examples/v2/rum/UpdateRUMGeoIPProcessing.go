@@ -14,13 +14,16 @@ import (
 )
 
 func main() {
+	// there is a valid "rum_application" in the system
+	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
+
 	body := datadogV2.RUMGeoIPProcessingUpdateRequest{
 		Data: datadogV2.RUMGeoIPProcessingUpdateData{
 			Attributes: datadogV2.RUMGeoIPProcessingUpdateAttributes{
 				RemoveGeo: datadog.PtrBool(false),
 				RemoveIp:  datadog.PtrBool(true),
 			},
-			Id:   uuid.MustParse("abcd1234-0000-0000-abcd-1234abcd5678"),
+			Id:   RumApplicationDataID,
 			Type: datadogV2.RUMGEOIPPROCESSINGTYPE_RUM_GEOIP_PROCESSING,
 		},
 	}
@@ -29,7 +32,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMApi(apiClient)
-	resp, r, err := api.UpdateRUMGeoIPProcessing(ctx, uuid.MustParse("9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d"), body)
+	resp, r, err := api.UpdateRUMGeoIPProcessing(ctx, RumApplicationDataID, body)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMApi.UpdateRUMGeoIPProcessing`: %v\n", err)
