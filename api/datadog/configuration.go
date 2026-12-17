@@ -1525,6 +1525,7 @@ func NewConfiguration() *Configuration {
 			"v2.StarModelLabProject":                                    false,
 			"v2.UnpinModelLabRun":                                       false,
 			"v2.UnstarModelLabProject":                                  false,
+			"v2.UpdateModelLabRun":                                      false,
 			"v2.CreateMonitorUserTemplate":                              false,
 			"v2.DeleteMonitorUserTemplate":                              false,
 			"v2.GetMonitorUserTemplate":                                 false,
