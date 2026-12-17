@@ -1896,13 +1896,53 @@ func (c *Configuration) IsUnstableOperationEnabled(operation string) bool {
 	return false
 }
 
+func agentUserAgentComment() string {
+	rules := [...]struct {
+		name    string
+		truthy  []string
+		present []string
+	}{
+		{"claude-code", []string{"CLAUDECODE", "CLAUDE_CODE"}, nil},
+		{"cursor", []string{"CURSOR_AGENT"}, []string{"CURSOR_TRACE_ID"}},
+		{"codex", []string{"CODEX", "OPENAI_CODEX"}, []string{"CODEX_SESSION_ID", "CODEX_THREAD_ID", "CODEX_VERSION", "CODEX_SANDBOX", "CODEX_CI"}},
+		{"opencode", []string{"OPENCODE"}, nil},
+		{"aider", []string{"AIDER"}, nil},
+		{"cline", []string{"CLINE"}, nil},
+		{"windsurf", []string{"WINDSURF_AGENT"}, nil},
+		{"github-copilot", []string{"GITHUB_COPILOT", "COPILOT_CLI"}, []string{"COPILOT_AGENT_SESSION_ID"}},
+		{"amazon-q", []string{"AMAZON_Q", "AWS_Q_DEVELOPER"}, nil},
+		{"gemini-code", []string{"GEMINI_CODE_ASSIST"}, nil},
+		{"gemini-cli", []string{"GEMINI_CLI"}, nil},
+		{"sourcegraph-cody", []string{"SRC_CODY"}, nil},
+		{"pi-dev", []string{"PI_CODING_AGENT"}, nil},
+		{"devin", nil, []string{"DEVIN_SESSION_ID"}},
+		{"hermes", []string{"HERMES_AGENT"}, nil},
+		{"generic-agent", []string{"AGENT"}, nil},
+	}
+	for _, rule := range rules {
+		for _, key := range rule.truthy {
+			value := os.Getenv(key)
+			if value == "1" || strings.EqualFold(value, "true") {
+				return "; ai-agent " + rule.name
+			}
+		}
+		for _, key := range rule.present {
+			if os.Getenv(key) != "" {
+				return "; ai-agent " + rule.name
+			}
+		}
+	}
+	return ""
+}
+
 func GetUserAgent() string {
 	return fmt.Sprintf(
-		"datadog-api-client-go/%s (go %s; os %s; arch %s)",
+		"datadog-api-client-go/%s (go %s; os %s; arch %s%s)",
 		client.Version,
 		runtime.Version(),
 		runtime.GOOS,
 		runtime.GOARCH,
+		agentUserAgentComment(),
 	)
 }
 
