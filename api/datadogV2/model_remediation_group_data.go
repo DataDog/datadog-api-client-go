@@ -12,11 +12,12 @@ import (
 
 // RemediationGroupData A remediation group.
 type RemediationGroupData struct {
-	// Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
-	// `image_update`, depending on its grouping definition.
+	// Attributes of a remediation group. Each group includes one remediation details object, which describes the
+	// change to make: `package_update` for library vulnerabilities, or `image_update` for host and container
+	// vulnerabilities.
 	Attributes RemediationGroupAttributes `json:"attributes"`
-	// Remediation key of the group: the grouping definition ID, a colon, and the group's dimensions
-	// encoded in base64url. It identifies the group across searches.
+	// Unique identifier of the group, which stays the same across searches. The get remediation group
+	// endpoint takes it as `remediation_group_id`. Treat it as an opaque string.
 	Id string `json:"id"`
 	// Relationships of a remediation group.
 	Relationships RemediationGroupRelationships `json:"relationships"`

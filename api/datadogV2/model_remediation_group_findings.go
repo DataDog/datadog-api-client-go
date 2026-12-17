@@ -15,14 +15,8 @@ type RemediationGroupFindings struct {
 	// Number of the group's findings for each value of their `@severity` attribute. The response includes every
 	// level, including levels with a count of zero.
 	BySeverity RemediationGroupFindingsBySeverity `json:"by_severity"`
-	// Query that selects exactly the findings that the counts cover, to use with the
+	// Query to list the findings that the remediation group contains, to use with the
 	// [search security findings endpoint](https://docs.datadoghq.com/api/latest/security-monitoring/#search-security-findings).
-	// It contains the grouping definition's search, the `@finding_type` it covers, and one exact term for each
-	// field that identifies the group, such as `repository_id`, `ecosystem`, and `package_name` for
-	// `package_update`. It searches for `@status:auto_closed` findings when the counts are of auto-closed
-	// findings. For `cloudvm.image_update`, it matches findings with no `@git.repository_id` when
-	// `repository_id` is `unknown`, and matches `grouping_location` against `@code_location.filename`, or
-	// against `@container_image.repository` for findings with no file.
 	Query string `json:"query"`
 	// Number of findings in the group.
 	Total int64 `json:"total"`

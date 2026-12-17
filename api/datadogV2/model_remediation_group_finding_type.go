@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// RemediationGroupFindingType Value of the findings' `@finding_type` attribute that a grouping definition covers.
+// RemediationGroupFindingType Value of the findings' `@finding_type` attribute that a remediation group covers.
 type RemediationGroupFindingType string
 
 // List of RemediationGroupFindingType.

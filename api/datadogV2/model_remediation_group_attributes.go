@@ -10,23 +10,26 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// RemediationGroupAttributes Attributes of a remediation group. Each group includes one remediation kind object, `package_update` or
-// `image_update`, depending on its grouping definition.
+// RemediationGroupAttributes Attributes of a remediation group. Each group includes one remediation details object, which describes the
+// change to make: `package_update` for library vulnerabilities, or `image_update` for host and container
+// vulnerabilities.
 type RemediationGroupAttributes struct {
 	// UUID of the user assigned to the group's case. Omitted when the group has no case or no assignee.
 	AssigneeId *string `json:"assignee_id,omitempty"`
 	// The group's findings details.
 	Findings RemediationGroupFindings `json:"findings"`
-	// Grouping definition that formed the group: `sca.package_update` or `cloudvm.image_update`.
+	// Identifier of the type of group: `sca.package_update` for library vulnerabilities, or
+	// `cloudvm.image_update` for host and container vulnerabilities. The group's remediation
+	// details object, `package_update` or `image_update`, describes the change to make.
 	GroupingDefinitionId string `json:"grouping_definition_id"`
-	// A container image, base image, or package to upgrade, for a group of host and container vulnerabilities
-	// (`cloudvm.image_update`). The group gathers the open vulnerabilities of running production images that have
-	// a fix available, and groups them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
+	// A container image, base image, or package to upgrade, for a group of host and container vulnerabilities. The
+	// group gathers the open vulnerabilities of running production images that have a fix available, and groups
+	// them by `repository_id`, `grouping_location`, `remediation_kind`, and `action`.
 	ImageUpdate *RemediationGroupImageUpdate `json:"image_update,omitempty"`
 	// Who should fix the group: the code owners of the group's findings, from their `@git.codeowners` attribute,
 	// and their Datadog teams, from their `team` tag. A group with no owners has empty `items` and a `total` of 0.
 	Owners RemediationGroupOwners `json:"owners"`
-	// A package to update in a repository, for a group of library vulnerabilities (`sca.package_update`). The group
+	// A package to update in a repository, for a group of library vulnerabilities. The group
 	// gathers the open vulnerabilities of direct dependencies that have a recommended fix, and groups them by
 	// `@git.repository_id`, `@vulnerability.stack.ecosystem`, and `@remediation.recommended.name`.
 	PackageUpdate *RemediationGroupPackageUpdate `json:"package_update,omitempty"`
