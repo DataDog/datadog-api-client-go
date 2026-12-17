@@ -12,7 +12,9 @@ import (
 
 // CaseUpdateCommentAttributes Attributes for updating a comment.
 type CaseUpdateCommentAttributes struct {
-	// The updated comment message.
+	// UUIDs of attachments to link to the comment. The attachments must already be uploaded to the work item. Attachments already linked to the comment are preserved.
+	AttachmentIds []string `json:"attachment_ids,omitempty"`
+	// The updated comment message. Supports Markdown formatting. The maximum length is 20,000 characters.
 	Comment string `json:"comment"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -35,6 +37,34 @@ func NewCaseUpdateCommentAttributes(comment string) *CaseUpdateCommentAttributes
 func NewCaseUpdateCommentAttributesWithDefaults() *CaseUpdateCommentAttributes {
 	this := CaseUpdateCommentAttributes{}
 	return &this
+}
+
+// GetAttachmentIds returns the AttachmentIds field value if set, zero value otherwise.
+func (o *CaseUpdateCommentAttributes) GetAttachmentIds() []string {
+	if o == nil || o.AttachmentIds == nil {
+		var ret []string
+		return ret
+	}
+	return o.AttachmentIds
+}
+
+// GetAttachmentIdsOk returns a tuple with the AttachmentIds field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseUpdateCommentAttributes) GetAttachmentIdsOk() (*[]string, bool) {
+	if o == nil || o.AttachmentIds == nil {
+		return nil, false
+	}
+	return &o.AttachmentIds, true
+}
+
+// HasAttachmentIds returns a boolean if a field has been set.
+func (o *CaseUpdateCommentAttributes) HasAttachmentIds() bool {
+	return o != nil && o.AttachmentIds != nil
+}
+
+// SetAttachmentIds gets a reference to the given []string and assigns it to the AttachmentIds field.
+func (o *CaseUpdateCommentAttributes) SetAttachmentIds(v []string) {
+	o.AttachmentIds = v
 }
 
 // GetComment returns the Comment field value.
@@ -66,6 +96,9 @@ func (o CaseUpdateCommentAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.AttachmentIds != nil {
+		toSerialize["attachment_ids"] = o.AttachmentIds
+	}
 	toSerialize["comment"] = o.Comment
 
 	for key, value := range o.AdditionalProperties {
@@ -77,7 +110,8 @@ func (o CaseUpdateCommentAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CaseUpdateCommentAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Comment *string `json:"comment"`
+		AttachmentIds []string `json:"attachment_ids,omitempty"`
+		Comment       *string  `json:"comment"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -87,10 +121,11 @@ func (o *CaseUpdateCommentAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"comment"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attachment_ids", "comment"})
 	} else {
 		return err
 	}
+	o.AttachmentIds = all.AttachmentIds
 	o.Comment = *all.Comment
 
 	if len(additionalProperties) > 0 {

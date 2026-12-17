@@ -15,6 +15,9 @@ func main() {
 	body := datadogV2.CaseUpdateCommentRequest{
 		Data: datadogV2.CaseUpdateComment{
 			Attributes: datadogV2.CaseUpdateCommentAttributes{
+				AttachmentIds: []string{
+					"aeadc05e-98a8-11ec-ac2c-da7ad0900002",
+				},
 				Comment: "Updated comment text",
 			},
 			Type: datadogV2.CASERESOURCETYPE_CASE,
