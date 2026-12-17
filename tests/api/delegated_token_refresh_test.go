@@ -16,9 +16,10 @@ import (
 )
 
 type refreshTestProvider struct {
-	calls   atomic.Int32
-	failing atomic.Bool
-	release chan struct{}
+	calls    atomic.Int32
+	failing  atomic.Bool
+	release  chan struct{}
+	lifetime time.Duration
 }
 
 func (provider *refreshTestProvider) Authenticate(ctx context.Context, config *datadog.DelegatedTokenConfig) (*datadog.DelegatedTokenCredentials, error) {
@@ -36,8 +37,15 @@ func (provider *refreshTestProvider) Authenticate(ctx context.Context, config *d
 	return &datadog.DelegatedTokenCredentials{
 		OrgUUID:        config.OrgUUID,
 		DelegatedToken: fmt.Sprintf("refreshed-token-%d", call),
-		Expiration:     time.Now().Add(15 * time.Minute),
+		Expiration:     time.Now().Add(provider.tokenLifetime()),
 	}, nil
+}
+
+func (provider *refreshTestProvider) tokenLifetime() time.Duration {
+	if provider.lifetime == 0 {
+		return 15 * time.Minute
+	}
+	return provider.lifetime
 }
 
 type refreshTestAPI struct {
@@ -106,6 +114,30 @@ func TestDelegatedTokenRefreshesBeforeExpiry(t *testing.T) {
 				t.Fatalf("authorization = %q with %d refreshes, want %q with %d", got, provider.calls.Load(), want, wantCalls)
 			}
 		})
+	}
+}
+
+func TestDelegatedTokenShortLivedTokenIsReusedUntilItsLastQuarter(t *testing.T) {
+	api := newRefreshTestAPI(t)
+	// Shorter than the two-minute window, so a fixed window would re-exchange on every request.
+	provider := &refreshTestProvider{lifetime: 2 * time.Second}
+	users, ctx := refreshTestClient(api, provider, &datadog.DelegatedTokenCredentials{})
+
+	for i := 0; i < 3; i++ {
+		if _, _, err := users.GetCurrentUser(ctx); err != nil {
+			t.Fatalf("API call %d: %v", i, err)
+		}
+	}
+	if provider.calls.Load() != 1 || api.lastBearer() != "Bearer refreshed-token-1" {
+		t.Fatalf("%d exchanges for three requests, want one token reused", provider.calls.Load())
+	}
+
+	time.Sleep(1700 * time.Millisecond)
+	if _, _, err := users.GetCurrentUser(ctx); err != nil {
+		t.Fatalf("API call in the last quarter: %v", err)
+	}
+	if provider.calls.Load() != 2 || api.lastBearer() != "Bearer refreshed-token-2" {
+		t.Fatalf("%d exchanges after the token entered its last quarter, want a refresh", provider.calls.Load())
 	}
 }
 
