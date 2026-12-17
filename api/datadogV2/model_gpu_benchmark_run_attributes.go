@@ -45,12 +45,16 @@ type GpuBenchmarkRunAttributes struct {
 	// `gpu_type` with `type`. Not part of the run definition. On update, it replaces the
 	// declared GPUs as a whole, and `{}` clears them.
 	Gpu *GpuBenchmarkGpu `json:"gpu,omitempty"`
+	// When an imported run was imported. Its `created_at` and `finished_at` are when it ran.
+	ImportedAt *time.Time `json:"imported_at,omitempty"`
 	// Where runs execute. Part of the run definition.
 	Location GpuBenchmarkLocation `json:"location"`
 	// The run is stopped if it lasts longer.
 	MaxDurationSeconds int64 `json:"max_duration_seconds"`
 	// Why the run failed, was invalid or timed out.
 	Reason *string `json:"reason,omitempty"`
+	// Who ran the run: `datadog` from Datadog's infrastructure, `cluster` in your cluster through its Private Action Runner, or `imported`: run by you and imported from its AIPerf summary.
+	Source *GpuBenchmarkRunSource `json:"source,omitempty"`
 	// Status of a run. `queued`, `applying`, `running` and `collecting` are in progress; `completed`, `cancelled`, `failed`, `invalid` and `timeout` are final.
 	Status GpuBenchmarkRunStatus `json:"status"`
 	// Results of a run, once recorded: latencies in milliseconds, throughput per second.
@@ -389,6 +393,34 @@ func (o *GpuBenchmarkRunAttributes) SetGpu(v GpuBenchmarkGpu) {
 	o.Gpu = &v
 }
 
+// GetImportedAt returns the ImportedAt field value if set, zero value otherwise.
+func (o *GpuBenchmarkRunAttributes) GetImportedAt() time.Time {
+	if o == nil || o.ImportedAt == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.ImportedAt
+}
+
+// GetImportedAtOk returns a tuple with the ImportedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GpuBenchmarkRunAttributes) GetImportedAtOk() (*time.Time, bool) {
+	if o == nil || o.ImportedAt == nil {
+		return nil, false
+	}
+	return o.ImportedAt, true
+}
+
+// HasImportedAt returns a boolean if a field has been set.
+func (o *GpuBenchmarkRunAttributes) HasImportedAt() bool {
+	return o != nil && o.ImportedAt != nil
+}
+
+// SetImportedAt gets a reference to the given time.Time and assigns it to the ImportedAt field.
+func (o *GpuBenchmarkRunAttributes) SetImportedAt(v time.Time) {
+	o.ImportedAt = &v
+}
+
 // GetLocation returns the Location field value.
 func (o *GpuBenchmarkRunAttributes) GetLocation() GpuBenchmarkLocation {
 	if o == nil {
@@ -461,6 +493,34 @@ func (o *GpuBenchmarkRunAttributes) HasReason() bool {
 // SetReason gets a reference to the given string and assigns it to the Reason field.
 func (o *GpuBenchmarkRunAttributes) SetReason(v string) {
 	o.Reason = &v
+}
+
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *GpuBenchmarkRunAttributes) GetSource() GpuBenchmarkRunSource {
+	if o == nil || o.Source == nil {
+		var ret GpuBenchmarkRunSource
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GpuBenchmarkRunAttributes) GetSourceOk() (*GpuBenchmarkRunSource, bool) {
+	if o == nil || o.Source == nil {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *GpuBenchmarkRunAttributes) HasSource() bool {
+	return o != nil && o.Source != nil
+}
+
+// SetSource gets a reference to the given GpuBenchmarkRunSource and assigns it to the Source field.
+func (o *GpuBenchmarkRunAttributes) SetSource(v GpuBenchmarkRunSource) {
+	o.Source = &v
 }
 
 // GetStatus returns the Status field value.
@@ -713,10 +773,20 @@ func (o GpuBenchmarkRunAttributes) MarshalJSON() ([]byte, error) {
 	if o.Gpu != nil {
 		toSerialize["gpu"] = o.Gpu
 	}
+	if o.ImportedAt != nil {
+		if o.ImportedAt.Nanosecond() == 0 {
+			toSerialize["imported_at"] = o.ImportedAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["imported_at"] = o.ImportedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
+	}
 	toSerialize["location"] = o.Location
 	toSerialize["max_duration_seconds"] = o.MaxDurationSeconds
 	if o.Reason != nil {
 		toSerialize["reason"] = o.Reason
+	}
+	if o.Source != nil {
+		toSerialize["source"] = o.Source
 	}
 	toSerialize["status"] = o.Status
 	if o.Summary != nil {
@@ -761,9 +831,11 @@ func (o *GpuBenchmarkRunAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		Endpoint           *GpuBenchmarkEndpoint         `json:"endpoint"`
 		FinishedAt         *time.Time                    `json:"finished_at,omitempty"`
 		Gpu                *GpuBenchmarkGpu              `json:"gpu,omitempty"`
+		ImportedAt         *time.Time                    `json:"imported_at,omitempty"`
 		Location           *GpuBenchmarkLocation         `json:"location"`
 		MaxDurationSeconds *int64                        `json:"max_duration_seconds"`
 		Reason             *string                       `json:"reason,omitempty"`
+		Source             *GpuBenchmarkRunSource        `json:"source,omitempty"`
 		Status             *GpuBenchmarkRunStatus        `json:"status"`
 		Summary            *GpuBenchmarkRunSummary       `json:"summary,omitempty"`
 		SweepId            *uuid.UUID                    `json:"sweep_id,omitempty"`
@@ -808,7 +880,7 @@ func (o *GpuBenchmarkRunAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"benchmark_id", "cancel_requested_at", "cost", "created_at", "created_by", "definition_version", "deployment", "deployment_config", "endpoint", "finished_at", "gpu", "location", "max_duration_seconds", "reason", "status", "summary", "sweep_id", "tags", "targets", "updated_at", "verdict", "workload"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"benchmark_id", "cancel_requested_at", "cost", "created_at", "created_by", "definition_version", "deployment", "deployment_config", "endpoint", "finished_at", "gpu", "imported_at", "location", "max_duration_seconds", "reason", "source", "status", "summary", "sweep_id", "tags", "targets", "updated_at", "verdict", "workload"})
 	} else {
 		return err
 	}
@@ -840,12 +912,18 @@ func (o *GpuBenchmarkRunAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Gpu = all.Gpu
+	o.ImportedAt = all.ImportedAt
 	if all.Location.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
 	o.Location = *all.Location
 	o.MaxDurationSeconds = *all.MaxDurationSeconds
 	o.Reason = all.Reason
+	if all.Source != nil && !all.Source.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.Source = all.Source
+	}
 	if !all.Status.IsValid() {
 		hasInvalidField = true
 	} else {
