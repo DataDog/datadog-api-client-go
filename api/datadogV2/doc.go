@@ -1146,6 +1146,7 @@
 //   - [ModelLabAPIApi.StarModelLabProject]
 //   - [ModelLabAPIApi.UnpinModelLabRun]
 //   - [ModelLabAPIApi.UnstarModelLabProject]
+//   - [ModelLabAPIApi.UpdateModelLabRun]
 //   - [MonitorsApi.CreateMonitorConfigPolicy]
 //   - [MonitorsApi.CreateMonitorNotificationRule]
 //   - [MonitorsApi.CreateMonitorUserTemplate]
