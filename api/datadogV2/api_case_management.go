@@ -485,7 +485,7 @@ func (a *CaseManagementApi) BulkUpdateCases(ctx _context.Context, body CaseBulkU
 }
 
 // CommentCase Comment case.
-// Add a comment to a work item.
+// Add a comment to a work item. To reply to a thread, set `parent_cell_id`. You can also mention users with `mentioned_users_uuids`, link attachments already uploaded to the work item with `attachment_ids`, and store client metadata with `action_metadata`.
 func (a *CaseManagementApi) CommentCase(ctx _context.Context, caseId string, body CaseCommentRequest) (TimelineResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -3311,6 +3311,7 @@ type ListCaseTimelineOptionalParameters struct {
 	PageSize      *int64
 	PageNumber    *int64
 	SortAscending *bool
+	ParentCellId  *string
 }
 
 // NewListCaseTimelineOptionalParameters creates an empty struct for parameters.
@@ -3337,8 +3338,14 @@ func (r *ListCaseTimelineOptionalParameters) WithSortAscending(sortAscending boo
 	return r
 }
 
+// WithParentCellId sets the corresponding parameter name and returns the struct.
+func (r *ListCaseTimelineOptionalParameters) WithParentCellId(parentCellId string) *ListCaseTimelineOptionalParameters {
+	r.ParentCellId = &parentCellId
+	return r
+}
+
 // ListCaseTimeline Get case timeline.
-// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination and sort order.
+// Returns the timeline of events for a work item, including comments, status changes, and other activity. Supports pagination, sort order, and listing direct replies to a root timeline cell with `parent_cell_id`.
 func (a *CaseManagementApi) ListCaseTimeline(ctx _context.Context, caseId string, o ...ListCaseTimelineOptionalParameters) (TimelineResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -3373,6 +3380,9 @@ func (a *CaseManagementApi) ListCaseTimeline(ctx _context.Context, caseId string
 	}
 	if optionalParams.SortAscending != nil {
 		localVarQueryParams.Add("sort[ascending]", datadog.ParameterToString(*optionalParams.SortAscending, ""))
+	}
+	if optionalParams.ParentCellId != nil {
+		localVarQueryParams.Add("parent_cell_id", datadog.ParameterToString(*optionalParams.ParentCellId, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -4737,7 +4747,7 @@ func (a *CaseManagementApi) UpdateCaseAutomationRule(ctx _context.Context, proje
 }
 
 // UpdateCaseComment Update case comment.
-// Updates the text content of an existing comment on a work item timeline. The comment is identified by its cell ID.
+// Updates the text content of an existing comment on a work item timeline. To link attachments already uploaded to the work item, set `attachment_ids`. The comment is identified by its cell ID.
 func (a *CaseManagementApi) UpdateCaseComment(ctx _context.Context, caseId string, cellId string, body CaseUpdateCommentRequest) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodPut

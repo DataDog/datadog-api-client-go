@@ -12,6 +12,8 @@ import (
 
 // TimelineCellContentComment The content of a comment timeline cell.
 type TimelineCellContentComment struct {
+	// Attachments linked to the comment.
+	Attachments []TimelineCellContentCommentAttachment `json:"attachments,omitempty"`
 	// The text content of the comment. Supports Markdown formatting.
 	Message string `json:"message"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -35,6 +37,34 @@ func NewTimelineCellContentComment(message string) *TimelineCellContentComment {
 func NewTimelineCellContentCommentWithDefaults() *TimelineCellContentComment {
 	this := TimelineCellContentComment{}
 	return &this
+}
+
+// GetAttachments returns the Attachments field value if set, zero value otherwise.
+func (o *TimelineCellContentComment) GetAttachments() []TimelineCellContentCommentAttachment {
+	if o == nil || o.Attachments == nil {
+		var ret []TimelineCellContentCommentAttachment
+		return ret
+	}
+	return o.Attachments
+}
+
+// GetAttachmentsOk returns a tuple with the Attachments field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TimelineCellContentComment) GetAttachmentsOk() (*[]TimelineCellContentCommentAttachment, bool) {
+	if o == nil || o.Attachments == nil {
+		return nil, false
+	}
+	return &o.Attachments, true
+}
+
+// HasAttachments returns a boolean if a field has been set.
+func (o *TimelineCellContentComment) HasAttachments() bool {
+	return o != nil && o.Attachments != nil
+}
+
+// SetAttachments gets a reference to the given []TimelineCellContentCommentAttachment and assigns it to the Attachments field.
+func (o *TimelineCellContentComment) SetAttachments(v []TimelineCellContentCommentAttachment) {
+	o.Attachments = v
 }
 
 // GetMessage returns the Message field value.
@@ -66,6 +96,9 @@ func (o TimelineCellContentComment) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Attachments != nil {
+		toSerialize["attachments"] = o.Attachments
+	}
 	toSerialize["message"] = o.Message
 
 	for key, value := range o.AdditionalProperties {
@@ -77,7 +110,8 @@ func (o TimelineCellContentComment) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *TimelineCellContentComment) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Message *string `json:"message"`
+		Attachments []TimelineCellContentCommentAttachment `json:"attachments,omitempty"`
+		Message     *string                                `json:"message"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -87,10 +121,11 @@ func (o *TimelineCellContentComment) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"message"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attachments", "message"})
 	} else {
 		return err
 	}
+	o.Attachments = all.Attachments
 	o.Message = *all.Message
 
 	if len(additionalProperties) > 0 {
