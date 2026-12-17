@@ -639,6 +639,7 @@ type ListWorkflowsOptionalParameters struct {
 	Page                     *int64
 	Sort                     *string
 	FilterQuery              *string
+	FilterSearch             *string
 	FilterTriggerIds         *[]string
 	FilterIncludeUnpublished *bool
 	FilterIncludeSpecs       *bool
@@ -671,6 +672,12 @@ func (r *ListWorkflowsOptionalParameters) WithSort(sort string) *ListWorkflowsOp
 // WithFilterQuery sets the corresponding parameter name and returns the struct.
 func (r *ListWorkflowsOptionalParameters) WithFilterQuery(filterQuery string) *ListWorkflowsOptionalParameters {
 	r.FilterQuery = &filterQuery
+	return r
+}
+
+// WithFilterSearch sets the corresponding parameter name and returns the struct.
+func (r *ListWorkflowsOptionalParameters) WithFilterSearch(filterSearch string) *ListWorkflowsOptionalParameters {
+	r.FilterSearch = &filterSearch
 	return r
 }
 
@@ -730,6 +737,9 @@ func (a *WorkflowAutomationApi) ListWorkflows(ctx _context.Context, o ...ListWor
 	}
 	if optionalParams.FilterQuery != nil {
 		localVarQueryParams.Add("filter[query]", datadog.ParameterToString(*optionalParams.FilterQuery, ""))
+	}
+	if optionalParams.FilterSearch != nil {
+		localVarQueryParams.Add("filter[search]", datadog.ParameterToString(*optionalParams.FilterSearch, ""))
 	}
 	if optionalParams.FilterTriggerIds != nil {
 		t := *optionalParams.FilterTriggerIds
