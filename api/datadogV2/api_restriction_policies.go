@@ -236,6 +236,7 @@ func (r *UpdateRestrictionPolicyOptionalParameters) WithAllowSelfLockout(allowSe
 // - Status Pages: `status-page`
 // - Feature Flags: `feature-flag`
 // - Feature Flag Environments: `feature-flag-environment`
+// - Fleet Automation Scopes: `fleet-scope`
 // - Network Path Configs: `network-path-config`
 //
 // AI Gateway provider policies control configuration and inherited model/catalog/pricing visibility. Route policies control route configuration and identifying nested references.
@@ -283,6 +284,7 @@ func (r *UpdateRestrictionPolicyOptionalParameters) WithAllowSelfLockout(allowSe
 // Status Pages                | `viewer`, `responder`, `manager`
 // Feature Flags               | `viewer`, `contributor`, `editor`
 // Feature Flag Environments   | `viewer`, `contributor`, `editor`
+// Fleet Automation Scopes     | `viewer`, `editor`
 // Network Path Configs        | `viewer`, `editor`
 func (a *RestrictionPoliciesApi) UpdateRestrictionPolicy(ctx _context.Context, resourceId string, body RestrictionPolicyUpdateRequest, o ...UpdateRestrictionPolicyOptionalParameters) (RestrictionPolicyResponse, *_nethttp.Response, error) {
 	var (
