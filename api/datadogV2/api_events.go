@@ -102,7 +102,7 @@ func (a *EventsApi) CreateEvent(ctx _context.Context, body EventCreateRequestPay
 }
 
 // GetEvent Get an event.
-// Get the details of an event by `event_id`.
+// Get the details of an event by `event_id`. Use `attributes.attributes.evt.uid` from a list or search result when that field is present. The top-level `id` of a list or search result is a different identifier and is not accepted here.
 func (a *EventsApi) GetEvent(ctx _context.Context, eventId string) (V2EventResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
