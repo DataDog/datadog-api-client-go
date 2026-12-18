@@ -17,7 +17,7 @@ import (
 type WatchDataAttributes struct {
 	// RUM application ID.
 	ApplicationId uuid.UUID `json:"application_id"`
-	// Data source type indicating the origin of the session data (e.g., rum or product_analytics).
+	// Data source type indicating the origin of the session data. Valid values: `replay`, `rum`, or `product_analytics`. Defaults to `replay`.
 	DataSource *string `json:"data_source,omitempty"`
 	// Unique identifier of the RUM event that was watched.
 	EventId string `json:"event_id"`
@@ -35,6 +35,8 @@ type WatchDataAttributes struct {
 func NewWatchDataAttributes(applicationId uuid.UUID, eventId string, timestamp time.Time) *WatchDataAttributes {
 	this := WatchDataAttributes{}
 	this.ApplicationId = applicationId
+	var dataSource string = "replay"
+	this.DataSource = &dataSource
 	this.EventId = eventId
 	this.Timestamp = timestamp
 	return &this
@@ -45,6 +47,8 @@ func NewWatchDataAttributes(applicationId uuid.UUID, eventId string, timestamp t
 // but it doesn't guarantee that properties required by API are set.
 func NewWatchDataAttributesWithDefaults() *WatchDataAttributes {
 	this := WatchDataAttributes{}
+	var dataSource string = "replay"
+	this.DataSource = &dataSource
 	return &this
 }
 
