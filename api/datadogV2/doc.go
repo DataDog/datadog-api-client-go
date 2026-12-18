@@ -678,6 +678,8 @@
 //   - [ErrorTrackingApi.AddErrorTrackingIssueTeamOwner]
 //   - [ErrorTrackingApi.DeleteIssueAssignee]
 //   - [ErrorTrackingApi.GetErrorTrackingIngestionSummary]
+//   - [ErrorTrackingApi.GetErrorTrackingIssueImpactedAccounts]
+//   - [ErrorTrackingApi.GetErrorTrackingIssueImpactedUsers]
 //   - [ErrorTrackingApi.GetIssue]
 //   - [ErrorTrackingApi.GetIssueImpact]
 //   - [ErrorTrackingApi.ListErrorTrackingSkipReasons]
