@@ -10,9 +10,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// DemJourneyRum The RUM definition for a DEM journey.
+// DemJourneyRum The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
 type DemJourneyRum struct {
-	// An optional RUM query filter applied to the entire journey.
+	// An optional RUM query filter applied to the parent journey and all of its variants.
 	Filter *string `json:"filter,omitempty"`
 	// List of RUM journey steps.
 	RumSteps []DemRumStep `json:"rum_steps"`

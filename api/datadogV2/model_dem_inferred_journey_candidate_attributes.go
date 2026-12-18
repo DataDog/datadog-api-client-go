@@ -11,13 +11,13 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// DemInferredJourneyCandidateAttributes Attributes of an inferred journey candidate.
+// DemInferredJourneyCandidateAttributes Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
 type DemInferredJourneyCandidateAttributes struct {
 	// Timestamp when the inferred journey was first observed.
 	CreatedAt time.Time `json:"created_at"`
 	// An optional description of the inferred journey.
 	Description datadog.NullableString `json:"description,omitempty"`
-	// The RUM definition for a DEM journey.
+	// The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
 	JourneyRum DemJourneyRum `json:"journey_rum"`
 	// The name of the inferred journey.
 	Name string `json:"name"`
@@ -25,12 +25,14 @@ type DemInferredJourneyCandidateAttributes struct {
 	OrgId int64 `json:"org_id"`
 	// Ranking score of the inferred journey candidate.
 	Rank datadog.NullableInt64 `json:"rank,omitempty"`
+	// The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+	State *DemJourneyState `json:"state,omitempty"`
 	// List of tags associated with a DEM resource.
 	Tags []string `json:"tags"`
 	// A test suite associated with a DEM resource.
 	TestSuite *DemTestSuiteNested `json:"test_suite,omitempty"`
 	// List of variants associated with a DEM journey.
-	Variants []DemVariant `json:"variants"`
+	Variants []DemVariant `json:"variants,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject map[string]interface{} `json:"-"`
 }
@@ -39,14 +41,13 @@ type DemInferredJourneyCandidateAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewDemInferredJourneyCandidateAttributes(createdAt time.Time, journeyRum DemJourneyRum, name string, orgId int64, tags []string, variants []DemVariant) *DemInferredJourneyCandidateAttributes {
+func NewDemInferredJourneyCandidateAttributes(createdAt time.Time, journeyRum DemJourneyRum, name string, orgId int64, tags []string) *DemInferredJourneyCandidateAttributes {
 	this := DemInferredJourneyCandidateAttributes{}
 	this.CreatedAt = createdAt
 	this.JourneyRum = journeyRum
 	this.Name = name
 	this.OrgId = orgId
 	this.Tags = tags
-	this.Variants = variants
 	return &this
 }
 
@@ -228,6 +229,34 @@ func (o *DemInferredJourneyCandidateAttributes) UnsetRank() {
 	o.Rank.Unset()
 }
 
+// GetState returns the State field value if set, zero value otherwise.
+func (o *DemInferredJourneyCandidateAttributes) GetState() DemJourneyState {
+	if o == nil || o.State == nil {
+		var ret DemJourneyState
+		return ret
+	}
+	return *o.State
+}
+
+// GetStateOk returns a tuple with the State field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DemInferredJourneyCandidateAttributes) GetStateOk() (*DemJourneyState, bool) {
+	if o == nil || o.State == nil {
+		return nil, false
+	}
+	return o.State, true
+}
+
+// HasState returns a boolean if a field has been set.
+func (o *DemInferredJourneyCandidateAttributes) HasState() bool {
+	return o != nil && o.State != nil
+}
+
+// SetState gets a reference to the given DemJourneyState and assigns it to the State field.
+func (o *DemInferredJourneyCandidateAttributes) SetState(v DemJourneyState) {
+	o.State = &v
+}
+
 // GetTags returns the Tags field value.
 func (o *DemInferredJourneyCandidateAttributes) GetTags() []string {
 	if o == nil {
@@ -279,25 +308,30 @@ func (o *DemInferredJourneyCandidateAttributes) SetTestSuite(v DemTestSuiteNeste
 	o.TestSuite = &v
 }
 
-// GetVariants returns the Variants field value.
+// GetVariants returns the Variants field value if set, zero value otherwise.
 func (o *DemInferredJourneyCandidateAttributes) GetVariants() []DemVariant {
-	if o == nil {
+	if o == nil || o.Variants == nil {
 		var ret []DemVariant
 		return ret
 	}
 	return o.Variants
 }
 
-// GetVariantsOk returns a tuple with the Variants field value
+// GetVariantsOk returns a tuple with the Variants field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DemInferredJourneyCandidateAttributes) GetVariantsOk() (*[]DemVariant, bool) {
-	if o == nil {
+	if o == nil || o.Variants == nil {
 		return nil, false
 	}
 	return &o.Variants, true
 }
 
-// SetVariants sets field value.
+// HasVariants returns a boolean if a field has been set.
+func (o *DemInferredJourneyCandidateAttributes) HasVariants() bool {
+	return o != nil && o.Variants != nil
+}
+
+// SetVariants gets a reference to the given []DemVariant and assigns it to the Variants field.
 func (o *DemInferredJourneyCandidateAttributes) SetVariants(v []DemVariant) {
 	o.Variants = v
 }
@@ -322,11 +356,16 @@ func (o DemInferredJourneyCandidateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Rank.IsSet() {
 		toSerialize["rank"] = o.Rank.Get()
 	}
+	if o.State != nil {
+		toSerialize["state"] = o.State
+	}
 	toSerialize["tags"] = o.Tags
 	if o.TestSuite != nil {
 		toSerialize["test_suite"] = o.TestSuite
 	}
-	toSerialize["variants"] = o.Variants
+	if o.Variants != nil {
+		toSerialize["variants"] = o.Variants
+	}
 	return datadog.Marshal(toSerialize)
 }
 
@@ -339,9 +378,10 @@ func (o *DemInferredJourneyCandidateAttributes) UnmarshalJSON(bytes []byte) (err
 		Name        *string                `json:"name"`
 		OrgId       *int64                 `json:"org_id"`
 		Rank        datadog.NullableInt64  `json:"rank,omitempty"`
+		State       *DemJourneyState       `json:"state,omitempty"`
 		Tags        *[]string              `json:"tags"`
 		TestSuite   *DemTestSuiteNested    `json:"test_suite,omitempty"`
-		Variants    *[]DemVariant          `json:"variants"`
+		Variants    []DemVariant           `json:"variants,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -361,9 +401,6 @@ func (o *DemInferredJourneyCandidateAttributes) UnmarshalJSON(bytes []byte) (err
 	if all.Tags == nil {
 		return fmt.Errorf("required field tags missing")
 	}
-	if all.Variants == nil {
-		return fmt.Errorf("required field variants missing")
-	}
 
 	hasInvalidField := false
 	o.CreatedAt = *all.CreatedAt
@@ -375,12 +412,16 @@ func (o *DemInferredJourneyCandidateAttributes) UnmarshalJSON(bytes []byte) (err
 	o.Name = *all.Name
 	o.OrgId = *all.OrgId
 	o.Rank = all.Rank
+	if all.State != nil && all.State.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.State = all.State
 	o.Tags = *all.Tags
 	if all.TestSuite != nil && all.TestSuite.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
 	o.TestSuite = all.TestSuite
-	o.Variants = *all.Variants
+	o.Variants = all.Variants
 
 	if hasInvalidField {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
