@@ -27,7 +27,7 @@ type AggregatedWaterfallResponseAttributes struct {
 	SampledViewIds []string `json:"sampled_view_ids"`
 	// End of the analyzed time range as a Unix timestamp in seconds.
 	To int64 `json:"to"`
-	// Overall cache hit rate across all sampled views, as a ratio between 0 and 1.
+	// Overall cache hit rate percentage (0 to 100) across all sampled views. Returns 0 when no request reported cache status.
 	TotalCacheHitRatePct float64 `json:"total_cache_hit_rate_pct"`
 	// Number of view instances included in the analysis.
 	ViewCount int32 `json:"view_count"`
