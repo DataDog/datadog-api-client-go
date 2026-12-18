@@ -14,9 +14,12 @@ import (
 )
 
 func main() {
+	// there is a valid "rum_retention_filter" in the system
+	RumRetentionFilterDataID := os.Getenv("RUM_RETENTION_FILTER_DATA_ID")
+
 	body := datadogV2.RUMRetentionFilterUpdateRequest{
 		Data: datadogV2.RUMRetentionFilterUpdateData{
-			Id:   "4b95d361-f65d-4515-9824-c9aaeba5ac2a",
+			Id:   RumRetentionFilterDataID,
 			Type: datadogV2.RUMRETENTIONFILTERTYPE_RETENTION_FILTERS,
 			Attributes: datadogV2.RUMRetentionFilterUpdateAttributes{
 				Name:       datadog.PtrString("Test updating retention filter"),
@@ -32,7 +35,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMRetentionFiltersApi(apiClient)
-	resp, r, err := api.UpdateRetentionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), "4b95d361-f65d-4515-9824-c9aaeba5ac2a", body)
+	resp, r, err := api.UpdateRetentionFilter(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"), RumRetentionFilterDataID, body)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMRetentionFiltersApi.UpdateRetentionFilter`: %v\n", err)

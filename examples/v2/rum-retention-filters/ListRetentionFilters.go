@@ -19,7 +19,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMRetentionFiltersApi(apiClient)
-	resp, r, err := api.ListRetentionFilters(ctx, uuid.MustParse("1d4b9c34-7ac4-423a-91cf-9902d926e9b3"))
+	resp, r, err := api.ListRetentionFilters(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMRetentionFiltersApi.ListRetentionFilters`: %v\n", err)

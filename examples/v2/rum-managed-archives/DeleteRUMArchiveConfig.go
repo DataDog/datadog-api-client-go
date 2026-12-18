@@ -13,14 +13,11 @@ import (
 )
 
 func main() {
-	// there is a valid "rum_application" in the system
-	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
-
 	ctx := datadog.NewDefaultContext(context.Background())
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMManagedArchivesApi(apiClient)
-	r, err := api.DeleteRUMArchiveConfig(ctx, RumApplicationDataID)
+	r, err := api.DeleteRUMArchiveConfig(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMManagedArchivesApi.DeleteRUMArchiveConfig`: %v\n", err)

@@ -13,12 +13,15 @@ import (
 )
 
 func main() {
+	// there is a valid "rum_retention_filter" in the system
+	RumRetentionFilterDataID := os.Getenv("RUM_RETENTION_FILTER_DATA_ID")
+
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMRetentionFiltersApi(apiClient)
-	r, err := api.DeleteRetentionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), "fe34ee09-14cf-4976-9362-08044c0dea80")
+	r, err := api.DeleteRetentionFilter(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"), RumRetentionFilterDataID)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMRetentionFiltersApi.DeleteRetentionFilter`: %v\n", err)

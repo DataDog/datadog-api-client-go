@@ -18,7 +18,7 @@ func main() {
 	body := datadogV2.AggregatedLongTasksRequest{
 		Data: datadogV2.AggregatedLongTasksRequestData{
 			Attributes: datadogV2.AggregatedLongTasksRequestAttributes{
-				ApplicationId: uuid.MustParse("ccbc53b1-74f2-496b-bdd7-9a8fa7b7376b"),
+				ApplicationId: uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"),
 				Criteria: &datadogV2.AggregatedWaterfallPerformanceCriteria{
 					Max:    datadog.PtrFloat64(5.0),
 					Metric: datadogV2.AGGREGATEDWATERFALLPERFORMANCECRITERIAMETRIC_LARGEST_CONTENTFUL_PAINT,
