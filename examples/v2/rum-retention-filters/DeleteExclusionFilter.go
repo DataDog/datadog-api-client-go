@@ -21,7 +21,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMRetentionFiltersApi(apiClient)
-	r, err := api.DeleteExclusionFilter(ctx, uuid.MustParse("a33671aa-24fd-4dcd-ba4b-5bbdbafe7690"), RumExclusionFilterDataID)
+	r, err := api.DeleteExclusionFilter(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"), RumExclusionFilterDataID)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMRetentionFiltersApi.DeleteExclusionFilter`: %v\n", err)

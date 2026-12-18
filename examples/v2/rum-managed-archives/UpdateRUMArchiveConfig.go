@@ -14,16 +14,13 @@ import (
 )
 
 func main() {
-	// there is a valid "rum_application" in the system
-	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
-
 	body := datadogV2.RUMArchiveConfigUpsertRequest{
 		Data: datadogV2.RUMArchiveConfigUpsertData{
 			Attributes: datadogV2.RUMArchiveConfigUpsertAttributes{
 				Enabled:       true,
 				RetentionDays: datadog.PtrInt32(90),
 			},
-			Id:   RumApplicationDataID,
+			Id:   uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"),
 			Type: datadogV2.RUMARCHIVECONFIGTYPE_RUM_ARCHIVE_CONFIG,
 		},
 	}
@@ -31,7 +28,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMManagedArchivesApi(apiClient)
-	resp, r, err := api.UpdateRUMArchiveConfig(ctx, RumApplicationDataID, body)
+	resp, r, err := api.UpdateRUMArchiveConfig(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"), body)
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMManagedArchivesApi.UpdateRUMArchiveConfig`: %v\n", err)

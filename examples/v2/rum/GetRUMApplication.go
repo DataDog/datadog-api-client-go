@@ -14,15 +14,12 @@ import (
 )
 
 func main() {
-	// there is a valid "rum_application" in the system
-	RumApplicationDataID := uuid.MustParse(os.Getenv("RUM_APPLICATION_DATA_ID"))
-
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMApi(apiClient)
-	resp, r, err := api.GetRUMApplication(ctx, RumApplicationDataID)
+	resp, r, err := api.GetRUMApplication(ctx, uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"))
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `RUMApi.GetRUMApplication`: %v\n", err)

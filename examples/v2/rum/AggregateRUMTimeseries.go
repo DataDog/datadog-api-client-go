@@ -19,7 +19,7 @@ func main() {
 	configuration := datadog.NewConfiguration()
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewRUMApi(apiClient)
-	resp, r, err := api.AggregateRUMTimeseries(ctx, uuid.MustParse("2e3e5d49-2833-4fdf-944d-dc73cd6676c8"), uuid.MustParse("134f6c05-7da5-42bf-93d6-5f8f17166b21"), datadogV2.RUMTIMESERIESNAME_CPU, 1785924000000, 1785924001000, []datadogV2.RUMTimeseriesAggregation{
+	resp, r, err := api.AggregateRUMTimeseries(ctx, uuid.MustParse("00000000-0000-0000-0000-000000000000"), uuid.MustParse("15941ba1-e256-4701-9443-96c824b13e88"), datadogV2.RUMTIMESERIESNAME_CPU, 1785924000000, 1785924001000, []datadogV2.RUMTimeseriesAggregation{
 		datadogV2.RUMTIMESERIESAGGREGATION_MIN,
 		datadogV2.RUMTIMESERIESAGGREGATION_MAX,
 	})
