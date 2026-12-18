@@ -1211,6 +1211,8 @@ func NewConfiguration() *Configuration {
 			"v2.UpdateDataset":                                          false,
 			"v2.AddErrorTrackingIssueTeamOwner":                         false,
 			"v2.GetErrorTrackingIngestionSummary":                       false,
+			"v2.GetErrorTrackingIssueImpactedAccounts":                  false,
+			"v2.GetErrorTrackingIssueImpactedUsers":                     false,
 			"v2.GetIssueImpact":                                         false,
 			"v2.ListErrorTrackingSkipReasons":                           false,
 			"v2.RemoveErrorTrackingIssueTeamOwner":                      false,
