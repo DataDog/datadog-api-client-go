@@ -36,6 +36,9 @@ type FlakyTestAttributes struct {
 	ImpactLevel *FlakyTestImpactLevel `json:"impact_level,omitempty"`
 	// A score from 0 to 1 indicating the impact of this flaky test, based on factors such as how often it fails and how many pipelines it affects.
 	ImpactScore datadog.NullableFloat64 `json:"impact_score,omitempty"`
+	// Whether the test is suspected flaky: it has flaked, but its flakiness has not been confirmed yet.
+	// Only returned for organizations with suspected flaky detection enabled.
+	IsSuspectedFlaky *bool `json:"is_suspected_flaky,omitempty"`
 	// The branch name where the test exhibited flakiness for the last time.
 	LastFlakedBranch *string `json:"last_flaked_branch,omitempty"`
 	// The commit SHA where the test exhibited flakiness for the last time.
@@ -416,6 +419,34 @@ func (o *FlakyTestAttributes) UnsetImpactScore() {
 	o.ImpactScore.Unset()
 }
 
+// GetIsSuspectedFlaky returns the IsSuspectedFlaky field value if set, zero value otherwise.
+func (o *FlakyTestAttributes) GetIsSuspectedFlaky() bool {
+	if o == nil || o.IsSuspectedFlaky == nil {
+		var ret bool
+		return ret
+	}
+	return *o.IsSuspectedFlaky
+}
+
+// GetIsSuspectedFlakyOk returns a tuple with the IsSuspectedFlaky field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FlakyTestAttributes) GetIsSuspectedFlakyOk() (*bool, bool) {
+	if o == nil || o.IsSuspectedFlaky == nil {
+		return nil, false
+	}
+	return o.IsSuspectedFlaky, true
+}
+
+// HasIsSuspectedFlaky returns a boolean if a field has been set.
+func (o *FlakyTestAttributes) HasIsSuspectedFlaky() bool {
+	return o != nil && o.IsSuspectedFlaky != nil
+}
+
+// SetIsSuspectedFlaky gets a reference to the given bool and assigns it to the IsSuspectedFlaky field.
+func (o *FlakyTestAttributes) SetIsSuspectedFlaky(v bool) {
+	o.IsSuspectedFlaky = &v
+}
+
 // GetLastFlakedBranch returns the LastFlakedBranch field value if set, zero value otherwise.
 func (o *FlakyTestAttributes) GetLastFlakedBranch() string {
 	if o == nil || o.LastFlakedBranch == nil {
@@ -746,6 +777,9 @@ func (o FlakyTestAttributes) MarshalJSON() ([]byte, error) {
 	if o.ImpactScore.IsSet() {
 		toSerialize["impact_score"] = o.ImpactScore.Get()
 	}
+	if o.IsSuspectedFlaky != nil {
+		toSerialize["is_suspected_flaky"] = o.IsSuspectedFlaky
+	}
 	if o.LastFlakedBranch != nil {
 		toSerialize["last_flaked_branch"] = o.LastFlakedBranch
 	}
@@ -797,6 +831,7 @@ func (o *FlakyTestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		History           []FlakyTestHistory             `json:"history,omitempty"`
 		ImpactLevel       *FlakyTestImpactLevel          `json:"impact_level,omitempty"`
 		ImpactScore       datadog.NullableFloat64        `json:"impact_score,omitempty"`
+		IsSuspectedFlaky  *bool                          `json:"is_suspected_flaky,omitempty"`
 		LastFlakedBranch  *string                        `json:"last_flaked_branch,omitempty"`
 		LastFlakedSha     *string                        `json:"last_flaked_sha,omitempty"`
 		LastFlakedTs      *int64                         `json:"last_flaked_ts,omitempty"`
@@ -813,7 +848,7 @@ func (o *FlakyTestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"attempt_to_fix_id", "codeowners", "envs", "first_flaked_branch", "first_flaked_sha", "first_flaked_ts", "flaky_category", "flaky_state", "history", "impact_level", "impact_score", "last_flaked_branch", "last_flaked_sha", "last_flaked_ts", "module", "name", "pipeline_stats", "services", "suite", "test_run_metadata", "test_stats"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attempt_to_fix_id", "codeowners", "envs", "first_flaked_branch", "first_flaked_sha", "first_flaked_ts", "flaky_category", "flaky_state", "history", "impact_level", "impact_score", "is_suspected_flaky", "last_flaked_branch", "last_flaked_sha", "last_flaked_ts", "module", "name", "pipeline_stats", "services", "suite", "test_run_metadata", "test_stats"})
 	} else {
 		return err
 	}
@@ -838,6 +873,7 @@ func (o *FlakyTestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		o.ImpactLevel = all.ImpactLevel
 	}
 	o.ImpactScore = all.ImpactScore
+	o.IsSuspectedFlaky = all.IsSuspectedFlaky
 	o.LastFlakedBranch = all.LastFlakedBranch
 	o.LastFlakedSha = all.LastFlakedSha
 	o.LastFlakedTs = all.LastFlakedTs
