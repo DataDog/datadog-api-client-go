@@ -25,7 +25,7 @@ type FullAPIKeyAttributes struct {
 	// Date the API key was last modified.
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
 	// Name of the API key.
-	Name *string `json:"name,omitempty"`
+	Name datadog.NullableString `json:"name,omitempty"`
 	// Whether the API key can enroll a Private Action Runner.
 	PrivateActionRunnerEnrollEnabled *bool `json:"private_action_runner_enroll_enabled,omitempty"`
 	// The remote config read enabled status.
@@ -231,32 +231,43 @@ func (o *FullAPIKeyAttributes) SetModifiedAt(v time.Time) {
 	o.ModifiedAt = &v
 }
 
-// GetName returns the Name field value if set, zero value otherwise.
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *FullAPIKeyAttributes) GetName() string {
-	if o == nil || o.Name == nil {
+	if o == nil || o.Name.Get() == nil {
 		var ret string
 		return ret
 	}
-	return *o.Name
+	return *o.Name.Get()
 }
 
 // GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *FullAPIKeyAttributes) GetNameOk() (*string, bool) {
-	if o == nil || o.Name == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Name, true
+	return o.Name.Get(), o.Name.IsSet()
 }
 
 // HasName returns a boolean if a field has been set.
 func (o *FullAPIKeyAttributes) HasName() bool {
-	return o != nil && o.Name != nil
+	return o != nil && o.Name.IsSet()
 }
 
-// SetName gets a reference to the given string and assigns it to the Name field.
+// SetName gets a reference to the given datadog.NullableString and assigns it to the Name field.
 func (o *FullAPIKeyAttributes) SetName(v string) {
-	o.Name = &v
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil.
+func (o *FullAPIKeyAttributes) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil.
+func (o *FullAPIKeyAttributes) UnsetName() {
+	o.Name.Unset()
 }
 
 // GetPrivateActionRunnerEnrollEnabled returns the PrivateActionRunnerEnrollEnabled field value if set, zero value otherwise.
@@ -347,8 +358,8 @@ func (o FullAPIKeyAttributes) MarshalJSON() ([]byte, error) {
 			toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
-	if o.Name != nil {
-		toSerialize["name"] = o.Name
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
 	}
 	if o.PrivateActionRunnerEnrollEnabled != nil {
 		toSerialize["private_action_runner_enroll_enabled"] = o.PrivateActionRunnerEnrollEnabled
@@ -366,15 +377,15 @@ func (o FullAPIKeyAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *FullAPIKeyAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Category                         *string              `json:"category,omitempty"`
-		CreatedAt                        *time.Time           `json:"created_at,omitempty"`
-		DateLastUsed                     datadog.NullableTime `json:"date_last_used,omitempty"`
-		Key                              *string              `json:"key,omitempty"`
-		Last4                            *string              `json:"last4,omitempty"`
-		ModifiedAt                       *time.Time           `json:"modified_at,omitempty"`
-		Name                             *string              `json:"name,omitempty"`
-		PrivateActionRunnerEnrollEnabled *bool                `json:"private_action_runner_enroll_enabled,omitempty"`
-		RemoteConfigReadEnabled          *bool                `json:"remote_config_read_enabled,omitempty"`
+		Category                         *string                `json:"category,omitempty"`
+		CreatedAt                        *time.Time             `json:"created_at,omitempty"`
+		DateLastUsed                     datadog.NullableTime   `json:"date_last_used,omitempty"`
+		Key                              *string                `json:"key,omitempty"`
+		Last4                            *string                `json:"last4,omitempty"`
+		ModifiedAt                       *time.Time             `json:"modified_at,omitempty"`
+		Name                             datadog.NullableString `json:"name,omitempty"`
+		PrivateActionRunnerEnrollEnabled *bool                  `json:"private_action_runner_enroll_enabled,omitempty"`
+		RemoteConfigReadEnabled          *bool                  `json:"remote_config_read_enabled,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
