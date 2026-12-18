@@ -15,14 +15,14 @@ type HistoricalJobFailureReason string
 
 // List of HistoricalJobFailureReason.
 const (
-	HISTORICALJOBFAILUREREASON_RULE_CONFIGURATION  HistoricalJobFailureReason = "rule_configuration"
-	HISTORICALJOBFAILUREREASON_QUERY_TOO_EXPENSIVE HistoricalJobFailureReason = "query_too_expensive"
-	HISTORICALJOBFAILUREREASON_INTERNAL_ERROR      HistoricalJobFailureReason = "internal_error"
+	HISTORICALJOBFAILUREREASON_RULE_CONFIGURATION     HistoricalJobFailureReason = "rule_configuration"
+	HISTORICALJOBFAILUREREASON_QUERY_RESULT_TOO_LARGE HistoricalJobFailureReason = "query_result_too_large"
+	HISTORICALJOBFAILUREREASON_INTERNAL_ERROR         HistoricalJobFailureReason = "internal_error"
 )
 
 var allowedHistoricalJobFailureReasonEnumValues = []HistoricalJobFailureReason{
 	HISTORICALJOBFAILUREREASON_RULE_CONFIGURATION,
-	HISTORICALJOBFAILUREREASON_QUERY_TOO_EXPENSIVE,
+	HISTORICALJOBFAILUREREASON_QUERY_RESULT_TOO_LARGE,
 	HISTORICALJOBFAILUREREASON_INTERNAL_ERROR,
 }
 
