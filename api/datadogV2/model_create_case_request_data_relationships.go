@@ -14,8 +14,8 @@ import (
 type CreateCaseRequestDataRelationships struct {
 	// A list of security findings.
 	Findings Findings `json:"findings"`
-	// Case management project.
-	Project CaseManagementProject `json:"project"`
+	// Work Management project.
+	Project *CaseManagementProject `json:"project,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -25,10 +25,9 @@ type CreateCaseRequestDataRelationships struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewCreateCaseRequestDataRelationships(findings Findings, project CaseManagementProject) *CreateCaseRequestDataRelationships {
+func NewCreateCaseRequestDataRelationships(findings Findings) *CreateCaseRequestDataRelationships {
 	this := CreateCaseRequestDataRelationships{}
 	this.Findings = findings
-	this.Project = project
 	return &this
 }
 
@@ -63,27 +62,32 @@ func (o *CreateCaseRequestDataRelationships) SetFindings(v Findings) {
 	o.Findings = v
 }
 
-// GetProject returns the Project field value.
+// GetProject returns the Project field value if set, zero value otherwise.
 func (o *CreateCaseRequestDataRelationships) GetProject() CaseManagementProject {
-	if o == nil {
+	if o == nil || o.Project == nil {
 		var ret CaseManagementProject
 		return ret
 	}
-	return o.Project
+	return *o.Project
 }
 
-// GetProjectOk returns a tuple with the Project field value
+// GetProjectOk returns a tuple with the Project field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateCaseRequestDataRelationships) GetProjectOk() (*CaseManagementProject, bool) {
-	if o == nil {
+	if o == nil || o.Project == nil {
 		return nil, false
 	}
-	return &o.Project, true
+	return o.Project, true
 }
 
-// SetProject sets field value.
+// HasProject returns a boolean if a field has been set.
+func (o *CreateCaseRequestDataRelationships) HasProject() bool {
+	return o != nil && o.Project != nil
+}
+
+// SetProject gets a reference to the given CaseManagementProject and assigns it to the Project field.
 func (o *CreateCaseRequestDataRelationships) SetProject(v CaseManagementProject) {
-	o.Project = v
+	o.Project = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -93,7 +97,9 @@ func (o CreateCaseRequestDataRelationships) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["findings"] = o.Findings
-	toSerialize["project"] = o.Project
+	if o.Project != nil {
+		toSerialize["project"] = o.Project
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -105,16 +111,13 @@ func (o CreateCaseRequestDataRelationships) MarshalJSON() ([]byte, error) {
 func (o *CreateCaseRequestDataRelationships) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Findings *Findings              `json:"findings"`
-		Project  *CaseManagementProject `json:"project"`
+		Project  *CaseManagementProject `json:"project,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	if all.Findings == nil {
 		return fmt.Errorf("required field findings missing")
-	}
-	if all.Project == nil {
-		return fmt.Errorf("required field project missing")
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
@@ -128,10 +131,10 @@ func (o *CreateCaseRequestDataRelationships) UnmarshalJSON(bytes []byte) (err er
 		hasInvalidField = true
 	}
 	o.Findings = *all.Findings
-	if all.Project.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.Project != nil && all.Project.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.Project = *all.Project
+	o.Project = all.Project
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

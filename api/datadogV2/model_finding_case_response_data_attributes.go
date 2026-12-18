@@ -7,6 +7,8 @@ package datadogV2
 import (
 	"time"
 
+	"github.com/google/uuid"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
@@ -52,6 +54,8 @@ type FindingCaseResponseDataAttributes struct {
 	Title *string `json:"title,omitempty"`
 	// Type of the case. For security cases, this is always "SECURITY".
 	Type *string `json:"type,omitempty"`
+	// Unique identifier of the Work Management work item type.
+	TypeId *uuid.UUID `json:"type_id,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -634,6 +638,34 @@ func (o *FindingCaseResponseDataAttributes) SetType(v string) {
 	o.Type = &v
 }
 
+// GetTypeId returns the TypeId field value if set, zero value otherwise.
+func (o *FindingCaseResponseDataAttributes) GetTypeId() uuid.UUID {
+	if o == nil || o.TypeId == nil {
+		var ret uuid.UUID
+		return ret
+	}
+	return *o.TypeId
+}
+
+// GetTypeIdOk returns a tuple with the TypeId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FindingCaseResponseDataAttributes) GetTypeIdOk() (*uuid.UUID, bool) {
+	if o == nil || o.TypeId == nil {
+		return nil, false
+	}
+	return o.TypeId, true
+}
+
+// HasTypeId returns a boolean if a field has been set.
+func (o *FindingCaseResponseDataAttributes) HasTypeId() bool {
+	return o != nil && o.TypeId != nil
+}
+
+// SetTypeId gets a reference to the given uuid.UUID and assigns it to the TypeId field.
+func (o *FindingCaseResponseDataAttributes) SetTypeId(v uuid.UUID) {
+	o.TypeId = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o FindingCaseResponseDataAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -716,6 +748,9 @@ func (o FindingCaseResponseDataAttributes) MarshalJSON() ([]byte, error) {
 	if o.Type != nil {
 		toSerialize["type"] = o.Type
 	}
+	if o.TypeId != nil {
+		toSerialize["type_id"] = o.TypeId
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -746,13 +781,14 @@ func (o *FindingCaseResponseDataAttributes) UnmarshalJSON(bytes []byte) (err err
 		StatusName       *string                  `json:"status_name,omitempty"`
 		Title            *string                  `json:"title,omitempty"`
 		Type             *string                  `json:"type,omitempty"`
+		TypeId           *uuid.UUID               `json:"type_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "assigned_to", "attributes", "closed_at", "created_at", "creation_source", "description", "due_date", "insights", "jira_issue", "key", "linear_issue", "modified_at", "priority", "servicenow_ticket", "status", "status_group", "status_name", "title", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archived_at", "assigned_to", "attributes", "closed_at", "created_at", "creation_source", "description", "due_date", "insights", "jira_issue", "key", "linear_issue", "modified_at", "priority", "servicenow_ticket", "status", "status_group", "status_name", "title", "type", "type_id"})
 	} else {
 		return err
 	}
@@ -790,6 +826,7 @@ func (o *FindingCaseResponseDataAttributes) UnmarshalJSON(bytes []byte) (err err
 	o.StatusName = all.StatusName
 	o.Title = all.Title
 	o.Type = all.Type
+	o.TypeId = all.TypeId
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
