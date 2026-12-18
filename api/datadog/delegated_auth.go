@@ -8,6 +8,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -22,30 +23,41 @@ const (
 	contentTypeHeader   = "Content-Type"
 	contextLengthHeader = "Content-Length"
 	applicationJson     = "application/json"
+
+	maxDelegatedTokenResponseSize = 1 << 20
 )
 
+// delegatedTokenHTTPClient bounds the exchange even when the caller's context has no deadline.
+var delegatedTokenHTTPClient = &http.Client{Timeout: 30 * time.Second}
+
 func GetDelegatedToken(ctx context.Context, orgUUID, delegatedAuthProof string) (*DelegatedTokenCredentials, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
 	url, err := GetDelegatedTokenUrl(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get URL for delegated token: %w", err)
 	}
-	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer([]byte("")))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewBuffer([]byte("")))
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set(contentTypeHeader, applicationJson)
 	req.Header.Set(authorizationHeader, fmt.Sprintf("%s %s", authorizationType, delegatedAuthProof))
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	tokenBytes, err := io.ReadAll(resp.Body)
+	resp, err := delegatedTokenHTTPClient.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer func(Body io.ReadCloser) {
 		_ = Body.Close()
 	}(resp.Body)
+	tokenBytes, err := io.ReadAll(io.LimitReader(resp.Body, maxDelegatedTokenResponseSize+1))
+	if err != nil {
+		return nil, err
+	}
+	if len(tokenBytes) > maxDelegatedTokenResponseSize {
+		return nil, errors.New("delegated token response exceeds 1 MiB")
+	}
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("failed to get token: %s", resp.Status)
@@ -53,7 +65,8 @@ func GetDelegatedToken(ctx context.Context, orgUUID, delegatedAuthProof string) 
 
 	creds, err := ParseDelegatedTokenResponse(tokenBytes, orgUUID, delegatedAuthProof)
 	if err != nil {
-		return nil, fmt.Errorf("failed to parse token response: %w", err)
+		// The parser's error can include the response body, and with it the token.
+		return nil, errors.New("failed to parse token response: invalid response")
 	}
 	return creds, nil
 }
