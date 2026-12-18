@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// SyntheticsTestFileDownloadResponse Response containing a presigned URL for downloading a test file.
+// SyntheticsTestFileDownloadResponse Response containing a presigned URL for downloading a file uploaded to a Synthetic test.
 type SyntheticsTestFileDownloadResponse struct {
 	// A presigned URL to download the file. The URL expires after a short period.
 	Url *string `json:"url,omitempty"`
