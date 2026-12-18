@@ -8,14 +8,16 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CloudWorkloadSecurityAgentRuleActionMetadata The metadata action applied on the scope matching the rule
+// CloudWorkloadSecurityAgentRuleActionMetadata The metadata action applied on the scope matching the rule.
+// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+// `network_filter`.
 type CloudWorkloadSecurityAgentRuleActionMetadata struct {
-	// The image tag of the metadata action
-	ImageTag *string `json:"image_tag,omitempty"`
-	// The service of the metadata action
-	Service *string `json:"service,omitempty"`
-	// The short image of the metadata action
-	ShortImage *string `json:"short_image,omitempty"`
+	// The image tags of the metadata action
+	ImageTag []string `json:"image_tag,omitempty"`
+	// The services of the metadata action
+	Service []string `json:"service,omitempty"`
+	// The short images of the metadata action
+	ShortImage []string `json:"short_image,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -39,21 +41,21 @@ func NewCloudWorkloadSecurityAgentRuleActionMetadataWithDefaults() *CloudWorkloa
 }
 
 // GetImageTag returns the ImageTag field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetImageTag() string {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetImageTag() []string {
 	if o == nil || o.ImageTag == nil {
-		var ret string
+		var ret []string
 		return ret
 	}
-	return *o.ImageTag
+	return o.ImageTag
 }
 
 // GetImageTagOk returns a tuple with the ImageTag field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetImageTagOk() (*string, bool) {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetImageTagOk() (*[]string, bool) {
 	if o == nil || o.ImageTag == nil {
 		return nil, false
 	}
-	return o.ImageTag, true
+	return &o.ImageTag, true
 }
 
 // HasImageTag returns a boolean if a field has been set.
@@ -61,27 +63,27 @@ func (o *CloudWorkloadSecurityAgentRuleActionMetadata) HasImageTag() bool {
 	return o != nil && o.ImageTag != nil
 }
 
-// SetImageTag gets a reference to the given string and assigns it to the ImageTag field.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetImageTag(v string) {
-	o.ImageTag = &v
+// SetImageTag gets a reference to the given []string and assigns it to the ImageTag field.
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetImageTag(v []string) {
+	o.ImageTag = v
 }
 
 // GetService returns the Service field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetService() string {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetService() []string {
 	if o == nil || o.Service == nil {
-		var ret string
+		var ret []string
 		return ret
 	}
-	return *o.Service
+	return o.Service
 }
 
 // GetServiceOk returns a tuple with the Service field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetServiceOk() (*string, bool) {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetServiceOk() (*[]string, bool) {
 	if o == nil || o.Service == nil {
 		return nil, false
 	}
-	return o.Service, true
+	return &o.Service, true
 }
 
 // HasService returns a boolean if a field has been set.
@@ -89,27 +91,27 @@ func (o *CloudWorkloadSecurityAgentRuleActionMetadata) HasService() bool {
 	return o != nil && o.Service != nil
 }
 
-// SetService gets a reference to the given string and assigns it to the Service field.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetService(v string) {
-	o.Service = &v
+// SetService gets a reference to the given []string and assigns it to the Service field.
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetService(v []string) {
+	o.Service = v
 }
 
 // GetShortImage returns the ShortImage field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetShortImage() string {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetShortImage() []string {
 	if o == nil || o.ShortImage == nil {
-		var ret string
+		var ret []string
 		return ret
 	}
-	return *o.ShortImage
+	return o.ShortImage
 }
 
 // GetShortImageOk returns a tuple with the ShortImage field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetShortImageOk() (*string, bool) {
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) GetShortImageOk() (*[]string, bool) {
 	if o == nil || o.ShortImage == nil {
 		return nil, false
 	}
-	return o.ShortImage, true
+	return &o.ShortImage, true
 }
 
 // HasShortImage returns a boolean if a field has been set.
@@ -117,9 +119,9 @@ func (o *CloudWorkloadSecurityAgentRuleActionMetadata) HasShortImage() bool {
 	return o != nil && o.ShortImage != nil
 }
 
-// SetShortImage gets a reference to the given string and assigns it to the ShortImage field.
-func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetShortImage(v string) {
-	o.ShortImage = &v
+// SetShortImage gets a reference to the given []string and assigns it to the ShortImage field.
+func (o *CloudWorkloadSecurityAgentRuleActionMetadata) SetShortImage(v []string) {
+	o.ShortImage = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -147,9 +149,9 @@ func (o CloudWorkloadSecurityAgentRuleActionMetadata) MarshalJSON() ([]byte, err
 // UnmarshalJSON deserializes the given payload.
 func (o *CloudWorkloadSecurityAgentRuleActionMetadata) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ImageTag   *string `json:"image_tag,omitempty"`
-		Service    *string `json:"service,omitempty"`
-		ShortImage *string `json:"short_image,omitempty"`
+		ImageTag   []string `json:"image_tag,omitempty"`
+		Service    []string `json:"service,omitempty"`
+		ShortImage []string `json:"short_image,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)

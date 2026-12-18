@@ -8,11 +8,12 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CloudWorkloadSecurityAgentRuleActionSetValue - The value of the set action
+// CloudWorkloadSecurityAgentRuleActionSetValue - The value of the set action. An array of strings sets a list of values.
 type CloudWorkloadSecurityAgentRuleActionSetValue struct {
-	String *string
-	Int32  *int32
-	Bool   *bool
+	String                                           *string
+	Int32                                            *int32
+	Bool                                             *bool
+	CloudWorkloadSecurityAgentRuleActionSetValueList *[]string
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -31,6 +32,11 @@ func Int32AsCloudWorkloadSecurityAgentRuleActionSetValue(v *int32) CloudWorkload
 // BoolAsCloudWorkloadSecurityAgentRuleActionSetValue is a convenience function that returns bool wrapped in CloudWorkloadSecurityAgentRuleActionSetValue.
 func BoolAsCloudWorkloadSecurityAgentRuleActionSetValue(v *bool) CloudWorkloadSecurityAgentRuleActionSetValue {
 	return CloudWorkloadSecurityAgentRuleActionSetValue{Bool: v}
+}
+
+// CloudWorkloadSecurityAgentRuleActionSetValueListAsCloudWorkloadSecurityAgentRuleActionSetValue is a convenience function that returns []string wrapped in CloudWorkloadSecurityAgentRuleActionSetValue.
+func CloudWorkloadSecurityAgentRuleActionSetValueListAsCloudWorkloadSecurityAgentRuleActionSetValue(v *[]string) CloudWorkloadSecurityAgentRuleActionSetValue {
+	return CloudWorkloadSecurityAgentRuleActionSetValue{CloudWorkloadSecurityAgentRuleActionSetValueList: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -88,11 +94,29 @@ func (obj *CloudWorkloadSecurityAgentRuleActionSetValue) UnmarshalJSON(data []by
 		obj.Bool = nil
 	}
 
+	// try to unmarshal data into CloudWorkloadSecurityAgentRuleActionSetValueList
+	err = datadog.Unmarshal(data, &obj.CloudWorkloadSecurityAgentRuleActionSetValueList)
+	if err == nil {
+		if obj.CloudWorkloadSecurityAgentRuleActionSetValueList != nil {
+			jsonCloudWorkloadSecurityAgentRuleActionSetValueList, _ := datadog.Marshal(obj.CloudWorkloadSecurityAgentRuleActionSetValueList)
+			if string(jsonCloudWorkloadSecurityAgentRuleActionSetValueList) == "{}" && string(data) != "{}" { // empty struct
+				obj.CloudWorkloadSecurityAgentRuleActionSetValueList = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.CloudWorkloadSecurityAgentRuleActionSetValueList = nil
+		}
+	} else {
+		obj.CloudWorkloadSecurityAgentRuleActionSetValueList = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.String = nil
 		obj.Int32 = nil
 		obj.Bool = nil
+		obj.CloudWorkloadSecurityAgentRuleActionSetValueList = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -110,6 +134,10 @@ func (obj CloudWorkloadSecurityAgentRuleActionSetValue) MarshalJSON() ([]byte, e
 
 	if obj.Bool != nil {
 		return datadog.Marshal(&obj.Bool)
+	}
+
+	if obj.CloudWorkloadSecurityAgentRuleActionSetValueList != nil {
+		return datadog.Marshal(&obj.CloudWorkloadSecurityAgentRuleActionSetValueList)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -130,6 +158,10 @@ func (obj *CloudWorkloadSecurityAgentRuleActionSetValue) GetActualInstance() int
 
 	if obj.Bool != nil {
 		return obj.Bool
+	}
+
+	if obj.CloudWorkloadSecurityAgentRuleActionSetValueList != nil {
+		return obj.CloudWorkloadSecurityAgentRuleActionSetValueList
 	}
 
 	// all schemas are nil

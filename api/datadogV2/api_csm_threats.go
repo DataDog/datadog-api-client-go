@@ -9,6 +9,7 @@ import (
 	_io "io"
 	_nethttp "net/http"
 	_neturl "net/url"
+	"reflect"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
@@ -18,6 +19,9 @@ type CSMThreatsApi datadog.Service
 
 // CreateCSMThreatsAgentPolicy Create a Workload Protection policy.
 // Create a new Workload Protection policy with the given parameters.
+//
+// The policy name must be unique: a name already used by another policy returns a `400` error.
+// A `409` error means the policies were changed by another request at the same time; retry the request.
 func (a *CSMThreatsApi) CreateCSMThreatsAgentPolicy(ctx _context.Context, body CloudWorkloadSecurityAgentPolicyCreateRequest) (CloudWorkloadSecurityAgentPolicyResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -114,6 +118,16 @@ func (a *CSMThreatsApi) CreateCSMThreatsAgentPolicy(ctx _context.Context, body C
 //
 // If `policy_id` is not set, the rule is added to the `CWS_CUSTOM-canary` policy. This policy is created if it does not exist yet.
 // To add the rule to another policy, set `policy_id` to the ID of that policy, as returned by `ListCSMThreatsAgentPolicies`.
+// An unknown `policy_id` returns a `404` error. Instead of `policy_id`, `monitoring` and `disabled` can list the
+// policies
+// where the rule is enabled or disabled; they cannot be combined with `policy_id`.
+// Without `monitoring` or `disabled`, the rule is created disabled unless `enabled` is `true`, or `enabled` is
+// not set and the rule has a `kill` or `network_filter` action that is not disabled.
+// With them, the rule is enabled in the `monitoring` policies even when `enabled` is not set;
+// set `enabled` to `false` to create the rule disabled in every listed policy.
+//
+// The rule name must be unique: a name already used by another rule returns a `400` error.
+// A `409` error means the policies were changed by another request at the same time; retry the request.
 //
 // To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
 // Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
@@ -172,7 +186,7 @@ func (a *CSMThreatsApi) CreateCSMThreatsAgentRule(ctx _context.Context, body Clo
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -198,7 +212,8 @@ func (a *CSMThreatsApi) CreateCSMThreatsAgentRule(ctx _context.Context, body Clo
 // DeleteCSMThreatsAgentPolicy Delete a Workload Protection policy.
 // Delete a specific Workload Protection policy.
 //
-// Datadog-managed policies cannot be deleted. This action cannot be undone.
+// Datadog-managed policies cannot be deleted: the request returns a `400` error. This action cannot be undone.
+// While a deployment impacting the policy is ongoing, the request returns a `423` error.
 func (a *CSMThreatsApi) DeleteCSMThreatsAgentPolicy(ctx _context.Context, policyId string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
@@ -251,7 +266,7 @@ func (a *CSMThreatsApi) DeleteCSMThreatsAgentPolicy(ctx _context.Context, policy
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -260,7 +275,7 @@ func (a *CSMThreatsApi) DeleteCSMThreatsAgentPolicy(ctx _context.Context, policy
 			newErr.ErrorModel = v
 			return localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 423 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -294,7 +309,8 @@ func (r *DeleteCSMThreatsAgentRuleOptionalParameters) WithPolicyId(policyId stri
 // DeleteCSMThreatsAgentRule Delete a Workload Protection agent rule.
 // Delete a specific Workload Protection agent rule.
 //
-// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted.
+// The rule is removed from every policy that contains it. Datadog-managed rules cannot be deleted: the request
+// returns a `400` error.
 // This action cannot be undone.
 func (a *CSMThreatsApi) DeleteCSMThreatsAgentRule(ctx _context.Context, agentRuleId string, o ...DeleteCSMThreatsAgentRuleOptionalParameters) (*_nethttp.Response, error) {
 	var (
@@ -359,7 +375,7 @@ func (a *CSMThreatsApi) DeleteCSMThreatsAgentRule(ctx _context.Context, agentRul
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -373,16 +389,44 @@ func (a *CSMThreatsApi) DeleteCSMThreatsAgentRule(ctx _context.Context, agentRul
 	return localVarHTTPResponse, nil
 }
 
+// DownloadCSMThreatsPolicyOptionalParameters holds optional parameters for DownloadCSMThreatsPolicy.
+type DownloadCSMThreatsPolicyOptionalParameters struct {
+	PolicyIds *[]string
+}
+
+// NewDownloadCSMThreatsPolicyOptionalParameters creates an empty struct for parameters.
+func NewDownloadCSMThreatsPolicyOptionalParameters() *DownloadCSMThreatsPolicyOptionalParameters {
+	this := DownloadCSMThreatsPolicyOptionalParameters{}
+	return &this
+}
+
+// WithPolicyIds sets the corresponding parameter name and returns the struct.
+func (r *DownloadCSMThreatsPolicyOptionalParameters) WithPolicyIds(policyIds []string) *DownloadCSMThreatsPolicyOptionalParameters {
+	r.PolicyIds = &policyIds
+	return r
+}
+
 // DownloadCSMThreatsPolicy Download the Workload Protection policy.
-// The download endpoint generates a Workload Protection policy file from your currently active
-// Workload Protection agent rules, and downloads them as a `.policy` file. This file can then be deployed to
+// The download endpoint generates Workload Protection policy files from your currently active
+// Workload Protection agent rules, and downloads them as a ZIP archive of `.policy` files. These files can then be
+// deployed to
 // your agents to update the policy running in your environment.
-func (a *CSMThreatsApi) DownloadCSMThreatsPolicy(ctx _context.Context) (_io.Reader, *_nethttp.Response, error) {
+//
+// Set `policy_ids` to choose the policies to download.
+func (a *CSMThreatsApi) DownloadCSMThreatsPolicy(ctx _context.Context, o ...DownloadCSMThreatsPolicyOptionalParameters) (_io.Reader, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
 		localVarReturnValue _io.Reader
+		optionalParams      DownloadCSMThreatsPolicyOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type DownloadCSMThreatsPolicyOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.CSMThreatsApi.DownloadCSMThreatsPolicy")
 	if err != nil {
@@ -394,6 +438,17 @@ func (a *CSMThreatsApi) DownloadCSMThreatsPolicy(ctx _context.Context) (_io.Read
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.PolicyIds != nil {
+		t := *optionalParams.PolicyIds
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("policy_ids", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("policy_ids", datadog.ParameterToString(t, "multi"))
+		}
+	}
 	localVarHeaderParams["Accept"] = "application/json"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -429,7 +484,7 @@ func (a *CSMThreatsApi) DownloadCSMThreatsPolicy(ctx _context.Context) (_io.Read
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 {
+		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -646,14 +701,41 @@ func (a *CSMThreatsApi) GetCSMThreatsAgentRule(ctx _context.Context, agentRuleId
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ListCSMThreatsAgentPoliciesOptionalParameters holds optional parameters for ListCSMThreatsAgentPolicies.
+type ListCSMThreatsAgentPoliciesOptionalParameters struct {
+	Query *string
+}
+
+// NewListCSMThreatsAgentPoliciesOptionalParameters creates an empty struct for parameters.
+func NewListCSMThreatsAgentPoliciesOptionalParameters() *ListCSMThreatsAgentPoliciesOptionalParameters {
+	this := ListCSMThreatsAgentPoliciesOptionalParameters{}
+	return &this
+}
+
+// WithQuery sets the corresponding parameter name and returns the struct.
+func (r *ListCSMThreatsAgentPoliciesOptionalParameters) WithQuery(query string) *ListCSMThreatsAgentPoliciesOptionalParameters {
+	r.Query = &query
+	return r
+}
+
 // ListCSMThreatsAgentPolicies Get all Workload Protection policies.
 // Get the list of Workload Protection policies.
-func (a *CSMThreatsApi) ListCSMThreatsAgentPolicies(ctx _context.Context) (CloudWorkloadSecurityAgentPoliciesListResponse, *_nethttp.Response, error) {
+//
+// Set `query` to only return the policies that match a search query.
+func (a *CSMThreatsApi) ListCSMThreatsAgentPolicies(ctx _context.Context, o ...ListCSMThreatsAgentPoliciesOptionalParameters) (CloudWorkloadSecurityAgentPoliciesListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
 		localVarReturnValue CloudWorkloadSecurityAgentPoliciesListResponse
+		optionalParams      ListCSMThreatsAgentPoliciesOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListCSMThreatsAgentPoliciesOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.CSMThreatsApi.ListCSMThreatsAgentPolicies")
 	if err != nil {
@@ -665,6 +747,9 @@ func (a *CSMThreatsApi) ListCSMThreatsAgentPolicies(ctx _context.Context) (Cloud
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.Query != nil {
+		localVarQueryParams.Add("query", datadog.ParameterToString(*optionalParams.Query, ""))
+	}
 	localVarHeaderParams["Accept"] = "application/json"
 
 	if a.Client.Cfg.DelegatedTokenConfig != nil {
@@ -700,7 +785,7 @@ func (a *CSMThreatsApi) ListCSMThreatsAgentPolicies(ctx _context.Context) (Cloud
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -735,6 +820,7 @@ func (a *CSMThreatsApi) ListCSMThreatsAgentPolicies(ctx _context.Context) (Cloud
 // ListCSMThreatsAgentRulesOptionalParameters holds optional parameters for ListCSMThreatsAgentRules.
 type ListCSMThreatsAgentRulesOptionalParameters struct {
 	PolicyId *string
+	Query    *string
 }
 
 // NewListCSMThreatsAgentRulesOptionalParameters creates an empty struct for parameters.
@@ -749,10 +835,18 @@ func (r *ListCSMThreatsAgentRulesOptionalParameters) WithPolicyId(policyId strin
 	return r
 }
 
+// WithQuery sets the corresponding parameter name and returns the struct.
+func (r *ListCSMThreatsAgentRulesOptionalParameters) WithQuery(query string) *ListCSMThreatsAgentRulesOptionalParameters {
+	r.Query = &query
+	return r
+}
+
 // ListCSMThreatsAgentRules Get all Workload Protection agent rules.
 // Get the list of Workload Protection agent rules.
 //
 // Set `policy_id` to only return the rules of one policy. Without it, the rules of all policies are returned.
+// An unknown `policy_id` returns a `404` error.
+// Set `query` to only return the rules that match a search query.
 func (a *CSMThreatsApi) ListCSMThreatsAgentRules(ctx _context.Context, o ...ListCSMThreatsAgentRulesOptionalParameters) (CloudWorkloadSecurityAgentRulesListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -780,6 +874,9 @@ func (a *CSMThreatsApi) ListCSMThreatsAgentRules(ctx _context.Context, o ...List
 	localVarFormParams := _neturl.Values{}
 	if optionalParams.PolicyId != nil {
 		localVarQueryParams.Add("policy_id", datadog.ParameterToString(*optionalParams.PolicyId, ""))
+	}
+	if optionalParams.Query != nil {
+		localVarQueryParams.Add("query", datadog.ParameterToString(*optionalParams.Query, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -816,7 +913,7 @@ func (a *CSMThreatsApi) ListCSMThreatsAgentRules(ctx _context.Context, o ...List
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1029,6 +1126,13 @@ func (a *CSMThreatsApi) SearchCSMThreatsAgentEventsWithPagination(ctx _context.C
 // UpdateCSMThreatsAgentPolicy Update a Workload Protection policy.
 // Update a specific Workload Protection policy.
 // Returns the policy object when the request is successful.
+//
+// Datadog-managed policies cannot be updated: the request returns a `400` error.
+// The policy name must be unique: a name already used by another policy returns a `400` error.
+// Use `rules` to change the status of rules in the policy. Making a rule `blocking` without the
+// `security_monitoring_cws_agent_rules_actions` permission returns a `403` error.
+// While a deployment impacting the policy is ongoing, the request returns a `423` error.
+// A `409` error means the policies were changed by another request at the same time; retry the request.
 func (a *CSMThreatsApi) UpdateCSMThreatsAgentPolicy(ctx _context.Context, policyId string, body CloudWorkloadSecurityAgentPolicyUpdateRequest) (CloudWorkloadSecurityAgentPolicyResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -1094,7 +1198,7 @@ func (a *CSMThreatsApi) UpdateCSMThreatsAgentPolicy(ctx _context.Context, policy
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 423 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1143,6 +1247,12 @@ func (r *UpdateCSMThreatsAgentRuleOptionalParameters) WithPolicyId(policyId stri
 //
 // To add `kill` or `network_filter` actions, you need the `security_monitoring_cws_agent_rules_actions` permission.
 // Without it, a request that contains these actions returns a `403` error, even if the actions are disabled.
+//
+// The request body `data.id` is required and must match the `agent_rule_id` path parameter, otherwise the request
+// returns a `400` error.
+// The `policy_id` attribute cannot be combined with `monitoring` or `disabled`.
+// While a deployment impacting the rule's policies is ongoing, the request returns a `423` error.
+// A `409` error means the policies were changed by another request at the same time; retry the request.
 func (a *CSMThreatsApi) UpdateCSMThreatsAgentRule(ctx _context.Context, agentRuleId string, body CloudWorkloadSecurityAgentRuleUpdateRequest, o ...UpdateCSMThreatsAgentRuleOptionalParameters) (CloudWorkloadSecurityAgentRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -1210,7 +1320,7 @@ func (a *CSMThreatsApi) UpdateCSMThreatsAgentRule(ctx _context.Context, agentRul
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 423 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

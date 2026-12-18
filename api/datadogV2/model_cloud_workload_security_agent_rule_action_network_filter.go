@@ -12,9 +12,9 @@ import (
 type CloudWorkloadSecurityAgentRuleActionNetworkFilter struct {
 	// The filter expression of the network filter action.
 	Filter *string `json:"filter,omitempty"`
-	// The policy of the network filter action.
+	// The policy of the network filter action: `drop` or `allow`.
 	Policy *string `json:"policy,omitempty"`
-	// The scope of the network filter action.
+	// The scope of the network filter action: `process` or `cgroup`.
 	Scope *string `json:"scope,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
