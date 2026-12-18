@@ -31,7 +31,14 @@ func main() {
 					datadogV2.TimeseriesQuery{
 						MetricsTimeseriesQuery: &datadogV2.MetricsTimeseriesQuery{
 							DataSource: datadogV2.METRICSDATASOURCE_METRICS,
+							Name:       datadog.PtrString("a"),
 							Query:      "avg:system.cpu.user{*} by {env}",
+						}},
+					datadogV2.TimeseriesQuery{
+						MetricsTimeseriesQuery: &datadogV2.MetricsTimeseriesQuery{
+							DataSource: datadogV2.METRICSDATASOURCE_METRICS,
+							Name:       datadog.PtrString("b"),
+							Query:      "avg:system.cpu.system{*} by {env}",
 						}},
 				},
 				To: 1568923200000,
