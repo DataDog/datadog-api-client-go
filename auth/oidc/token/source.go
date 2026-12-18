@@ -59,7 +59,7 @@ func newDefaultTransport() http.RoundTripper {
 // need to route metadata requests through a proxy can pass an explicit client via WithHTTPClient.
 func defaultProxy(request *http.Request) (*url.URL, error) {
 	host := request.URL.Hostname()
-	if host == "169.254.169.254" || strings.EqualFold(host, "metadata.google.internal") {
+	if host == "169.254.169.254" || strings.EqualFold(host, "metadata.google.internal") || strings.EqualFold(host, "metadata.goog") {
 		return nil, nil
 	}
 	return http.ProxyFromEnvironment(request)
@@ -94,7 +94,7 @@ func New(options ...Option) (*Provider, error) {
 		}
 	}
 	if provider.sources != 1 {
-		return nil, errors.New("exactly one token source option is required: WithTokenFile, WithTokenEnv, WithGCPMetadata or WithGCPImpersonation")
+		return nil, errors.New("exactly one token source option is required: WithTokenFile, WithTokenEnv, WithGCPMetadata, WithGCPImpersonation, WithAzureManagedIdentity, WithAzureClientSecret or WithAzureClientAssertion")
 	}
 	return provider, nil
 }
@@ -119,7 +119,7 @@ func (provider *Provider) ProofContext(ctx context.Context, orgUUID string) (str
 	if err != nil {
 		return "", err
 	}
-	// The token must never reach Datadog unless it is addressed only to Datadog.
+	// The token must never reach Datadog unless it names the configured org and has no other audience.
 	if err := CheckDatadogScoped(token, orgUUID, provider.now()); err != nil {
 		return "", err
 	}
