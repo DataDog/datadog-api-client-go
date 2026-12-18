@@ -18,8 +18,9 @@ func main() {
 			Type: datadogV2.OIDCCLOUDAUTHPROVIDERTYPE_CUSTOM_OIDC_PROVIDER_CONFIG,
 			Attributes: datadogV2.OIDCCloudAuthProviderCreateAttributes{
 				ProviderName:  "oidc-de20b7e944abfac3",
-				IssuerUrl:     "https://oidc-de20b7e944abfac3.example.com",
-				DiscoveryType: datadogV2.OIDCCLOUDAUTHDISCOVERYTYPE_OIDC_DISCOVERY,
+				IssuerUrl:     "https://example.com/oidc-de20b7e944abfac3",
+				DiscoveryType: datadogV2.OIDCCLOUDAUTHDISCOVERYTYPE_DIRECT_JWKS,
+				JwksUrl:       datadog.PtrString("https://www.googleapis.com/oauth2/v3/certs"),
 				Audiences: []string{
 					"sdk-test",
 				},
