@@ -6,8 +6,6 @@ package datadogV2
 
 import (
 	_context "context"
-	_fmt "fmt"
-	_log "log"
 	_nethttp "net/http"
 	_neturl "net/url"
 
@@ -37,15 +35,6 @@ func (a *AIGuardApi) EvaluateAIGuardRequest(ctx _context.Context, body AIGuardEv
 		localVarPostBody    interface{}
 		localVarReturnValue AIGuardEvaluateResponse
 	)
-
-	operationId := "v2.EvaluateAIGuardRequest"
-	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
-	if !isOperationEnabled {
-		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
-	}
-	if isOperationEnabled && a.Client.Cfg.Debug {
-		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
-	}
 
 	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.AIGuardApi.EvaluateAIGuardRequest")
 	if err != nil {
