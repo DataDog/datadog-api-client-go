@@ -9,6 +9,8 @@ import (
 )
 
 // CloudWorkloadSecurityAgentRuleActionLog The log action applied when the rule is triggered.
+// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+// `network_filter`.
 type CloudWorkloadSecurityAgentRuleActionLog struct {
 	// The level of the log action.
 	Level *string `json:"level,omitempty"`

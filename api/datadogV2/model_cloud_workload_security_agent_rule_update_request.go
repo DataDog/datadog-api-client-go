@@ -12,7 +12,7 @@ import (
 
 // CloudWorkloadSecurityAgentRuleUpdateRequest Request object that includes the Agent rule with the attributes to update
 type CloudWorkloadSecurityAgentRuleUpdateRequest struct {
-	// Object for a single Agent rule
+	// Object for a single Agent rule. On the `remote_config/products/cws/agent_rules` endpoint, `id` is required and must match the `agent_rule_id` path parameter, otherwise the request returns a `400` error.
 	Data CloudWorkloadSecurityAgentRuleUpdateData `json:"data"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

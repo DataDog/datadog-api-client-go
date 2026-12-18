@@ -14,17 +14,21 @@ type CloudWorkloadSecurityAgentRuleUpdateAttributes struct {
 	Actions []CloudWorkloadSecurityAgentRuleAction `json:"actions,omitempty"`
 	// Constrain the rule to specific versions of the Datadog Agent
 	AgentVersion *string `json:"agent_version,omitempty"`
-	// The description of the Agent rule
+	// The description of the Agent rule, at most 1000 characters long
 	Description *string `json:"description,omitempty"`
-	// The disabled policies that the rule belongs to
+	// The disabled policies that the rule belongs to. Cannot be combined with `policy_id`.
 	Disabled []string `json:"disabled,omitempty"`
 	// Whether the Agent rule is enabled
 	Enabled *bool `json:"enabled,omitempty"`
-	// The SECL expression of the Agent rule
+	// The rate limiting duration of the Agent rule, in nanoseconds.
+	Every *int64 `json:"every,omitempty"`
+	// The SECL expression of the Agent rule, at most 4096 characters long
 	Expression *string `json:"expression,omitempty"`
-	// The monitoring policies that the rule belongs to
+	// The group of rules the Agent rule belongs to. It can only contain alphanumeric characters and underscores, and is at most 255 characters long.
+	GroupId *string `json:"group_id,omitempty"`
+	// The monitoring policies that the rule belongs to. Cannot be combined with `policy_id`.
 	Monitoring []string `json:"monitoring,omitempty"`
-	// The ID of the policy where the Agent rule is saved
+	// The ID of the policy where the Agent rule is saved. Cannot be combined with `monitoring` or `disabled`.
 	PolicyId *string `json:"policy_id,omitempty"`
 	// The list of product tags associated with the rule
 	ProductTags []string `json:"product_tags,omitempty"`
@@ -193,6 +197,34 @@ func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
+// GetEvery returns the Every field value if set, zero value otherwise.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) GetEvery() int64 {
+	if o == nil || o.Every == nil {
+		var ret int64
+		return ret
+	}
+	return *o.Every
+}
+
+// GetEveryOk returns a tuple with the Every field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) GetEveryOk() (*int64, bool) {
+	if o == nil || o.Every == nil {
+		return nil, false
+	}
+	return o.Every, true
+}
+
+// HasEvery returns a boolean if a field has been set.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) HasEvery() bool {
+	return o != nil && o.Every != nil
+}
+
+// SetEvery gets a reference to the given int64 and assigns it to the Every field.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) SetEvery(v int64) {
+	o.Every = &v
+}
+
 // GetExpression returns the Expression field value if set, zero value otherwise.
 func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) GetExpression() string {
 	if o == nil || o.Expression == nil {
@@ -219,6 +251,34 @@ func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) HasExpression() bool {
 // SetExpression gets a reference to the given string and assigns it to the Expression field.
 func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) SetExpression(v string) {
 	o.Expression = &v
+}
+
+// GetGroupId returns the GroupId field value if set, zero value otherwise.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) GetGroupId() string {
+	if o == nil || o.GroupId == nil {
+		var ret string
+		return ret
+	}
+	return *o.GroupId
+}
+
+// GetGroupIdOk returns a tuple with the GroupId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) GetGroupIdOk() (*string, bool) {
+	if o == nil || o.GroupId == nil {
+		return nil, false
+	}
+	return o.GroupId, true
+}
+
+// HasGroupId returns a boolean if a field has been set.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) HasGroupId() bool {
+	return o != nil && o.GroupId != nil
+}
+
+// SetGroupId gets a reference to the given string and assigns it to the GroupId field.
+func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) SetGroupId(v string) {
+	o.GroupId = &v
 }
 
 // GetMonitoring returns the Monitoring field value if set, zero value otherwise.
@@ -354,8 +414,14 @@ func (o CloudWorkloadSecurityAgentRuleUpdateAttributes) MarshalJSON() ([]byte, e
 	if o.Enabled != nil {
 		toSerialize["enabled"] = o.Enabled
 	}
+	if o.Every != nil {
+		toSerialize["every"] = o.Every
+	}
 	if o.Expression != nil {
 		toSerialize["expression"] = o.Expression
+	}
+	if o.GroupId != nil {
+		toSerialize["group_id"] = o.GroupId
 	}
 	if o.Monitoring != nil {
 		toSerialize["monitoring"] = o.Monitoring
@@ -384,7 +450,9 @@ func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) UnmarshalJSON(bytes []b
 		Description  *string                                `json:"description,omitempty"`
 		Disabled     []string                               `json:"disabled,omitempty"`
 		Enabled      *bool                                  `json:"enabled,omitempty"`
+		Every        *int64                                 `json:"every,omitempty"`
 		Expression   *string                                `json:"expression,omitempty"`
+		GroupId      *string                                `json:"group_id,omitempty"`
 		Monitoring   []string                               `json:"monitoring,omitempty"`
 		PolicyId     *string                                `json:"policy_id,omitempty"`
 		ProductTags  []string                               `json:"product_tags,omitempty"`
@@ -395,7 +463,7 @@ func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) UnmarshalJSON(bytes []b
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agent_version", "description", "disabled", "enabled", "expression", "monitoring", "policy_id", "product_tags", "silent"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agent_version", "description", "disabled", "enabled", "every", "expression", "group_id", "monitoring", "policy_id", "product_tags", "silent"})
 	} else {
 		return err
 	}
@@ -404,7 +472,9 @@ func (o *CloudWorkloadSecurityAgentRuleUpdateAttributes) UnmarshalJSON(bytes []b
 	o.Description = all.Description
 	o.Disabled = all.Disabled
 	o.Enabled = all.Enabled
+	o.Every = all.Every
 	o.Expression = all.Expression
+	o.GroupId = all.GroupId
 	o.Monitoring = all.Monitoring
 	o.PolicyId = all.PolicyId
 	o.ProductTags = all.ProductTags
