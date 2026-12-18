@@ -228,7 +228,7 @@ func (a *MetricsApi) ListActiveMetrics(ctx _context.Context, from int64, o ...Li
 }
 
 // ListMetrics Search metrics.
-// **Note**: This endpoint is deprecated. Use `/api/v2/metrics` instead.
+// **Note**: This endpoint is deprecated. Use `/api/v2/metrics` with `filter[metrics.id]` instead.
 //
 // Search for metrics from the last 24 hours in Datadog.
 //

@@ -2353,6 +2353,7 @@ func (a *MetricsApi) ListTagConfigurationByName(ctx _context.Context, metricName
 
 // ListTagConfigurationsOptionalParameters holds optional parameters for ListTagConfigurations.
 type ListTagConfigurationsOptionalParameters struct {
+	FilterMetricsId            *string
 	FilterConfigured           *bool
 	FilterIsConfigurable       *bool
 	FilterTagsConfigured       *string
@@ -2362,7 +2363,6 @@ type ListTagConfigurationsOptionalParameters struct {
 	FilterQueriedWindowSeconds *int64
 	FilterTags                 *string
 	FilterRelatedAssets        *bool
-	FilterMetricsId            *string
 	FilterHistoricalMetrics    *bool
 	Include                    *string
 	Sort                       *string
@@ -2375,6 +2375,12 @@ type ListTagConfigurationsOptionalParameters struct {
 func NewListTagConfigurationsOptionalParameters() *ListTagConfigurationsOptionalParameters {
 	this := ListTagConfigurationsOptionalParameters{}
 	return &this
+}
+
+// WithFilterMetricsId sets the corresponding parameter name and returns the struct.
+func (r *ListTagConfigurationsOptionalParameters) WithFilterMetricsId(filterMetricsId string) *ListTagConfigurationsOptionalParameters {
+	r.FilterMetricsId = &filterMetricsId
+	return r
 }
 
 // WithFilterConfigured sets the corresponding parameter name and returns the struct.
@@ -2428,12 +2434,6 @@ func (r *ListTagConfigurationsOptionalParameters) WithFilterTags(filterTags stri
 // WithFilterRelatedAssets sets the corresponding parameter name and returns the struct.
 func (r *ListTagConfigurationsOptionalParameters) WithFilterRelatedAssets(filterRelatedAssets bool) *ListTagConfigurationsOptionalParameters {
 	r.FilterRelatedAssets = &filterRelatedAssets
-	return r
-}
-
-// WithFilterMetricsId sets the corresponding parameter name and returns the struct.
-func (r *ListTagConfigurationsOptionalParameters) WithFilterMetricsId(filterMetricsId string) *ListTagConfigurationsOptionalParameters {
-	r.FilterMetricsId = &filterMetricsId
 	return r
 }
 
@@ -2548,6 +2548,9 @@ func (a *MetricsApi) ListTagConfigurations(ctx _context.Context, o ...ListTagCon
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.FilterMetricsId != nil {
+		localVarQueryParams.Add("filter[metrics.id]", datadog.ParameterToString(*optionalParams.FilterMetricsId, ""))
+	}
 	if optionalParams.FilterConfigured != nil {
 		localVarQueryParams.Add("filter[configured]", datadog.ParameterToString(*optionalParams.FilterConfigured, ""))
 	}
@@ -2574,9 +2577,6 @@ func (a *MetricsApi) ListTagConfigurations(ctx _context.Context, o ...ListTagCon
 	}
 	if optionalParams.FilterRelatedAssets != nil {
 		localVarQueryParams.Add("filter[related_assets]", datadog.ParameterToString(*optionalParams.FilterRelatedAssets, ""))
-	}
-	if optionalParams.FilterMetricsId != nil {
-		localVarQueryParams.Add("filter[metrics.id]", datadog.ParameterToString(*optionalParams.FilterMetricsId, ""))
 	}
 	if optionalParams.FilterHistoricalMetrics != nil {
 		localVarQueryParams.Add("filter[historical_metrics]", datadog.ParameterToString(*optionalParams.FilterHistoricalMetrics, ""))
