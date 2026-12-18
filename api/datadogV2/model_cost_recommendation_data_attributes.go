@@ -41,7 +41,9 @@ type CostRecommendationDataAttributes struct {
 	RecommenderId *string `json:"recommender_id,omitempty"`
 	// Cloud provider identifier of the resource.
 	ResourceId *string `json:"resource_id,omitempty"`
-	// Resource type (for example, `aws_ec2_instance`).
+	// Resource type, the same value as the `@resource_type` attribute used in filters and groupings
+	// (for example, `EC2 Instance`). A resource type name isn't unique across cloud providers, so a
+	// resource is identified by `cloud_provider`, `resource_type`, and `resource_id` together.
 	ResourceType *string `json:"resource_type,omitempty"`
 	// Risk of applying the recommendation (`low`, `medium`, or `high`), the same value as the `@risk`
 	// attribute. Sort by `@risk_ordinal` to order by risk.
