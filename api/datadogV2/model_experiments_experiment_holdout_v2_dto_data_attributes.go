@@ -16,7 +16,8 @@ type ExperimentsExperimentHoldoutV2DTODataAttributes struct {
 	HoldoutType NullableExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType `json:"holdout_type,omitempty"`
 	// Key of the holdout.
 	Key *string `json:"key,omitempty"`
-	// Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+	// Deprecated: use `uses_datadog_feature_flags` instead. Whether Datadog serves the holdout. Datadog serves MANAGED holdouts. EXTERNAL holdouts record what your own feature flagging system holds back, and Datadog does not serve them.
+	// Deprecated
 	Kind *ExperimentsExperimentHoldoutV2DTODataAttributesKind `json:"kind,omitempty"`
 	// Display name of the holdout.
 	Name *string `json:"name,omitempty"`
@@ -24,6 +25,8 @@ type ExperimentsExperimentHoldoutV2DTODataAttributes struct {
 	State *ExperimentsExperimentHoldoutV2DTODataAttributesState `json:"state,omitempty"`
 	// Share of subjects the holdout holds back, from 0 to 1.
 	TrafficAllocation *float64 `json:"traffic_allocation,omitempty"`
+	// Whether Datadog serves this holdout through its feature flags. When false, your flagging system serves the holdout and Datadog analyzes its exposures.
+	UsesDatadogFeatureFlags *bool `json:"uses_datadog_feature_flags,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -153,6 +156,7 @@ func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) SetKey(v string) {
 }
 
 // GetKind returns the Kind field value if set, zero value otherwise.
+// Deprecated
 func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) GetKind() ExperimentsExperimentHoldoutV2DTODataAttributesKind {
 	if o == nil || o.Kind == nil {
 		var ret ExperimentsExperimentHoldoutV2DTODataAttributesKind
@@ -163,6 +167,7 @@ func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) GetKind() ExperimentsE
 
 // GetKindOk returns a tuple with the Kind field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) GetKindOk() (*ExperimentsExperimentHoldoutV2DTODataAttributesKind, bool) {
 	if o == nil || o.Kind == nil {
 		return nil, false
@@ -176,6 +181,7 @@ func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) HasKind() bool {
 }
 
 // SetKind gets a reference to the given ExperimentsExperimentHoldoutV2DTODataAttributesKind and assigns it to the Kind field.
+// Deprecated
 func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) SetKind(v ExperimentsExperimentHoldoutV2DTODataAttributesKind) {
 	o.Kind = &v
 }
@@ -264,6 +270,34 @@ func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) SetTrafficAllocation(v
 	o.TrafficAllocation = &v
 }
 
+// GetUsesDatadogFeatureFlags returns the UsesDatadogFeatureFlags field value if set, zero value otherwise.
+func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) GetUsesDatadogFeatureFlags() bool {
+	if o == nil || o.UsesDatadogFeatureFlags == nil {
+		var ret bool
+		return ret
+	}
+	return *o.UsesDatadogFeatureFlags
+}
+
+// GetUsesDatadogFeatureFlagsOk returns a tuple with the UsesDatadogFeatureFlags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) GetUsesDatadogFeatureFlagsOk() (*bool, bool) {
+	if o == nil || o.UsesDatadogFeatureFlags == nil {
+		return nil, false
+	}
+	return o.UsesDatadogFeatureFlags, true
+}
+
+// HasUsesDatadogFeatureFlags returns a boolean if a field has been set.
+func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) HasUsesDatadogFeatureFlags() bool {
+	return o != nil && o.UsesDatadogFeatureFlags != nil
+}
+
+// SetUsesDatadogFeatureFlags gets a reference to the given bool and assigns it to the UsesDatadogFeatureFlags field.
+func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) SetUsesDatadogFeatureFlags(v bool) {
+	o.UsesDatadogFeatureFlags = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o ExperimentsExperimentHoldoutV2DTODataAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -291,6 +325,9 @@ func (o ExperimentsExperimentHoldoutV2DTODataAttributes) MarshalJSON() ([]byte, 
 	if o.TrafficAllocation != nil {
 		toSerialize["traffic_allocation"] = o.TrafficAllocation
 	}
+	if o.UsesDatadogFeatureFlags != nil {
+		toSerialize["uses_datadog_feature_flags"] = o.UsesDatadogFeatureFlags
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -301,20 +338,21 @@ func (o ExperimentsExperimentHoldoutV2DTODataAttributes) MarshalJSON() ([]byte, 
 // UnmarshalJSON deserializes the given payload.
 func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		EvaluationOrder   datadog.NullableInt64                                              `json:"evaluation_order,omitempty"`
-		HoldoutType       NullableExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType `json:"holdout_type,omitempty"`
-		Key               *string                                                            `json:"key,omitempty"`
-		Kind              *ExperimentsExperimentHoldoutV2DTODataAttributesKind               `json:"kind,omitempty"`
-		Name              *string                                                            `json:"name,omitempty"`
-		State             *ExperimentsExperimentHoldoutV2DTODataAttributesState              `json:"state,omitempty"`
-		TrafficAllocation *float64                                                           `json:"traffic_allocation,omitempty"`
+		EvaluationOrder         datadog.NullableInt64                                              `json:"evaluation_order,omitempty"`
+		HoldoutType             NullableExperimentsExperimentHoldoutV2DTODataAttributesHoldoutType `json:"holdout_type,omitempty"`
+		Key                     *string                                                            `json:"key,omitempty"`
+		Kind                    *ExperimentsExperimentHoldoutV2DTODataAttributesKind               `json:"kind,omitempty"`
+		Name                    *string                                                            `json:"name,omitempty"`
+		State                   *ExperimentsExperimentHoldoutV2DTODataAttributesState              `json:"state,omitempty"`
+		TrafficAllocation       *float64                                                           `json:"traffic_allocation,omitempty"`
+		UsesDatadogFeatureFlags *bool                                                              `json:"uses_datadog_feature_flags,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"evaluation_order", "holdout_type", "key", "kind", "name", "state", "traffic_allocation"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"evaluation_order", "holdout_type", "key", "kind", "name", "state", "traffic_allocation", "uses_datadog_feature_flags"})
 	} else {
 		return err
 	}
@@ -339,6 +377,7 @@ func (o *ExperimentsExperimentHoldoutV2DTODataAttributes) UnmarshalJSON(bytes []
 		o.State = all.State
 	}
 	o.TrafficAllocation = all.TrafficAllocation
+	o.UsesDatadogFeatureFlags = all.UsesDatadogFeatureFlags
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
