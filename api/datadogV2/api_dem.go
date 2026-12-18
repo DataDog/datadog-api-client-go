@@ -16,7 +16,7 @@ import (
 type DEMApi datadog.Service
 
 // BatchGetJourneysByTestSuiteIDs Batch get DEM journeys by test suite IDs.
-// Return DEM journeys associated with multiple given test suite IDs.
+// Get the saved DEM journeys associated with the specified Synthetic test suite IDs. To find the journeys associated with a test, pass the IDs of the test suites that contain it. An association doesn't indicate exclusive coverage, a failed test run, or real user impact.
 func (a *DEMApi) BatchGetJourneysByTestSuiteIDs(ctx _context.Context, body DemBatchGetJourneysRequest) (DemJourneysListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -542,7 +542,7 @@ func (a *DEMApi) DeleteJourneyVariant(ctx _context.Context, variantId string) (*
 }
 
 // GetJourney Get a DEM journey.
-// Retrieve a single DEM journey by its ID.
+// Get a saved DEM journey and its technical health, evaluated from composite SLOs. The response includes `journey_rum`, which contains the global filter, the ordered start and stop boundaries, and the saved variants. Each variant adds intermediate steps between the boundaries. The response also includes `test_suite`, if available. `state.signals` lists the contributing SLOs. For each signal, `signal_ref` is the SLO ID and `signal_type` is either `test_suite_slo` or `operation_slo`. An unhealthy operation SLO indicates a problem relative to that operation's configured objective. To investigate, review the SLO definition and its telemetry. Technical health doesn't measure journey conversion or observed user impact. A `No Data` status doesn't indicate a specific cause, missing RUM or test data, or zero users.
 func (a *DEMApi) GetJourney(ctx _context.Context, journeyId string) (DemJourneyResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -620,7 +620,9 @@ func (a *DEMApi) GetJourney(ctx _context.Context, journeyId string) (DemJourneyR
 }
 
 // GetJourneyRecommendedTests Get recommended tests for a DEM journey.
-// Retrieve AI-recommended synthetic tests for a DEM journey. Returns an empty list when no recommendation is available.
+// This endpoint is deprecated and doesn't return new test recommendations. To find the tests configured for a journey, read the journey's `test_suite` and its members. To find coverage by existing tests, use the Synthetics coverage API.
+//
+// Deprecated: This API is deprecated.
 func (a *DEMApi) GetJourneyRecommendedTests(ctx _context.Context, journeyId string) (DemRecommendedTestsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -797,7 +799,7 @@ func (r *SearchInferredJourneysOptionalParameters) WithAppId(appId string) *Sear
 }
 
 // SearchInferredJourneys Search inferred DEM journeys.
-// Search for inferred DEM journeys by status. Returns candidates (status=candidate, the default) or ignored journeys (status=ignored). Supports optional fuzzy name filtering and app ID filtering.
+// Search inferred DEM journeys by status, with optional fuzzy name and application filtering. `status=candidate` (default) returns proposed journeys, and `status=ignored` returns suggestions that the current user dismissed. Candidates can include RUM predicates and variants, but they aren't saved journeys. A dismissal applies only to the current user, not to the whole team. The rank of a result doesn't reflect business impact or a display threshold.
 func (a *DEMApi) SearchInferredJourneys(ctx _context.Context, o ...SearchInferredJourneysOptionalParameters) (DemSearchInferredJourneysResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -943,7 +945,7 @@ func (r *SearchJourneysOptionalParameters) WithAppId(appId string) *SearchJourne
 }
 
 // SearchJourneys Search DEM journeys.
-// Search for DEM journeys with optional filtering by query, creator, team, and app.
+// Search saved DEM journeys with optional filtering by query, creator, team, and application. Results are paginated, so retrieve all pages to get the complete list. Each journey includes its saved RUM boundaries, global filter, and nested variants in `journey_rum`. The returned `state` and `signals` summarize technical health based on Synthetic test suite SLOs and RUM operation SLOs. Technical health is separate from journey conversion and user counts. A `No Data` status doesn't mean there are zero users or that RUM or test data is missing. To get detailed signal information, use the get journey endpoint.
 func (a *DEMApi) SearchJourneys(ctx _context.Context, o ...SearchJourneysOptionalParameters) (DemJourneysListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet

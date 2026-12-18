@@ -11,30 +11,32 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// DemJourneyResponseAttributes Attributes returned in a DEM journey response.
+// DemJourneyResponseAttributes Attributes returned in a DEM journey response. The saved RUM boundaries, global filter, and nested variants are in `journey_rum`. `test_suite` contains the active Synthetic test suite associated with the journey. This field is omitted when no active suite is found or when the association can't be retrieved, so its absence doesn't confirm that the journey has no associated test suite.
 type DemJourneyResponseAttributes struct {
 	// The timestamp when the journey was created.
 	CreatedAt time.Time `json:"created_at"`
 	// A Datadog user associated with a DEM operation.
 	CreatedBy DemUser `json:"created_by"`
 	// An optional human-readable description of the journey.
-	Description datadog.NullableString `json:"description"`
-	// The RUM definition for a DEM journey.
+	Description datadog.NullableString `json:"description,omitempty"`
+	// The saved RUM definition for a journey. `rum_steps` contains the ordered start and stop boundaries of the parent journey. `variants` contains saved named subflows and their ordered intermediate steps. Each variant applies between the parent boundaries and uses the applicable parent, node, and variant filters.
 	JourneyRum DemJourneyRum `json:"journey_rum"`
 	// The name of the DEM journey.
 	Name string `json:"name"`
 	// The organization ID that owns this journey.
 	OrgId int64 `json:"org_id"`
+	// The current technical health of the journey, evaluated from its contributing signals. Technical health is separate from journey conversion and observed user outcomes. An unknown or no-data state doesn't indicate a specific cause.
+	State *DemJourneyState `json:"state,omitempty"`
 	// List of tags associated with a DEM resource.
 	Tags []string `json:"tags"`
 	// A test suite associated with a DEM resource.
-	TestSuite DemTestSuiteNested `json:"test_suite"`
-	// The timestamp when the journey was last updated.
-	UpdatedAt datadog.NullableTime `json:"updated_at"`
+	TestSuite *DemTestSuiteNested `json:"test_suite,omitempty"`
+	// The timestamp when the journey was last updated. This field can be omitted or null.
+	UpdatedAt datadog.NullableTime `json:"updated_at,omitempty"`
 	// A Datadog user associated with a DEM operation.
-	UpdatedBy DemUser `json:"updated_by"`
+	UpdatedBy *DemUser `json:"updated_by,omitempty"`
 	// List of variants associated with a DEM journey.
-	Variants []DemVariant `json:"variants"`
+	Variants []DemVariant `json:"variants,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -44,19 +46,14 @@ type DemJourneyResponseAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewDemJourneyResponseAttributes(createdAt time.Time, createdBy DemUser, description datadog.NullableString, journeyRum DemJourneyRum, name string, orgId int64, tags []string, testSuite DemTestSuiteNested, updatedAt datadog.NullableTime, updatedBy DemUser, variants []DemVariant) *DemJourneyResponseAttributes {
+func NewDemJourneyResponseAttributes(createdAt time.Time, createdBy DemUser, journeyRum DemJourneyRum, name string, orgId int64, tags []string) *DemJourneyResponseAttributes {
 	this := DemJourneyResponseAttributes{}
 	this.CreatedAt = createdAt
 	this.CreatedBy = createdBy
-	this.Description = description
 	this.JourneyRum = journeyRum
 	this.Name = name
 	this.OrgId = orgId
 	this.Tags = tags
-	this.TestSuite = testSuite
-	this.UpdatedAt = updatedAt
-	this.UpdatedBy = updatedBy
-	this.Variants = variants
 	return &this
 }
 
@@ -114,8 +111,7 @@ func (o *DemJourneyResponseAttributes) SetCreatedBy(v DemUser) {
 	o.CreatedBy = v
 }
 
-// GetDescription returns the Description field value.
-// If the value is explicit nil, the zero value for string will be returned.
+// GetDescription returns the Description field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DemJourneyResponseAttributes) GetDescription() string {
 	if o == nil || o.Description.Get() == nil {
 		var ret string
@@ -124,7 +120,7 @@ func (o *DemJourneyResponseAttributes) GetDescription() string {
 	return *o.Description.Get()
 }
 
-// GetDescriptionOk returns a tuple with the Description field value
+// GetDescriptionOk returns a tuple with the Description field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *DemJourneyResponseAttributes) GetDescriptionOk() (*string, bool) {
@@ -134,9 +130,24 @@ func (o *DemJourneyResponseAttributes) GetDescriptionOk() (*string, bool) {
 	return o.Description.Get(), o.Description.IsSet()
 }
 
-// SetDescription sets field value.
+// HasDescription returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasDescription() bool {
+	return o != nil && o.Description.IsSet()
+}
+
+// SetDescription gets a reference to the given datadog.NullableString and assigns it to the Description field.
 func (o *DemJourneyResponseAttributes) SetDescription(v string) {
 	o.Description.Set(&v)
+}
+
+// SetDescriptionNil sets the value for Description to be an explicit nil.
+func (o *DemJourneyResponseAttributes) SetDescriptionNil() {
+	o.Description.Set(nil)
+}
+
+// UnsetDescription ensures that no value is present for Description, not even an explicit nil.
+func (o *DemJourneyResponseAttributes) UnsetDescription() {
+	o.Description.Unset()
 }
 
 // GetJourneyRum returns the JourneyRum field value.
@@ -208,6 +219,34 @@ func (o *DemJourneyResponseAttributes) SetOrgId(v int64) {
 	o.OrgId = v
 }
 
+// GetState returns the State field value if set, zero value otherwise.
+func (o *DemJourneyResponseAttributes) GetState() DemJourneyState {
+	if o == nil || o.State == nil {
+		var ret DemJourneyState
+		return ret
+	}
+	return *o.State
+}
+
+// GetStateOk returns a tuple with the State field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DemJourneyResponseAttributes) GetStateOk() (*DemJourneyState, bool) {
+	if o == nil || o.State == nil {
+		return nil, false
+	}
+	return o.State, true
+}
+
+// HasState returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasState() bool {
+	return o != nil && o.State != nil
+}
+
+// SetState gets a reference to the given DemJourneyState and assigns it to the State field.
+func (o *DemJourneyResponseAttributes) SetState(v DemJourneyState) {
+	o.State = &v
+}
+
 // GetTags returns the Tags field value.
 func (o *DemJourneyResponseAttributes) GetTags() []string {
 	if o == nil {
@@ -231,31 +270,35 @@ func (o *DemJourneyResponseAttributes) SetTags(v []string) {
 	o.Tags = v
 }
 
-// GetTestSuite returns the TestSuite field value.
+// GetTestSuite returns the TestSuite field value if set, zero value otherwise.
 func (o *DemJourneyResponseAttributes) GetTestSuite() DemTestSuiteNested {
-	if o == nil {
+	if o == nil || o.TestSuite == nil {
 		var ret DemTestSuiteNested
 		return ret
 	}
-	return o.TestSuite
+	return *o.TestSuite
 }
 
-// GetTestSuiteOk returns a tuple with the TestSuite field value
+// GetTestSuiteOk returns a tuple with the TestSuite field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DemJourneyResponseAttributes) GetTestSuiteOk() (*DemTestSuiteNested, bool) {
-	if o == nil {
+	if o == nil || o.TestSuite == nil {
 		return nil, false
 	}
-	return &o.TestSuite, true
+	return o.TestSuite, true
 }
 
-// SetTestSuite sets field value.
+// HasTestSuite returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasTestSuite() bool {
+	return o != nil && o.TestSuite != nil
+}
+
+// SetTestSuite gets a reference to the given DemTestSuiteNested and assigns it to the TestSuite field.
 func (o *DemJourneyResponseAttributes) SetTestSuite(v DemTestSuiteNested) {
-	o.TestSuite = v
+	o.TestSuite = &v
 }
 
-// GetUpdatedAt returns the UpdatedAt field value.
-// If the value is explicit nil, the zero value for time.Time will be returned.
+// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *DemJourneyResponseAttributes) GetUpdatedAt() time.Time {
 	if o == nil || o.UpdatedAt.Get() == nil {
 		var ret time.Time
@@ -264,7 +307,7 @@ func (o *DemJourneyResponseAttributes) GetUpdatedAt() time.Time {
 	return *o.UpdatedAt.Get()
 }
 
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value
+// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *DemJourneyResponseAttributes) GetUpdatedAtOk() (*time.Time, bool) {
@@ -274,53 +317,78 @@ func (o *DemJourneyResponseAttributes) GetUpdatedAtOk() (*time.Time, bool) {
 	return o.UpdatedAt.Get(), o.UpdatedAt.IsSet()
 }
 
-// SetUpdatedAt sets field value.
+// HasUpdatedAt returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasUpdatedAt() bool {
+	return o != nil && o.UpdatedAt.IsSet()
+}
+
+// SetUpdatedAt gets a reference to the given datadog.NullableTime and assigns it to the UpdatedAt field.
 func (o *DemJourneyResponseAttributes) SetUpdatedAt(v time.Time) {
 	o.UpdatedAt.Set(&v)
 }
 
-// GetUpdatedBy returns the UpdatedBy field value.
+// SetUpdatedAtNil sets the value for UpdatedAt to be an explicit nil.
+func (o *DemJourneyResponseAttributes) SetUpdatedAtNil() {
+	o.UpdatedAt.Set(nil)
+}
+
+// UnsetUpdatedAt ensures that no value is present for UpdatedAt, not even an explicit nil.
+func (o *DemJourneyResponseAttributes) UnsetUpdatedAt() {
+	o.UpdatedAt.Unset()
+}
+
+// GetUpdatedBy returns the UpdatedBy field value if set, zero value otherwise.
 func (o *DemJourneyResponseAttributes) GetUpdatedBy() DemUser {
-	if o == nil {
+	if o == nil || o.UpdatedBy == nil {
 		var ret DemUser
 		return ret
 	}
-	return o.UpdatedBy
+	return *o.UpdatedBy
 }
 
-// GetUpdatedByOk returns a tuple with the UpdatedBy field value
+// GetUpdatedByOk returns a tuple with the UpdatedBy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DemJourneyResponseAttributes) GetUpdatedByOk() (*DemUser, bool) {
-	if o == nil {
+	if o == nil || o.UpdatedBy == nil {
 		return nil, false
 	}
-	return &o.UpdatedBy, true
+	return o.UpdatedBy, true
 }
 
-// SetUpdatedBy sets field value.
+// HasUpdatedBy returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasUpdatedBy() bool {
+	return o != nil && o.UpdatedBy != nil
+}
+
+// SetUpdatedBy gets a reference to the given DemUser and assigns it to the UpdatedBy field.
 func (o *DemJourneyResponseAttributes) SetUpdatedBy(v DemUser) {
-	o.UpdatedBy = v
+	o.UpdatedBy = &v
 }
 
-// GetVariants returns the Variants field value.
+// GetVariants returns the Variants field value if set, zero value otherwise.
 func (o *DemJourneyResponseAttributes) GetVariants() []DemVariant {
-	if o == nil {
+	if o == nil || o.Variants == nil {
 		var ret []DemVariant
 		return ret
 	}
 	return o.Variants
 }
 
-// GetVariantsOk returns a tuple with the Variants field value
+// GetVariantsOk returns a tuple with the Variants field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DemJourneyResponseAttributes) GetVariantsOk() (*[]DemVariant, bool) {
-	if o == nil {
+	if o == nil || o.Variants == nil {
 		return nil, false
 	}
 	return &o.Variants, true
 }
 
-// SetVariants sets field value.
+// HasVariants returns a boolean if a field has been set.
+func (o *DemJourneyResponseAttributes) HasVariants() bool {
+	return o != nil && o.Variants != nil
+}
+
+// SetVariants gets a reference to the given []DemVariant and assigns it to the Variants field.
 func (o *DemJourneyResponseAttributes) SetVariants(v []DemVariant) {
 	o.Variants = v
 }
@@ -337,15 +405,28 @@ func (o DemJourneyResponseAttributes) MarshalJSON() ([]byte, error) {
 		toSerialize["created_at"] = o.CreatedAt.Format("2006-01-02T15:04:05.000Z07:00")
 	}
 	toSerialize["created_by"] = o.CreatedBy
-	toSerialize["description"] = o.Description.Get()
+	if o.Description.IsSet() {
+		toSerialize["description"] = o.Description.Get()
+	}
 	toSerialize["journey_rum"] = o.JourneyRum
 	toSerialize["name"] = o.Name
 	toSerialize["org_id"] = o.OrgId
+	if o.State != nil {
+		toSerialize["state"] = o.State
+	}
 	toSerialize["tags"] = o.Tags
-	toSerialize["test_suite"] = o.TestSuite
-	toSerialize["updated_at"] = o.UpdatedAt.Get()
-	toSerialize["updated_by"] = o.UpdatedBy
-	toSerialize["variants"] = o.Variants
+	if o.TestSuite != nil {
+		toSerialize["test_suite"] = o.TestSuite
+	}
+	if o.UpdatedAt.IsSet() {
+		toSerialize["updated_at"] = o.UpdatedAt.Get()
+	}
+	if o.UpdatedBy != nil {
+		toSerialize["updated_by"] = o.UpdatedBy
+	}
+	if o.Variants != nil {
+		toSerialize["variants"] = o.Variants
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -358,15 +439,16 @@ func (o *DemJourneyResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		CreatedAt   *time.Time             `json:"created_at"`
 		CreatedBy   *DemUser               `json:"created_by"`
-		Description datadog.NullableString `json:"description"`
+		Description datadog.NullableString `json:"description,omitempty"`
 		JourneyRum  *DemJourneyRum         `json:"journey_rum"`
 		Name        *string                `json:"name"`
 		OrgId       *int64                 `json:"org_id"`
+		State       *DemJourneyState       `json:"state,omitempty"`
 		Tags        *[]string              `json:"tags"`
-		TestSuite   *DemTestSuiteNested    `json:"test_suite"`
-		UpdatedAt   datadog.NullableTime   `json:"updated_at"`
-		UpdatedBy   *DemUser               `json:"updated_by"`
-		Variants    *[]DemVariant          `json:"variants"`
+		TestSuite   *DemTestSuiteNested    `json:"test_suite,omitempty"`
+		UpdatedAt   datadog.NullableTime   `json:"updated_at,omitempty"`
+		UpdatedBy   *DemUser               `json:"updated_by,omitempty"`
+		Variants    []DemVariant           `json:"variants,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -376,9 +458,6 @@ func (o *DemJourneyResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	if all.CreatedBy == nil {
 		return fmt.Errorf("required field created_by missing")
-	}
-	if !all.Description.IsSet() {
-		return fmt.Errorf("required field description missing")
 	}
 	if all.JourneyRum == nil {
 		return fmt.Errorf("required field journey_rum missing")
@@ -392,21 +471,9 @@ func (o *DemJourneyResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	if all.Tags == nil {
 		return fmt.Errorf("required field tags missing")
 	}
-	if all.TestSuite == nil {
-		return fmt.Errorf("required field test_suite missing")
-	}
-	if !all.UpdatedAt.IsSet() {
-		return fmt.Errorf("required field updated_at missing")
-	}
-	if all.UpdatedBy == nil {
-		return fmt.Errorf("required field updated_by missing")
-	}
-	if all.Variants == nil {
-		return fmt.Errorf("required field variants missing")
-	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "created_by", "description", "journey_rum", "name", "org_id", "tags", "test_suite", "updated_at", "updated_by", "variants"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "created_by", "description", "journey_rum", "name", "org_id", "state", "tags", "test_suite", "updated_at", "updated_by", "variants"})
 	} else {
 		return err
 	}
@@ -424,17 +491,21 @@ func (o *DemJourneyResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.JourneyRum = *all.JourneyRum
 	o.Name = *all.Name
 	o.OrgId = *all.OrgId
+	if all.State != nil && all.State.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.State = all.State
 	o.Tags = *all.Tags
-	if all.TestSuite.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.TestSuite != nil && all.TestSuite.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.TestSuite = *all.TestSuite
+	o.TestSuite = all.TestSuite
 	o.UpdatedAt = all.UpdatedAt
-	if all.UpdatedBy.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.UpdatedBy != nil && all.UpdatedBy.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.UpdatedBy = *all.UpdatedBy
-	o.Variants = *all.Variants
+	o.UpdatedBy = all.UpdatedBy
+	o.Variants = all.Variants
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

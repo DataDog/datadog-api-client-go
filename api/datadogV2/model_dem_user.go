@@ -12,14 +12,14 @@ import (
 
 // DemUser A Datadog user associated with a DEM operation.
 type DemUser struct {
+	// The UUID of the user.
+	Uuid string `json:"UUID"`
 	// The email address of the user.
 	Email string `json:"email"`
 	// The handle of the user.
 	Handle string `json:"handle"`
 	// The display name of the user.
 	Name string `json:"name"`
-	// The UUID of the user.
-	Uuid string `json:"uuid"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -29,12 +29,12 @@ type DemUser struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewDemUser(email string, handle string, name string, uuid string) *DemUser {
+func NewDemUser(uuid string, email string, handle string, name string) *DemUser {
 	this := DemUser{}
+	this.Uuid = uuid
 	this.Email = email
 	this.Handle = handle
 	this.Name = name
-	this.Uuid = uuid
 	return &this
 }
 
@@ -44,6 +44,29 @@ func NewDemUser(email string, handle string, name string, uuid string) *DemUser 
 func NewDemUserWithDefaults() *DemUser {
 	this := DemUser{}
 	return &this
+}
+
+// GetUuid returns the Uuid field value.
+func (o *DemUser) GetUuid() string {
+	if o == nil {
+		var ret string
+		return ret
+	}
+	return o.Uuid
+}
+
+// GetUuidOk returns a tuple with the Uuid field value
+// and a boolean to check if the value has been set.
+func (o *DemUser) GetUuidOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Uuid, true
+}
+
+// SetUuid sets field value.
+func (o *DemUser) SetUuid(v string) {
+	o.Uuid = v
 }
 
 // GetEmail returns the Email field value.
@@ -115,39 +138,16 @@ func (o *DemUser) SetName(v string) {
 	o.Name = v
 }
 
-// GetUuid returns the Uuid field value.
-func (o *DemUser) GetUuid() string {
-	if o == nil {
-		var ret string
-		return ret
-	}
-	return o.Uuid
-}
-
-// GetUuidOk returns a tuple with the Uuid field value
-// and a boolean to check if the value has been set.
-func (o *DemUser) GetUuidOk() (*string, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return &o.Uuid, true
-}
-
-// SetUuid sets field value.
-func (o *DemUser) SetUuid(v string) {
-	o.Uuid = v
-}
-
 // MarshalJSON serializes the struct using spec logic.
 func (o DemUser) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	toSerialize["UUID"] = o.Uuid
 	toSerialize["email"] = o.Email
 	toSerialize["handle"] = o.Handle
 	toSerialize["name"] = o.Name
-	toSerialize["uuid"] = o.Uuid
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -158,13 +158,16 @@ func (o DemUser) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *DemUser) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Uuid   *string `json:"UUID"`
 		Email  *string `json:"email"`
 		Handle *string `json:"handle"`
 		Name   *string `json:"name"`
-		Uuid   *string `json:"uuid"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	if all.Uuid == nil {
+		return fmt.Errorf("required field UUID missing")
 	}
 	if all.Email == nil {
 		return fmt.Errorf("required field email missing")
@@ -175,19 +178,16 @@ func (o *DemUser) UnmarshalJSON(bytes []byte) (err error) {
 	if all.Name == nil {
 		return fmt.Errorf("required field name missing")
 	}
-	if all.Uuid == nil {
-		return fmt.Errorf("required field uuid missing")
-	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"email", "handle", "name", "uuid"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"UUID", "email", "handle", "name"})
 	} else {
 		return err
 	}
+	o.Uuid = *all.Uuid
 	o.Email = *all.Email
 	o.Handle = *all.Handle
 	o.Name = *all.Name
-	o.Uuid = *all.Uuid
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

@@ -12,7 +12,7 @@ import (
 
 // DemInferredJourneyIgnoredData Data object for an ignored inferred journey.
 type DemInferredJourneyIgnoredData struct {
-	// Attributes of an ignored inferred journey.
+	// Attributes of an inferred journey that the current user dismissed. A dismissal applies only to the current user, not to the whole team.
 	Attributes DemInferredJourneyIgnoredAttributes `json:"attributes"`
 	// The unique identifier of the ignored inferred journey.
 	Id string `json:"id"`

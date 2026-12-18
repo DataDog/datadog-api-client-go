@@ -12,7 +12,7 @@ import (
 
 // DemInferredJourneyCandidateData Data object for an inferred journey candidate.
 type DemInferredJourneyCandidateData struct {
-	// Attributes of an inferred journey candidate.
+	// Attributes of an inferred journey candidate, including its proposed RUM predicates and nested variants, if available. A candidate isn't a saved journey.
 	Attributes DemInferredJourneyCandidateAttributes `json:"attributes"`
 	// The unique identifier of the inferred journey.
 	Id string `json:"id"`
