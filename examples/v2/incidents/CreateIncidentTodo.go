@@ -34,7 +34,7 @@ func main() {
 	configuration.SetUnstableOperationEnabled("v2.CreateIncidentTodo", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewIncidentsApi(apiClient)
-	resp, r, err := api.CreateIncidentTodo(ctx, IncidentDataID, body)
+	resp, r, err := api.CreateIncidentTodo(ctx, IncidentDataID, body, *datadogV2.NewCreateIncidentTodoOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `IncidentsApi.CreateIncidentTodo`: %v\n", err)
