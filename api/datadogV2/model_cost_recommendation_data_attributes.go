@@ -29,10 +29,6 @@ type CostRecommendationDataAttributes struct {
 	// Effort to apply the recommendation (`low`, `medium`, or `high`), the same value as the `@effort`
 	// attribute. Sort by `@effort_ordinal` to order by effort.
 	Effort *string `json:"effort,omitempty"`
-	// Selected recommendation fields. Omitted when no requested fields match.
-	// Deprecated: use `projection` and the `custom` attribute instead.
-	// Deprecated
-	ExtraFields []CostRecommendationExtraField `json:"extra_fields,omitempty"`
 	// Estimated daily savings if the recommendation is applied, the same amount as the
 	// `@potential_daily_savings` attribute. Multiply by 30 for a monthly amount or by 365 for a yearly
 	// amount. For the amount in the currency of the cloud bill, add
@@ -224,37 +220,6 @@ func (o *CostRecommendationDataAttributes) HasEffort() bool {
 // SetEffort gets a reference to the given string and assigns it to the Effort field.
 func (o *CostRecommendationDataAttributes) SetEffort(v string) {
 	o.Effort = &v
-}
-
-// GetExtraFields returns the ExtraFields field value if set, zero value otherwise.
-// Deprecated
-func (o *CostRecommendationDataAttributes) GetExtraFields() []CostRecommendationExtraField {
-	if o == nil || o.ExtraFields == nil {
-		var ret []CostRecommendationExtraField
-		return ret
-	}
-	return o.ExtraFields
-}
-
-// GetExtraFieldsOk returns a tuple with the ExtraFields field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// Deprecated
-func (o *CostRecommendationDataAttributes) GetExtraFieldsOk() (*[]CostRecommendationExtraField, bool) {
-	if o == nil || o.ExtraFields == nil {
-		return nil, false
-	}
-	return &o.ExtraFields, true
-}
-
-// HasExtraFields returns a boolean if a field has been set.
-func (o *CostRecommendationDataAttributes) HasExtraFields() bool {
-	return o != nil && o.ExtraFields != nil
-}
-
-// SetExtraFields gets a reference to the given []CostRecommendationExtraField and assigns it to the ExtraFields field.
-// Deprecated
-func (o *CostRecommendationDataAttributes) SetExtraFields(v []CostRecommendationExtraField) {
-	o.ExtraFields = v
 }
 
 // GetPotentialDailySavings returns the PotentialDailySavings field value if set, zero value otherwise.
@@ -558,9 +523,6 @@ func (o CostRecommendationDataAttributes) MarshalJSON() ([]byte, error) {
 	if o.Effort != nil {
 		toSerialize["effort"] = o.Effort
 	}
-	if o.ExtraFields != nil {
-		toSerialize["extra_fields"] = o.ExtraFields
-	}
 	if o.PotentialDailySavings != nil {
 		toSerialize["potential_daily_savings"] = o.PotentialDailySavings
 	}
@@ -610,7 +572,6 @@ func (o *CostRecommendationDataAttributes) UnmarshalJSON(bytes []byte) (err erro
 		DailyCost             *CostRecommendationDataAttributesDailyCost             `json:"daily_cost,omitempty"`
 		DdResourceKey         *string                                                `json:"dd_resource_key,omitempty"`
 		Effort                *string                                                `json:"effort,omitempty"`
-		ExtraFields           []CostRecommendationExtraField                         `json:"extra_fields,omitempty"`
 		PotentialDailySavings *CostRecommendationDataAttributesPotentialDailySavings `json:"potential_daily_savings,omitempty"`
 		RecommendationType    *string                                                `json:"recommendation_type,omitempty"`
 		RecommenderId         *string                                                `json:"recommender_id,omitempty"`
@@ -627,7 +588,7 @@ func (o *CostRecommendationDataAttributes) UnmarshalJSON(bytes []byte) (err erro
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cloud_provider", "custom", "daily_cost", "dd_resource_key", "effort", "extra_fields", "potential_daily_savings", "recommendation_type", "recommender_id", "resource_id", "resource_type", "risk", "status", "tag", "tags", "timestamp"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cloud_provider", "custom", "daily_cost", "dd_resource_key", "effort", "potential_daily_savings", "recommendation_type", "recommender_id", "resource_id", "resource_type", "risk", "status", "tag", "tags", "timestamp"})
 	} else {
 		return err
 	}
@@ -641,7 +602,6 @@ func (o *CostRecommendationDataAttributes) UnmarshalJSON(bytes []byte) (err erro
 	o.DailyCost = all.DailyCost
 	o.DdResourceKey = all.DdResourceKey
 	o.Effort = all.Effort
-	o.ExtraFields = all.ExtraFields
 	if all.PotentialDailySavings != nil && all.PotentialDailySavings.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
