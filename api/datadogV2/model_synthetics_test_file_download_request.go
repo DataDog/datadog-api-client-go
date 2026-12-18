@@ -10,9 +10,11 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// SyntheticsTestFileDownloadRequest Request body for getting a presigned download URL for a test file.
+// SyntheticsTestFileDownloadRequest Request body for getting a presigned download URL for a file uploaded to a Synthetic test.
 type SyntheticsTestFileDownloadRequest struct {
-	// The bucket key referencing the file to download.
+	// The existing bucket key of a file uploaded to a Synthetic test. Copy it unchanged from the test configuration.
+	// The key must belong to the test identified by `public_id`. Filenames and browser-run screenshot keys
+	// are not valid.
 	BucketKey string `json:"bucketKey"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
