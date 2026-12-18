@@ -11,7 +11,7 @@ import (
 // APIKeyRelationships Resources related to the API key.
 type APIKeyRelationships struct {
 	// Relationship to user.
-	CreatedBy *RelationshipToUser `json:"created_by,omitempty"`
+	CreatedBy NullableNullableRelationshipToUser `json:"created_by,omitempty"`
 	// Relationship to user.
 	ModifiedBy NullableNullableRelationshipToUser `json:"modified_by,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -36,32 +36,43 @@ func NewAPIKeyRelationshipsWithDefaults() *APIKeyRelationships {
 	return &this
 }
 
-// GetCreatedBy returns the CreatedBy field value if set, zero value otherwise.
-func (o *APIKeyRelationships) GetCreatedBy() RelationshipToUser {
-	if o == nil || o.CreatedBy == nil {
-		var ret RelationshipToUser
+// GetCreatedBy returns the CreatedBy field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *APIKeyRelationships) GetCreatedBy() NullableRelationshipToUser {
+	if o == nil || o.CreatedBy.Get() == nil {
+		var ret NullableRelationshipToUser
 		return ret
 	}
-	return *o.CreatedBy
+	return *o.CreatedBy.Get()
 }
 
 // GetCreatedByOk returns a tuple with the CreatedBy field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *APIKeyRelationships) GetCreatedByOk() (*RelationshipToUser, bool) {
-	if o == nil || o.CreatedBy == nil {
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *APIKeyRelationships) GetCreatedByOk() (*NullableRelationshipToUser, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.CreatedBy, true
+	return o.CreatedBy.Get(), o.CreatedBy.IsSet()
 }
 
 // HasCreatedBy returns a boolean if a field has been set.
 func (o *APIKeyRelationships) HasCreatedBy() bool {
-	return o != nil && o.CreatedBy != nil
+	return o != nil && o.CreatedBy.IsSet()
 }
 
-// SetCreatedBy gets a reference to the given RelationshipToUser and assigns it to the CreatedBy field.
-func (o *APIKeyRelationships) SetCreatedBy(v RelationshipToUser) {
-	o.CreatedBy = &v
+// SetCreatedBy gets a reference to the given NullableNullableRelationshipToUser and assigns it to the CreatedBy field.
+func (o *APIKeyRelationships) SetCreatedBy(v NullableRelationshipToUser) {
+	o.CreatedBy.Set(&v)
+}
+
+// SetCreatedByNil sets the value for CreatedBy to be an explicit nil.
+func (o *APIKeyRelationships) SetCreatedByNil() {
+	o.CreatedBy.Set(nil)
+}
+
+// UnsetCreatedBy ensures that no value is present for CreatedBy, not even an explicit nil.
+func (o *APIKeyRelationships) UnsetCreatedBy() {
+	o.CreatedBy.Unset()
 }
 
 // GetModifiedBy returns the ModifiedBy field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -109,8 +120,8 @@ func (o APIKeyRelationships) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.CreatedBy != nil {
-		toSerialize["created_by"] = o.CreatedBy
+	if o.CreatedBy.IsSet() {
+		toSerialize["created_by"] = o.CreatedBy.Get()
 	}
 	if o.ModifiedBy.IsSet() {
 		toSerialize["modified_by"] = o.ModifiedBy.Get()
@@ -125,7 +136,7 @@ func (o APIKeyRelationships) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *APIKeyRelationships) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CreatedBy  *RelationshipToUser                `json:"created_by,omitempty"`
+		CreatedBy  NullableNullableRelationshipToUser `json:"created_by,omitempty"`
 		ModifiedBy NullableNullableRelationshipToUser `json:"modified_by,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -137,20 +148,11 @@ func (o *APIKeyRelationships) UnmarshalJSON(bytes []byte) (err error) {
 	} else {
 		return err
 	}
-
-	hasInvalidField := false
-	if all.CreatedBy != nil && all.CreatedBy.UnparsedObject != nil && o.UnparsedObject == nil {
-		hasInvalidField = true
-	}
 	o.CreatedBy = all.CreatedBy
 	o.ModifiedBy = all.ModifiedBy
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
-	}
-
-	if hasInvalidField {
-		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
