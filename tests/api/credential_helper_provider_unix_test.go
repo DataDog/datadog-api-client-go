@@ -15,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -26,7 +27,11 @@ import (
 const (
 	credHelperOrgA = "11111111-1111-4111-8111-111111111111"
 	credHelperOrgB = "22222222-2222-4222-8222-222222222222"
+	credHelperSite = "datadoghq.eu"
 )
+
+// credHelperOrgs is what the fake helper resolves a request's org to.
+var credHelperOrgs = map[string]string{"1000001": credHelperOrgA, "1000002": credHelperOrgB}
 
 // TestCredentialHelperFakeProcess is the fake helper: scripts on PATH re-run the test binary with CREDHELPER_FAKE=1.
 func TestCredentialHelperFakeProcess(t *testing.T) {
@@ -50,12 +55,9 @@ func runFakeCredentialHelper() int {
 	}
 	verb, dir, mode := args[0], os.Getenv("CREDHELPER_FAKE_DIR"), os.Getenv("CREDHELPER_FAKE_MODE")
 	input, _ := io.ReadAll(os.Stdin)
-	_ = os.WriteFile(filepath.Join(dir, "request.json"), input, 0o600)
 	log, _ := os.OpenFile(filepath.Join(dir, "log"), os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
-	fmt.Fprintf(log, "%s %s\n", os.Getenv("FAKE_HELPER_NAME"), verb)
+	fmt.Fprintf(log, "%s %s %s\n", os.Getenv("FAKE_HELPER_NAME"), verb, input)
 	log.Close()
-	data, _ := os.ReadFile(filepath.Join(dir, "log"))
-	calls := strings.Count(string(data), " get\n")
 	if verb == "erase" {
 		return 0
 	}
@@ -65,28 +67,46 @@ func runFakeCredentialHelper() int {
 		fmt.Fprintln(os.Stderr, "bad request")
 		return 2
 	}
-	expiration := time.Now().Add(time.Hour).UTC()
+	orgUUID := request.Spec.OrgUUID
+	if orgUUID == "" {
+		if orgUUID = credHelperOrgs[request.Spec.Org]; orgUUID == "" {
+			fmt.Fprintln(os.Stderr, "unknown org")
+			return 2
+		}
+	}
+	data, _ := os.ReadFile(filepath.Join(dir, "log"))
+	calls := strings.Count(string(data), " get ")
 	status := map[string]any{
 		"token":               fmt.Sprintf("helper-token-%d", calls),
 		"tokenType":           "Bearer",
-		"expirationTimestamp": expiration.Format(time.RFC3339),
+		"expirationTimestamp": time.Now().Add(time.Hour).UTC().Format(time.RFC3339),
 		"site":                request.Spec.Site,
-		"orgUUID":             request.Spec.OrgUUID,
+		"orgUUID":             orgUUID,
 	}
 	credential := map[string]any{"apiVersion": request.APIVersion, "kind": "Credential", "status": status}
 	switch mode {
 	case "site-mismatch":
-		status["site"] = "datadoghq.com"
+		status["site"] = "evil.example"
 	case "org-mismatch":
-		status["orgUUID"] = credHelperOrgB
+		if orgUUID == credHelperOrgA && request.Spec.OrgUUID != "" {
+			status["orgUUID"] = credHelperOrgB
+		} else if request.Spec.OrgUUID != "" {
+			status["orgUUID"] = credHelperOrgA
+		}
+	case "org-not-uuid":
+		status["orgUUID"] = "not-a-uuid"
 	case "expired":
 		status["expirationTimestamp"] = time.Now().Add(-time.Minute).UTC().Format(time.RFC3339)
 	case "no-expiration":
 		delete(status, "expirationTimestamp")
 	case "wrong-version":
 		credential["apiVersion"] = "credentials.datadoghq.com/v0"
+	case "wrong-kind":
+		credential["kind"] = "Secret"
 	case "not-bearer":
 		status["tokenType"] = "Basic"
+	case "no-token":
+		status["token"] = ""
 	case "bad-json":
 		fmt.Print(`{"apiVersion": "helper-token-1"`)
 		return 0
@@ -109,6 +129,11 @@ type credHelperFixture struct {
 	dir string
 }
 
+type credHelperCall struct {
+	helper, verb string
+	spec         map[string]any
+}
+
 func newCredHelperFixture(t *testing.T, mode string, names ...string) *credHelperFixture {
 	t.Helper()
 	executable, err := os.Executable()
@@ -125,224 +150,277 @@ func newCredHelperFixture(t *testing.T, mode string, names ...string) *credHelpe
 			t.Fatal(err)
 		}
 	}
-	home := t.TempDir()
-	for _, name := range []string{"DD_SITE", "DD_ORG", "DD_ORG_UUID", "DD_CREDENTIAL_HELPER", "DD_CREDENTIAL_CONFIG"} {
+	for _, name := range []string{"DD_SITE", "DD_ORG", "DD_ORG_UUID", "DD_CREDENTIAL_HELPER"} {
 		t.Setenv(name, "")
 	}
-	t.Setenv("HOME", home)
-	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, ".config"))
 	t.Setenv("PATH", bin+string(os.PathListSeparator)+os.Getenv("PATH"))
 	t.Setenv("CREDHELPER_FAKE_DIR", state)
 	t.Setenv("CREDHELPER_FAKE_MODE", mode)
 	return &credHelperFixture{t: t, dir: state}
 }
 
-func (f *credHelperFixture) writeConfig(config string) {
+func (f *credHelperFixture) calls() []credHelperCall {
 	f.t.Helper()
-	path := filepath.Join(os.Getenv("XDG_CONFIG_HOME"), "datadog", "credentials.json")
-	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
-		f.t.Fatal(err)
-	}
-	if err := os.WriteFile(path, []byte(config), 0o600); err != nil {
-		f.t.Fatal(err)
-	}
-}
-
-func (f *credHelperFixture) calls() []string {
 	data, _ := os.ReadFile(filepath.Join(f.dir, "log"))
-	return strings.Fields(strings.ReplaceAll(strings.TrimSpace(string(data)), " ", ":"))
+	var calls []credHelperCall
+	for _, line := range strings.Split(strings.TrimSpace(string(data)), "\n") {
+		if line == "" {
+			continue
+		}
+		fields := strings.SplitN(line, " ", 3)
+		var request struct {
+			Spec map[string]any `json:"spec"`
+		}
+		if err := json.Unmarshal([]byte(fields[2]), &request); err != nil {
+			f.t.Fatal(err)
+		}
+		calls = append(calls, credHelperCall{helper: fields[0], verb: fields[1], spec: request.Spec})
+	}
+	return calls
 }
 
-func (f *credHelperFixture) request() map[string]any {
+func (f *credHelperFixture) lastSpec() map[string]any {
 	f.t.Helper()
-	data, err := os.ReadFile(filepath.Join(f.dir, "request.json"))
-	if err != nil {
-		f.t.Fatal(err)
+	calls := f.calls()
+	if len(calls) == 0 {
+		f.t.Fatal("the helper did not run")
 	}
-	var request map[string]any
-	if err := json.Unmarshal(data, &request); err != nil {
-		f.t.Fatal(err)
-	}
-	return request
+	return calls[len(calls)-1].spec
 }
 
-const credHelperTwoOrgConfig = `{
-  "default": "a",
-  "credsStore": "fake",
-  "sites": {
-    "datadoghq.eu": {
-      "options": {"datacenter": "eu1", "profile": "site"},
-      "orgs": {
-        "1000001": {"aliases": ["a"], "orgUUID": "` + credHelperOrgA + `", "options": {"profile": "org"}},
-        "1000002": {"aliases": ["b"], "orgUUID": "` + credHelperOrgB + `", "audience": "datadog/custom"}
-      }
-    }
-  }
-}`
+func newCredHelperProvider(t *testing.T, options ...credhelperauth.Option) *credhelperauth.Provider {
+	t.Helper()
+	if len(options) == 0 {
+		options = []credhelperauth.Option{credhelperauth.WithOrgUUID(credHelperOrgA)}
+	}
+	options = append([]credhelperauth.Option{credhelperauth.WithHelper("fake"), credhelperauth.WithSite(credHelperSite)}, options...)
+	provider, err := credhelperauth.New(options...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return provider
+}
+
+func assertSpec(t *testing.T, got map[string]any, want map[string]any) {
+	t.Helper()
+	if fmt.Sprint(got) != fmt.Sprint(want) {
+		t.Fatalf("request spec = %v, want %v", got, want)
+	}
+}
 
 func TestCredentialHelperRequestShape(t *testing.T) {
-	f := newCredHelperFixture(t, "")
-	f.writeConfig(credHelperTwoOrgConfig)
-	provider, err := credhelperauth.New(credhelperauth.WithOrg("a"))
-	if err != nil {
-		t.Fatal(err)
-	}
-	status, err := provider.Credential(context.Background())
-	if err != nil {
-		t.Fatal(err)
-	}
-	if status.Token != "helper-token-1" || status.ExpirationTimestamp == nil {
-		t.Fatalf("unexpected credential: %+v", status)
-	}
-	want := map[string]any{
-		"apiVersion": "credentials.datadoghq.com/v1alpha1",
-		"kind":       "CredentialRequest",
-		"spec": map[string]any{
-			"site":     "datadoghq.eu",
-			"orgID":    "1000001",
-			"orgUUID":  credHelperOrgA,
-			"audience": "datadog/" + credHelperOrgA,
-			"options":  map[string]any{"datacenter": "eu1", "profile": "org"},
-		},
-	}
-	if got := f.request(); fmt.Sprint(got) != fmt.Sprint(want) {
-		t.Fatalf("request = %v, want %v", got, want)
-	}
-	if got := f.calls(); len(got) != 1 || got[0] != "fake:get" {
-		t.Fatalf("calls = %v", got)
-	}
+	t.Run("org UUID", func(t *testing.T) {
+		f := newCredHelperFixture(t, "")
+		status, err := newCredHelperProvider(t).Credential(context.Background())
+		if err != nil {
+			t.Fatal(err)
+		}
+		if status.Token != "helper-token-1" || status.ExpirationTimestamp == nil || status.OrgUUID != credHelperOrgA {
+			t.Fatalf("unexpected credential: %+v", status)
+		}
+		calls := f.calls()
+		if len(calls) != 1 || calls[0].helper != "fake" || calls[0].verb != "get" {
+			t.Fatalf("calls = %+v", calls)
+		}
+		data, _ := os.ReadFile(filepath.Join(f.dir, "log"))
+		if !strings.Contains(string(data), `"apiVersion":"credentials.datadoghq.com/v1alpha1","kind":"CredentialRequest"`) {
+			t.Fatalf("request = %s", data)
+		}
+		assertSpec(t, calls[0].spec, map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgA})
+	})
+	t.Run("org and org UUID are both sent", func(t *testing.T) {
+		f := newCredHelperFixture(t, "")
+		provider := newCredHelperProvider(t, credhelperauth.WithOrg("1000001"), credhelperauth.WithOrgUUID(credHelperOrgA))
+		if _, err := provider.Credential(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgA, "org": "1000001"})
+	})
 }
 
-func TestCredentialHelperSelection(t *testing.T) {
-	t.Run("caller options win over the environment", func(t *testing.T) {
+func TestCredentialHelperOrgPinning(t *testing.T) {
+	t.Run("the first credential's org UUID is sent from then on", func(t *testing.T) {
 		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		t.Setenv("DD_SITE", "datadoghq.eu")
-		t.Setenv("DD_ORG", "b")
-		provider, err := credhelperauth.New(credhelperauth.WithOrg("1000001"))
-		if err != nil {
+		provider := newCredHelperProvider(t, credhelperauth.WithOrg("1000002"))
+		if got := provider.OrgUUID(); got != "" {
+			t.Fatalf("OrgUUID before the first credential = %q", got)
+		}
+		if _, err := provider.Credential(context.Background()); err != nil {
 			t.Fatal(err)
 		}
-		if provider.Target().OrgUUID != credHelperOrgA {
-			t.Fatalf("target = %+v", provider.Target())
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "org": "1000002"})
+		if got := provider.OrgUUID(); got != credHelperOrgB {
+			t.Fatalf("OrgUUID = %q, want the resolved org", got)
 		}
-	})
-	t.Run("the environment wins over default", func(t *testing.T) {
-		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		t.Setenv("DD_ORG", "b")
-		provider, err := credhelperauth.New()
-		if err != nil {
+		if got := provider.DelegatedTokenConfig().OrgUUID; got != credHelperOrgB {
+			t.Fatalf("DelegatedTokenConfig().OrgUUID = %q", got)
+		}
+		if _, err := provider.Credential(context.Background()); err != nil {
 			t.Fatal(err)
 		}
-		if target := provider.Target(); target.OrgUUID != credHelperOrgB || target.Audience != "datadog/custom" {
-			t.Fatalf("target = %+v", target)
-		}
-	})
-	t.Run("default applies when nothing is passed", func(t *testing.T) {
-		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgB})
+		if err := provider.Erase(context.Background()); err != nil {
 			t.Fatal(err)
 		}
-		if provider.Target().OrgUUID != credHelperOrgA {
-			t.Fatalf("target = %+v", provider.Target())
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgB})
+	})
+	t.Run("a helper that switches orgs after pinning is refused", func(t *testing.T) {
+		newCredHelperFixture(t, "org-mismatch")
+		provider := newCredHelperProvider(t, credhelperauth.WithOrg("1000002"))
+		if _, err := provider.Credential(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		_, err := provider.Credential(context.Background())
+		if err == nil || !strings.Contains(err.Error(), "different org") {
+			t.Fatalf("err = %v", err)
+		}
+		if provider.OrgUUID() != credHelperOrgB {
+			t.Fatalf("pinned org changed to %q", provider.OrgUUID())
 		}
 	})
-	t.Run("an unconfigured UUID is usable with a site", func(t *testing.T) {
+	t.Run("concurrent first requests pin one org", func(t *testing.T) {
 		newCredHelperFixture(t, "")
-		t.Setenv("DD_CREDENTIAL_HELPER", "fake")
-		provider, err := credhelperauth.New(credhelperauth.WithSite("us5.datadoghq.com"), credhelperauth.WithOrgUUID(credHelperOrgB))
-		if err != nil {
-			t.Fatal(err)
+		provider := newCredHelperProvider(t, credhelperauth.WithOrg("1000001"))
+		var wg sync.WaitGroup
+		errs := make(chan error, 4)
+		for range 4 {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				_, err := provider.Credential(context.Background())
+				errs <- err
+			}()
 		}
-		if target := provider.Target(); target.Site != "us5.datadoghq.com" || target.OrgUUID != credHelperOrgB || target.OrgID != "" {
-			t.Fatalf("target = %+v", target)
-		}
-	})
-	t.Run("helper precedence", func(t *testing.T) {
-		config := `{"credsStore": "store", "sites": {"datadoghq.com": {"helper": "site", "orgs": {
-			"1": {"aliases": ["withorg"], "orgUUID": "` + credHelperOrgA + `", "helper": "org"},
-			"2": {"aliases": ["plain"], "orgUUID": "` + credHelperOrgB + `"}}}}}`
-		for _, tc := range []struct{ org, env, want string }{
-			{"withorg", "env", "env"},
-			{"withorg", "", "org"},
-			{"plain", "", "site"},
-		} {
-			f := newCredHelperFixture(t, "", "env", "org", "site", "store")
-			f.writeConfig(config)
-			t.Setenv("DD_CREDENTIAL_HELPER", tc.env)
-			provider, err := credhelperauth.New(credhelperauth.WithOrg(tc.org))
+		wg.Wait()
+		close(errs)
+		for err := range errs {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if _, err := provider.Credential(context.Background()); err != nil {
-				t.Fatal(err)
-			}
-			if got := f.calls(); len(got) != 1 || got[0] != tc.want+":get" {
-				t.Fatalf("org %s env %q: calls = %v, want %s", tc.org, tc.env, got, tc.want)
-			}
 		}
-		f := newCredHelperFixture(t, "", "store")
-		f.writeConfig(`{"credsStore": "store", "sites": {"datadoghq.com": {"orgs": {"1": {"orgUUID": "` + credHelperOrgA + `"}}}}}`)
-		provider, err := credhelperauth.New(credhelperauth.WithOrg("1"))
+		if provider.OrgUUID() != credHelperOrgA {
+			t.Fatalf("OrgUUID = %q", provider.OrgUUID())
+		}
+	})
+	t.Run("an org the helper can't resolve reports its stderr", func(t *testing.T) {
+		newCredHelperFixture(t, "")
+		_, err := newCredHelperProvider(t, credhelperauth.WithOrg("999")).Credential(context.Background())
+		if err == nil || !strings.Contains(err.Error(), "unknown org") {
+			t.Fatalf("err = %v", err)
+		}
+	})
+}
+
+func TestCredentialHelperEnvironment(t *testing.T) {
+	t.Run("nothing configured", func(t *testing.T) {
+		newCredHelperFixture(t, "")
+		t.Setenv("DD_SITE", credHelperSite)
+		t.Setenv("DD_ORG_UUID", credHelperOrgA)
+		if _, err := credhelperauth.New(); !errors.Is(err, credhelperauth.ErrNotConfigured) {
+			t.Fatalf("err = %v, want ErrNotConfigured", err)
+		}
+	})
+	t.Run("the environment is used when no option is passed", func(t *testing.T) {
+		f := newCredHelperFixture(t, "", "env")
+		t.Setenv("DD_CREDENTIAL_HELPER", "env")
+		t.Setenv("DD_SITE", credHelperSite)
+		t.Setenv("DD_ORG_UUID", credHelperOrgA)
+		t.Setenv("DD_ORG", "1000002")
+		provider, err := credhelperauth.New()
+		if err != nil {
+			t.Fatal(err)
+		}
+		if provider.Site() != credHelperSite || provider.OrgUUID() != credHelperOrgA {
+			t.Fatalf("site %q org %q", provider.Site(), provider.OrgUUID())
+		}
+		if _, err := provider.Credential(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if calls := f.calls(); len(calls) != 1 || calls[0].helper != "env" {
+			t.Fatalf("calls = %+v", calls)
+		}
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgA})
+	})
+	t.Run("DD_ORG is used when DD_ORG_UUID is unset", func(t *testing.T) {
+		f := newCredHelperFixture(t, "")
+		t.Setenv("DD_CREDENTIAL_HELPER", "fake")
+		t.Setenv("DD_SITE", credHelperSite)
+		t.Setenv("DD_ORG", "1000002")
+		provider, err := credhelperauth.New()
 		if err != nil {
 			t.Fatal(err)
 		}
 		if _, err := provider.Credential(context.Background()); err != nil {
 			t.Fatal(err)
 		}
-		if got := f.calls(); len(got) != 1 || got[0] != "store:get" {
-			t.Fatalf("calls = %v, want store", got)
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "org": "1000002"})
+		if provider.OrgUUID() != credHelperOrgB {
+			t.Fatalf("OrgUUID = %q", provider.OrgUUID())
 		}
 	})
-	t.Run("nothing configured", func(t *testing.T) {
+	t.Run("options and the environment never mix", func(t *testing.T) {
+		f := newCredHelperFixture(t, "", "env", "fake")
+		t.Setenv("DD_CREDENTIAL_HELPER", "env")
+		t.Setenv("DD_SITE", "datadoghq.com")
+		t.Setenv("DD_ORG_UUID", credHelperOrgB)
+		provider := newCredHelperProvider(t)
+		if _, err := provider.Credential(context.Background()); err != nil {
+			t.Fatal(err)
+		}
+		if calls := f.calls(); len(calls) != 1 || calls[0].helper != "fake" {
+			t.Fatalf("calls = %+v", calls)
+		}
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgA})
+
+		_, err := credhelperauth.New(credhelperauth.WithHelper("fake"))
+		if err == nil || errors.Is(err, credhelperauth.ErrNotConfigured) || !strings.Contains(err.Error(), "WithSite") {
+			t.Fatalf("err = %v, want a missing site error", err)
+		}
+	})
+	t.Run("an incomplete environment is an error", func(t *testing.T) {
 		newCredHelperFixture(t, "")
-		_, err := credhelperauth.New(credhelperauth.WithOrg("1"))
-		if !errors.Is(err, credhelperauth.ErrNotConfigured) {
-			t.Fatalf("err = %v, want ErrNotConfigured", err)
-		}
-	})
-	t.Run("config errors fail closed", func(t *testing.T) {
-		for name, setup := range map[string]func(f *credHelperFixture){
-			"missing DD_CREDENTIAL_CONFIG": func(f *credHelperFixture) {
-				t.Setenv("DD_CREDENTIAL_CONFIG", filepath.Join(f.dir, "missing.json"))
-			},
-			"unknown field": func(f *credHelperFixture) { f.writeConfig(`{"credsStore": "fake", "extra": true}`) },
-			"unknown site": func(f *credHelperFixture) {
-				f.writeConfig(`{"sites": {"evil.example": {"helper": "fake", "orgs": {"1": {"orgUUID": "` + credHelperOrgA + `"}}}}}`)
-			},
-			"missing orgUUID": func(f *credHelperFixture) {
-				f.writeConfig(`{"sites": {"datadoghq.com": {"helper": "fake", "orgs": {"1": {}}}}}`)
-			},
-			"helper path": func(f *credHelperFixture) { t.Setenv("DD_CREDENTIAL_HELPER", "../fake") },
-		} {
-			f := newCredHelperFixture(t, "")
-			setup(f)
-			_, err := credhelperauth.New(credhelperauth.WithSite("datadoghq.com"), credhelperauth.WithOrgUUID(credHelperOrgA))
-			if err == nil || errors.Is(err, credhelperauth.ErrNotConfigured) {
-				t.Fatalf("%s: err = %v, want a configuration error", name, err)
-			}
+		t.Setenv("DD_CREDENTIAL_HELPER", "fake")
+		t.Setenv("DD_ORG_UUID", credHelperOrgA)
+		_, err := credhelperauth.New()
+		if err == nil || errors.Is(err, credhelperauth.ErrNotConfigured) || !strings.Contains(err.Error(), "DD_SITE") {
+			t.Fatalf("err = %v", err)
 		}
 	})
 }
 
+func TestCredentialHelperValidation(t *testing.T) {
+	newCredHelperFixture(t, "")
+	for name, options := range map[string][]credhelperauth.Option{
+		"no helper":         {credhelperauth.WithSite(credHelperSite), credhelperauth.WithOrgUUID(credHelperOrgA)},
+		"helper with /":     {credhelperauth.WithHelper("../fake"), credhelperauth.WithSite(credHelperSite), credhelperauth.WithOrgUUID(credHelperOrgA)},
+		"helper with \\":    {credhelperauth.WithHelper(`a\fake`), credhelperauth.WithSite(credHelperSite), credhelperauth.WithOrgUUID(credHelperOrgA)},
+		"no site":           {credhelperauth.WithHelper("fake"), credhelperauth.WithOrgUUID(credHelperOrgA)},
+		"no org":            {credhelperauth.WithHelper("fake"), credhelperauth.WithSite(credHelperSite)},
+		"org UUID not UUID": {credhelperauth.WithHelper("fake"), credhelperauth.WithSite(credHelperSite), credhelperauth.WithOrgUUID("org-uuid-123")},
+	} {
+		_, err := credhelperauth.New(options...)
+		if err == nil || errors.Is(err, credhelperauth.ErrNotConfigured) {
+			t.Fatalf("%s: err = %v, want a configuration error", name, err)
+		}
+		if strings.Contains(err.Error(), "org-uuid-123") {
+			t.Fatalf("%s: error leaks the org UUID: %v", name, err)
+		}
+	}
+}
+
 func TestCredentialHelperRejectsCredentials(t *testing.T) {
-	for _, mode := range []string{"site-mismatch", "org-mismatch", "expired", "wrong-version", "not-bearer", "bad-json"} {
+	modes := []string{"site-mismatch", "org-mismatch", "org-not-uuid", "expired", "wrong-version", "wrong-kind", "not-bearer", "no-token", "bad-json"}
+	for _, mode := range modes {
 		t.Run(mode, func(t *testing.T) {
-			f := newCredHelperFixture(t, mode)
-			f.writeConfig(credHelperTwoOrgConfig)
-			provider, err := credhelperauth.New()
-			if err != nil {
-				t.Fatal(err)
-			}
-			_, err = provider.Credential(context.Background())
+			newCredHelperFixture(t, mode)
+			_, err := newCredHelperProvider(t).Credential(context.Background())
 			if err == nil {
 				t.Fatal("expected the credential to be rejected")
 			}
-			if strings.Contains(err.Error(), "helper-token") {
-				t.Fatalf("error leaks the token: %v", err)
+			for _, leak := range []string{"helper-token", credHelperOrgA, credHelperOrgB, "not-a-uuid", "evil.example", "v0", "Secret", "Basic"} {
+				if strings.Contains(err.Error(), leak) {
+					t.Fatalf("error leaks %q: %v", leak, err)
+				}
 			}
 		})
 	}
@@ -350,33 +428,22 @@ func TestCredentialHelperRejectsCredentials(t *testing.T) {
 
 func TestCredentialHelperFailures(t *testing.T) {
 	t.Run("a failed helper reports stderr, never stdout", func(t *testing.T) {
-		f := newCredHelperFixture(t, "fail")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
-		_, err = provider.Credential(context.Background())
+		newCredHelperFixture(t, "fail")
+		_, err := newCredHelperProvider(t).Credential(context.Background())
 		if err == nil || !strings.Contains(err.Error(), "no identity mapping for this org") || strings.Contains(err.Error(), "helper-token") {
 			t.Fatalf("err = %v", err)
 		}
 	})
 	t.Run("stderr is truncated to 1 KiB", func(t *testing.T) {
-		f := newCredHelperFixture(t, "noisy")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
-		_, err = provider.Credential(context.Background())
+		newCredHelperFixture(t, "noisy")
+		_, err := newCredHelperProvider(t).Credential(context.Background())
 		if err == nil || strings.Count(err.Error(), "x") > 1100 || !strings.HasSuffix(err.Error(), "...") {
 			t.Fatalf("err has %d bytes", len(fmt.Sprint(err)))
 		}
 	})
 	t.Run("a missing helper", func(t *testing.T) {
 		newCredHelperFixture(t, "")
-		t.Setenv("DD_CREDENTIAL_HELPER", "missing")
-		provider, err := credhelperauth.New(credhelperauth.WithSite("datadoghq.com"), credhelperauth.WithOrgUUID(credHelperOrgA))
+		provider, err := credhelperauth.New(credhelperauth.WithHelper("missing"), credhelperauth.WithSite(credHelperSite), credhelperauth.WithOrgUUID(credHelperOrgA))
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -386,16 +453,12 @@ func TestCredentialHelperFailures(t *testing.T) {
 		}
 	})
 	t.Run("a stalled helper stops at the caller's deadline", func(t *testing.T) {
-		f := newCredHelperFixture(t, "sleep")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
+		newCredHelperFixture(t, "sleep")
+		provider := newCredHelperProvider(t)
 		ctx, cancel := context.WithTimeout(context.Background(), 500*time.Millisecond)
 		defer cancel()
 		start := time.Now()
-		_, err = provider.Credential(ctx)
+		_, err := provider.Credential(ctx)
 		if err == nil || !strings.Contains(err.Error(), "did not finish") {
 			t.Fatalf("err = %v", err)
 		}
@@ -405,20 +468,13 @@ func TestCredentialHelperFailures(t *testing.T) {
 	})
 	t.Run("erase sends the request", func(t *testing.T) {
 		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New(credhelperauth.WithOrg("b"))
-		if err != nil {
+		if err := newCredHelperProvider(t, credhelperauth.WithOrgUUID(credHelperOrgB)).Erase(context.Background()); err != nil {
 			t.Fatal(err)
 		}
-		if err := provider.Erase(context.Background()); err != nil {
-			t.Fatal(err)
+		if calls := f.calls(); len(calls) != 1 || calls[0].verb != "erase" {
+			t.Fatalf("calls = %+v", calls)
 		}
-		if got := f.calls(); len(got) != 1 || got[0] != "fake:erase" {
-			t.Fatalf("calls = %v", got)
-		}
-		if spec := f.request()["spec"].(map[string]any); spec["orgUUID"] != credHelperOrgB {
-			t.Fatalf("erase request = %v", spec)
-		}
+		assertSpec(t, f.lastSpec(), map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgB})
 	})
 }
 
@@ -435,26 +491,31 @@ func credHelperAPI(t *testing.T, handler http.HandlerFunc) (*datadog.APIClient, 
 	config := datadog.NewConfiguration()
 	config.HTTPClient = &http.Client{Transport: transport}
 	config.RetryConfiguration.EnableRetry = false
-	ctx := context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": "datadoghq.eu"})
+	ctx := context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": credHelperSite})
 	ctx = context.WithValue(ctx, datadog.ContextDelegatedToken, &datadog.DelegatedTokenCredentials{})
 	client := datadog.NewAPIClient(config)
 	return client, ctx
 }
 
+func credHelperOKHandler(authorizations *[]string) http.HandlerFunc {
+	var mu sync.Mutex
+	return func(w http.ResponseWriter, r *http.Request) {
+		if authorizations != nil {
+			mu.Lock()
+			*authorizations = append(*authorizations, r.Header.Get("Authorization"))
+			mu.Unlock()
+		}
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"data": []}`))
+	}
+}
+
 func TestCredentialHelperDelegatedTokenConfig(t *testing.T) {
 	t.Run("API requests use the helper's token and reuse it until refresh", func(t *testing.T) {
 		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
+		provider := newCredHelperProvider(t)
 		var authorizations []string
-		client, ctx := credHelperAPI(t, func(w http.ResponseWriter, r *http.Request) {
-			authorizations = append(authorizations, r.Header.Get("Authorization"))
-			w.Header().Set("Content-Type", "application/json")
-			_, _ = w.Write([]byte(`{"data": []}`))
-		})
+		client, ctx := credHelperAPI(t, credHelperOKHandler(&authorizations))
 		client.Cfg.DelegatedTokenConfig = provider.DelegatedTokenConfig()
 		roles := datadogV2.NewRolesApi(client)
 		for range 3 {
@@ -467,25 +528,18 @@ func TestCredentialHelperDelegatedTokenConfig(t *testing.T) {
 				t.Fatalf("authorizations = %v", authorizations)
 			}
 		}
-		if got := f.calls(); len(got) != 1 {
-			t.Fatalf("calls = %v, want one get", got)
+		if calls := f.calls(); len(calls) != 1 {
+			t.Fatalf("calls = %+v, want one get", calls)
 		}
 		creds := ctx.Value(datadog.ContextDelegatedToken).(*datadog.DelegatedTokenCredentials)
 		if creds.Expiration.Before(time.Now().Add(50 * time.Minute)) {
 			t.Fatalf("expiration %s has a margin subtracted", creds.Expiration)
 		}
 	})
-	t.Run("a credential without an expiration is fetched for every request", func(t *testing.T) {
+	t.Run("an org-only provider pins the org across API requests", func(t *testing.T) {
 		f := newCredHelperFixture(t, "no-expiration")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
-		client, ctx := credHelperAPI(t, func(w http.ResponseWriter, r *http.Request) {
-			w.Header().Set("Content-Type", "application/json")
-			_, _ = w.Write([]byte(`{"data": []}`))
-		})
+		provider := newCredHelperProvider(t, credhelperauth.WithOrg("1000001"))
+		client, ctx := credHelperAPI(t, credHelperOKHandler(nil))
 		client.Cfg.DelegatedTokenConfig = provider.DelegatedTokenConfig()
 		roles := datadogV2.NewRolesApi(client)
 		for range 2 {
@@ -493,71 +547,96 @@ func TestCredentialHelperDelegatedTokenConfig(t *testing.T) {
 				t.Fatal(err)
 			}
 		}
-		if got := f.calls(); len(got) != 2 {
-			t.Fatalf("calls = %v, want two gets", got)
+		calls := f.calls()
+		if len(calls) != 2 {
+			t.Fatalf("calls = %+v, want two gets", calls)
+		}
+		assertSpec(t, calls[0].spec, map[string]any{"site": credHelperSite, "org": "1000001"})
+		assertSpec(t, calls[1].spec, map[string]any{"site": credHelperSite, "orgUUID": credHelperOrgA})
+		if creds := ctx.Value(datadog.ContextDelegatedToken).(*datadog.DelegatedTokenCredentials); creds.OrgUUID != credHelperOrgA {
+			t.Fatalf("credentials org = %q", creds.OrgUUID)
 		}
 	})
-	t.Run("the helper is not run for another site", func(t *testing.T) {
-		for name, vars := range map[string]map[string]string{
-			"another known site":     {"site": "datadoghq.com"},
-			"a subdomain of US1":     {"site": "us3.datadoghq.com"},
-			"the default US1 server": nil,
-		} {
-			f := newCredHelperFixture(t, "")
-			f.writeConfig(credHelperTwoOrgConfig)
-			provider, err := credhelperauth.New()
-			if err != nil {
+	t.Run("a credential without an expiration is fetched for every request", func(t *testing.T) {
+		f := newCredHelperFixture(t, "no-expiration")
+		provider := newCredHelperProvider(t)
+		client, ctx := credHelperAPI(t, credHelperOKHandler(nil))
+		client.Cfg.DelegatedTokenConfig = provider.DelegatedTokenConfig()
+		roles := datadogV2.NewRolesApi(client)
+		for range 2 {
+			if _, _, err := roles.ListRoles(ctx); err != nil {
 				t.Fatal(err)
 			}
-			ctx := context.Background()
-			if vars != nil {
-				ctx = context.WithValue(ctx, datadog.ContextServerVariables, vars)
-			}
-			_, err = provider.Authenticate(ctx, provider.DelegatedTokenConfig())
+		}
+		if calls := f.calls(); len(calls) != 2 {
+			t.Fatalf("calls = %+v, want two gets", calls)
+		}
+	})
+	t.Run("the helper is not run unless the client sends the token over https to the site", func(t *testing.T) {
+		custom := func(protocol, name string) context.Context {
+			ctx := context.WithValue(context.Background(), datadog.ContextServerIndex, 1)
+			return context.WithValue(ctx, datadog.ContextServerVariables, map[string]string{"protocol": protocol, "name": name})
+		}
+		for name, ctx := range map[string]context.Context{
+			"another site":           context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": "datadoghq.com"}),
+			"the default US1 server": context.Background(),
+			"a lookalike suffix":     custom("https", "api.datadoghq.eu.evil.example"),
+			"a lookalike prefix":     custom("https", "evildatadoghq.eu"),
+			"plain http":             custom("http", "api.datadoghq.eu"),
+		} {
+			f := newCredHelperFixture(t, "")
+			provider := newCredHelperProvider(t)
+			_, err := provider.Authenticate(ctx, provider.DelegatedTokenConfig())
 			if err == nil || !strings.Contains(err.Error(), "refusing") {
 				t.Fatalf("%s: err = %v", name, err)
 			}
-			if got := f.calls(); len(got) != 0 {
-				t.Fatalf("%s: helper ran: %v", name, got)
+			if calls := f.calls(); len(calls) != 0 {
+				t.Fatalf("%s: helper ran: %+v", name, calls)
 			}
 		}
+		for name, ctx := range map[string]context.Context{
+			"the site itself":                 custom("https", "datadoghq.eu"),
+			"a subdomain":                     custom("https", "api.datadoghq.eu"),
+			"mixed case and an explicit port": custom("https", "API.DatadogHQ.eu:443"),
+		} {
+			newCredHelperFixture(t, "")
+			provider := newCredHelperProvider(t)
+			if _, err := provider.Authenticate(ctx, provider.DelegatedTokenConfig()); err != nil {
+				t.Fatalf("%s: err = %v", name, err)
+			}
+		}
+	})
+	t.Run("a custom site works end to end", func(t *testing.T) {
+		const site = "dd.custom.example"
 		f := newCredHelperFixture(t, "")
-		f.writeConfig(`{"credsStore": "fake", "sites": {"datadoghq.com": {"orgs": {"1": {"orgUUID": "` + credHelperOrgA + `"}}}}}`)
-		us1, err := credhelperauth.New(credhelperauth.WithOrg("1"))
+		provider, err := credhelperauth.New(credhelperauth.WithHelper("fake"), credhelperauth.WithSite(site), credhelperauth.WithOrgUUID(credHelperOrgA))
 		if err != nil {
 			t.Fatal(err)
 		}
-		us3 := context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": "us3.datadoghq.com"})
-		if _, err := us1.Authenticate(us3, us1.DelegatedTokenConfig()); err == nil {
-			t.Fatal("expected a US1 credential to be refused for a US3 client")
-		}
-
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
+		var authorizations []string
+		client, ctx := credHelperAPI(t, credHelperOKHandler(&authorizations))
+		ctx = context.WithValue(ctx, datadog.ContextServerIndex, 2)
+		ctx = context.WithValue(ctx, datadog.ContextServerVariables, map[string]string{"site": site})
+		client.Cfg.DelegatedTokenConfig = provider.DelegatedTokenConfig()
+		if _, _, err := datadogV2.NewRolesApi(client).ListRoles(ctx); err != nil {
 			t.Fatal(err)
 		}
-		ctx := context.WithValue(context.Background(), datadog.ContextServerIndex, 1)
-		ctx = context.WithValue(ctx, datadog.ContextServerVariables, map[string]string{"protocol": "https", "name": "api.datadoghq.eu.evil.example"})
-		if _, err := provider.Authenticate(ctx, provider.DelegatedTokenConfig()); err == nil {
-			t.Fatal("expected a lookalike host to be refused")
+		if len(authorizations) != 1 || authorizations[0] != "Bearer helper-token-1" {
+			t.Fatalf("authorizations = %v", authorizations)
 		}
+		assertSpec(t, f.lastSpec(), map[string]any{"site": site, "orgUUID": credHelperOrgA})
 	})
 	t.Run("a configuration for another org is refused", func(t *testing.T) {
 		f := newCredHelperFixture(t, "")
-		f.writeConfig(credHelperTwoOrgConfig)
-		provider, err := credhelperauth.New()
-		if err != nil {
-			t.Fatal(err)
-		}
-		ctx := context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": "datadoghq.eu"})
+		provider := newCredHelperProvider(t)
+		ctx := context.WithValue(context.Background(), datadog.ContextServerVariables, map[string]string{"site": credHelperSite})
 		config := provider.DelegatedTokenConfig()
 		config.OrgUUID = credHelperOrgB
 		if _, err := provider.Authenticate(ctx, config); err == nil {
 			t.Fatal("expected an org mismatch to be refused")
 		}
-		if got := f.calls(); len(got) != 0 {
-			t.Fatalf("helper ran: %v", got)
+		if calls := f.calls(); len(calls) != 0 {
+			t.Fatalf("helper ran: %+v", calls)
 		}
 	})
 }
