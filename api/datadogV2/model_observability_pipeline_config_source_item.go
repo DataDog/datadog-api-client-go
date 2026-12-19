@@ -15,6 +15,7 @@ type ObservabilityPipelineConfigSourceItem struct {
 	ObservabilityPipelineAmazonDataFirehoseSource    *ObservabilityPipelineAmazonDataFirehoseSource
 	ObservabilityPipelineAmazonS3Source              *ObservabilityPipelineAmazonS3Source
 	ObservabilityPipelineCrowdStrikeFdrSource        *ObservabilityPipelineCrowdStrikeFdrSource
+	ObservabilityPipelineDatabaseSource              *ObservabilityPipelineDatabaseSource
 	ObservabilityPipelineFluentBitSource             *ObservabilityPipelineFluentBitSource
 	ObservabilityPipelineFluentdSource               *ObservabilityPipelineFluentdSource
 	ObservabilityPipelineGooglePubSubSource          *ObservabilityPipelineGooglePubSubSource
@@ -58,6 +59,11 @@ func ObservabilityPipelineAmazonS3SourceAsObservabilityPipelineConfigSourceItem(
 // ObservabilityPipelineCrowdStrikeFdrSourceAsObservabilityPipelineConfigSourceItem is a convenience function that returns ObservabilityPipelineCrowdStrikeFdrSource wrapped in ObservabilityPipelineConfigSourceItem.
 func ObservabilityPipelineCrowdStrikeFdrSourceAsObservabilityPipelineConfigSourceItem(v *ObservabilityPipelineCrowdStrikeFdrSource) ObservabilityPipelineConfigSourceItem {
 	return ObservabilityPipelineConfigSourceItem{ObservabilityPipelineCrowdStrikeFdrSource: v}
+}
+
+// ObservabilityPipelineDatabaseSourceAsObservabilityPipelineConfigSourceItem is a convenience function that returns ObservabilityPipelineDatabaseSource wrapped in ObservabilityPipelineConfigSourceItem.
+func ObservabilityPipelineDatabaseSourceAsObservabilityPipelineConfigSourceItem(v *ObservabilityPipelineDatabaseSource) ObservabilityPipelineConfigSourceItem {
+	return ObservabilityPipelineConfigSourceItem{ObservabilityPipelineDatabaseSource: v}
 }
 
 // ObservabilityPipelineFluentBitSourceAsObservabilityPipelineConfigSourceItem is a convenience function that returns ObservabilityPipelineFluentBitSource wrapped in ObservabilityPipelineConfigSourceItem.
@@ -222,6 +228,23 @@ func (obj *ObservabilityPipelineConfigSourceItem) UnmarshalJSON(data []byte) err
 		}
 	} else {
 		obj.ObservabilityPipelineCrowdStrikeFdrSource = nil
+	}
+
+	// try to unmarshal data into ObservabilityPipelineDatabaseSource
+	err = datadog.Unmarshal(data, &obj.ObservabilityPipelineDatabaseSource)
+	if err == nil {
+		if obj.ObservabilityPipelineDatabaseSource != nil && obj.ObservabilityPipelineDatabaseSource.UnparsedObject == nil {
+			jsonObservabilityPipelineDatabaseSource, _ := datadog.Marshal(obj.ObservabilityPipelineDatabaseSource)
+			if string(jsonObservabilityPipelineDatabaseSource) == "{}" { // empty struct
+				obj.ObservabilityPipelineDatabaseSource = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.ObservabilityPipelineDatabaseSource = nil
+		}
+	} else {
+		obj.ObservabilityPipelineDatabaseSource = nil
 	}
 
 	// try to unmarshal data into ObservabilityPipelineFluentBitSource
@@ -486,6 +509,7 @@ func (obj *ObservabilityPipelineConfigSourceItem) UnmarshalJSON(data []byte) err
 		obj.ObservabilityPipelineAmazonDataFirehoseSource = nil
 		obj.ObservabilityPipelineAmazonS3Source = nil
 		obj.ObservabilityPipelineCrowdStrikeFdrSource = nil
+		obj.ObservabilityPipelineDatabaseSource = nil
 		obj.ObservabilityPipelineFluentBitSource = nil
 		obj.ObservabilityPipelineFluentdSource = nil
 		obj.ObservabilityPipelineGooglePubSubSource = nil
@@ -526,6 +550,10 @@ func (obj ObservabilityPipelineConfigSourceItem) MarshalJSON() ([]byte, error) {
 
 	if obj.ObservabilityPipelineCrowdStrikeFdrSource != nil {
 		return datadog.Marshal(&obj.ObservabilityPipelineCrowdStrikeFdrSource)
+	}
+
+	if obj.ObservabilityPipelineDatabaseSource != nil {
+		return datadog.Marshal(&obj.ObservabilityPipelineDatabaseSource)
 	}
 
 	if obj.ObservabilityPipelineFluentBitSource != nil {
@@ -614,6 +642,10 @@ func (obj *ObservabilityPipelineConfigSourceItem) GetActualInstance() interface{
 
 	if obj.ObservabilityPipelineCrowdStrikeFdrSource != nil {
 		return obj.ObservabilityPipelineCrowdStrikeFdrSource
+	}
+
+	if obj.ObservabilityPipelineDatabaseSource != nil {
+		return obj.ObservabilityPipelineDatabaseSource
 	}
 
 	if obj.ObservabilityPipelineFluentBitSource != nil {
