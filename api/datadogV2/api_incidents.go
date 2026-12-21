@@ -2390,7 +2390,7 @@ func (a *IncidentsApi) CreateTimestampOverride(ctx _context.Context, incidentId 
 
 // DeleteGlobalIncidentHandle Delete global incident handle.
 // Delete a global incident handle.
-func (a *IncidentsApi) DeleteGlobalIncidentHandle(ctx _context.Context) (*_nethttp.Response, error) {
+func (a *IncidentsApi) DeleteGlobalIncidentHandle(ctx _context.Context, incidentHandleId uuid.UUID) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
 		localVarPostBody   interface{}
@@ -2410,7 +2410,8 @@ func (a *IncidentsApi) DeleteGlobalIncidentHandle(ctx _context.Context) (*_netht
 		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/api/v2/incidents/config/global/incident-handles"
+	localVarPath := localBasePath + "/api/v2/incidents/config/global/incident-handles/{incident_handle_id}"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{incident_handle_id}", _neturl.PathEscape(datadog.ParameterToString(incidentHandleId, "")))
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
@@ -2450,7 +2451,7 @@ func (a *IncidentsApi) DeleteGlobalIncidentHandle(ctx _context.Context) (*_netht
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
