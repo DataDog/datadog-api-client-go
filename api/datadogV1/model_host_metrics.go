@@ -11,11 +11,11 @@ import (
 // HostMetrics Host Metrics collected.
 type HostMetrics struct {
 	// The percent of CPU used (everything but idle).
-	Cpu *float64 `json:"cpu,omitempty"`
+	Cpu datadog.NullableFloat64 `json:"cpu,omitempty"`
 	// The percent of CPU spent waiting on the IO (not reported for all platforms).
-	Iowait *float64 `json:"iowait,omitempty"`
+	Iowait datadog.NullableFloat64 `json:"iowait,omitempty"`
 	// The system load over the last 15 minutes.
-	Load *float64 `json:"load,omitempty"`
+	Load datadog.NullableFloat64 `json:"load,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -38,88 +38,121 @@ func NewHostMetricsWithDefaults() *HostMetrics {
 	return &this
 }
 
-// GetCpu returns the Cpu field value if set, zero value otherwise.
+// GetCpu returns the Cpu field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *HostMetrics) GetCpu() float64 {
-	if o == nil || o.Cpu == nil {
+	if o == nil || o.Cpu.Get() == nil {
 		var ret float64
 		return ret
 	}
-	return *o.Cpu
+	return *o.Cpu.Get()
 }
 
 // GetCpuOk returns a tuple with the Cpu field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *HostMetrics) GetCpuOk() (*float64, bool) {
-	if o == nil || o.Cpu == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Cpu, true
+	return o.Cpu.Get(), o.Cpu.IsSet()
 }
 
 // HasCpu returns a boolean if a field has been set.
 func (o *HostMetrics) HasCpu() bool {
-	return o != nil && o.Cpu != nil
+	return o != nil && o.Cpu.IsSet()
 }
 
-// SetCpu gets a reference to the given float64 and assigns it to the Cpu field.
+// SetCpu gets a reference to the given datadog.NullableFloat64 and assigns it to the Cpu field.
 func (o *HostMetrics) SetCpu(v float64) {
-	o.Cpu = &v
+	o.Cpu.Set(&v)
 }
 
-// GetIowait returns the Iowait field value if set, zero value otherwise.
+// SetCpuNil sets the value for Cpu to be an explicit nil.
+func (o *HostMetrics) SetCpuNil() {
+	o.Cpu.Set(nil)
+}
+
+// UnsetCpu ensures that no value is present for Cpu, not even an explicit nil.
+func (o *HostMetrics) UnsetCpu() {
+	o.Cpu.Unset()
+}
+
+// GetIowait returns the Iowait field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *HostMetrics) GetIowait() float64 {
-	if o == nil || o.Iowait == nil {
+	if o == nil || o.Iowait.Get() == nil {
 		var ret float64
 		return ret
 	}
-	return *o.Iowait
+	return *o.Iowait.Get()
 }
 
 // GetIowaitOk returns a tuple with the Iowait field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *HostMetrics) GetIowaitOk() (*float64, bool) {
-	if o == nil || o.Iowait == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Iowait, true
+	return o.Iowait.Get(), o.Iowait.IsSet()
 }
 
 // HasIowait returns a boolean if a field has been set.
 func (o *HostMetrics) HasIowait() bool {
-	return o != nil && o.Iowait != nil
+	return o != nil && o.Iowait.IsSet()
 }
 
-// SetIowait gets a reference to the given float64 and assigns it to the Iowait field.
+// SetIowait gets a reference to the given datadog.NullableFloat64 and assigns it to the Iowait field.
 func (o *HostMetrics) SetIowait(v float64) {
-	o.Iowait = &v
+	o.Iowait.Set(&v)
 }
 
-// GetLoad returns the Load field value if set, zero value otherwise.
+// SetIowaitNil sets the value for Iowait to be an explicit nil.
+func (o *HostMetrics) SetIowaitNil() {
+	o.Iowait.Set(nil)
+}
+
+// UnsetIowait ensures that no value is present for Iowait, not even an explicit nil.
+func (o *HostMetrics) UnsetIowait() {
+	o.Iowait.Unset()
+}
+
+// GetLoad returns the Load field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *HostMetrics) GetLoad() float64 {
-	if o == nil || o.Load == nil {
+	if o == nil || o.Load.Get() == nil {
 		var ret float64
 		return ret
 	}
-	return *o.Load
+	return *o.Load.Get()
 }
 
 // GetLoadOk returns a tuple with the Load field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *HostMetrics) GetLoadOk() (*float64, bool) {
-	if o == nil || o.Load == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Load, true
+	return o.Load.Get(), o.Load.IsSet()
 }
 
 // HasLoad returns a boolean if a field has been set.
 func (o *HostMetrics) HasLoad() bool {
-	return o != nil && o.Load != nil
+	return o != nil && o.Load.IsSet()
 }
 
-// SetLoad gets a reference to the given float64 and assigns it to the Load field.
+// SetLoad gets a reference to the given datadog.NullableFloat64 and assigns it to the Load field.
 func (o *HostMetrics) SetLoad(v float64) {
-	o.Load = &v
+	o.Load.Set(&v)
+}
+
+// SetLoadNil sets the value for Load to be an explicit nil.
+func (o *HostMetrics) SetLoadNil() {
+	o.Load.Set(nil)
+}
+
+// UnsetLoad ensures that no value is present for Load, not even an explicit nil.
+func (o *HostMetrics) UnsetLoad() {
+	o.Load.Unset()
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -128,14 +161,14 @@ func (o HostMetrics) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.Cpu != nil {
-		toSerialize["cpu"] = o.Cpu
+	if o.Cpu.IsSet() {
+		toSerialize["cpu"] = o.Cpu.Get()
 	}
-	if o.Iowait != nil {
-		toSerialize["iowait"] = o.Iowait
+	if o.Iowait.IsSet() {
+		toSerialize["iowait"] = o.Iowait.Get()
 	}
-	if o.Load != nil {
-		toSerialize["load"] = o.Load
+	if o.Load.IsSet() {
+		toSerialize["load"] = o.Load.Get()
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -147,9 +180,9 @@ func (o HostMetrics) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *HostMetrics) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Cpu    *float64 `json:"cpu,omitempty"`
-		Iowait *float64 `json:"iowait,omitempty"`
-		Load   *float64 `json:"load,omitempty"`
+		Cpu    datadog.NullableFloat64 `json:"cpu,omitempty"`
+		Iowait datadog.NullableFloat64 `json:"iowait,omitempty"`
+		Load   datadog.NullableFloat64 `json:"load,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
