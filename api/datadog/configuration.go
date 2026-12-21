@@ -946,7 +946,6 @@ func NewConfiguration() *Configuration {
 			"v2.TriggerFleetSchedule":                                   false,
 			"v2.UpdateFleetConfigPolicyV2":                              false,
 			"v2.UpdateFleetSchedule":                                    false,
-			"v2.EvaluateAIGuardRequest":                                 false,
 			"v2.CreateAnnotation":                                       false,
 			"v2.DeleteAnnotation":                                       false,
 			"v2.GetPageAnnotations":                                     false,
