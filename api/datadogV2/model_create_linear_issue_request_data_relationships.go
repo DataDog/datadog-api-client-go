@@ -14,8 +14,10 @@ import (
 type CreateLinearIssueRequestDataRelationships struct {
 	// A list of security findings.
 	Findings Findings `json:"findings"`
-	// Case management project.
-	Project CaseManagementProject `json:"project"`
+	// Work Management integration template.
+	IntegrationTemplate *CaseManagementIntegrationTemplate `json:"integration_template,omitempty"`
+	// Work Management project.
+	Project *CaseManagementProject `json:"project,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -25,10 +27,9 @@ type CreateLinearIssueRequestDataRelationships struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewCreateLinearIssueRequestDataRelationships(findings Findings, project CaseManagementProject) *CreateLinearIssueRequestDataRelationships {
+func NewCreateLinearIssueRequestDataRelationships(findings Findings) *CreateLinearIssueRequestDataRelationships {
 	this := CreateLinearIssueRequestDataRelationships{}
 	this.Findings = findings
-	this.Project = project
 	return &this
 }
 
@@ -63,27 +64,60 @@ func (o *CreateLinearIssueRequestDataRelationships) SetFindings(v Findings) {
 	o.Findings = v
 }
 
-// GetProject returns the Project field value.
+// GetIntegrationTemplate returns the IntegrationTemplate field value if set, zero value otherwise.
+func (o *CreateLinearIssueRequestDataRelationships) GetIntegrationTemplate() CaseManagementIntegrationTemplate {
+	if o == nil || o.IntegrationTemplate == nil {
+		var ret CaseManagementIntegrationTemplate
+		return ret
+	}
+	return *o.IntegrationTemplate
+}
+
+// GetIntegrationTemplateOk returns a tuple with the IntegrationTemplate field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateLinearIssueRequestDataRelationships) GetIntegrationTemplateOk() (*CaseManagementIntegrationTemplate, bool) {
+	if o == nil || o.IntegrationTemplate == nil {
+		return nil, false
+	}
+	return o.IntegrationTemplate, true
+}
+
+// HasIntegrationTemplate returns a boolean if a field has been set.
+func (o *CreateLinearIssueRequestDataRelationships) HasIntegrationTemplate() bool {
+	return o != nil && o.IntegrationTemplate != nil
+}
+
+// SetIntegrationTemplate gets a reference to the given CaseManagementIntegrationTemplate and assigns it to the IntegrationTemplate field.
+func (o *CreateLinearIssueRequestDataRelationships) SetIntegrationTemplate(v CaseManagementIntegrationTemplate) {
+	o.IntegrationTemplate = &v
+}
+
+// GetProject returns the Project field value if set, zero value otherwise.
 func (o *CreateLinearIssueRequestDataRelationships) GetProject() CaseManagementProject {
-	if o == nil {
+	if o == nil || o.Project == nil {
 		var ret CaseManagementProject
 		return ret
 	}
-	return o.Project
+	return *o.Project
 }
 
-// GetProjectOk returns a tuple with the Project field value
+// GetProjectOk returns a tuple with the Project field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CreateLinearIssueRequestDataRelationships) GetProjectOk() (*CaseManagementProject, bool) {
-	if o == nil {
+	if o == nil || o.Project == nil {
 		return nil, false
 	}
-	return &o.Project, true
+	return o.Project, true
 }
 
-// SetProject sets field value.
+// HasProject returns a boolean if a field has been set.
+func (o *CreateLinearIssueRequestDataRelationships) HasProject() bool {
+	return o != nil && o.Project != nil
+}
+
+// SetProject gets a reference to the given CaseManagementProject and assigns it to the Project field.
 func (o *CreateLinearIssueRequestDataRelationships) SetProject(v CaseManagementProject) {
-	o.Project = v
+	o.Project = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -93,7 +127,12 @@ func (o CreateLinearIssueRequestDataRelationships) MarshalJSON() ([]byte, error)
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["findings"] = o.Findings
-	toSerialize["project"] = o.Project
+	if o.IntegrationTemplate != nil {
+		toSerialize["integration_template"] = o.IntegrationTemplate
+	}
+	if o.Project != nil {
+		toSerialize["project"] = o.Project
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -104,8 +143,9 @@ func (o CreateLinearIssueRequestDataRelationships) MarshalJSON() ([]byte, error)
 // UnmarshalJSON deserializes the given payload.
 func (o *CreateLinearIssueRequestDataRelationships) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Findings *Findings              `json:"findings"`
-		Project  *CaseManagementProject `json:"project"`
+		Findings            *Findings                          `json:"findings"`
+		IntegrationTemplate *CaseManagementIntegrationTemplate `json:"integration_template,omitempty"`
+		Project             *CaseManagementProject             `json:"project,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -113,12 +153,9 @@ func (o *CreateLinearIssueRequestDataRelationships) UnmarshalJSON(bytes []byte) 
 	if all.Findings == nil {
 		return fmt.Errorf("required field findings missing")
 	}
-	if all.Project == nil {
-		return fmt.Errorf("required field project missing")
-	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"findings", "project"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"findings", "integration_template", "project"})
 	} else {
 		return err
 	}
@@ -128,10 +165,14 @@ func (o *CreateLinearIssueRequestDataRelationships) UnmarshalJSON(bytes []byte) 
 		hasInvalidField = true
 	}
 	o.Findings = *all.Findings
-	if all.Project.UnparsedObject != nil && o.UnparsedObject == nil {
+	if all.IntegrationTemplate != nil && all.IntegrationTemplate.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
-	o.Project = *all.Project
+	o.IntegrationTemplate = all.IntegrationTemplate
+	if all.Project != nil && all.Project.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Project = all.Project
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

@@ -10,9 +10,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CaseManagementProjectData Data object representing a case management project.
+// CaseManagementProjectData Data object representing a Work Management project.
 type CaseManagementProjectData struct {
-	// Unique identifier of the case management project.
+	// Unique identifier of the Work Management project.
 	Id string `json:"id"`
 	// Projects resource type.
 	Type CaseManagementProjectDataType `json:"type"`
