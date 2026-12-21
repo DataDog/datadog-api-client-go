@@ -279,6 +279,8 @@
 //   - [AzureOpenAIIntegrationApi.UpdateAzureOpenAIIntegrationAccount]
 //   - [BitsAIApi.GetInvestigation]
 //   - [BitsAIApi.ListInvestigations]
+//   - [BitsAIApi.ResumeInvestigation]
+//   - [BitsAIApi.SteerInvestigation]
 //   - [BitsAIApi.TriggerInvestigation]
 //   - [BitsSecurityAnalystApi.AddSecurityAgentOutreachPolicyDomain]
 //   - [BitsSecurityAnalystApi.CountSecurityAgentInvestigations]
