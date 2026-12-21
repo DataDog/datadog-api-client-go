@@ -15,6 +15,10 @@ import (
 
 // AiGatewayRateLimitAttributes Attributes of an AI Gateway rate limit.
 type AiGatewayRateLimitAttributes struct {
+	// Whether the caller can explore matching traffic without exposing protected provider or model references.
+	CanQueryMatchingTraffic *bool `json:"can_query_matching_traffic,omitempty"`
+	// Whether the caller can query usage time series for this rate limit's rolling window, including values split by dimension.
+	CanQueryWindowUsage *bool `json:"can_query_window_usage,omitempty"`
 	// Maximum priced spend per rolling minute, in microcents of 1e-8 USD each, shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit cost.
 	CostMicrocentsPerMinute datadog.NullableInt64 `json:"cost_microcents_per_minute,omitempty"`
 	// Creation timestamp.
@@ -89,6 +93,62 @@ func NewAiGatewayRateLimitAttributes(createdAt time.Time, createdBy string, enab
 func NewAiGatewayRateLimitAttributesWithDefaults() *AiGatewayRateLimitAttributes {
 	this := AiGatewayRateLimitAttributes{}
 	return &this
+}
+
+// GetCanQueryMatchingTraffic returns the CanQueryMatchingTraffic field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetCanQueryMatchingTraffic() bool {
+	if o == nil || o.CanQueryMatchingTraffic == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CanQueryMatchingTraffic
+}
+
+// GetCanQueryMatchingTrafficOk returns a tuple with the CanQueryMatchingTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetCanQueryMatchingTrafficOk() (*bool, bool) {
+	if o == nil || o.CanQueryMatchingTraffic == nil {
+		return nil, false
+	}
+	return o.CanQueryMatchingTraffic, true
+}
+
+// HasCanQueryMatchingTraffic returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasCanQueryMatchingTraffic() bool {
+	return o != nil && o.CanQueryMatchingTraffic != nil
+}
+
+// SetCanQueryMatchingTraffic gets a reference to the given bool and assigns it to the CanQueryMatchingTraffic field.
+func (o *AiGatewayRateLimitAttributes) SetCanQueryMatchingTraffic(v bool) {
+	o.CanQueryMatchingTraffic = &v
+}
+
+// GetCanQueryWindowUsage returns the CanQueryWindowUsage field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetCanQueryWindowUsage() bool {
+	if o == nil || o.CanQueryWindowUsage == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CanQueryWindowUsage
+}
+
+// GetCanQueryWindowUsageOk returns a tuple with the CanQueryWindowUsage field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetCanQueryWindowUsageOk() (*bool, bool) {
+	if o == nil || o.CanQueryWindowUsage == nil {
+		return nil, false
+	}
+	return o.CanQueryWindowUsage, true
+}
+
+// HasCanQueryWindowUsage returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasCanQueryWindowUsage() bool {
+	return o != nil && o.CanQueryWindowUsage != nil
+}
+
+// SetCanQueryWindowUsage gets a reference to the given bool and assigns it to the CanQueryWindowUsage field.
+func (o *AiGatewayRateLimitAttributes) SetCanQueryWindowUsage(v bool) {
+	o.CanQueryWindowUsage = &v
 }
 
 // GetCostMicrocentsPerMinute returns the CostMicrocentsPerMinute field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -703,6 +763,12 @@ func (o AiGatewayRateLimitAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.CanQueryMatchingTraffic != nil {
+		toSerialize["can_query_matching_traffic"] = o.CanQueryMatchingTraffic
+	}
+	if o.CanQueryWindowUsage != nil {
+		toSerialize["can_query_window_usage"] = o.CanQueryWindowUsage
+	}
 	if o.CostMicrocentsPerMinute.IsSet() {
 		toSerialize["cost_microcents_per_minute"] = o.CostMicrocentsPerMinute.Get()
 	}
@@ -760,6 +826,8 @@ func (o AiGatewayRateLimitAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		CanQueryMatchingTraffic *bool                             `json:"can_query_matching_traffic,omitempty"`
+		CanQueryWindowUsage     *bool                             `json:"can_query_window_usage,omitempty"`
 		CostMicrocentsPerMinute datadog.NullableInt64             `json:"cost_microcents_per_minute,omitempty"`
 		CreatedAt               *time.Time                        `json:"created_at"`
 		CreatedBy               *string                           `json:"created_by"`
@@ -823,12 +891,14 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"can_query_matching_traffic", "can_query_window_usage", "cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.CanQueryMatchingTraffic = all.CanQueryMatchingTraffic
+	o.CanQueryWindowUsage = all.CanQueryWindowUsage
 	o.CostMicrocentsPerMinute = all.CostMicrocentsPerMinute
 	o.CreatedAt = *all.CreatedAt
 	o.CreatedBy = *all.CreatedBy
