@@ -27,6 +27,14 @@ type AiGatewayBudgetAttributes struct {
 	Enforcement AiGatewayBudgetEnforcement `json:"enforcement"`
 	// Datadog monitor ID provisioned for this budget. Null when monitor provisioning was skipped or failed.
 	MonitorId datadog.NullableInt64 `json:"monitor_id"`
+	// Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+	MonitorStatus *AiGatewayMonitorStatus `json:"monitor_status,omitempty"`
+	// When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+	MonitorStatusCheckedAt *time.Time `json:"monitor_status_checked_at,omitempty"`
+	// Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+	MonitorStatusReason *string `json:"monitor_status_reason,omitempty"`
+	// Tags added to the budget's Datadog monitor. Empty when there are none.
+	MonitorTags []string `json:"monitor_tags,omitempty"`
 	// Human-readable resource name.
 	Name string `json:"name"`
 	// Whether provider or model scope metadata was withheld. Omit unchanged scope fields on an unrelated update to preserve their saved values.
@@ -226,6 +234,118 @@ func (o *AiGatewayBudgetAttributes) GetMonitorIdOk() (*int64, bool) {
 // SetMonitorId sets field value.
 func (o *AiGatewayBudgetAttributes) SetMonitorId(v int64) {
 	o.MonitorId.Set(&v)
+}
+
+// GetMonitorStatus returns the MonitorStatus field value if set, zero value otherwise.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatus() AiGatewayMonitorStatus {
+	if o == nil || o.MonitorStatus == nil {
+		var ret AiGatewayMonitorStatus
+		return ret
+	}
+	return *o.MonitorStatus
+}
+
+// GetMonitorStatusOk returns a tuple with the MonitorStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatusOk() (*AiGatewayMonitorStatus, bool) {
+	if o == nil || o.MonitorStatus == nil {
+		return nil, false
+	}
+	return o.MonitorStatus, true
+}
+
+// HasMonitorStatus returns a boolean if a field has been set.
+func (o *AiGatewayBudgetAttributes) HasMonitorStatus() bool {
+	return o != nil && o.MonitorStatus != nil
+}
+
+// SetMonitorStatus gets a reference to the given AiGatewayMonitorStatus and assigns it to the MonitorStatus field.
+func (o *AiGatewayBudgetAttributes) SetMonitorStatus(v AiGatewayMonitorStatus) {
+	o.MonitorStatus = &v
+}
+
+// GetMonitorStatusCheckedAt returns the MonitorStatusCheckedAt field value if set, zero value otherwise.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatusCheckedAt() time.Time {
+	if o == nil || o.MonitorStatusCheckedAt == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.MonitorStatusCheckedAt
+}
+
+// GetMonitorStatusCheckedAtOk returns a tuple with the MonitorStatusCheckedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatusCheckedAtOk() (*time.Time, bool) {
+	if o == nil || o.MonitorStatusCheckedAt == nil {
+		return nil, false
+	}
+	return o.MonitorStatusCheckedAt, true
+}
+
+// HasMonitorStatusCheckedAt returns a boolean if a field has been set.
+func (o *AiGatewayBudgetAttributes) HasMonitorStatusCheckedAt() bool {
+	return o != nil && o.MonitorStatusCheckedAt != nil
+}
+
+// SetMonitorStatusCheckedAt gets a reference to the given time.Time and assigns it to the MonitorStatusCheckedAt field.
+func (o *AiGatewayBudgetAttributes) SetMonitorStatusCheckedAt(v time.Time) {
+	o.MonitorStatusCheckedAt = &v
+}
+
+// GetMonitorStatusReason returns the MonitorStatusReason field value if set, zero value otherwise.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatusReason() string {
+	if o == nil || o.MonitorStatusReason == nil {
+		var ret string
+		return ret
+	}
+	return *o.MonitorStatusReason
+}
+
+// GetMonitorStatusReasonOk returns a tuple with the MonitorStatusReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetAttributes) GetMonitorStatusReasonOk() (*string, bool) {
+	if o == nil || o.MonitorStatusReason == nil {
+		return nil, false
+	}
+	return o.MonitorStatusReason, true
+}
+
+// HasMonitorStatusReason returns a boolean if a field has been set.
+func (o *AiGatewayBudgetAttributes) HasMonitorStatusReason() bool {
+	return o != nil && o.MonitorStatusReason != nil
+}
+
+// SetMonitorStatusReason gets a reference to the given string and assigns it to the MonitorStatusReason field.
+func (o *AiGatewayBudgetAttributes) SetMonitorStatusReason(v string) {
+	o.MonitorStatusReason = &v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise.
+func (o *AiGatewayBudgetAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags == nil {
+		var ret []string
+		return ret
+	}
+	return o.MonitorTags
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil || o.MonitorTags == nil {
+		return nil, false
+	}
+	return &o.MonitorTags, true
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayBudgetAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags != nil
+}
+
+// SetMonitorTags gets a reference to the given []string and assigns it to the MonitorTags field.
+func (o *AiGatewayBudgetAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags = v
 }
 
 // GetName returns the Name field value.
@@ -534,6 +654,22 @@ func (o AiGatewayBudgetAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize["enabled"] = o.Enabled
 	toSerialize["enforcement"] = o.Enforcement
 	toSerialize["monitor_id"] = o.MonitorId.Get()
+	if o.MonitorStatus != nil {
+		toSerialize["monitor_status"] = o.MonitorStatus
+	}
+	if o.MonitorStatusCheckedAt != nil {
+		if o.MonitorStatusCheckedAt.Nanosecond() == 0 {
+			toSerialize["monitor_status_checked_at"] = o.MonitorStatusCheckedAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["monitor_status_checked_at"] = o.MonitorStatusCheckedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
+	}
+	if o.MonitorStatusReason != nil {
+		toSerialize["monitor_status_reason"] = o.MonitorStatusReason
+	}
+	if o.MonitorTags != nil {
+		toSerialize["monitor_tags"] = o.MonitorTags
+	}
 	toSerialize["name"] = o.Name
 	toSerialize["scope_restricted"] = o.ScopeRestricted
 	if o.ScopeUpdatedAt.IsSet() {
@@ -569,23 +705,27 @@ func (o AiGatewayBudgetAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayBudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CapacityMicrocents  *int64                              `json:"capacity_microcents"`
-		CreatedAt           *time.Time                          `json:"created_at"`
-		CreatedBy           *string                             `json:"created_by"`
-		Enabled             *bool                               `json:"enabled"`
-		Enforcement         *AiGatewayBudgetEnforcement         `json:"enforcement"`
-		MonitorId           datadog.NullableInt64               `json:"monitor_id"`
-		Name                *string                             `json:"name"`
-		ScopeRestricted     *bool                               `json:"scope_restricted"`
-		ScopeUpdatedAt      datadog.NullableTime                `json:"scope_updated_at,omitempty"`
-		Selector            []AiGatewayBudgetSelectorEntry      `json:"selector,omitempty"`
-		Tags                *map[string]string                  `json:"tags"`
-		TeamId              *uuid.UUID                          `json:"team_id,omitempty"`
-		TrackExistingStatus *AiGatewayBudgetTrackExistingStatus `json:"track_existing_status,omitempty"`
-		UpdatedAt           *time.Time                          `json:"updated_at"`
-		UserId              *uuid.UUID                          `json:"user_id,omitempty"`
-		WarningThreshold    *float64                            `json:"warning_threshold"`
-		WindowPolicy        *AiGatewayBudgetWindowPolicy        `json:"window_policy"`
+		CapacityMicrocents     *int64                              `json:"capacity_microcents"`
+		CreatedAt              *time.Time                          `json:"created_at"`
+		CreatedBy              *string                             `json:"created_by"`
+		Enabled                *bool                               `json:"enabled"`
+		Enforcement            *AiGatewayBudgetEnforcement         `json:"enforcement"`
+		MonitorId              datadog.NullableInt64               `json:"monitor_id"`
+		MonitorStatus          *AiGatewayMonitorStatus             `json:"monitor_status,omitempty"`
+		MonitorStatusCheckedAt *time.Time                          `json:"monitor_status_checked_at,omitempty"`
+		MonitorStatusReason    *string                             `json:"monitor_status_reason,omitempty"`
+		MonitorTags            []string                            `json:"monitor_tags,omitempty"`
+		Name                   *string                             `json:"name"`
+		ScopeRestricted        *bool                               `json:"scope_restricted"`
+		ScopeUpdatedAt         datadog.NullableTime                `json:"scope_updated_at,omitempty"`
+		Selector               []AiGatewayBudgetSelectorEntry      `json:"selector,omitempty"`
+		Tags                   *map[string]string                  `json:"tags"`
+		TeamId                 *uuid.UUID                          `json:"team_id,omitempty"`
+		TrackExistingStatus    *AiGatewayBudgetTrackExistingStatus `json:"track_existing_status,omitempty"`
+		UpdatedAt              *time.Time                          `json:"updated_at"`
+		UserId                 *uuid.UUID                          `json:"user_id,omitempty"`
+		WarningThreshold       *float64                            `json:"warning_threshold"`
+		WindowPolicy           *AiGatewayBudgetWindowPolicy        `json:"window_policy"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -628,7 +768,7 @@ func (o *AiGatewayBudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"capacity_microcents", "created_at", "created_by", "enabled", "enforcement", "monitor_id", "name", "scope_restricted", "scope_updated_at", "selector", "tags", "team_id", "track_existing_status", "updated_at", "user_id", "warning_threshold", "window_policy"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"capacity_microcents", "created_at", "created_by", "enabled", "enforcement", "monitor_id", "monitor_status", "monitor_status_checked_at", "monitor_status_reason", "monitor_tags", "name", "scope_restricted", "scope_updated_at", "selector", "tags", "team_id", "track_existing_status", "updated_at", "user_id", "warning_threshold", "window_policy"})
 	} else {
 		return err
 	}
@@ -644,6 +784,14 @@ func (o *AiGatewayBudgetAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		o.Enforcement = *all.Enforcement
 	}
 	o.MonitorId = all.MonitorId
+	if all.MonitorStatus != nil && !all.MonitorStatus.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.MonitorStatus = all.MonitorStatus
+	}
+	o.MonitorStatusCheckedAt = all.MonitorStatusCheckedAt
+	o.MonitorStatusReason = all.MonitorStatusReason
+	o.MonitorTags = all.MonitorTags
 	o.Name = *all.Name
 	o.ScopeRestricted = *all.ScopeRestricted
 	o.ScopeUpdatedAt = all.ScopeUpdatedAt

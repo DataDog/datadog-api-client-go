@@ -20,6 +20,8 @@ type AiGatewayRateLimitCreateAttributes struct {
 	InputTokensPerMinute datadog.NullableInt64 `json:"input_tokens_per_minute,omitempty"`
 	// Action taken when request rate exceeds the limit.
 	Mode *AiGatewayRateLimitMode `json:"mode,omitempty"`
+	// Tags added to the Datadog monitor that alerts on this rate limit as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+	MonitorTags []string `json:"monitor_tags,omitempty"`
 	// Rate limit name. Must not be empty.
 	Name string `json:"name"`
 	// Maximum output tokens per rolling minute.
@@ -163,6 +165,34 @@ func (o *AiGatewayRateLimitCreateAttributes) HasMode() bool {
 // SetMode gets a reference to the given AiGatewayRateLimitMode and assigns it to the Mode field.
 func (o *AiGatewayRateLimitCreateAttributes) SetMode(v AiGatewayRateLimitMode) {
 	o.Mode = &v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitCreateAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags == nil {
+		var ret []string
+		return ret
+	}
+	return o.MonitorTags
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitCreateAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil || o.MonitorTags == nil {
+		return nil, false
+	}
+	return &o.MonitorTags, true
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitCreateAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags != nil
+}
+
+// SetMonitorTags gets a reference to the given []string and assigns it to the MonitorTags field.
+func (o *AiGatewayRateLimitCreateAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags = v
 }
 
 // GetName returns the Name field value.
@@ -422,6 +452,9 @@ func (o AiGatewayRateLimitCreateAttributes) MarshalJSON() ([]byte, error) {
 	if o.Mode != nil {
 		toSerialize["mode"] = o.Mode
 	}
+	if o.MonitorTags != nil {
+		toSerialize["monitor_tags"] = o.MonitorTags
+	}
 	toSerialize["name"] = o.Name
 	if o.OutputTokensPerMinute.IsSet() {
 		toSerialize["output_tokens_per_minute"] = o.OutputTokensPerMinute.Get()
@@ -457,6 +490,7 @@ func (o *AiGatewayRateLimitCreateAttributes) UnmarshalJSON(bytes []byte) (err er
 		CostMicrocentsPerMinute datadog.NullableInt64             `json:"cost_microcents_per_minute,omitempty"`
 		InputTokensPerMinute    datadog.NullableInt64             `json:"input_tokens_per_minute,omitempty"`
 		Mode                    *AiGatewayRateLimitMode           `json:"mode,omitempty"`
+		MonitorTags             []string                          `json:"monitor_tags,omitempty"`
 		Name                    *string                           `json:"name"`
 		OutputTokensPerMinute   datadog.NullableInt64             `json:"output_tokens_per_minute,omitempty"`
 		RequestsPerMinute       datadog.NullableInt64             `json:"requests_per_minute,omitempty"`
@@ -474,7 +508,7 @@ func (o *AiGatewayRateLimitCreateAttributes) UnmarshalJSON(bytes []byte) (err er
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "input_tokens_per_minute", "mode", "name", "output_tokens_per_minute", "requests_per_minute", "selector", "tags", "team_id", "user_id", "window_limits"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "input_tokens_per_minute", "mode", "monitor_tags", "name", "output_tokens_per_minute", "requests_per_minute", "selector", "tags", "team_id", "user_id", "window_limits"})
 	} else {
 		return err
 	}
@@ -487,6 +521,7 @@ func (o *AiGatewayRateLimitCreateAttributes) UnmarshalJSON(bytes []byte) (err er
 	} else {
 		o.Mode = all.Mode
 	}
+	o.MonitorTags = all.MonitorTags
 	o.Name = *all.Name
 	o.OutputTokensPerMinute = all.OutputTokensPerMinute
 	o.RequestsPerMinute = all.RequestsPerMinute

@@ -31,6 +31,14 @@ type AiGatewayRateLimitAttributes struct {
 	Mode AiGatewayRateLimitMode `json:"mode"`
 	// Datadog monitor that alerts on this rule. Null until one is provisioned.
 	MonitorId datadog.NullableInt64 `json:"monitor_id,omitempty"`
+	// Result of the last attempt to sync the Datadog monitor with this rule. `rejected` means Datadog refused the change, for example because of the organization's monitor tag policy, so the monitor doesn't reflect the latest saved rule. Saving the rule again retries the sync. Absent until the first attempt is recorded.
+	MonitorStatus *AiGatewayMonitorStatus `json:"monitor_status,omitempty"`
+	// When the last attempt to sync the Datadog monitor finished. Absent until the first attempt is recorded.
+	MonitorStatusCheckedAt *time.Time `json:"monitor_status_checked_at,omitempty"`
+	// Why Datadog rejected the monitor change. Set only when `monitor_status` is `rejected`.
+	MonitorStatusReason *string `json:"monitor_status_reason,omitempty"`
+	// Tags added to the rate limit's Datadog monitor. Empty when there are none.
+	MonitorTags []string `json:"monitor_tags,omitempty"`
 	// Rate limit name.
 	Name string `json:"name"`
 	// Maximum output tokens per rolling minute shared by all matching traffic, or per counter for a template rate limit. Null when this rule does not limit output tokens.
@@ -321,6 +329,118 @@ func (o *AiGatewayRateLimitAttributes) SetMonitorIdNil() {
 // UnsetMonitorId ensures that no value is present for MonitorId, not even an explicit nil.
 func (o *AiGatewayRateLimitAttributes) UnsetMonitorId() {
 	o.MonitorId.Unset()
+}
+
+// GetMonitorStatus returns the MonitorStatus field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatus() AiGatewayMonitorStatus {
+	if o == nil || o.MonitorStatus == nil {
+		var ret AiGatewayMonitorStatus
+		return ret
+	}
+	return *o.MonitorStatus
+}
+
+// GetMonitorStatusOk returns a tuple with the MonitorStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatusOk() (*AiGatewayMonitorStatus, bool) {
+	if o == nil || o.MonitorStatus == nil {
+		return nil, false
+	}
+	return o.MonitorStatus, true
+}
+
+// HasMonitorStatus returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasMonitorStatus() bool {
+	return o != nil && o.MonitorStatus != nil
+}
+
+// SetMonitorStatus gets a reference to the given AiGatewayMonitorStatus and assigns it to the MonitorStatus field.
+func (o *AiGatewayRateLimitAttributes) SetMonitorStatus(v AiGatewayMonitorStatus) {
+	o.MonitorStatus = &v
+}
+
+// GetMonitorStatusCheckedAt returns the MonitorStatusCheckedAt field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatusCheckedAt() time.Time {
+	if o == nil || o.MonitorStatusCheckedAt == nil {
+		var ret time.Time
+		return ret
+	}
+	return *o.MonitorStatusCheckedAt
+}
+
+// GetMonitorStatusCheckedAtOk returns a tuple with the MonitorStatusCheckedAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatusCheckedAtOk() (*time.Time, bool) {
+	if o == nil || o.MonitorStatusCheckedAt == nil {
+		return nil, false
+	}
+	return o.MonitorStatusCheckedAt, true
+}
+
+// HasMonitorStatusCheckedAt returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasMonitorStatusCheckedAt() bool {
+	return o != nil && o.MonitorStatusCheckedAt != nil
+}
+
+// SetMonitorStatusCheckedAt gets a reference to the given time.Time and assigns it to the MonitorStatusCheckedAt field.
+func (o *AiGatewayRateLimitAttributes) SetMonitorStatusCheckedAt(v time.Time) {
+	o.MonitorStatusCheckedAt = &v
+}
+
+// GetMonitorStatusReason returns the MonitorStatusReason field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatusReason() string {
+	if o == nil || o.MonitorStatusReason == nil {
+		var ret string
+		return ret
+	}
+	return *o.MonitorStatusReason
+}
+
+// GetMonitorStatusReasonOk returns a tuple with the MonitorStatusReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetMonitorStatusReasonOk() (*string, bool) {
+	if o == nil || o.MonitorStatusReason == nil {
+		return nil, false
+	}
+	return o.MonitorStatusReason, true
+}
+
+// HasMonitorStatusReason returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasMonitorStatusReason() bool {
+	return o != nil && o.MonitorStatusReason != nil
+}
+
+// SetMonitorStatusReason gets a reference to the given string and assigns it to the MonitorStatusReason field.
+func (o *AiGatewayRateLimitAttributes) SetMonitorStatusReason(v string) {
+	o.MonitorStatusReason = &v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags == nil {
+		var ret []string
+		return ret
+	}
+	return o.MonitorTags
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil || o.MonitorTags == nil {
+		return nil, false
+	}
+	return &o.MonitorTags, true
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags != nil
+}
+
+// SetMonitorTags gets a reference to the given []string and assigns it to the MonitorTags field.
+func (o *AiGatewayRateLimitAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags = v
 }
 
 // GetName returns the Name field value.
@@ -721,6 +841,22 @@ func (o AiGatewayRateLimitAttributes) MarshalJSON() ([]byte, error) {
 	if o.MonitorId.IsSet() {
 		toSerialize["monitor_id"] = o.MonitorId.Get()
 	}
+	if o.MonitorStatus != nil {
+		toSerialize["monitor_status"] = o.MonitorStatus
+	}
+	if o.MonitorStatusCheckedAt != nil {
+		if o.MonitorStatusCheckedAt.Nanosecond() == 0 {
+			toSerialize["monitor_status_checked_at"] = o.MonitorStatusCheckedAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["monitor_status_checked_at"] = o.MonitorStatusCheckedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
+	}
+	if o.MonitorStatusReason != nil {
+		toSerialize["monitor_status_reason"] = o.MonitorStatusReason
+	}
+	if o.MonitorTags != nil {
+		toSerialize["monitor_tags"] = o.MonitorTags
+	}
 	toSerialize["name"] = o.Name
 	if o.OutputTokensPerMinute.IsSet() {
 		toSerialize["output_tokens_per_minute"] = o.OutputTokensPerMinute.Get()
@@ -768,6 +904,10 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		IsTemplate              *bool                             `json:"is_template"`
 		Mode                    *AiGatewayRateLimitMode           `json:"mode"`
 		MonitorId               datadog.NullableInt64             `json:"monitor_id,omitempty"`
+		MonitorStatus           *AiGatewayMonitorStatus           `json:"monitor_status,omitempty"`
+		MonitorStatusCheckedAt  *time.Time                        `json:"monitor_status_checked_at,omitempty"`
+		MonitorStatusReason     *string                           `json:"monitor_status_reason,omitempty"`
+		MonitorTags             []string                          `json:"monitor_tags,omitempty"`
 		Name                    *string                           `json:"name"`
 		OutputTokensPerMinute   datadog.NullableInt64             `json:"output_tokens_per_minute,omitempty"`
 		RequestsPerMinute       datadog.NullableInt64             `json:"requests_per_minute,omitempty"`
@@ -823,7 +963,7 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents_per_minute", "created_at", "created_by", "enabled", "input_tokens_per_minute", "is_template", "mode", "monitor_id", "monitor_status", "monitor_status_checked_at", "monitor_status_reason", "monitor_tags", "name", "output_tokens_per_minute", "requests_per_minute", "revision", "scope_restricted", "selector", "tags", "team_id", "template_split_dims", "updated_at", "updated_by", "user_id", "window_limits"})
 	} else {
 		return err
 	}
@@ -841,6 +981,14 @@ func (o *AiGatewayRateLimitAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		o.Mode = *all.Mode
 	}
 	o.MonitorId = all.MonitorId
+	if all.MonitorStatus != nil && !all.MonitorStatus.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.MonitorStatus = all.MonitorStatus
+	}
+	o.MonitorStatusCheckedAt = all.MonitorStatusCheckedAt
+	o.MonitorStatusReason = all.MonitorStatusReason
+	o.MonitorTags = all.MonitorTags
 	o.Name = *all.Name
 	o.OutputTokensPerMinute = all.OutputTokensPerMinute
 	o.RequestsPerMinute = all.RequestsPerMinute
