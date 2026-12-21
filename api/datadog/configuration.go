@@ -1611,8 +1611,6 @@ func NewConfiguration() *Configuration {
 			"v2.CreateRUMConfig":                                        false,
 			"v2.GetRUMConfig":                                           false,
 			"v2.UpdateRUMConfig":                                        false,
-			"v2.QueryAggregatedLongTasks":                               false,
-			"v2.QueryAggregatedWaterfall":                               false,
 			"v2.CreateScorecardOutcomesBatch":                           false,
 			"v2.GetEntityRiskContributors":                              false,
 			"v2.GetEntityRiskScore":                                     false,
