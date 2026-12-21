@@ -12,7 +12,9 @@ import (
 
 // LogsGroupBy A group by rule
 type LogsGroupBy struct {
-	// The name of the facet to use (required)
+	// The name of the facet to use (required).
+	// Grouping by a facet with very long values, such as full log messages, can fail with
+	// "group by key too large". Group by a shorter attribute instead.
 	Facet string `json:"facet"`
 	// Used to perform a histogram computation (only for measure facets).
 	// Note: at most 100 buckets are allowed, the number of buckets is (max - min)/interval.
@@ -20,7 +22,10 @@ type LogsGroupBy struct {
 	// The maximum buckets to return for this group by. Note: at most 10000 buckets are allowed.
 	// If grouping by multiple facets, the product of limits must not exceed 10000.
 	Limit *int64 `json:"limit,omitempty"`
-	// The value to use for logs that don't have the facet used to group by
+	// The value to use for logs that don't have the facet used to group by.
+	// Logs that lack the facet are left out of the results unless this is set.
+	// With several group-by entries, only logs that carry every facet without a `missing` value are counted,
+	// so a combined grouping can come back empty.
 	Missing *LogsGroupByMissing `json:"missing,omitempty"`
 	// A sort rule
 	Sort *LogsAggregateSort `json:"sort,omitempty"`
