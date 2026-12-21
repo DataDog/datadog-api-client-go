@@ -1722,6 +1722,15 @@ func (r *GetSyntheticsTestVersionOptionalParameters) WithOnlyCheckExistence(only
 
 // GetSyntheticsTestVersion Get a specific version of a test.
 // Get a specific version of a Synthetic test by its version number.
+//
+// To compare saved configurations, fetch each version you want to compare.
+// Use the version recorded on the run or the `version_number` returned by
+// **Get version history of a test** (`ListSyntheticsTestVersions`) for the same `public_id`.
+// If history does not identify the version you need, stop rather than guessing.
+// If a known version returns `404`, its configuration may no longer be available.
+// Do not retry the same lookup or substitute another version.
+//
+// If you only need current settings, use **Get a test configuration** (`GetTest`) instead.
 func (a *SyntheticsApi) GetSyntheticsTestVersion(ctx _context.Context, publicId string, versionNumber int64, o ...GetSyntheticsTestVersionOptionalParameters) (SyntheticsTestVersionResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2621,7 +2630,14 @@ func (r *ListSyntheticsTestVersionsOptionalParameters) WithLimit(limit int64) *L
 }
 
 // ListSyntheticsTestVersions Get version history of a test.
-// Get the paginated version history for a Synthetic test.
+// List retained configuration versions for a Synthetic test, newest first.
+// Each item's `attributes` contains `version_number` and `version_payload_created_at`.
+// To fetch a listed configuration, pass its `version_number` to
+// **Get a specific version of a test** (`GetSyntheticsTestVersion`) for the same test.
+//
+// For older entries, pass `meta.next_last_version_number` as `last_version_number`.
+// Stop paging when the response contains no entries or the cursor is absent or `null`.
+// For the current configuration, use **Get a test configuration** (`GetTest`).
 func (a *SyntheticsApi) ListSyntheticsTestVersions(ctx _context.Context, publicId string, o ...ListSyntheticsTestVersionsOptionalParameters) (SyntheticsTestVersionHistoryResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
