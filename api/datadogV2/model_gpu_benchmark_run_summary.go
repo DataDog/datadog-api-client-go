@@ -14,7 +14,7 @@ import (
 type GpuBenchmarkRunSummary struct {
 	// Share of requests within the targets, from 0 to 1. Only set when the run has targets.
 	GoodRequestFraction *float64 `json:"good_request_fraction,omitempty"`
-	// Percentiles of a latency, in milliseconds.
+	// Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
 	ItlMs GpuBenchmarkLatencyStats `json:"itl_ms"`
 	// Output tokens per second, across all requests.
 	OutputTokenThroughput float64 `json:"output_token_throughput"`
@@ -26,9 +26,11 @@ type GpuBenchmarkRunSummary struct {
 	// those the end of a fixed-duration phase didn't cut, count in the durations and the
 	// rate.
 	Sessions *GpuBenchmarkSessionSummary `json:"sessions,omitempty"`
+	// Number of requests that succeeded, the samples behind the latency means and standard deviations.
+	SuccessfulRequestCount *int64 `json:"successful_request_count,omitempty"`
 	// Input and output tokens per second, across all requests.
 	TotalTokenThroughput float64 `json:"total_token_throughput"`
-	// Percentiles of a latency, in milliseconds.
+	// Percentiles, mean and standard deviation of a latency over the successful requests, in milliseconds.
 	TtftMs GpuBenchmarkLatencyStats `json:"ttft_ms"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -182,6 +184,34 @@ func (o *GpuBenchmarkRunSummary) SetSessions(v GpuBenchmarkSessionSummary) {
 	o.Sessions = &v
 }
 
+// GetSuccessfulRequestCount returns the SuccessfulRequestCount field value if set, zero value otherwise.
+func (o *GpuBenchmarkRunSummary) GetSuccessfulRequestCount() int64 {
+	if o == nil || o.SuccessfulRequestCount == nil {
+		var ret int64
+		return ret
+	}
+	return *o.SuccessfulRequestCount
+}
+
+// GetSuccessfulRequestCountOk returns a tuple with the SuccessfulRequestCount field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GpuBenchmarkRunSummary) GetSuccessfulRequestCountOk() (*int64, bool) {
+	if o == nil || o.SuccessfulRequestCount == nil {
+		return nil, false
+	}
+	return o.SuccessfulRequestCount, true
+}
+
+// HasSuccessfulRequestCount returns a boolean if a field has been set.
+func (o *GpuBenchmarkRunSummary) HasSuccessfulRequestCount() bool {
+	return o != nil && o.SuccessfulRequestCount != nil
+}
+
+// SetSuccessfulRequestCount gets a reference to the given int64 and assigns it to the SuccessfulRequestCount field.
+func (o *GpuBenchmarkRunSummary) SetSuccessfulRequestCount(v int64) {
+	o.SuccessfulRequestCount = &v
+}
+
 // GetTotalTokenThroughput returns the TotalTokenThroughput field value.
 func (o *GpuBenchmarkRunSummary) GetTotalTokenThroughput() float64 {
 	if o == nil {
@@ -243,6 +273,9 @@ func (o GpuBenchmarkRunSummary) MarshalJSON() ([]byte, error) {
 	if o.Sessions != nil {
 		toSerialize["sessions"] = o.Sessions
 	}
+	if o.SuccessfulRequestCount != nil {
+		toSerialize["successful_request_count"] = o.SuccessfulRequestCount
+	}
 	toSerialize["total_token_throughput"] = o.TotalTokenThroughput
 	toSerialize["ttft_ms"] = o.TtftMs
 
@@ -255,13 +288,14 @@ func (o GpuBenchmarkRunSummary) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *GpuBenchmarkRunSummary) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		GoodRequestFraction   *float64                    `json:"good_request_fraction,omitempty"`
-		ItlMs                 *GpuBenchmarkLatencyStats   `json:"itl_ms"`
-		OutputTokenThroughput *float64                    `json:"output_token_throughput"`
-		RequestThroughput     *float64                    `json:"request_throughput"`
-		Sessions              *GpuBenchmarkSessionSummary `json:"sessions,omitempty"`
-		TotalTokenThroughput  *float64                    `json:"total_token_throughput"`
-		TtftMs                *GpuBenchmarkLatencyStats   `json:"ttft_ms"`
+		GoodRequestFraction    *float64                    `json:"good_request_fraction,omitempty"`
+		ItlMs                  *GpuBenchmarkLatencyStats   `json:"itl_ms"`
+		OutputTokenThroughput  *float64                    `json:"output_token_throughput"`
+		RequestThroughput      *float64                    `json:"request_throughput"`
+		Sessions               *GpuBenchmarkSessionSummary `json:"sessions,omitempty"`
+		SuccessfulRequestCount *int64                      `json:"successful_request_count,omitempty"`
+		TotalTokenThroughput   *float64                    `json:"total_token_throughput"`
+		TtftMs                 *GpuBenchmarkLatencyStats   `json:"ttft_ms"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -283,7 +317,7 @@ func (o *GpuBenchmarkRunSummary) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"good_request_fraction", "itl_ms", "output_token_throughput", "request_throughput", "sessions", "total_token_throughput", "ttft_ms"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"good_request_fraction", "itl_ms", "output_token_throughput", "request_throughput", "sessions", "successful_request_count", "total_token_throughput", "ttft_ms"})
 	} else {
 		return err
 	}
@@ -300,6 +334,7 @@ func (o *GpuBenchmarkRunSummary) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Sessions = all.Sessions
+	o.SuccessfulRequestCount = all.SuccessfulRequestCount
 	o.TotalTokenThroughput = *all.TotalTokenThroughput
 	if all.TtftMs.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
