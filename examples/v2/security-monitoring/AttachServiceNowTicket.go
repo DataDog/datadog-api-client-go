@@ -27,7 +27,13 @@ func main() {
 						},
 					},
 				},
-				Project: datadogV2.CaseManagementProject{
+				IntegrationTemplate: &datadogV2.CaseManagementIntegrationTemplate{
+					Data: datadogV2.CaseManagementIntegrationTemplateData{
+						Id:   "3f2a1b0c-8d7e-4f6a-9b5c-2d1e0f9a8b7c",
+						Type: datadogV2.CASEMANAGEMENTINTEGRATIONTEMPLATEDATATYPE_INTEGRATION_TEMPLATES,
+					},
+				},
+				Project: &datadogV2.CaseManagementProject{
 					Data: datadogV2.CaseManagementProjectData{
 						Id:   "aeadc05e-98a8-11ec-ac2c-da7ad0900001",
 						Type: datadogV2.CASEMANAGEMENTPROJECTDATATYPE_PROJECTS,

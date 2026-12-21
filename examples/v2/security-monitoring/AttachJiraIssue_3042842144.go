@@ -27,7 +27,7 @@ func main() {
 						},
 					},
 				},
-				Project: datadogV2.CaseManagementProject{
+				Project: &datadogV2.CaseManagementProject{
 					Data: datadogV2.CaseManagementProjectData{
 						Id:   "959a6f71-bac8-4027-b1d3-2264f569296f",
 						Type: datadogV2.CASEMANAGEMENTPROJECTDATATYPE_PROJECTS,

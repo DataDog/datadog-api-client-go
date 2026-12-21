@@ -230,7 +230,7 @@ func (a *SecurityMonitoringApi) ActivateIntegration(ctx _context.Context, integr
 
 // AttachCase Attach security findings to a case.
 // Attach security findings to a case.
-// Identify the existing Case Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.
+// Identify the existing Work Management case with the `case_id` path parameter, using the case `id` or `key` that `SearchCases` or `CreateCases` returns. To open a new case for security findings, use `CreateCases` instead.
 // You can attach up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the specified case.
 func (a *SecurityMonitoringApi) AttachCase(ctx _context.Context, caseId string, body AttachCaseRequest) (FindingCaseResponse, *_nethttp.Response, error) {
 	var (
@@ -323,6 +323,7 @@ func (a *SecurityMonitoringApi) AttachCase(ctx _context.Context, caseId string, 
 // AttachJiraIssue Attach security findings to a Jira issue.
 // Attach security findings to a Jira issue by providing the Jira issue URL.
 // You can attach up to 100 security findings per Jira issue. If the Jira issue is not linked to any case, this operation will create a case for the security findings and link the Jira issue to the newly created case. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira). Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the specified Jira issue.
+// Set `relationships.integration_template`, `relationships.project`, or both. A request that sets neither fails with a `400` error. A template that doesn't exist or was deleted fails the request with a `404` error, and a template that is for another integration, isn't a case template, or whose Jira space doesn't hold the ticket fails it with a `400` error.
 func (a *SecurityMonitoringApi) AttachJiraIssue(ctx _context.Context, body AttachJiraIssueRequest) (FindingCaseResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -413,6 +414,7 @@ func (a *SecurityMonitoringApi) AttachJiraIssue(ctx _context.Context, body Attac
 // AttachLinearIssue Attach security findings to a Linear issue.
 // Attach security findings to a Linear issue by providing the Linear issue URL.
 // You can attach up to 100 security findings per Linear issue. If the Linear issue is not linked to any case, this operation will create a case for the security findings and link the Linear issue to the newly created case. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the specified Linear issue.
+// Set `relationships.integration_template`, `relationships.project`, or both. A request that sets neither fails with a `400` error. A template that doesn't exist or was deleted fails the request with a `404` error, and a template that is for another integration, isn't a case template, or whose Linear team doesn't hold the ticket fails it with a `400` error.
 func (a *SecurityMonitoringApi) AttachLinearIssue(ctx _context.Context, body AttachLinearIssueRequest) (FindingCaseResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -503,6 +505,7 @@ func (a *SecurityMonitoringApi) AttachLinearIssue(ctx _context.Context, body Att
 // AttachServiceNowTicket Attach security findings to a ServiceNow ticket.
 // Attach security findings to a ServiceNow ticket by providing the ServiceNow ticket URL.
 // You can attach up to 100 security findings per ServiceNow ticket. If the ServiceNow ticket is not linked to any case, this operation will create a case for the security findings and link the ServiceNow ticket to the newly created case. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the specified ServiceNow ticket.
+// Set `relationships.integration_template`, `relationships.project`, or both. A request that sets neither fails with a `400` error. A template that doesn't exist or was deleted fails the request with a `404` error, and a template that is for another integration, isn't a case template, or whose ServiceNow instance doesn't hold the ticket fails it with a `400` error.
 func (a *SecurityMonitoringApi) AttachServiceNowTicket(ctx _context.Context, body AttachServiceNowTicketRequest) (FindingCaseResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
@@ -2091,6 +2094,7 @@ func (a *SecurityMonitoringApi) ConvertSecurityMonitoringTerraformResource(ctx _
 // Create cases for security findings.
 // To add security findings to a case that already exists, use `AttachCase` instead.
 // You can create up to 50 cases per request and associate up to 100 security findings per case. Security findings that are already attached to another case will be detached from their previous case and attached to the newly created case.
+// An entry that doesn't set `relationships.project` creates its case in the Security Findings project (`SECFIND`), which Datadog creates on first use.
 func (a *SecurityMonitoringApi) CreateCases(ctx _context.Context, body CreateCaseRequestArray) (FindingCaseResponseArray, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -2369,6 +2373,7 @@ func (a *SecurityMonitoringApi) CreateIoCTriageState(ctx _context.Context, body 
 // CreateJiraIssues Create Jira issues for security findings.
 // Create Jira issues for security findings.
 // This operation creates a case in Datadog and a Jira issue linked to that case for bidirectional sync between Datadog and Jira. To configure the Jira integration, see [Bidirectional ticket syncing with Jira](https://docs.datadoghq.com/security/ticketing_integrations/#bidirectional-ticket-syncing-with-jira). You can create up to 50 Jira issues per request and associate up to 100 security findings per Jira issue. Security findings that are already attached to another Jira issue will be detached from their previous Jira issue and attached to the newly created Jira issue.
+// Each entry sets `relationships.integration_template`, `relationships.project`, or both. With a template, the Jira issue is created from the template, otherwise from the project's default Jira integration template. A request with an entry that sets neither fails with a `400` error. An entry whose template doesn't exist or was deleted fails with a `404` error, and an entry whose template is for another integration or isn't a case template fails with a `400` error. The request returns that error only when every entry fails.
 func (a *SecurityMonitoringApi) CreateJiraIssues(ctx _context.Context, body CreateJiraIssueRequestArray) (FindingCaseResponseArray, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -2459,6 +2464,7 @@ func (a *SecurityMonitoringApi) CreateJiraIssues(ctx _context.Context, body Crea
 // CreateLinearIssues Create Linear issues for security findings.
 // Create Linear issues for security findings.
 // This operation creates a case in Datadog and a Linear issue linked to that case for bidirectional sync between Datadog and Linear. You can create up to 50 Linear issues per request and associate up to 100 security findings per Linear issue. Security findings that are already attached to another Linear issue will be detached from their previous Linear issue and attached to the newly created Linear issue.
+// Each entry sets `relationships.integration_template`, `relationships.project`, or both. With a template, the Linear issue is created from the template, otherwise from the project's default Linear integration template. A request with an entry that sets neither fails with a `400` error. An entry whose template doesn't exist or was deleted fails with a `404` error, and an entry whose template is for another integration or isn't a case template fails with a `400` error. The request returns that error only when every entry fails.
 func (a *SecurityMonitoringApi) CreateLinearIssues(ctx _context.Context, body CreateLinearIssueRequestArray) (FindingCaseResponseArray, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -4015,6 +4021,7 @@ func (a *SecurityMonitoringApi) CreateSecurityMonitoringSuppression(ctx _context
 // CreateServiceNowTickets Create ServiceNow tickets for security findings.
 // Create ServiceNow tickets for security findings.
 // This operation creates a case in Datadog and a ServiceNow ticket linked to that case for bidirectional sync between Datadog and ServiceNow. You can create up to 50 ServiceNow tickets per request and associate up to 100 security findings per ServiceNow ticket. Security findings that are already attached to another ServiceNow ticket will be detached from their previous ServiceNow ticket and attached to the newly created ServiceNow ticket.
+// Each entry sets `relationships.integration_template`, `relationships.project`, or both. With a template, the ServiceNow ticket is created from the template, otherwise from the project's default ServiceNow integration template. A request with an entry that sets neither fails with a `400` error. An entry whose template doesn't exist or was deleted fails with a `404` error, and an entry whose template is for another integration or isn't a case template fails with a `400` error. The request returns that error only when every entry fails.
 func (a *SecurityMonitoringApi) CreateServiceNowTickets(ctx _context.Context, body CreateServiceNowTicketRequestArray) (FindingCaseResponseArray, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost

@@ -14,7 +14,7 @@ type FindingCaseResponseDataRelationships struct {
 	CreatedBy *RelationshipToUser `json:"created_by,omitempty"`
 	// Relationship to user.
 	ModifiedBy *RelationshipToUser `json:"modified_by,omitempty"`
-	// Case management project.
+	// Work Management project.
 	Project *CaseManagementProject `json:"project,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
