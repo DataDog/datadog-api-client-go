@@ -28,6 +28,9 @@ type RUMOperationRequestAttributes struct {
 	JourneyRum RUMOperationJourneyRUM `json:"journey_rum"`
 	// The unique name of the RUM operation. Must not contain spaces.
 	Name string `json:"name"`
+	// When true, the operation's configuration is kept but no operation steps are produced.
+	// On update, omitting this field keeps the current value.
+	Paused *bool `json:"paused,omitempty"`
 	// A list of tags associated with the RUM operation.
 	Tags []string `json:"tags"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -263,6 +266,34 @@ func (o *RUMOperationRequestAttributes) SetName(v string) {
 	o.Name = v
 }
 
+// GetPaused returns the Paused field value if set, zero value otherwise.
+func (o *RUMOperationRequestAttributes) GetPaused() bool {
+	if o == nil || o.Paused == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Paused
+}
+
+// GetPausedOk returns a tuple with the Paused field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RUMOperationRequestAttributes) GetPausedOk() (*bool, bool) {
+	if o == nil || o.Paused == nil {
+		return nil, false
+	}
+	return o.Paused, true
+}
+
+// HasPaused returns a boolean if a field has been set.
+func (o *RUMOperationRequestAttributes) HasPaused() bool {
+	return o != nil && o.Paused != nil
+}
+
+// SetPaused gets a reference to the given bool and assigns it to the Paused field.
+func (o *RUMOperationRequestAttributes) SetPaused(v bool) {
+	o.Paused = &v
+}
+
 // GetTags returns the Tags field value.
 func (o *RUMOperationRequestAttributes) GetTags() []string {
 	if o == nil {
@@ -309,6 +340,9 @@ func (o RUMOperationRequestAttributes) MarshalJSON() ([]byte, error) {
 	}
 	toSerialize["journey_rum"] = o.JourneyRum
 	toSerialize["name"] = o.Name
+	if o.Paused != nil {
+		toSerialize["paused"] = o.Paused
+	}
 	toSerialize["tags"] = o.Tags
 
 	for key, value := range o.AdditionalProperties {
@@ -327,6 +361,7 @@ func (o *RUMOperationRequestAttributes) UnmarshalJSON(bytes []byte) (err error) 
 		FeatureIds    []string                `json:"feature_ids,omitempty"`
 		JourneyRum    *RUMOperationJourneyRUM `json:"journey_rum"`
 		Name          *string                 `json:"name"`
+		Paused        *bool                   `json:"paused,omitempty"`
 		Tags          *[]string               `json:"tags"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -343,7 +378,7 @@ func (o *RUMOperationRequestAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"application_id", "category", "description", "display_name", "feature_ids", "journey_rum", "name", "tags"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"application_id", "category", "description", "display_name", "feature_ids", "journey_rum", "name", "paused", "tags"})
 	} else {
 		return err
 	}
@@ -359,6 +394,7 @@ func (o *RUMOperationRequestAttributes) UnmarshalJSON(bytes []byte) (err error) 
 	}
 	o.JourneyRum = *all.JourneyRum
 	o.Name = *all.Name
+	o.Paused = all.Paused
 	o.Tags = *all.Tags
 
 	if len(additionalProperties) > 0 {
