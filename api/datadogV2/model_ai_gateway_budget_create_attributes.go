@@ -22,6 +22,8 @@ type AiGatewayBudgetCreateAttributes struct {
 	CapacityMicrocents int64 `json:"capacity_microcents"`
 	// Action taken when spend exceeds the budget.
 	Enforcement AiGatewayBudgetEnforcement `json:"enforcement"`
+	// Tags added to the Datadog monitor that alerts on this budget as `key:value` strings, for example to meet the organization's monitor tag policy. At most 20, lowercased and deduplicated. The keys `managed_by`, `rate_limit_id`, `budget_id`, `aigw_rl_revision` and `aigw_rl_msg` are reserved.
+	MonitorTags []string `json:"monitor_tags,omitempty"`
 	// Human-readable resource name.
 	Name string `json:"name"`
 	// Dimension rules for a template budget. A nonempty selector creates independent counters for matched instances. Omit or pass an empty selector for a legacy fixed-scope budget.
@@ -146,6 +148,34 @@ func (o *AiGatewayBudgetCreateAttributes) GetEnforcementOk() (*AiGatewayBudgetEn
 // SetEnforcement sets field value.
 func (o *AiGatewayBudgetCreateAttributes) SetEnforcement(v AiGatewayBudgetEnforcement) {
 	o.Enforcement = v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise.
+func (o *AiGatewayBudgetCreateAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags == nil {
+		var ret []string
+		return ret
+	}
+	return o.MonitorTags
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayBudgetCreateAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil || o.MonitorTags == nil {
+		return nil, false
+	}
+	return &o.MonitorTags, true
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayBudgetCreateAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags != nil
+}
+
+// SetMonitorTags gets a reference to the given []string and assigns it to the MonitorTags field.
+func (o *AiGatewayBudgetCreateAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags = v
 }
 
 // GetName returns the Name field value.
@@ -374,6 +404,9 @@ func (o AiGatewayBudgetCreateAttributes) MarshalJSON() ([]byte, error) {
 	}
 	toSerialize["capacity_microcents"] = o.CapacityMicrocents
 	toSerialize["enforcement"] = o.Enforcement
+	if o.MonitorTags != nil {
+		toSerialize["monitor_tags"] = o.MonitorTags
+	}
 	toSerialize["name"] = o.Name
 	if o.Selector != nil {
 		toSerialize["selector"] = o.Selector
@@ -407,6 +440,7 @@ func (o *AiGatewayBudgetCreateAttributes) UnmarshalJSON(bytes []byte) (err error
 		Bindings           []AiGatewayBudgetInitialBinding `json:"bindings,omitempty"`
 		CapacityMicrocents *int64                          `json:"capacity_microcents"`
 		Enforcement        *AiGatewayBudgetEnforcement     `json:"enforcement"`
+		MonitorTags        []string                        `json:"monitor_tags,omitempty"`
 		Name               *string                         `json:"name"`
 		Selector           []AiGatewayBudgetSelectorEntry  `json:"selector,omitempty"`
 		Tags               map[string]string               `json:"tags,omitempty"`
@@ -433,7 +467,7 @@ func (o *AiGatewayBudgetCreateAttributes) UnmarshalJSON(bytes []byte) (err error
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"bindings", "capacity_microcents", "enforcement", "name", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold", "window_policy"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"bindings", "capacity_microcents", "enforcement", "monitor_tags", "name", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold", "window_policy"})
 	} else {
 		return err
 	}
@@ -446,6 +480,7 @@ func (o *AiGatewayBudgetCreateAttributes) UnmarshalJSON(bytes []byte) (err error
 	} else {
 		o.Enforcement = *all.Enforcement
 	}
+	o.MonitorTags = all.MonitorTags
 	o.Name = *all.Name
 	o.Selector = all.Selector
 	o.Tags = all.Tags

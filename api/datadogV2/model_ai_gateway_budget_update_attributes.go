@@ -24,6 +24,8 @@ type AiGatewayBudgetUpdateAttributes struct {
 	// attribute or sets `track_existing` to `true`, and the saved scope has changed since, the update returns 409.
 	// The check detects only scope changes whose timestamps differ at millisecond precision.
 	ExpectedScopeUpdatedAt *string `json:"expected_scope_updated_at,omitempty"`
+	// Replaces the tags added to the budget's Datadog monitor and updates the monitor. An empty array removes them. Null or omitted keeps them. The rules on create apply. Returns 400 when Monitor Gateway rejects the monitor with the new tags.
+	MonitorTags datadog.NullableList[string] `json:"monitor_tags,omitempty"`
 	// Human-readable resource name.
 	Name *string `json:"name,omitempty"`
 	// Optional reason recorded with an active-period capacity adjustment.
@@ -224,6 +226,45 @@ func (o *AiGatewayBudgetUpdateAttributes) HasExpectedScopeUpdatedAt() bool {
 // SetExpectedScopeUpdatedAt gets a reference to the given string and assigns it to the ExpectedScopeUpdatedAt field.
 func (o *AiGatewayBudgetUpdateAttributes) SetExpectedScopeUpdatedAt(v string) {
 	o.ExpectedScopeUpdatedAt = &v
+}
+
+// GetMonitorTags returns the MonitorTags field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AiGatewayBudgetUpdateAttributes) GetMonitorTags() []string {
+	if o == nil || o.MonitorTags.Get() == nil {
+		var ret []string
+		return ret
+	}
+	return *o.MonitorTags.Get()
+}
+
+// GetMonitorTagsOk returns a tuple with the MonitorTags field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AiGatewayBudgetUpdateAttributes) GetMonitorTagsOk() (*[]string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.MonitorTags.Get(), o.MonitorTags.IsSet()
+}
+
+// HasMonitorTags returns a boolean if a field has been set.
+func (o *AiGatewayBudgetUpdateAttributes) HasMonitorTags() bool {
+	return o != nil && o.MonitorTags.IsSet()
+}
+
+// SetMonitorTags gets a reference to the given datadog.NullableList[string] and assigns it to the MonitorTags field.
+func (o *AiGatewayBudgetUpdateAttributes) SetMonitorTags(v []string) {
+	o.MonitorTags.Set(&v)
+}
+
+// SetMonitorTagsNil sets the value for MonitorTags to be an explicit nil.
+func (o *AiGatewayBudgetUpdateAttributes) SetMonitorTagsNil() {
+	o.MonitorTags.Set(nil)
+}
+
+// UnsetMonitorTags ensures that no value is present for MonitorTags, not even an explicit nil.
+func (o *AiGatewayBudgetUpdateAttributes) UnsetMonitorTags() {
+	o.MonitorTags.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -471,6 +512,9 @@ func (o AiGatewayBudgetUpdateAttributes) MarshalJSON() ([]byte, error) {
 	if o.ExpectedScopeUpdatedAt != nil {
 		toSerialize["expected_scope_updated_at"] = o.ExpectedScopeUpdatedAt
 	}
+	if o.MonitorTags.IsSet() {
+		toSerialize["monitor_tags"] = o.MonitorTags.Get()
+	}
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
@@ -510,6 +554,7 @@ func (o *AiGatewayBudgetUpdateAttributes) UnmarshalJSON(bytes []byte) (err error
 		Enabled                *bool                          `json:"enabled,omitempty"`
 		Enforcement            *AiGatewayBudgetEnforcement    `json:"enforcement,omitempty"`
 		ExpectedScopeUpdatedAt *string                        `json:"expected_scope_updated_at,omitempty"`
+		MonitorTags            datadog.NullableList[string]   `json:"monitor_tags,omitempty"`
 		Name                   *string                        `json:"name,omitempty"`
 		Reason                 *string                        `json:"reason,omitempty"`
 		Selector               []AiGatewayBudgetSelectorEntry `json:"selector,omitempty"`
@@ -524,7 +569,7 @@ func (o *AiGatewayBudgetUpdateAttributes) UnmarshalJSON(bytes []byte) (err error
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"apply_to_current_period", "capacity_microcents", "enabled", "enforcement", "expected_scope_updated_at", "name", "reason", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"apply_to_current_period", "capacity_microcents", "enabled", "enforcement", "expected_scope_updated_at", "monitor_tags", "name", "reason", "selector", "tags", "team_id", "track_existing", "user_id", "warning_threshold"})
 	} else {
 		return err
 	}
@@ -539,6 +584,7 @@ func (o *AiGatewayBudgetUpdateAttributes) UnmarshalJSON(bytes []byte) (err error
 		o.Enforcement = all.Enforcement
 	}
 	o.ExpectedScopeUpdatedAt = all.ExpectedScopeUpdatedAt
+	o.MonitorTags = all.MonitorTags
 	o.Name = all.Name
 	o.Reason = all.Reason
 	o.Selector = all.Selector

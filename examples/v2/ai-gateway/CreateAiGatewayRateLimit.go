@@ -20,9 +20,13 @@ func main() {
 				CostMicrocentsPerMinute: *datadog.NewNullableInt64(datadog.PtrInt64(100000000)),
 				InputTokensPerMinute:    *datadog.NewNullableInt64(nil),
 				Mode:                    datadogV2.AIGATEWAYRATELIMITMODE_ALERT.Ptr(),
-				Name:                    "Default rate limit",
-				OutputTokensPerMinute:   *datadog.NewNullableInt64(nil),
-				RequestsPerMinute:       *datadog.NewNullableInt64(datadog.PtrInt64(600)),
+				MonitorTags: []string{
+					"team:ml-platform",
+					"env:prod",
+				},
+				Name:                  "Default rate limit",
+				OutputTokensPerMinute: *datadog.NewNullableInt64(nil),
+				RequestsPerMinute:     *datadog.NewNullableInt64(datadog.PtrInt64(600)),
 				Selector: []datadogV2.AiGatewayRateLimitSelectorEntry{
 					{
 						Dim:      "user_id",
