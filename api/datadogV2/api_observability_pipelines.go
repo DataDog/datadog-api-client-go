@@ -393,7 +393,9 @@ func (a *ObservabilityPipelinesApi) ListPipelines(ctx _context.Context, o ...Lis
 }
 
 // UpdatePipeline Update a pipeline.
-// Update a pipeline.
+// Update a pipeline. The submitted configuration replaces the existing configuration.
+// To retain a destination's Archive Search settings, include its existing `archive_search` values.
+// Omitting `archive_search` removes those settings from that destination.
 func (a *ObservabilityPipelinesApi) UpdatePipeline(ctx _context.Context, pipelineId string, body ObservabilityPipeline) (ObservabilityPipeline, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut

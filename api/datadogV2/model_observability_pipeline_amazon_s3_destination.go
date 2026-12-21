@@ -14,6 +14,11 @@ import (
 //
 // **Supported pipeline types:** logs
 type ObservabilityPipelineAmazonS3Destination struct {
+	// Archive Search settings for this Amazon S3 destination.
+	// The object and its fields are optional and accept null.
+	// The API matches field names case-insensitively and can return the names as submitted.
+	// Use the documented spelling with generated clients.
+	ArchiveSearch NullableObservabilityPipelineAmazonS3DestinationArchiveSearch `json:"archive_search,omitempty"`
 	// AWS authentication credentials used for accessing AWS services such as S3.
 	// If omitted, the system’s default credentials are used (for example, the IAM role and environment variables).
 	Auth *ObservabilityPipelineAwsAuth `json:"auth,omitempty"`
@@ -71,6 +76,45 @@ func NewObservabilityPipelineAmazonS3DestinationWithDefaults() *ObservabilityPip
 	var typeVar ObservabilityPipelineAmazonS3DestinationType = OBSERVABILITYPIPELINEAMAZONS3DESTINATIONTYPE_AMAZON_S3
 	this.Type = typeVar
 	return &this
+}
+
+// GetArchiveSearch returns the ArchiveSearch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ObservabilityPipelineAmazonS3Destination) GetArchiveSearch() ObservabilityPipelineAmazonS3DestinationArchiveSearch {
+	if o == nil || o.ArchiveSearch.Get() == nil {
+		var ret ObservabilityPipelineAmazonS3DestinationArchiveSearch
+		return ret
+	}
+	return *o.ArchiveSearch.Get()
+}
+
+// GetArchiveSearchOk returns a tuple with the ArchiveSearch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *ObservabilityPipelineAmazonS3Destination) GetArchiveSearchOk() (*ObservabilityPipelineAmazonS3DestinationArchiveSearch, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArchiveSearch.Get(), o.ArchiveSearch.IsSet()
+}
+
+// HasArchiveSearch returns a boolean if a field has been set.
+func (o *ObservabilityPipelineAmazonS3Destination) HasArchiveSearch() bool {
+	return o != nil && o.ArchiveSearch.IsSet()
+}
+
+// SetArchiveSearch gets a reference to the given NullableObservabilityPipelineAmazonS3DestinationArchiveSearch and assigns it to the ArchiveSearch field.
+func (o *ObservabilityPipelineAmazonS3Destination) SetArchiveSearch(v ObservabilityPipelineAmazonS3DestinationArchiveSearch) {
+	o.ArchiveSearch.Set(&v)
+}
+
+// SetArchiveSearchNil sets the value for ArchiveSearch to be an explicit nil.
+func (o *ObservabilityPipelineAmazonS3Destination) SetArchiveSearchNil() {
+	o.ArchiveSearch.Set(nil)
+}
+
+// UnsetArchiveSearch ensures that no value is present for ArchiveSearch, not even an explicit nil.
+func (o *ObservabilityPipelineAmazonS3Destination) UnsetArchiveSearch() {
+	o.ArchiveSearch.Unset()
 }
 
 // GetAuth returns the Auth field value if set, zero value otherwise.
@@ -413,6 +457,9 @@ func (o ObservabilityPipelineAmazonS3Destination) MarshalJSON() ([]byte, error) 
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.ArchiveSearch.IsSet() {
+		toSerialize["archive_search"] = o.ArchiveSearch.Get()
+	}
 	if o.Auth != nil {
 		toSerialize["auth"] = o.Auth
 	}
@@ -450,6 +497,7 @@ func (o ObservabilityPipelineAmazonS3Destination) MarshalJSON() ([]byte, error) 
 // UnmarshalJSON deserializes the given payload.
 func (o *ObservabilityPipelineAmazonS3Destination) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		ArchiveSearch        NullableObservabilityPipelineAmazonS3DestinationArchiveSearch `json:"archive_search,omitempty"`
 		Auth                 *ObservabilityPipelineAwsAuth                                 `json:"auth,omitempty"`
 		Bucket               *string                                                       `json:"bucket"`
 		Buffer               *ObservabilityPipelineBufferOptions                           `json:"buffer,omitempty"`
@@ -487,12 +535,13 @@ func (o *ObservabilityPipelineAmazonS3Destination) UnmarshalJSON(bytes []byte) (
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"auth", "bucket", "buffer", "compression", "id", "inputs", "key_prefix", "region", "server_side_encryption", "ssekms_key_id", "storage_class", "tls", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archive_search", "auth", "bucket", "buffer", "compression", "id", "inputs", "key_prefix", "region", "server_side_encryption", "ssekms_key_id", "storage_class", "tls", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.ArchiveSearch = all.ArchiveSearch
 	if all.Auth != nil && all.Auth.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

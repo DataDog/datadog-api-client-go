@@ -14,6 +14,11 @@ import (
 //
 // **Supported pipeline types:** logs
 type AzureStorageDestination struct {
+	// Archive Search settings for this Azure Blob Storage destination.
+	// The object and its fields are optional and accept null.
+	// The API matches field names case-insensitively and can return the names as submitted.
+	// Use the documented spelling with generated clients.
+	ArchiveSearch NullableAzureStorageDestinationArchiveSearch `json:"archive_search,omitempty"`
 	// Optional prefix for blobs written to the container.
 	BlobPrefix *string `json:"blob_prefix,omitempty"`
 	// Configuration for buffer settings on destination components.
@@ -57,6 +62,45 @@ func NewAzureStorageDestinationWithDefaults() *AzureStorageDestination {
 	var typeVar AzureStorageDestinationType = AZURESTORAGEDESTINATIONTYPE_AZURE_STORAGE
 	this.Type = typeVar
 	return &this
+}
+
+// GetArchiveSearch returns the ArchiveSearch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *AzureStorageDestination) GetArchiveSearch() AzureStorageDestinationArchiveSearch {
+	if o == nil || o.ArchiveSearch.Get() == nil {
+		var ret AzureStorageDestinationArchiveSearch
+		return ret
+	}
+	return *o.ArchiveSearch.Get()
+}
+
+// GetArchiveSearchOk returns a tuple with the ArchiveSearch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *AzureStorageDestination) GetArchiveSearchOk() (*AzureStorageDestinationArchiveSearch, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArchiveSearch.Get(), o.ArchiveSearch.IsSet()
+}
+
+// HasArchiveSearch returns a boolean if a field has been set.
+func (o *AzureStorageDestination) HasArchiveSearch() bool {
+	return o != nil && o.ArchiveSearch.IsSet()
+}
+
+// SetArchiveSearch gets a reference to the given NullableAzureStorageDestinationArchiveSearch and assigns it to the ArchiveSearch field.
+func (o *AzureStorageDestination) SetArchiveSearch(v AzureStorageDestinationArchiveSearch) {
+	o.ArchiveSearch.Set(&v)
+}
+
+// SetArchiveSearchNil sets the value for ArchiveSearch to be an explicit nil.
+func (o *AzureStorageDestination) SetArchiveSearchNil() {
+	o.ArchiveSearch.Set(nil)
+}
+
+// UnsetArchiveSearch ensures that no value is present for ArchiveSearch, not even an explicit nil.
+func (o *AzureStorageDestination) UnsetArchiveSearch() {
+	o.ArchiveSearch.Unset()
 }
 
 // GetBlobPrefix returns the BlobPrefix field value if set, zero value otherwise.
@@ -269,6 +313,9 @@ func (o AzureStorageDestination) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.ArchiveSearch.IsSet() {
+		toSerialize["archive_search"] = o.ArchiveSearch.Get()
+	}
 	if o.BlobPrefix != nil {
 		toSerialize["blob_prefix"] = o.BlobPrefix
 	}
@@ -295,6 +342,7 @@ func (o AzureStorageDestination) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AzureStorageDestination) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		ArchiveSearch       NullableAzureStorageDestinationArchiveSearch             `json:"archive_search,omitempty"`
 		BlobPrefix          *string                                                  `json:"blob_prefix,omitempty"`
 		Buffer              *ObservabilityPipelineBufferOptions                      `json:"buffer,omitempty"`
 		Compression         *ObservabilityPipelineAzureStorageDestinationCompression `json:"compression,omitempty"`
@@ -321,12 +369,13 @@ func (o *AzureStorageDestination) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"blob_prefix", "buffer", "compression", "connection_string_key", "container_name", "id", "inputs", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"archive_search", "blob_prefix", "buffer", "compression", "connection_string_key", "container_name", "id", "inputs", "type"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
+	o.ArchiveSearch = all.ArchiveSearch
 	o.BlobPrefix = all.BlobPrefix
 	o.Buffer = all.Buffer
 	o.Compression = all.Compression

@@ -17,6 +17,11 @@ import (
 type ObservabilityPipelineGoogleCloudStorageDestination struct {
 	// Access control list setting for objects written to the bucket.
 	Acl *ObservabilityPipelineGoogleCloudStorageDestinationAcl `json:"acl,omitempty"`
+	// Archive Search settings for this Google Cloud Storage destination.
+	// The object and its fields are optional and accept null.
+	// The API matches field names case-insensitively and can return the names as submitted.
+	// Use the documented spelling with generated clients.
+	ArchiveSearch NullableObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch `json:"archive_search,omitempty"`
 	// Google Cloud credentials used to authenticate with Google Cloud Storage.
 	Auth *ObservabilityPipelineGcpAuth `json:"auth,omitempty"`
 	// Name of the GCS bucket.
@@ -93,6 +98,45 @@ func (o *ObservabilityPipelineGoogleCloudStorageDestination) HasAcl() bool {
 // SetAcl gets a reference to the given ObservabilityPipelineGoogleCloudStorageDestinationAcl and assigns it to the Acl field.
 func (o *ObservabilityPipelineGoogleCloudStorageDestination) SetAcl(v ObservabilityPipelineGoogleCloudStorageDestinationAcl) {
 	o.Acl = &v
+}
+
+// GetArchiveSearch returns the ArchiveSearch field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) GetArchiveSearch() ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch {
+	if o == nil || o.ArchiveSearch.Get() == nil {
+		var ret ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch
+		return ret
+	}
+	return *o.ArchiveSearch.Get()
+}
+
+// GetArchiveSearchOk returns a tuple with the ArchiveSearch field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) GetArchiveSearchOk() (*ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ArchiveSearch.Get(), o.ArchiveSearch.IsSet()
+}
+
+// HasArchiveSearch returns a boolean if a field has been set.
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) HasArchiveSearch() bool {
+	return o != nil && o.ArchiveSearch.IsSet()
+}
+
+// SetArchiveSearch gets a reference to the given NullableObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch and assigns it to the ArchiveSearch field.
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) SetArchiveSearch(v ObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch) {
+	o.ArchiveSearch.Set(&v)
+}
+
+// SetArchiveSearchNil sets the value for ArchiveSearch to be an explicit nil.
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) SetArchiveSearchNil() {
+	o.ArchiveSearch.Set(nil)
+}
+
+// UnsetArchiveSearch ensures that no value is present for ArchiveSearch, not even an explicit nil.
+func (o *ObservabilityPipelineGoogleCloudStorageDestination) UnsetArchiveSearch() {
+	o.ArchiveSearch.Unset()
 }
 
 // GetAuth returns the Auth field value if set, zero value otherwise.
@@ -359,6 +403,9 @@ func (o ObservabilityPipelineGoogleCloudStorageDestination) MarshalJSON() ([]byt
 	if o.Acl != nil {
 		toSerialize["acl"] = o.Acl
 	}
+	if o.ArchiveSearch.IsSet() {
+		toSerialize["archive_search"] = o.ArchiveSearch.Get()
+	}
 	if o.Auth != nil {
 		toSerialize["auth"] = o.Auth
 	}
@@ -389,17 +436,18 @@ func (o ObservabilityPipelineGoogleCloudStorageDestination) MarshalJSON() ([]byt
 // UnmarshalJSON deserializes the given payload.
 func (o *ObservabilityPipelineGoogleCloudStorageDestination) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Acl          *ObservabilityPipelineGoogleCloudStorageDestinationAcl          `json:"acl,omitempty"`
-		Auth         *ObservabilityPipelineGcpAuth                                   `json:"auth,omitempty"`
-		Bucket       *string                                                         `json:"bucket"`
-		Buffer       *ObservabilityPipelineBufferOptions                             `json:"buffer,omitempty"`
-		Compression  *ObservabilityPipelineGoogleCloudStorageDestinationCompression  `json:"compression,omitempty"`
-		Id           *string                                                         `json:"id"`
-		Inputs       *[]string                                                       `json:"inputs"`
-		KeyPrefix    *string                                                         `json:"key_prefix,omitempty"`
-		Metadata     []ObservabilityPipelineMetadataEntry                            `json:"metadata,omitempty"`
-		StorageClass *ObservabilityPipelineGoogleCloudStorageDestinationStorageClass `json:"storage_class"`
-		Type         *ObservabilityPipelineGoogleCloudStorageDestinationType         `json:"type"`
+		Acl           *ObservabilityPipelineGoogleCloudStorageDestinationAcl                  `json:"acl,omitempty"`
+		ArchiveSearch NullableObservabilityPipelineGoogleCloudStorageDestinationArchiveSearch `json:"archive_search,omitempty"`
+		Auth          *ObservabilityPipelineGcpAuth                                           `json:"auth,omitempty"`
+		Bucket        *string                                                                 `json:"bucket"`
+		Buffer        *ObservabilityPipelineBufferOptions                                     `json:"buffer,omitempty"`
+		Compression   *ObservabilityPipelineGoogleCloudStorageDestinationCompression          `json:"compression,omitempty"`
+		Id            *string                                                                 `json:"id"`
+		Inputs        *[]string                                                               `json:"inputs"`
+		KeyPrefix     *string                                                                 `json:"key_prefix,omitempty"`
+		Metadata      []ObservabilityPipelineMetadataEntry                                    `json:"metadata,omitempty"`
+		StorageClass  *ObservabilityPipelineGoogleCloudStorageDestinationStorageClass         `json:"storage_class"`
+		Type          *ObservabilityPipelineGoogleCloudStorageDestinationType                 `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -421,7 +469,7 @@ func (o *ObservabilityPipelineGoogleCloudStorageDestination) UnmarshalJSON(bytes
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"acl", "auth", "bucket", "buffer", "compression", "id", "inputs", "key_prefix", "metadata", "storage_class", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"acl", "archive_search", "auth", "bucket", "buffer", "compression", "id", "inputs", "key_prefix", "metadata", "storage_class", "type"})
 	} else {
 		return err
 	}
@@ -432,6 +480,7 @@ func (o *ObservabilityPipelineGoogleCloudStorageDestination) UnmarshalJSON(bytes
 	} else {
 		o.Acl = all.Acl
 	}
+	o.ArchiveSearch = all.ArchiveSearch
 	if all.Auth != nil && all.Auth.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}
