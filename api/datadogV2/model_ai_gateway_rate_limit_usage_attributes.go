@@ -12,6 +12,8 @@ import (
 
 // AiGatewayRateLimitUsageAttributes Live consumption of one AI Gateway rate limit.
 type AiGatewayRateLimitUsageAttributes struct {
+	// Whether the caller can preview matching traffic for a new rate limit. Present only on the `total` entry when the caller has this access.
+	CanPreviewMatchingTraffic *bool `json:"can_preview_matching_traffic,omitempty"`
 	// Priced spend, in microcents, counted in the rolling one-minute window. Only rules with a cost limit count spend, so the value is 0 for other rules and for the untracked and total entries.
 	CostMicrocents *int64 `json:"cost_microcents,omitempty"`
 	// Input tokens counted in the rolling one-minute window.
@@ -49,6 +51,34 @@ func NewAiGatewayRateLimitUsageAttributes(inputTokens int64, limitedRequests int
 func NewAiGatewayRateLimitUsageAttributesWithDefaults() *AiGatewayRateLimitUsageAttributes {
 	this := AiGatewayRateLimitUsageAttributes{}
 	return &this
+}
+
+// GetCanPreviewMatchingTraffic returns the CanPreviewMatchingTraffic field value if set, zero value otherwise.
+func (o *AiGatewayRateLimitUsageAttributes) GetCanPreviewMatchingTraffic() bool {
+	if o == nil || o.CanPreviewMatchingTraffic == nil {
+		var ret bool
+		return ret
+	}
+	return *o.CanPreviewMatchingTraffic
+}
+
+// GetCanPreviewMatchingTrafficOk returns a tuple with the CanPreviewMatchingTraffic field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRateLimitUsageAttributes) GetCanPreviewMatchingTrafficOk() (*bool, bool) {
+	if o == nil || o.CanPreviewMatchingTraffic == nil {
+		return nil, false
+	}
+	return o.CanPreviewMatchingTraffic, true
+}
+
+// HasCanPreviewMatchingTraffic returns a boolean if a field has been set.
+func (o *AiGatewayRateLimitUsageAttributes) HasCanPreviewMatchingTraffic() bool {
+	return o != nil && o.CanPreviewMatchingTraffic != nil
+}
+
+// SetCanPreviewMatchingTraffic gets a reference to the given bool and assigns it to the CanPreviewMatchingTraffic field.
+func (o *AiGatewayRateLimitUsageAttributes) SetCanPreviewMatchingTraffic(v bool) {
+	o.CanPreviewMatchingTraffic = &v
 }
 
 // GetCostMicrocents returns the CostMicrocents field value if set, zero value otherwise.
@@ -200,6 +230,9 @@ func (o AiGatewayRateLimitUsageAttributes) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.CanPreviewMatchingTraffic != nil {
+		toSerialize["can_preview_matching_traffic"] = o.CanPreviewMatchingTraffic
+	}
 	if o.CostMicrocents != nil {
 		toSerialize["cost_microcents"] = o.CostMicrocents
 	}
@@ -218,12 +251,13 @@ func (o AiGatewayRateLimitUsageAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *AiGatewayRateLimitUsageAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CostMicrocents     *int64 `json:"cost_microcents,omitempty"`
-		InputTokens        *int64 `json:"input_tokens"`
-		LimitedRequests    *int64 `json:"limited_requests"`
-		OutputTokens       *int64 `json:"output_tokens"`
-		Requests           *int64 `json:"requests"`
-		WouldLimitRequests *int64 `json:"would_limit_requests"`
+		CanPreviewMatchingTraffic *bool  `json:"can_preview_matching_traffic,omitempty"`
+		CostMicrocents            *int64 `json:"cost_microcents,omitempty"`
+		InputTokens               *int64 `json:"input_tokens"`
+		LimitedRequests           *int64 `json:"limited_requests"`
+		OutputTokens              *int64 `json:"output_tokens"`
+		Requests                  *int64 `json:"requests"`
+		WouldLimitRequests        *int64 `json:"would_limit_requests"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -245,10 +279,11 @@ func (o *AiGatewayRateLimitUsageAttributes) UnmarshalJSON(bytes []byte) (err err
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"cost_microcents", "input_tokens", "limited_requests", "output_tokens", "requests", "would_limit_requests"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"can_preview_matching_traffic", "cost_microcents", "input_tokens", "limited_requests", "output_tokens", "requests", "would_limit_requests"})
 	} else {
 		return err
 	}
+	o.CanPreviewMatchingTraffic = all.CanPreviewMatchingTraffic
 	o.CostMicrocents = all.CostMicrocents
 	o.InputTokens = *all.InputTokens
 	o.LimitedRequests = *all.LimitedRequests
