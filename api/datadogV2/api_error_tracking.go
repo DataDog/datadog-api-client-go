@@ -331,6 +331,346 @@ func (a *ErrorTrackingApi) GetErrorTrackingIngestionSummary(ctx _context.Context
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// GetErrorTrackingIssueImpactedAccountsOptionalParameters holds optional parameters for GetErrorTrackingIssueImpactedAccounts.
+type GetErrorTrackingIssueImpactedAccountsOptionalParameters struct {
+	FilterQuery        *string
+	FilterSegmentIds   *[]string
+	FilterSegmentNames *[]string
+	FilterSegmentOnly  *bool
+	PageSize           *int64
+}
+
+// NewGetErrorTrackingIssueImpactedAccountsOptionalParameters creates an empty struct for parameters.
+func NewGetErrorTrackingIssueImpactedAccountsOptionalParameters() *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	this := GetErrorTrackingIssueImpactedAccountsOptionalParameters{}
+	return &this
+}
+
+// WithFilterQuery sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedAccountsOptionalParameters) WithFilterQuery(filterQuery string) *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	r.FilterQuery = &filterQuery
+	return r
+}
+
+// WithFilterSegmentIds sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedAccountsOptionalParameters) WithFilterSegmentIds(filterSegmentIds []string) *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	r.FilterSegmentIds = &filterSegmentIds
+	return r
+}
+
+// WithFilterSegmentNames sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedAccountsOptionalParameters) WithFilterSegmentNames(filterSegmentNames []string) *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	r.FilterSegmentNames = &filterSegmentNames
+	return r
+}
+
+// WithFilterSegmentOnly sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedAccountsOptionalParameters) WithFilterSegmentOnly(filterSegmentOnly bool) *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	r.FilterSegmentOnly = &filterSegmentOnly
+	return r
+}
+
+// WithPageSize sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedAccountsOptionalParameters) WithPageSize(pageSize int64) *GetErrorTrackingIssueImpactedAccountsOptionalParameters {
+	r.PageSize = &pageSize
+	return r
+}
+
+// GetErrorTrackingIssueImpactedAccounts Get the accounts affected by an issue.
+// Get the accounts affected by an issue over a time window, most errors first, and the impact on the requested
+// Product Analytics account segments.
+// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+// data. Returns 404 if the issue doesn't exist.
+func (a *ErrorTrackingApi) GetErrorTrackingIssueImpactedAccounts(ctx _context.Context, issueId string, filterFrom int64, filterTo int64, o ...GetErrorTrackingIssueImpactedAccountsOptionalParameters) (IssueImpactedAccountsResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue IssueImpactedAccountsResponse
+		optionalParams      GetErrorTrackingIssueImpactedAccountsOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type GetErrorTrackingIssueImpactedAccountsOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.GetErrorTrackingIssueImpactedAccounts"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ErrorTrackingApi.GetErrorTrackingIssueImpactedAccounts")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/error-tracking/issues/{issue_id}/impact/accounts"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{issue_id}", _neturl.PathEscape(datadog.ParameterToString(issueId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarQueryParams.Add("filter[from]", datadog.ParameterToString(filterFrom, ""))
+	localVarQueryParams.Add("filter[to]", datadog.ParameterToString(filterTo, ""))
+	if optionalParams.FilterQuery != nil {
+		localVarQueryParams.Add("filter[query]", datadog.ParameterToString(*optionalParams.FilterQuery, ""))
+	}
+	if optionalParams.FilterSegmentIds != nil {
+		localVarQueryParams.Add("filter[segment_ids]", datadog.ParameterToString(*optionalParams.FilterSegmentIds, "csv"))
+	}
+	if optionalParams.FilterSegmentNames != nil {
+		localVarQueryParams.Add("filter[segment_names]", datadog.ParameterToString(*optionalParams.FilterSegmentNames, "csv"))
+	}
+	if optionalParams.FilterSegmentOnly != nil {
+		localVarQueryParams.Add("filter[segment_only]", datadog.ParameterToString(*optionalParams.FilterSegmentOnly, ""))
+	}
+	if optionalParams.PageSize != nil {
+		localVarQueryParams.Add("page[size]", datadog.ParameterToString(*optionalParams.PageSize, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+// GetErrorTrackingIssueImpactedUsersOptionalParameters holds optional parameters for GetErrorTrackingIssueImpactedUsers.
+type GetErrorTrackingIssueImpactedUsersOptionalParameters struct {
+	FilterQuery        *string
+	FilterSegmentIds   *[]string
+	FilterSegmentNames *[]string
+	FilterSegmentOnly  *bool
+	PageSize           *int64
+}
+
+// NewGetErrorTrackingIssueImpactedUsersOptionalParameters creates an empty struct for parameters.
+func NewGetErrorTrackingIssueImpactedUsersOptionalParameters() *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	this := GetErrorTrackingIssueImpactedUsersOptionalParameters{}
+	return &this
+}
+
+// WithFilterQuery sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedUsersOptionalParameters) WithFilterQuery(filterQuery string) *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	r.FilterQuery = &filterQuery
+	return r
+}
+
+// WithFilterSegmentIds sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedUsersOptionalParameters) WithFilterSegmentIds(filterSegmentIds []string) *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	r.FilterSegmentIds = &filterSegmentIds
+	return r
+}
+
+// WithFilterSegmentNames sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedUsersOptionalParameters) WithFilterSegmentNames(filterSegmentNames []string) *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	r.FilterSegmentNames = &filterSegmentNames
+	return r
+}
+
+// WithFilterSegmentOnly sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedUsersOptionalParameters) WithFilterSegmentOnly(filterSegmentOnly bool) *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	r.FilterSegmentOnly = &filterSegmentOnly
+	return r
+}
+
+// WithPageSize sets the corresponding parameter name and returns the struct.
+func (r *GetErrorTrackingIssueImpactedUsersOptionalParameters) WithPageSize(pageSize int64) *GetErrorTrackingIssueImpactedUsersOptionalParameters {
+	r.PageSize = &pageSize
+	return r
+}
+
+// GetErrorTrackingIssueImpactedUsers Get the users affected by an issue.
+// Get the users affected by an issue over a time window, most errors first, and the impact on the requested
+// Product Analytics user segments.
+// Returns 400 for a missing or invalid time window, or an invalid filter or `page[size]`. Returns 403 if the
+// caller lacks the `error_tracking_read` or `rum_apps_read` permission, or does not have access to the issue's
+// data. Returns 404 if the issue doesn't exist.
+func (a *ErrorTrackingApi) GetErrorTrackingIssueImpactedUsers(ctx _context.Context, issueId string, filterFrom int64, filterTo int64, o ...GetErrorTrackingIssueImpactedUsersOptionalParameters) (IssueImpactedUsersResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue IssueImpactedUsersResponse
+		optionalParams      GetErrorTrackingIssueImpactedUsersOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type GetErrorTrackingIssueImpactedUsersOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.GetErrorTrackingIssueImpactedUsers"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ErrorTrackingApi.GetErrorTrackingIssueImpactedUsers")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/error-tracking/issues/{issue_id}/impact/users"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{issue_id}", _neturl.PathEscape(datadog.ParameterToString(issueId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarQueryParams.Add("filter[from]", datadog.ParameterToString(filterFrom, ""))
+	localVarQueryParams.Add("filter[to]", datadog.ParameterToString(filterTo, ""))
+	if optionalParams.FilterQuery != nil {
+		localVarQueryParams.Add("filter[query]", datadog.ParameterToString(*optionalParams.FilterQuery, ""))
+	}
+	if optionalParams.FilterSegmentIds != nil {
+		localVarQueryParams.Add("filter[segment_ids]", datadog.ParameterToString(*optionalParams.FilterSegmentIds, "csv"))
+	}
+	if optionalParams.FilterSegmentNames != nil {
+		localVarQueryParams.Add("filter[segment_names]", datadog.ParameterToString(*optionalParams.FilterSegmentNames, "csv"))
+	}
+	if optionalParams.FilterSegmentOnly != nil {
+		localVarQueryParams.Add("filter[segment_only]", datadog.ParameterToString(*optionalParams.FilterSegmentOnly, ""))
+	}
+	if optionalParams.PageSize != nil {
+		localVarQueryParams.Add("page[size]", datadog.ParameterToString(*optionalParams.PageSize, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 401 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // GetIssueOptionalParameters holds optional parameters for GetIssue.
 type GetIssueOptionalParameters struct {
 	Include             *[]GetIssueIncludeQueryParameterItem
