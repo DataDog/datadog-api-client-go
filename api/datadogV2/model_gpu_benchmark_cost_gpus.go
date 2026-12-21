@@ -14,8 +14,12 @@ import (
 type GpuBenchmarkCostGpus struct {
 	// Number of GPUs.
 	Count int64 `json:"count"`
+	// Cloud instance type that Cloud Cost Management's catalog priced. Unset for other prices.
+	InstanceType *string `json:"instance_type,omitempty"`
 	// GPU model. Unset when nothing names it.
 	Model *string `json:"model,omitempty"`
+	// Cloud region that Cloud Cost Management's catalog priced the instance in. Unset for other prices.
+	Region *string `json:"region,omitempty"`
 	// Role of the workers. Unset for the GPUs the benchmark declares.
 	Role *string `json:"role,omitempty"`
 	// Price of one GPU per hour, in US dollars.
@@ -67,6 +71,34 @@ func (o *GpuBenchmarkCostGpus) SetCount(v int64) {
 	o.Count = v
 }
 
+// GetInstanceType returns the InstanceType field value if set, zero value otherwise.
+func (o *GpuBenchmarkCostGpus) GetInstanceType() string {
+	if o == nil || o.InstanceType == nil {
+		var ret string
+		return ret
+	}
+	return *o.InstanceType
+}
+
+// GetInstanceTypeOk returns a tuple with the InstanceType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GpuBenchmarkCostGpus) GetInstanceTypeOk() (*string, bool) {
+	if o == nil || o.InstanceType == nil {
+		return nil, false
+	}
+	return o.InstanceType, true
+}
+
+// HasInstanceType returns a boolean if a field has been set.
+func (o *GpuBenchmarkCostGpus) HasInstanceType() bool {
+	return o != nil && o.InstanceType != nil
+}
+
+// SetInstanceType gets a reference to the given string and assigns it to the InstanceType field.
+func (o *GpuBenchmarkCostGpus) SetInstanceType(v string) {
+	o.InstanceType = &v
+}
+
 // GetModel returns the Model field value if set, zero value otherwise.
 func (o *GpuBenchmarkCostGpus) GetModel() string {
 	if o == nil || o.Model == nil {
@@ -93,6 +125,34 @@ func (o *GpuBenchmarkCostGpus) HasModel() bool {
 // SetModel gets a reference to the given string and assigns it to the Model field.
 func (o *GpuBenchmarkCostGpus) SetModel(v string) {
 	o.Model = &v
+}
+
+// GetRegion returns the Region field value if set, zero value otherwise.
+func (o *GpuBenchmarkCostGpus) GetRegion() string {
+	if o == nil || o.Region == nil {
+		var ret string
+		return ret
+	}
+	return *o.Region
+}
+
+// GetRegionOk returns a tuple with the Region field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GpuBenchmarkCostGpus) GetRegionOk() (*string, bool) {
+	if o == nil || o.Region == nil {
+		return nil, false
+	}
+	return o.Region, true
+}
+
+// HasRegion returns a boolean if a field has been set.
+func (o *GpuBenchmarkCostGpus) HasRegion() bool {
+	return o != nil && o.Region != nil
+}
+
+// SetRegion gets a reference to the given string and assigns it to the Region field.
+func (o *GpuBenchmarkCostGpus) SetRegion(v string) {
+	o.Region = &v
 }
 
 // GetRole returns the Role field value if set, zero value otherwise.
@@ -153,8 +213,14 @@ func (o GpuBenchmarkCostGpus) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["count"] = o.Count
+	if o.InstanceType != nil {
+		toSerialize["instance_type"] = o.InstanceType
+	}
 	if o.Model != nil {
 		toSerialize["model"] = o.Model
+	}
+	if o.Region != nil {
+		toSerialize["region"] = o.Region
 	}
 	if o.Role != nil {
 		toSerialize["role"] = o.Role
@@ -171,7 +237,9 @@ func (o GpuBenchmarkCostGpus) MarshalJSON() ([]byte, error) {
 func (o *GpuBenchmarkCostGpus) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Count         *int64   `json:"count"`
+		InstanceType  *string  `json:"instance_type,omitempty"`
 		Model         *string  `json:"model,omitempty"`
+		Region        *string  `json:"region,omitempty"`
 		Role          *string  `json:"role,omitempty"`
 		UsdPerGpuHour *float64 `json:"usd_per_gpu_hour"`
 	}{}
@@ -186,12 +254,14 @@ func (o *GpuBenchmarkCostGpus) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"count", "model", "role", "usd_per_gpu_hour"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"count", "instance_type", "model", "region", "role", "usd_per_gpu_hour"})
 	} else {
 		return err
 	}
 	o.Count = *all.Count
+	o.InstanceType = all.InstanceType
 	o.Model = all.Model
+	o.Region = all.Region
 	o.Role = all.Role
 	o.UsdPerGpuHour = *all.UsdPerGpuHour
 

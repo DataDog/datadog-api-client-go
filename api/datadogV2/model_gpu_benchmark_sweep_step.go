@@ -19,8 +19,9 @@ type GpuBenchmarkSweepStep struct {
 	// Estimated cost of the GPUs serving the run, at the run's load: every GPU of the
 	// deployment as the run started (or else the benchmark's declared GPUs) counts for the
 	// whole time, and input tokens, CPU, networking, storage and idle time are left out. Set
-	// only when every GPU has a price: the benchmark's `gpu.hour_price_usd`, or a list price.
-	// Computed when the run is read, so list price updates apply to past runs.
+	// only when every GPU has a price: the benchmark's `gpu.hour_price_usd`, a Cloud Cost
+	// Management catalog price, or a list price. Computed when the run is read, so price updates
+	// apply to past runs.
 	Cost *GpuBenchmarkCost `json:"cost,omitempty"`
 	// Number of GPUs of the deployment when the run started, from its configuration, or else from the benchmark's declared `gpu.count` when the run has no captured configuration.
 	GpuCount *int64 `json:"gpu_count,omitempty"`

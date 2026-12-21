@@ -10,17 +10,22 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// GpuBenchmarkCostSource Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`; `list_price` is an on-demand cloud list price for the GPU model.
+// GpuBenchmarkCostSource Where the price comes from. `benchmark` is the benchmark's `gpu.hour_price_usd`;
+// `cloud_cost_management` is Cloud Cost Management's on-demand catalog price of each GPU's
+// instance; `list_price` is an on-demand cloud list price for the GPU model, used for at
+// least one GPU.
 type GpuBenchmarkCostSource string
 
 // List of GpuBenchmarkCostSource.
 const (
-	GPUBENCHMARKCOSTSOURCE_BENCHMARK  GpuBenchmarkCostSource = "benchmark"
-	GPUBENCHMARKCOSTSOURCE_LIST_PRICE GpuBenchmarkCostSource = "list_price"
+	GPUBENCHMARKCOSTSOURCE_BENCHMARK             GpuBenchmarkCostSource = "benchmark"
+	GPUBENCHMARKCOSTSOURCE_CLOUD_COST_MANAGEMENT GpuBenchmarkCostSource = "cloud_cost_management"
+	GPUBENCHMARKCOSTSOURCE_LIST_PRICE            GpuBenchmarkCostSource = "list_price"
 )
 
 var allowedGpuBenchmarkCostSourceEnumValues = []GpuBenchmarkCostSource{
 	GPUBENCHMARKCOSTSOURCE_BENCHMARK,
+	GPUBENCHMARKCOSTSOURCE_CLOUD_COST_MANAGEMENT,
 	GPUBENCHMARKCOSTSOURCE_LIST_PRICE,
 }
 
