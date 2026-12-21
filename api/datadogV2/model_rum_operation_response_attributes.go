@@ -35,6 +35,8 @@ type RUMOperationResponseAttributes struct {
 	Name string `json:"name"`
 	// The ID of the organization the RUM operation belongs to.
 	OrgId *int64 `json:"org_id,omitempty"`
+	// When true, the operation's configuration is kept but no operation steps are produced.
+	Paused *bool `json:"paused,omitempty"`
 	// A list of tags associated with the RUM operation.
 	Tags datadog.NullableList[string] `json:"tags"`
 	// The timestamp when the RUM operation was last updated.
@@ -391,6 +393,34 @@ func (o *RUMOperationResponseAttributes) SetOrgId(v int64) {
 	o.OrgId = &v
 }
 
+// GetPaused returns the Paused field value if set, zero value otherwise.
+func (o *RUMOperationResponseAttributes) GetPaused() bool {
+	if o == nil || o.Paused == nil {
+		var ret bool
+		return ret
+	}
+	return *o.Paused
+}
+
+// GetPausedOk returns a tuple with the Paused field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RUMOperationResponseAttributes) GetPausedOk() (*bool, bool) {
+	if o == nil || o.Paused == nil {
+		return nil, false
+	}
+	return o.Paused, true
+}
+
+// HasPaused returns a boolean if a field has been set.
+func (o *RUMOperationResponseAttributes) HasPaused() bool {
+	return o != nil && o.Paused != nil
+}
+
+// SetPaused gets a reference to the given bool and assigns it to the Paused field.
+func (o *RUMOperationResponseAttributes) SetPaused(v bool) {
+	o.Paused = &v
+}
+
 // GetTags returns the Tags field value.
 // If the value is explicit nil, the zero value for []string will be returned.
 func (o *RUMOperationResponseAttributes) GetTags() []string {
@@ -530,6 +560,9 @@ func (o RUMOperationResponseAttributes) MarshalJSON() ([]byte, error) {
 	if o.OrgId != nil {
 		toSerialize["org_id"] = o.OrgId
 	}
+	if o.Paused != nil {
+		toSerialize["paused"] = o.Paused
+	}
 	toSerialize["tags"] = o.Tags.Get()
 	if o.UpdatedAt.IsSet() {
 		toSerialize["updated_at"] = o.UpdatedAt.Get()
@@ -557,6 +590,7 @@ func (o *RUMOperationResponseAttributes) UnmarshalJSON(bytes []byte) (err error)
 		JourneyRum    *RUMOperationJourneyRUM      `json:"journey_rum"`
 		Name          *string                      `json:"name"`
 		OrgId         *int64                       `json:"org_id,omitempty"`
+		Paused        *bool                        `json:"paused,omitempty"`
 		Tags          datadog.NullableList[string] `json:"tags"`
 		UpdatedAt     datadog.NullableTime         `json:"updated_at,omitempty"`
 		UpdatedBy     NullableRUMOperationUser     `json:"updated_by,omitempty"`
@@ -575,7 +609,7 @@ func (o *RUMOperationResponseAttributes) UnmarshalJSON(bytes []byte) (err error)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"application_id", "category", "created_at", "created_by", "description", "display_name", "feature_ids", "journey_rum", "name", "org_id", "tags", "updated_at", "updated_by"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"application_id", "category", "created_at", "created_by", "description", "display_name", "feature_ids", "journey_rum", "name", "org_id", "paused", "tags", "updated_at", "updated_by"})
 	} else {
 		return err
 	}
@@ -594,6 +628,7 @@ func (o *RUMOperationResponseAttributes) UnmarshalJSON(bytes []byte) (err error)
 	o.JourneyRum = *all.JourneyRum
 	o.Name = *all.Name
 	o.OrgId = all.OrgId
+	o.Paused = all.Paused
 	o.Tags = all.Tags
 	o.UpdatedAt = all.UpdatedAt
 	o.UpdatedBy = all.UpdatedBy
