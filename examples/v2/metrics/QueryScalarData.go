@@ -31,7 +31,15 @@ func main() {
 						MetricsScalarQuery: &datadogV2.MetricsScalarQuery{
 							Aggregator: datadogV2.METRICSAGGREGATOR_AVG,
 							DataSource: datadogV2.METRICSDATASOURCE_METRICS,
+							Name:       datadog.PtrString("a"),
 							Query:      "avg:system.cpu.user{*} by {env}",
+						}},
+					datadogV2.ScalarQuery{
+						MetricsScalarQuery: &datadogV2.MetricsScalarQuery{
+							Aggregator: datadogV2.METRICSAGGREGATOR_AVG,
+							DataSource: datadogV2.METRICSDATASOURCE_METRICS,
+							Name:       datadog.PtrString("b"),
+							Query:      "avg:system.cpu.system{*} by {env}",
 						}},
 				},
 				To: 1568923200000,
