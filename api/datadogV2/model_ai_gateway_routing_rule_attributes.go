@@ -23,6 +23,8 @@ type AiGatewayRoutingRuleAttributes struct {
 	// Empty keeps the default behavior, where these statuses are returned to the caller. Older versions of the
 	// API omit it, which also means none.
 	FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
+	// A route paused with `decision_provider_removed` needs a replacement decision provider. A route paused with `unsupported_ordering` needs a supported routing order. Saving a valid routing configuration resumes the route.
+	RepairReason *AiGatewayRoutingRepairReason `json:"repair_reason,omitempty"`
 	// Stable numeric route identifier used by scoped policies and `ai-gateway-route` restriction policies.
 	RouteId int64 `json:"route_id"`
 	//
@@ -162,6 +164,34 @@ func (o *AiGatewayRoutingRuleAttributes) SetFallbackStatusCodes(v []AiGatewayRou
 	o.FallbackStatusCodes = v
 }
 
+// GetRepairReason returns the RepairReason field value if set, zero value otherwise.
+func (o *AiGatewayRoutingRuleAttributes) GetRepairReason() AiGatewayRoutingRepairReason {
+	if o == nil || o.RepairReason == nil {
+		var ret AiGatewayRoutingRepairReason
+		return ret
+	}
+	return *o.RepairReason
+}
+
+// GetRepairReasonOk returns a tuple with the RepairReason field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRoutingRuleAttributes) GetRepairReasonOk() (*AiGatewayRoutingRepairReason, bool) {
+	if o == nil || o.RepairReason == nil {
+		return nil, false
+	}
+	return o.RepairReason, true
+}
+
+// HasRepairReason returns a boolean if a field has been set.
+func (o *AiGatewayRoutingRuleAttributes) HasRepairReason() bool {
+	return o != nil && o.RepairReason != nil
+}
+
+// SetRepairReason gets a reference to the given AiGatewayRoutingRepairReason and assigns it to the RepairReason field.
+func (o *AiGatewayRoutingRuleAttributes) SetRepairReason(v AiGatewayRoutingRepairReason) {
+	o.RepairReason = &v
+}
+
 // GetRouteId returns the RouteId field value.
 func (o *AiGatewayRoutingRuleAttributes) GetRouteId() int64 {
 	if o == nil {
@@ -251,6 +281,9 @@ func (o AiGatewayRoutingRuleAttributes) MarshalJSON() ([]byte, error) {
 	if o.FallbackStatusCodes != nil {
 		toSerialize["fallback_status_codes"] = o.FallbackStatusCodes
 	}
+	if o.RepairReason != nil {
+		toSerialize["repair_reason"] = o.RepairReason
+	}
 	toSerialize["route_id"] = o.RouteId
 	toSerialize["tiers"] = o.Tiers
 	if o.UpdatedAt.Nanosecond() == 0 {
@@ -272,6 +305,7 @@ func (o *AiGatewayRoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error)
 		Description         *string                                  `json:"description,omitempty"`
 		DisplayName         *string                                  `json:"display_name,omitempty"`
 		FallbackStatusCodes []AiGatewayRoutingRuleFallbackStatusCode `json:"fallback_status_codes,omitempty"`
+		RepairReason        *AiGatewayRoutingRepairReason            `json:"repair_reason,omitempty"`
 		RouteId             *int64                                   `json:"route_id"`
 		Tiers               *[]AiGatewayRoutingRuleTier              `json:"tiers"`
 		UpdatedAt           *time.Time                               `json:"updated_at"`
@@ -293,20 +327,31 @@ func (o *AiGatewayRoutingRuleAttributes) UnmarshalJSON(bytes []byte) (err error)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "display_name", "fallback_status_codes", "route_id", "tiers", "updated_at"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "display_name", "fallback_status_codes", "repair_reason", "route_id", "tiers", "updated_at"})
 	} else {
 		return err
 	}
+
+	hasInvalidField := false
 	o.CreatedAt = *all.CreatedAt
 	o.Description = all.Description
 	o.DisplayName = all.DisplayName
 	o.FallbackStatusCodes = all.FallbackStatusCodes
+	if all.RepairReason != nil && !all.RepairReason.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.RepairReason = all.RepairReason
+	}
 	o.RouteId = *all.RouteId
 	o.Tiers = *all.Tiers
 	o.UpdatedAt = *all.UpdatedAt
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
+	}
+
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil

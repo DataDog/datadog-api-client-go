@@ -4,6 +4,8 @@
 
 // List of APIs:
 //   - [AIGatewayApi.BulkCreateAiGatewayModels]
+//   - [AIGatewayApi.ConfirmAIGatewayProviderDeletion]
+//   - [AIGatewayApi.ConfirmAIGatewayRoutingRuleDeletion]
 //   - [AIGatewayApi.CreateAiGatewayBudget]
 //   - [AIGatewayApi.CreateAiGatewayDataCaptureOverride]
 //   - [AIGatewayApi.CreateAiGatewayModel]
@@ -50,6 +52,8 @@
 //   - [AIGatewayApi.ListAiGatewayRateLimits]
 //   - [AIGatewayApi.ListAiGatewayRoutingRules]
 //   - [AIGatewayApi.OverrideAiGatewayBudgetInstanceCapacity]
+//   - [AIGatewayApi.PreviewAIGatewayProviderDeletion]
+//   - [AIGatewayApi.PreviewAIGatewayRoutingRuleDeletion]
 //   - [AIGatewayApi.ResetAiGatewayBudgetInstanceSpend]
 //   - [AIGatewayApi.UpdateAIGatewayModelByCanonical]
 //   - [AIGatewayApi.UpdateAIGatewayModelPricingByCanonical]
