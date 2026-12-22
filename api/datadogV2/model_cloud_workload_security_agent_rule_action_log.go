@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CloudWorkloadSecurityAgentRuleActionLog The log action applied when the rule is triggered.
+// CloudWorkloadSecurityAgentRuleActionLog The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
 type CloudWorkloadSecurityAgentRuleActionLog struct {
 	// The level of the log action.
 	Level *string `json:"level,omitempty"`
