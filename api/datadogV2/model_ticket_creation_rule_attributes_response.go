@@ -12,7 +12,7 @@ import (
 
 // TicketCreationRuleAttributesResponse Attributes of a ticket creation rule returned by the API.
 type TicketCreationRuleAttributesResponse struct {
-	// The action to take when the ticket creation rule matches a finding.
+	// The action to take when the ticket creation rule matches a finding. The action needs a `project_id`, an `integration_template_id`, or both.
 	Action TicketCreationRuleActionResponse `json:"action"`
 	// The Unix timestamp in milliseconds (UTC) when the rule was created.
 	CreatedAt int64 `json:"created_at"`

@@ -19,7 +19,7 @@ func main() {
 			Attributes: datadogV2.TicketCreationRuleAttributesCreate{
 				Action: datadogV2.TicketCreationRuleAction{
 					MaxTicketsPerDay: 10,
-					ProjectId:        uuid.MustParse("11111111-1111-1111-1111-111111111111"),
+					ProjectId:        datadog.PtrUUID(uuid.MustParse("11111111-1111-1111-1111-111111111111")),
 					Target:           datadogV2.TICKETCREATIONTARGET_JIRA,
 				},
 				Enabled: datadog.PtrBool(true),

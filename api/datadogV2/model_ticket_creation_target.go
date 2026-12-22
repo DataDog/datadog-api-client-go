@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// TicketCreationTarget The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management.
+// TicketCreationTarget The ticketing system to create tickets in. `case_management` is Datadog Work Management, formerly called Case Management. `linear` is not available on the Government sites (US1-FED and US2-FED).
 type TicketCreationTarget string
 
 // List of TicketCreationTarget.
@@ -18,12 +18,14 @@ const (
 	TICKETCREATIONTARGET_JIRA            TicketCreationTarget = "jira"
 	TICKETCREATIONTARGET_CASE_MANAGEMENT TicketCreationTarget = "case_management"
 	TICKETCREATIONTARGET_LINEAR          TicketCreationTarget = "linear"
+	TICKETCREATIONTARGET_SERVICENOW      TicketCreationTarget = "servicenow"
 )
 
 var allowedTicketCreationTargetEnumValues = []TicketCreationTarget{
 	TICKETCREATIONTARGET_JIRA,
 	TICKETCREATIONTARGET_CASE_MANAGEMENT,
 	TICKETCREATIONTARGET_LINEAR,
+	TICKETCREATIONTARGET_SERVICENOW,
 }
 
 // GetAllowedValues reeturns the list of possible values.
