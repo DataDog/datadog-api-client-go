@@ -1591,7 +1591,6 @@ func NewConfiguration() *Configuration {
 			"v2.QueryProductAnalyticsJourneyList":                 false,
 			"v2.QueryProductAnalyticsJourneyScalar":               false,
 			"v2.QueryProductAnalyticsJourneyTimeseries":           false,
-			"v2.QueryProductAnalyticsList":                        false,
 			"v2.QueryProductAnalyticsRetentionGrid":               false,
 			"v2.QueryProductAnalyticsRetentionList":               false,
 			"v2.QueryProductAnalyticsRetentionScalar":             false,
