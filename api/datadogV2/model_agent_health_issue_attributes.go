@@ -27,9 +27,9 @@ type AgentHealthIssueAttributes struct {
 	IssueType string `json:"issue_type"`
 	// Remediation for the issue. Omitted when no remediation is available.
 	Remediation *AgentHealthRemediation `json:"remediation,omitempty"`
-	// The identifier of the affected resource, interpreted according to `resource_kind`: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.
+	// The identifier of the affected resource, interpreted according to `resource_kind`: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, cluster UUID for `ccr` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for `operator` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for `otel`.
 	ResourceId string `json:"resource_id"`
-	// The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.
+	// The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, cluster UUID for `ccr` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for `operator` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for `otel`.
 	ResourceKind AgentHealthIssueResourceKind `json:"resource_kind"`
 	// The type of the affected resource. Omitted when empty.
 	ResourceType *string `json:"resource_type,omitempty"`

@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// AgentHealthIssueResourceKind The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, or OpenTelemetry collector ID for `otel`.
+// AgentHealthIssueResourceKind The kind of affected resource. The meaning of `resource_id` depends on this: hostname for `host`, DaemonSet UID for `deployment` (node Agent), cluster UUID for `cluster`, hostname of the host running the Cluster Agent for `cluster_agent`, cluster UUID for `ccr` (a Cluster Checks Runner issue reported by the Datadog Operator), cluster UUID for `operator` (an issue on the Datadog Operator itself), or OpenTelemetry collector ID for `otel`.
 type AgentHealthIssueResourceKind string
 
 // List of AgentHealthIssueResourceKind.
@@ -19,6 +19,8 @@ const (
 	AGENTHEALTHISSUERESOURCEKIND_DEPLOYMENT    AgentHealthIssueResourceKind = "deployment"
 	AGENTHEALTHISSUERESOURCEKIND_CLUSTER       AgentHealthIssueResourceKind = "cluster"
 	AGENTHEALTHISSUERESOURCEKIND_CLUSTER_AGENT AgentHealthIssueResourceKind = "cluster_agent"
+	AGENTHEALTHISSUERESOURCEKIND_CCR           AgentHealthIssueResourceKind = "ccr"
+	AGENTHEALTHISSUERESOURCEKIND_OPERATOR      AgentHealthIssueResourceKind = "operator"
 	AGENTHEALTHISSUERESOURCEKIND_OTEL          AgentHealthIssueResourceKind = "otel"
 )
 
@@ -27,6 +29,8 @@ var allowedAgentHealthIssueResourceKindEnumValues = []AgentHealthIssueResourceKi
 	AGENTHEALTHISSUERESOURCEKIND_DEPLOYMENT,
 	AGENTHEALTHISSUERESOURCEKIND_CLUSTER,
 	AGENTHEALTHISSUERESOURCEKIND_CLUSTER_AGENT,
+	AGENTHEALTHISSUERESOURCEKIND_CCR,
+	AGENTHEALTHISSUERESOURCEKIND_OPERATOR,
 	AGENTHEALTHISSUERESOURCEKIND_OTEL,
 }
 
