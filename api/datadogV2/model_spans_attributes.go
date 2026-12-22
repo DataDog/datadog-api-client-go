@@ -26,6 +26,8 @@ type SpansAttributes struct {
 	Host *string `json:"host,omitempty"`
 	// The reason why the span was ingested.
 	IngestionReason *string `json:"ingestion_reason,omitempty"`
+	// The operation name of the span.
+	OperationName *string `json:"operation_name,omitempty"`
 	// Id of the span that's parent of this span.
 	ParentId *string `json:"parent_id,omitempty"`
 	// Unique identifier of the resource.
@@ -44,6 +46,8 @@ type SpansAttributes struct {
 	SpanId *string `json:"span_id,omitempty"`
 	// Start timestamp of your span.
 	StartTimestamp *time.Time `json:"start_timestamp,omitempty"`
+	// The status of the span (`ok` or `error`).
+	Status *string `json:"status,omitempty"`
 	// Array of tags associated with your span.
 	Tags []string `json:"tags,omitempty"`
 	// ID of the trace to which the span belongs: a 32-character hexadecimal string for 128-bit trace IDs,
@@ -239,6 +243,34 @@ func (o *SpansAttributes) HasIngestionReason() bool {
 // SetIngestionReason gets a reference to the given string and assigns it to the IngestionReason field.
 func (o *SpansAttributes) SetIngestionReason(v string) {
 	o.IngestionReason = &v
+}
+
+// GetOperationName returns the OperationName field value if set, zero value otherwise.
+func (o *SpansAttributes) GetOperationName() string {
+	if o == nil || o.OperationName == nil {
+		var ret string
+		return ret
+	}
+	return *o.OperationName
+}
+
+// GetOperationNameOk returns a tuple with the OperationName field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SpansAttributes) GetOperationNameOk() (*string, bool) {
+	if o == nil || o.OperationName == nil {
+		return nil, false
+	}
+	return o.OperationName, true
+}
+
+// HasOperationName returns a boolean if a field has been set.
+func (o *SpansAttributes) HasOperationName() bool {
+	return o != nil && o.OperationName != nil
+}
+
+// SetOperationName gets a reference to the given string and assigns it to the OperationName field.
+func (o *SpansAttributes) SetOperationName(v string) {
+	o.OperationName = &v
 }
 
 // GetParentId returns the ParentId field value if set, zero value otherwise.
@@ -465,6 +497,34 @@ func (o *SpansAttributes) SetStartTimestamp(v time.Time) {
 	o.StartTimestamp = &v
 }
 
+// GetStatus returns the Status field value if set, zero value otherwise.
+func (o *SpansAttributes) GetStatus() string {
+	if o == nil || o.Status == nil {
+		var ret string
+		return ret
+	}
+	return *o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SpansAttributes) GetStatusOk() (*string, bool) {
+	if o == nil || o.Status == nil {
+		return nil, false
+	}
+	return o.Status, true
+}
+
+// HasStatus returns a boolean if a field has been set.
+func (o *SpansAttributes) HasStatus() bool {
+	return o != nil && o.Status != nil
+}
+
+// SetStatus gets a reference to the given string and assigns it to the Status field.
+func (o *SpansAttributes) SetStatus(v string) {
+	o.Status = &v
+}
+
 // GetTags returns the Tags field value if set, zero value otherwise.
 func (o *SpansAttributes) GetTags() []string {
 	if o == nil || o.Tags == nil {
@@ -577,6 +637,9 @@ func (o SpansAttributes) MarshalJSON() ([]byte, error) {
 	if o.IngestionReason != nil {
 		toSerialize["ingestion_reason"] = o.IngestionReason
 	}
+	if o.OperationName != nil {
+		toSerialize["operation_name"] = o.OperationName
+	}
 	if o.ParentId != nil {
 		toSerialize["parent_id"] = o.ParentId
 	}
@@ -605,6 +668,9 @@ func (o SpansAttributes) MarshalJSON() ([]byte, error) {
 			toSerialize["start_timestamp"] = o.StartTimestamp.Format("2006-01-02T15:04:05.000Z07:00")
 		}
 	}
+	if o.Status != nil {
+		toSerialize["status"] = o.Status
+	}
 	if o.Tags != nil {
 		toSerialize["tags"] = o.Tags
 	}
@@ -630,6 +696,7 @@ func (o *SpansAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		Env             *string                `json:"env,omitempty"`
 		Host            *string                `json:"host,omitempty"`
 		IngestionReason *string                `json:"ingestion_reason,omitempty"`
+		OperationName   *string                `json:"operation_name,omitempty"`
 		ParentId        *string                `json:"parent_id,omitempty"`
 		ResourceHash    *string                `json:"resource_hash,omitempty"`
 		ResourceName    *string                `json:"resource_name,omitempty"`
@@ -638,6 +705,7 @@ func (o *SpansAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		SingleSpan      *bool                  `json:"single_span,omitempty"`
 		SpanId          *string                `json:"span_id,omitempty"`
 		StartTimestamp  *time.Time             `json:"start_timestamp,omitempty"`
+		Status          *string                `json:"status,omitempty"`
 		Tags            []string               `json:"tags,omitempty"`
 		TraceId         *string                `json:"trace_id,omitempty"`
 		Type            *string                `json:"type,omitempty"`
@@ -647,7 +715,7 @@ func (o *SpansAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "custom", "end_timestamp", "env", "host", "ingestion_reason", "parent_id", "resource_hash", "resource_name", "retained_by", "service", "single_span", "span_id", "start_timestamp", "tags", "trace_id", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "custom", "end_timestamp", "env", "host", "ingestion_reason", "operation_name", "parent_id", "resource_hash", "resource_name", "retained_by", "service", "single_span", "span_id", "start_timestamp", "status", "tags", "trace_id", "type"})
 	} else {
 		return err
 	}
@@ -657,6 +725,7 @@ func (o *SpansAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.Env = all.Env
 	o.Host = all.Host
 	o.IngestionReason = all.IngestionReason
+	o.OperationName = all.OperationName
 	o.ParentId = all.ParentId
 	o.ResourceHash = all.ResourceHash
 	o.ResourceName = all.ResourceName
@@ -665,6 +734,7 @@ func (o *SpansAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.SingleSpan = all.SingleSpan
 	o.SpanId = all.SpanId
 	o.StartTimestamp = all.StartTimestamp
+	o.Status = all.Status
 	o.Tags = all.Tags
 	o.TraceId = all.TraceId
 	o.Type = all.Type
