@@ -22,9 +22,7 @@ func main() {
 	configuration.SetUnstableOperationEnabled("v2.GetErrorTrackingIssueImpactedAccounts", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewErrorTrackingApi(apiClient)
-	resp, r, err := api.GetErrorTrackingIssueImpactedAccounts(ctx, IssueID, 1635333071000, 1636629071000, *datadogV2.NewGetErrorTrackingIssueImpactedAccountsOptionalParameters().WithFilterSegmentNames([]string{
-		"VIP Customers",
-	}))
+	resp, r, err := api.GetErrorTrackingIssueImpactedAccounts(ctx, IssueID, 1635333071000, 1636629071000, *datadogV2.NewGetErrorTrackingIssueImpactedAccountsOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `ErrorTrackingApi.GetErrorTrackingIssueImpactedAccounts`: %v\n", err)
