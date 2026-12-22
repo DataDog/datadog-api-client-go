@@ -30,6 +30,10 @@ type MonitorFormulaAndFunctionDataQualityModelConfiguration struct {
 	// the measure rises above the upper bound, `LOWER_ONLY` only when it falls below the
 	// lower bound. When unset, the monitor alerts on both.
 	ModelBoundsOverride *MonitorFormulaAndFunctionDataQualityModelBoundsOverride `json:"model_bounds_override,omitempty"`
+	// Monitor-specific context and instructions that tell the anomaly alert judge which
+	// patterns or conditions should not trigger alerts. Values longer than
+	// 2,000 bytes are truncated on a UTF-8 character boundary.
+	ModelInstructions *string `json:"model_instructions,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -220,6 +224,34 @@ func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) SetModelBoundsO
 	o.ModelBoundsOverride = &v
 }
 
+// GetModelInstructions returns the ModelInstructions field value if set, zero value otherwise.
+func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) GetModelInstructions() string {
+	if o == nil || o.ModelInstructions == nil {
+		var ret string
+		return ret
+	}
+	return *o.ModelInstructions
+}
+
+// GetModelInstructionsOk returns a tuple with the ModelInstructions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) GetModelInstructionsOk() (*string, bool) {
+	if o == nil || o.ModelInstructions == nil {
+		return nil, false
+	}
+	return o.ModelInstructions, true
+}
+
+// HasModelInstructions returns a boolean if a field has been set.
+func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) HasModelInstructions() bool {
+	return o != nil && o.ModelInstructions != nil
+}
+
+// SetModelInstructions gets a reference to the given string and assigns it to the ModelInstructions field.
+func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) SetModelInstructions(v string) {
+	o.ModelInstructions = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o MonitorFormulaAndFunctionDataQualityModelConfiguration) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -244,6 +276,9 @@ func (o MonitorFormulaAndFunctionDataQualityModelConfiguration) MarshalJSON() ([
 	if o.ModelBoundsOverride != nil {
 		toSerialize["model_bounds_override"] = o.ModelBoundsOverride
 	}
+	if o.ModelInstructions != nil {
+		toSerialize["model_instructions"] = o.ModelInstructions
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -260,13 +295,14 @@ func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) UnmarshalJSON(b
 		MinLowerBoundSize       *float64                                                 `json:"min_lower_bound_size,omitempty"`
 		MinUpperBoundSize       *float64                                                 `json:"min_upper_bound_size,omitempty"`
 		ModelBoundsOverride     *MonitorFormulaAndFunctionDataQualityModelBoundsOverride `json:"model_bounds_override,omitempty"`
+		ModelInstructions       *string                                                  `json:"model_instructions,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"auto_resolve_days", "enable_flatline_detection", "function", "min_lower_bound_size", "min_upper_bound_size", "model_bounds_override"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"auto_resolve_days", "enable_flatline_detection", "function", "min_lower_bound_size", "min_upper_bound_size", "model_bounds_override", "model_instructions"})
 	} else {
 		return err
 	}
@@ -286,6 +322,7 @@ func (o *MonitorFormulaAndFunctionDataQualityModelConfiguration) UnmarshalJSON(b
 	} else {
 		o.ModelBoundsOverride = all.ModelBoundsOverride
 	}
+	o.ModelInstructions = all.ModelInstructions
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
