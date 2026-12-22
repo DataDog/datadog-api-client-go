@@ -2355,6 +2355,7 @@ func (a *MetricsApi) ListTagConfigurationByName(ctx _context.Context, metricName
 type ListTagConfigurationsOptionalParameters struct {
 	FilterConfigured           *bool
 	FilterIsConfigurable       *bool
+	FilterIsCustom             *bool
 	FilterTagsConfigured       *string
 	FilterMetricType           *MetricTagConfigurationMetricTypeCategory
 	FilterIncludePercentiles   *bool
@@ -2386,6 +2387,12 @@ func (r *ListTagConfigurationsOptionalParameters) WithFilterConfigured(filterCon
 // WithFilterIsConfigurable sets the corresponding parameter name and returns the struct.
 func (r *ListTagConfigurationsOptionalParameters) WithFilterIsConfigurable(filterIsConfigurable bool) *ListTagConfigurationsOptionalParameters {
 	r.FilterIsConfigurable = &filterIsConfigurable
+	return r
+}
+
+// WithFilterIsCustom sets the corresponding parameter name and returns the struct.
+func (r *ListTagConfigurationsOptionalParameters) WithFilterIsCustom(filterIsCustom bool) *ListTagConfigurationsOptionalParameters {
+	r.FilterIsCustom = &filterIsCustom
 	return r
 }
 
@@ -2553,6 +2560,9 @@ func (a *MetricsApi) ListTagConfigurations(ctx _context.Context, o ...ListTagCon
 	}
 	if optionalParams.FilterIsConfigurable != nil {
 		localVarQueryParams.Add("filter[is_configurable]", datadog.ParameterToString(*optionalParams.FilterIsConfigurable, ""))
+	}
+	if optionalParams.FilterIsCustom != nil {
+		localVarQueryParams.Add("filter[is_custom]", datadog.ParameterToString(*optionalParams.FilterIsCustom, ""))
 	}
 	if optionalParams.FilterTagsConfigured != nil {
 		localVarQueryParams.Add("filter[tags_configured]", datadog.ParameterToString(*optionalParams.FilterTagsConfigured, ""))
