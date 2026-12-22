@@ -12,8 +12,8 @@ import (
 type SingleAggregatedDnsResponseDataAttributesGroupByItems struct {
 	// The group by key.
 	Key *string `json:"key,omitempty"`
-	// The group by value.
-	Value *string `json:"value,omitempty"`
+	// The values for the group by key.
+	Value []string `json:"value,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -65,21 +65,21 @@ func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) SetKey(v string)
 }
 
 // GetValue returns the Value field value if set, zero value otherwise.
-func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) GetValue() string {
+func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) GetValue() []string {
 	if o == nil || o.Value == nil {
-		var ret string
+		var ret []string
 		return ret
 	}
-	return *o.Value
+	return o.Value
 }
 
 // GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) GetValueOk() (*string, bool) {
+func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) GetValueOk() (*[]string, bool) {
 	if o == nil || o.Value == nil {
 		return nil, false
 	}
-	return o.Value, true
+	return &o.Value, true
 }
 
 // HasValue returns a boolean if a field has been set.
@@ -87,9 +87,9 @@ func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) HasValue() bool 
 	return o != nil && o.Value != nil
 }
 
-// SetValue gets a reference to the given string and assigns it to the Value field.
-func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) SetValue(v string) {
-	o.Value = &v
+// SetValue gets a reference to the given []string and assigns it to the Value field.
+func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) SetValue(v []string) {
+	o.Value = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -114,8 +114,8 @@ func (o SingleAggregatedDnsResponseDataAttributesGroupByItems) MarshalJSON() ([]
 // UnmarshalJSON deserializes the given payload.
 func (o *SingleAggregatedDnsResponseDataAttributesGroupByItems) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Key   *string `json:"key,omitempty"`
-		Value *string `json:"value,omitempty"`
+		Key   *string  `json:"key,omitempty"`
+		Value []string `json:"value,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
