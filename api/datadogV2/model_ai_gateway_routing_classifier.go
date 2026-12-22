@@ -18,6 +18,8 @@ type AiGatewayRoutingClassifier struct {
 	Context *string `json:"context,omitempty"`
 	// Viewable decision model, or an empty string.
 	Model string `json:"model"`
+	// The decision provider was deleted. An editor must select a replacement to resume this route.
+	NeedsProvider *bool `json:"needs_provider,omitempty"`
 	// Viewable decision-model provider slug, or an empty string.
 	Provider string `json:"provider"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -119,6 +121,34 @@ func (o *AiGatewayRoutingClassifier) SetModel(v string) {
 	o.Model = v
 }
 
+// GetNeedsProvider returns the NeedsProvider field value if set, zero value otherwise.
+func (o *AiGatewayRoutingClassifier) GetNeedsProvider() bool {
+	if o == nil || o.NeedsProvider == nil {
+		var ret bool
+		return ret
+	}
+	return *o.NeedsProvider
+}
+
+// GetNeedsProviderOk returns a tuple with the NeedsProvider field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AiGatewayRoutingClassifier) GetNeedsProviderOk() (*bool, bool) {
+	if o == nil || o.NeedsProvider == nil {
+		return nil, false
+	}
+	return o.NeedsProvider, true
+}
+
+// HasNeedsProvider returns a boolean if a field has been set.
+func (o *AiGatewayRoutingClassifier) HasNeedsProvider() bool {
+	return o != nil && o.NeedsProvider != nil
+}
+
+// SetNeedsProvider gets a reference to the given bool and assigns it to the NeedsProvider field.
+func (o *AiGatewayRoutingClassifier) SetNeedsProvider(v bool) {
+	o.NeedsProvider = &v
+}
+
 // GetProvider returns the Provider field value.
 func (o *AiGatewayRoutingClassifier) GetProvider() string {
 	if o == nil {
@@ -153,6 +183,9 @@ func (o AiGatewayRoutingClassifier) MarshalJSON() ([]byte, error) {
 		toSerialize["context"] = o.Context
 	}
 	toSerialize["model"] = o.Model
+	if o.NeedsProvider != nil {
+		toSerialize["needs_provider"] = o.NeedsProvider
+	}
 	toSerialize["provider"] = o.Provider
 
 	for key, value := range o.AdditionalProperties {
@@ -167,6 +200,7 @@ func (o *AiGatewayRoutingClassifier) UnmarshalJSON(bytes []byte) (err error) {
 		ConfidenceThreshold *float64 `json:"confidence_threshold"`
 		Context             *string  `json:"context,omitempty"`
 		Model               *string  `json:"model"`
+		NeedsProvider       *bool    `json:"needs_provider,omitempty"`
 		Provider            *string  `json:"provider"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -183,13 +217,14 @@ func (o *AiGatewayRoutingClassifier) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"confidence_threshold", "context", "model", "provider"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"confidence_threshold", "context", "model", "needs_provider", "provider"})
 	} else {
 		return err
 	}
 	o.ConfidenceThreshold = *all.ConfidenceThreshold
 	o.Context = all.Context
 	o.Model = *all.Model
+	o.NeedsProvider = all.NeedsProvider
 	o.Provider = *all.Provider
 
 	if len(additionalProperties) > 0 {
