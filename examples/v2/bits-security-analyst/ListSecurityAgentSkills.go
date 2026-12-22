@@ -16,8 +16,6 @@ func main() {
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
-	configuration.SetUnstableOperationEnabled("v2.CreateSecurityAgentSkill", true)
-	configuration.SetUnstableOperationEnabled("v2.ListSecurityAgentSkills", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewBitsSecurityAnalystApi(apiClient)
 	resp, r, err := api.ListSecurityAgentSkills(ctx, *datadogV2.NewListSecurityAgentSkillsOptionalParameters().WithFilterStatus(datadogV2.SECURITYAGENTSKILLSTATUS_DISABLED).WithPageSize(50))
