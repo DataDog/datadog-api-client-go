@@ -16,6 +16,8 @@ type IncidentResponse struct {
 	Data IncidentResponseData `json:"data"`
 	// Included related resources that the user requested.
 	Included []IncidentResponseIncludedItem `json:"included,omitempty"`
+	// Follow-up routing information for the incident's organization.
+	Meta *IncidentFollowUpModeMeta `json:"meta,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -90,6 +92,34 @@ func (o *IncidentResponse) SetIncluded(v []IncidentResponseIncludedItem) {
 	o.Included = v
 }
 
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *IncidentResponse) GetMeta() IncidentFollowUpModeMeta {
+	if o == nil || o.Meta == nil {
+		var ret IncidentFollowUpModeMeta
+		return ret
+	}
+	return *o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *IncidentResponse) GetMetaOk() (*IncidentFollowUpModeMeta, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *IncidentResponse) HasMeta() bool {
+	return o != nil && o.Meta != nil
+}
+
+// SetMeta gets a reference to the given IncidentFollowUpModeMeta and assigns it to the Meta field.
+func (o *IncidentResponse) SetMeta(v IncidentFollowUpModeMeta) {
+	o.Meta = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o IncidentResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -99,6 +129,9 @@ func (o IncidentResponse) MarshalJSON() ([]byte, error) {
 	toSerialize["data"] = o.Data
 	if o.Included != nil {
 		toSerialize["included"] = o.Included
+	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -112,6 +145,7 @@ func (o *IncidentResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
 		Data     *IncidentResponseData          `json:"data"`
 		Included []IncidentResponseIncludedItem `json:"included,omitempty"`
+		Meta     *IncidentFollowUpModeMeta      `json:"meta,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -121,7 +155,7 @@ func (o *IncidentResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"data", "included"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"data", "included", "meta"})
 	} else {
 		return err
 	}
@@ -132,6 +166,10 @@ func (o *IncidentResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	o.Data = *all.Data
 	o.Included = all.Included
+	if all.Meta != nil && all.Meta.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Meta = all.Meta
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
