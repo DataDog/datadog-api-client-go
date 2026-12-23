@@ -14,6 +14,9 @@ import (
 // In TypeScript, these are available as `response.additionalProperties?.total` and
 // `response.additionalProperties?.facets`.
 type SyntheticsListTestsResponse struct {
+	// Metadata for paginated responses from the Get the list of all Synthetic tests endpoint.
+	// The Search Synthetic tests with filters endpoint does not return this metadata.
+	Meta *SyntheticsListTestsResponseMeta `json:"meta,omitempty"`
 	// Array of Synthetic tests configuration.
 	Tests []SyntheticsTestDetailsWithoutSteps `json:"tests,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -36,6 +39,34 @@ func NewSyntheticsListTestsResponse() *SyntheticsListTestsResponse {
 func NewSyntheticsListTestsResponseWithDefaults() *SyntheticsListTestsResponse {
 	this := SyntheticsListTestsResponse{}
 	return &this
+}
+
+// GetMeta returns the Meta field value if set, zero value otherwise.
+func (o *SyntheticsListTestsResponse) GetMeta() SyntheticsListTestsResponseMeta {
+	if o == nil || o.Meta == nil {
+		var ret SyntheticsListTestsResponseMeta
+		return ret
+	}
+	return *o.Meta
+}
+
+// GetMetaOk returns a tuple with the Meta field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SyntheticsListTestsResponse) GetMetaOk() (*SyntheticsListTestsResponseMeta, bool) {
+	if o == nil || o.Meta == nil {
+		return nil, false
+	}
+	return o.Meta, true
+}
+
+// HasMeta returns a boolean if a field has been set.
+func (o *SyntheticsListTestsResponse) HasMeta() bool {
+	return o != nil && o.Meta != nil
+}
+
+// SetMeta gets a reference to the given SyntheticsListTestsResponseMeta and assigns it to the Meta field.
+func (o *SyntheticsListTestsResponse) SetMeta(v SyntheticsListTestsResponseMeta) {
+	o.Meta = &v
 }
 
 // GetTests returns the Tests field value if set, zero value otherwise.
@@ -72,6 +103,9 @@ func (o SyntheticsListTestsResponse) MarshalJSON() ([]byte, error) {
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Meta != nil {
+		toSerialize["meta"] = o.Meta
+	}
 	if o.Tests != nil {
 		toSerialize["tests"] = o.Tests
 	}
@@ -85,6 +119,7 @@ func (o SyntheticsListTestsResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SyntheticsListTestsResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Meta  *SyntheticsListTestsResponseMeta    `json:"meta,omitempty"`
 		Tests []SyntheticsTestDetailsWithoutSteps `json:"tests,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
@@ -92,14 +127,24 @@ func (o *SyntheticsListTestsResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"tests"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"meta", "tests"})
 	} else {
 		return err
 	}
+
+	hasInvalidField := false
+	if all.Meta != nil && all.Meta.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Meta = all.Meta
 	o.Tests = all.Tests
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
+	}
+
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
