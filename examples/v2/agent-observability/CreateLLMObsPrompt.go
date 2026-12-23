@@ -15,21 +15,21 @@ import (
 func main() {
 	body := datadogV2.LLMObsCreatePromptRequest{
 		Data: datadogV2.LLMObsCreatePromptData{
+			Type: datadogV2.LLMOBSPROMPTTYPE_PROMPT_TEMPLATES,
 			Attributes: datadogV2.LLMObsCreatePromptDataAttributes{
+				PromptId: "customer-support-assistant",
+				Template: datadogV2.LLMObsPromptTemplate{
+					LLMObsPromptTextTemplate: datadog.PtrString("You are a helpful assistant for {{audience}}.")},
 				Config: map[string]interface{}{
 					"model":           "provider-model",
-					"response_format": "{'type': 'json_object'}",
 					"temperature":     0.2,
+					"response_format": "{'type': 'json_object'}",
 				},
-				EnvIds: []string{},
 				Labels: []datadogV2.LLMObsPromptVersionLabel{
 					datadogV2.LLMOBSPROMPTVERSIONLABEL_PRODUCTION,
 				},
-				PromptId: "customer-support-assistant",
-				Template: datadogV2.LLMObsPromptTemplate{
-					LLMObsPromptTextTemplate: datadog.PtrString("You are a helpful assistant for .")},
+				EnvIds: []string{},
 			},
-			Type: datadogV2.LLMOBSPROMPTTYPE_PROMPT_TEMPLATES,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

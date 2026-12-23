@@ -15,6 +15,7 @@ import (
 func main() {
 	body := datadogV2.TimeseriesAnomalyInvestigationRequest{
 		Data: datadogV2.TimeseriesAnomalyInvestigationRequestData{
+			Type: datadogV2.TIMESERIESANOMALYINVESTIGATIONTYPE_TIMESERIES_ANOMALY_INVESTIGATION,
 			Attributes: datadogV2.TimeseriesAnomalyInvestigationRequestAttributes{
 				Requests: []datadogV2.TimeseriesAnomalyInvestigationTimeseriesRequest{
 					{
@@ -24,6 +25,7 @@ func main() {
 							},
 						},
 						From: 1754406000000,
+						To:   1754423940000,
 						Queries: []datadogV2.TimeseriesAnomalyInvestigationMetricQuery{
 							{
 								DataSource: datadogV2.TIMESERIESANOMALYINVESTIGATIONDATASOURCE_METRICS,
@@ -31,11 +33,9 @@ func main() {
 								Query:      "avg:system.cpu.user{env:prod} by {service}",
 							},
 						},
-						To: 1754423940000,
 					},
 				},
 			},
-			Type: datadogV2.TIMESERIESANOMALYINVESTIGATIONTYPE_TIMESERIES_ANOMALY_INVESTIGATION,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
