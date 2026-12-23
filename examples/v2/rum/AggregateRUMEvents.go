@@ -28,7 +28,7 @@ func main() {
 		},
 		GroupBy: []datadogV2.RUMGroupBy{
 			{
-				Facet: "@view.time_spent",
+				Facet: "@view.name",
 				Limit: datadog.PtrInt64(10),
 				Total: &datadogV2.RUMGroupByTotal{
 					RUMGroupByTotalBoolean: datadog.PtrBool(false)},
