@@ -1096,6 +1096,7 @@ func NewConfiguration() *Configuration {
 			"v2.ListHistoricalJobs":                               false,
 			"v2.ListIndicatorsOfCompromise":                       false,
 			"v2.ListMultipleRulesets":                             false,
+			"v2.ListMutedIndicators":                              false,
 			"v2.ListSampleLogGenerationSubscriptions":             false,
 			"v2.ListScannedAssetsMetadata":                        false,
 			"v2.ListSecurityFindingsNotificationRules":            false,
