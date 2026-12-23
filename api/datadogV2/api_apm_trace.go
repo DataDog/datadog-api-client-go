@@ -81,8 +81,20 @@ func (r *GetPrunedTraceByIDOptionalParameters) WithOnlyServiceEntrySpans(onlySer
 // Retrieve a pruned, hierarchical view of an APM trace by its trace ID.
 // The trace is summarized as a tree of spans rooted at the trace root and reduced in size
 // to keep rendering large traces in the UI practical.
-// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
-// no trace with this ID is available, such as when the trace is outside the retention period.
+// A `400 Bad Request` response means the trace ID is malformed.
+// A `404 Not Found` response returns a JSON:API error object with `status` set to `"404"`,
+// `title` set to `"Trace not found"`, and an explanatory message in `detail`. Both `code` and `meta.reason` contain one of the following values:
+//
+//   - `expired`: The trace start time (from `time_hint` if provided, otherwise extracted from a
+//     128-bit Datadog trace ID) is older than the 30-day live blob-store retention window. Includes
+//     `meta.retention_days` (`30`) and `meta.retention_cutoff` (an RFC 3339 UTC timestamp).
+//   - `not_found_within_retention`: The derived trace start time falls on or after the 30-day
+//     retention cutoff. Check your APM retention filters and sampling configuration.
+//   - `unknown`: No start time could be derived (for example, a 64-bit trace ID or a non-timestamp
+//     W3C 128-bit trace ID without `time_hint`), the request targets a CloudPrem (BYOC) index
+//     whose per-index retention is configurable, or the request explicitly targets an archive or
+//     snapshot source (`event_platform_store_archive` or `husky_snapshot`).
+//
 // This endpoint is rate limited to `200` requests per minute per organization.
 func (a *APMTraceApi) GetPrunedTraceByID(ctx _context.Context, traceId string, o ...GetPrunedTraceByIDOptionalParameters) (PrunedTraceResponse, *_nethttp.Response, error) {
 	var (
@@ -224,6 +236,7 @@ func (a *APMTraceApi) GetPrunedTraceByID(ctx _context.Context, traceId string, o
 
 // GetTraceByIDOptionalParameters holds optional parameters for GetTraceByID.
 type GetTraceByIDOptionalParameters struct {
+	TimeHint      *int32
 	IncludeFields *[]string
 }
 
@@ -231,6 +244,12 @@ type GetTraceByIDOptionalParameters struct {
 func NewGetTraceByIDOptionalParameters() *GetTraceByIDOptionalParameters {
 	this := GetTraceByIDOptionalParameters{}
 	return &this
+}
+
+// WithTimeHint sets the corresponding parameter name and returns the struct.
+func (r *GetTraceByIDOptionalParameters) WithTimeHint(timeHint int32) *GetTraceByIDOptionalParameters {
+	r.TimeHint = &timeHint
+	return r
 }
 
 // WithIncludeFields sets the corresponding parameter name and returns the struct.
@@ -242,8 +261,20 @@ func (r *GetTraceByIDOptionalParameters) WithIncludeFields(includeFields []strin
 // GetTraceByID Get a trace by ID.
 // Retrieve a full APM trace by its trace ID, including every span in the trace.
 // Traces are returned from live storage when available and fall back to longer-term storage.
-// A `400 Bad Request` response means the trace ID is malformed. A `404 Not Found` response means
-// no trace with this ID is available, such as when the trace is outside the retention period.
+// A `400 Bad Request` response means the trace ID is malformed.
+// A `404 Not Found` response returns a JSON:API error object with `status` set to `"404"`,
+// `title` set to `"Trace not found"`, and an explanatory message in `detail`. Both `code` and `meta.reason` contain one of the following values:
+//
+//   - `expired`: The trace start time (from `time_hint` if provided, otherwise extracted from a
+//     128-bit Datadog trace ID) is older than the 30-day live blob-store retention window. Includes
+//     `meta.retention_days` (`30`) and `meta.retention_cutoff` (an RFC 3339 UTC timestamp).
+//   - `not_found_within_retention`: The derived trace start time falls on or after the 30-day
+//     retention cutoff. Check your APM retention filters and sampling configuration.
+//   - `unknown`: No start time could be derived (for example, a 64-bit trace ID or a non-timestamp
+//     W3C 128-bit trace ID without `time_hint`), the request targets a CloudPrem (BYOC) index
+//     whose per-index retention is configurable, or the request explicitly targets an archive or
+//     snapshot source (`event_platform_store_archive` or `husky_snapshot`).
+//
 // This endpoint is rate limited to `200` requests per minute per organization.
 // For very large traces, use Get a pruned trace by ID, or set `include_fields` to keep only the tags you need.
 func (a *APMTraceApi) GetTraceByID(ctx _context.Context, traceId string, o ...GetTraceByIDOptionalParameters) (TraceResponse, *_nethttp.Response, error) {
@@ -281,6 +312,9 @@ func (a *APMTraceApi) GetTraceByID(ctx _context.Context, traceId string, o ...Ge
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.TimeHint != nil {
+		localVarQueryParams.Add("time_hint", datadog.ParameterToString(*optionalParams.TimeHint, ""))
+	}
 	if optionalParams.IncludeFields != nil {
 		t := *optionalParams.IncludeFields
 		if reflect.TypeOf(t).Kind() == reflect.Slice {
