@@ -19,7 +19,6 @@ func main() {
 	ctx := datadog.NewDefaultContext(context.Background())
 	ctx = context.WithValue(ctx, datadog.ContextAccessToken, os.Getenv("DD_BEARER_TOKEN"))
 	configuration := datadog.NewConfiguration()
-	configuration.SetUnstableOperationEnabled("v2.GetErrorTrackingIssueImpactedUsers", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewErrorTrackingApi(apiClient)
 	resp, r, err := api.GetErrorTrackingIssueImpactedUsers(ctx, IssueID, 1635333071000, 1636629071000, *datadogV2.NewGetErrorTrackingIssueImpactedUsersOptionalParameters())
