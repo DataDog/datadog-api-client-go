@@ -15,16 +15,9 @@ import (
 
 const maxTokenSize = 64 * 1024
 
-// ReadFile returns a token file's raw contents; it refuses non-regular files before and after opening, because opening a FIFO blocks.
+// ReadFile returns a token file's raw contents and refuses anything but a regular file.
 func ReadFile(path string) ([]byte, error) {
-	info, err := os.Stat(path)
-	if err != nil {
-		return nil, fmt.Errorf("opening workload token file: %w", err)
-	}
-	if !info.Mode().IsRegular() {
-		return nil, errors.New("workload token file is not a regular file")
-	}
-	file, err := os.Open(path)
+	file, err := os.OpenFile(path, tokenFileOpenFlags, 0)
 	if err != nil {
 		return nil, fmt.Errorf("opening workload token file: %w", err)
 	}
