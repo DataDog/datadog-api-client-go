@@ -14,23 +14,23 @@ import (
 func main() {
 	body := datadogV2.SecurityMonitoringIntegrationCredentialsValidateRequest{
 		Data: datadogV2.SecurityMonitoringIntegrationCredentialsValidateData{
+			Type: datadogV2.SECURITYMONITORINGINTEGRATIONCONFIGRESOURCETYPE_INTEGRATION_CONFIG,
 			Attributes: datadogV2.SecurityMonitoringIntegrationCredentialsValidateAttributes{
 				SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes: &datadogV2.SecurityMonitoringGoogleWorkspaceIntegrationCredentialsValidateAttributes{
-					Domain:          "siem-test.com",
 					IntegrationType: datadogV2.SECURITYMONITORINGINTEGRATIONTYPEGOOGLEWORKSPACE_GOOGLE_WORKSPACE,
+					Domain:          "siem-test.com",
 					Secrets: datadogV2.SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets{
-						AdminEmail: datadog.PtrString("admin@example.com"),
 						ServiceAccountJson: datadogV2.SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount{
-							ClientEmail: "svc@my-project.iam.gserviceaccount.com",
+							Type:      "service_account",
+							ProjectId: "my-project",
 							PrivateKey: `-----BEGIN PRIVATE KEY-----
 ...
 -----END PRIVATE KEY-----`,
-							ProjectId: "my-project",
-							Type:      "service_account",
+							ClientEmail: "svc@my-project.iam.gserviceaccount.com",
 						},
+						AdminEmail: datadog.PtrString("admin@example.com"),
 					},
 				}},
-			Type: datadogV2.SECURITYMONITORINGINTEGRATIONCONFIGRESOURCETYPE_INTEGRATION_CONFIG,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

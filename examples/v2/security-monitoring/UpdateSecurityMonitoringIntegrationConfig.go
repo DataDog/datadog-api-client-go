@@ -15,28 +15,28 @@ import (
 func main() {
 	body := datadogV2.SecurityMonitoringIntegrationConfigUpdateRequest{
 		Data: datadogV2.SecurityMonitoringIntegrationConfigUpdateData{
+			Type: datadogV2.SECURITYMONITORINGINTEGRATIONCONFIGRESOURCETYPE_INTEGRATION_CONFIG,
 			Attributes: datadogV2.SecurityMonitoringIntegrationConfigUpdateAttributes{
 				SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes: &datadogV2.SecurityMonitoringGoogleWorkspaceIntegrationConfigUpdateAttributes{
+					IntegrationType: datadogV2.SECURITYMONITORINGINTEGRATIONTYPEGOOGLEWORKSPACE_GOOGLE_WORKSPACE,
 					Domain:          datadog.PtrString("siem-test.com"),
 					Enabled:         datadog.PtrBool(true),
-					IntegrationType: datadogV2.SECURITYMONITORINGINTEGRATIONTYPEGOOGLEWORKSPACE_GOOGLE_WORKSPACE,
 					Name:            datadog.PtrString("My GWS Integration (renamed)"),
 					Secrets: &datadogV2.SecurityMonitoringIntegrationConfigGoogleWorkspaceSecrets{
-						AdminEmail: datadog.PtrString("admin@example.com"),
 						ServiceAccountJson: datadogV2.SecurityMonitoringIntegrationConfigGoogleWorkspaceServiceAccount{
-							ClientEmail: "svc@my-project.iam.gserviceaccount.com",
+							Type:      "service_account",
+							ProjectId: "my-project",
 							PrivateKey: `-----BEGIN PRIVATE KEY-----
 ...
 -----END PRIVATE KEY-----`,
-							ProjectId: "my-project",
-							Type:      "service_account",
+							ClientEmail: "svc@my-project.iam.gserviceaccount.com",
 						},
+						AdminEmail: datadog.PtrString("admin@example.com"),
 					},
 					Settings: map[string]interface{}{
 						"setting1": "value1",
 					},
 				}},
-			Type: datadogV2.SECURITYMONITORINGINTEGRATIONCONFIGRESOURCETYPE_INTEGRATION_CONFIG,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

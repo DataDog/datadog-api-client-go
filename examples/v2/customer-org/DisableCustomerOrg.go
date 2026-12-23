@@ -15,11 +15,11 @@ import (
 func main() {
 	body := datadogV2.CustomerOrgDisableRequest{
 		Data: datadogV2.CustomerOrgDisableRequestData{
+			Type: datadogV2.CUSTOMERORGDISABLETYPE_CUSTOMER_ORG_DISABLE,
+			Id:   datadog.PtrString("1"),
 			Attributes: &datadogV2.CustomerOrgDisableRequestAttributes{
 				OrgUuid: datadog.PtrString("abcdef01-2345-6789-abcd-ef0123456789"),
 			},
-			Id:   datadog.PtrString("1"),
-			Type: datadogV2.CUSTOMERORGDISABLETYPE_CUSTOMER_ORG_DISABLE,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

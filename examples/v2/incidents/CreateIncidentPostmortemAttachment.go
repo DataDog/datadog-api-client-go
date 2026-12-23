@@ -15,25 +15,25 @@ import (
 func main() {
 	body := datadogV2.PostmortemAttachmentRequest{
 		Data: datadogV2.PostmortemAttachmentRequestData{
+			Type: datadogV2.INCIDENTATTACHMENTTYPE_INCIDENT_ATTACHMENTS,
 			Attributes: datadogV2.PostmortemAttachmentRequestAttributes{
-				Cells: []datadogV2.PostmortemCell{
-					{
-						Attributes: datadogV2.PostmortemCellAttributes{
-							Definition: datadogV2.PostmortemCellDefinition{
-								Text: `## Incident Summary
-This incident was caused by...`,
-								Type: datadogV2.POSTMORTEMCELLDEFINITIONTYPE_MARKDOWN,
-							},
-						},
-						Type: datadogV2.POSTMORTEMCELLTYPE_NOTEBOOK_CELLS,
-					},
-				},
-				Content: datadog.PtrString(`# Incident Report - IR-123
-[...]`),
 				PostmortemTemplateId: datadog.PtrString("93645509-874e-45c4-adfa-623bfeaead89-123"),
 				Title:                datadog.PtrString("Postmortem-IR-123"),
+				Content: datadog.PtrString(`# Incident Report - IR-123
+[...]`),
+				Cells: []datadogV2.PostmortemCell{
+					{
+						Type: datadogV2.POSTMORTEMCELLTYPE_NOTEBOOK_CELLS,
+						Attributes: datadogV2.PostmortemCellAttributes{
+							Definition: datadogV2.PostmortemCellDefinition{
+								Type: datadogV2.POSTMORTEMCELLDEFINITIONTYPE_MARKDOWN,
+								Text: `## Incident Summary
+This incident was caused by...`,
+							},
+						},
+					},
+				},
 			},
-			Type: datadogV2.INCIDENTATTACHMENTTYPE_INCIDENT_ATTACHMENTS,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

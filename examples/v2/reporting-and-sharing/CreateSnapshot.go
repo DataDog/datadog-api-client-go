@@ -15,7 +15,18 @@ import (
 func main() {
 	body := datadogV2.CreateSnapshotRequest{
 		Data: datadogV2.CreateSnapshotDataRequest{
+			Type: datadogV2.CREATESNAPSHOTTYPE_CREATE_SNAPSHOT,
 			Attributes: datadogV2.CreateSnapshotDataAttributesRequest{
+				WidgetDefinition: map[string]interface{}{
+					"type":     "timeseries",
+					"requests": "[{'q': 'avg:system.cpu.user{*}'}]",
+				},
+				Start:           1692464000000,
+				End:             1692464800000,
+				IsAuthenticated: datadog.PtrBool(false),
+				Ttl:             datadogV2.CREATESNAPSHOTTTL_SIXTY_DAYS.Ptr(),
+				Height:          datadog.PtrInt64(185),
+				Width:           datadog.PtrInt64(300),
 				AdditionalConfig: &datadogV2.CreateSnapshotAdditionalConfig{
 					TemplateVariables: []datadogV2.CreateSnapshotTemplateVariable{
 						{
@@ -30,18 +41,7 @@ func main() {
 					TimeseriesLegendType:  datadogV2.CREATESNAPSHOTTIMESERIESLEGENDTYPE_EXPANDED.Ptr(),
 					TimezoneOffsetMinutes: datadog.PtrInt64(300),
 				},
-				End:             1692464800000,
-				Height:          datadog.PtrInt64(185),
-				IsAuthenticated: datadog.PtrBool(false),
-				Start:           1692464000000,
-				Ttl:             datadogV2.CREATESNAPSHOTTTL_SIXTY_DAYS.Ptr(),
-				WidgetDefinition: map[string]interface{}{
-					"requests": "[{'q': 'avg:system.cpu.user{*}'}]",
-					"type":     "timeseries",
-				},
-				Width: datadog.PtrInt64(300),
 			},
-			Type: datadogV2.CREATESNAPSHOTTYPE_CREATE_SNAPSHOT,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

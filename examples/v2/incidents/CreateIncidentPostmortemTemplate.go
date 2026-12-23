@@ -17,12 +17,10 @@ import (
 func main() {
 	body := datadogV2.PostmortemTemplateRequest{
 		Data: datadogV2.PostmortemTemplateDataRequest{
+			Id:   datadog.PtrString("00000000-0000-0000-0000-000000000000"),
+			Type: datadogV2.POSTMORTEMTEMPLATETYPE_POSTMORTEM_TEMPLATES,
 			Attributes: datadogV2.PostmortemTemplateAttributesRequest{
-				ConfluencePostmortemSettings: &datadogV2.ConfluencePostmortemSettings{
-					AccountId: "123456",
-					ParentId:  *datadog.NewNullableString(datadog.PtrString("345678")),
-					SpaceId:   "789012",
-				},
+				Name: "Standard Postmortem Template",
 				Content: datadog.PtrString(`# Overview
 
 # What Happened
@@ -30,15 +28,18 @@ func main() {
 # Timeline
 
 # Action Items`),
+				IsDefault: *datadog.NewNullableTime(datadog.PtrTime(time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC))),
+				Location:  datadogV2.POSTMORTEMTEMPLATELOCATION_DATADOG_NOTEBOOKS.Ptr(),
+				ConfluencePostmortemSettings: &datadogV2.ConfluencePostmortemSettings{
+					AccountId: "123456",
+					SpaceId:   "789012",
+					ParentId:  *datadog.NewNullableString(datadog.PtrString("345678")),
+				},
 				GoogleDocsPostmortemSettings: &datadogV2.GoogleDocsPostmortemSettings{
 					AccountId:      "123456",
 					ParentFolderId: "789012",
 				},
-				IsDefault: *datadog.NewNullableTime(datadog.PtrTime(time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC))),
-				Location:  datadogV2.POSTMORTEMTEMPLATELOCATION_DATADOG_NOTEBOOKS.Ptr(),
-				Name:      "Standard Postmortem Template",
 			},
-			Id: datadog.PtrString("00000000-0000-0000-0000-000000000000"),
 			Relationships: &datadogV2.PostmortemTemplateCreateRelationships{
 				IncidentType: &datadogV2.PostmortemTemplateIncidentTypeRelationship{
 					Data: datadogV2.PostmortemTemplateIncidentTypeRelationshipData{
@@ -47,7 +48,6 @@ func main() {
 					},
 				},
 			},
-			Type: datadogV2.POSTMORTEMTEMPLATETYPE_POSTMORTEM_TEMPLATES,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())
