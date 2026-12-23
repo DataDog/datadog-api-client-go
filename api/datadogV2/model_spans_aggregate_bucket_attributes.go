@@ -16,6 +16,7 @@ type SpansAggregateBucketAttributes struct {
 	// `{time, value}` points for a `timeseries` compute.
 	Compute interface{} `json:"compute,omitempty"`
 	// Not returned by this endpoint. Read the values from `compute` instead.
+	// Deprecated
 	Computes map[string]SpansAggregateBucketValue `json:"computes,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -96,6 +97,7 @@ func (o *SpansAggregateBucketAttributes) SetCompute(v interface{}) {
 }
 
 // GetComputes returns the Computes field value if set, zero value otherwise.
+// Deprecated
 func (o *SpansAggregateBucketAttributes) GetComputes() map[string]SpansAggregateBucketValue {
 	if o == nil || o.Computes == nil {
 		var ret map[string]SpansAggregateBucketValue
@@ -106,6 +108,7 @@ func (o *SpansAggregateBucketAttributes) GetComputes() map[string]SpansAggregate
 
 // GetComputesOk returns a tuple with the Computes field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *SpansAggregateBucketAttributes) GetComputesOk() (*map[string]SpansAggregateBucketValue, bool) {
 	if o == nil || o.Computes == nil {
 		return nil, false
@@ -119,6 +122,7 @@ func (o *SpansAggregateBucketAttributes) HasComputes() bool {
 }
 
 // SetComputes gets a reference to the given map[string]SpansAggregateBucketValue and assigns it to the Computes field.
+// Deprecated
 func (o *SpansAggregateBucketAttributes) SetComputes(v map[string]SpansAggregateBucketValue) {
 	o.Computes = v
 }
