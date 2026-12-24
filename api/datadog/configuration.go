@@ -1348,6 +1348,7 @@ func NewConfiguration() *Configuration {
 			"v2.GetIncidentUserDefinedRole":                       false,
 			"v2.GetOrgSettingsByIncidentType":                     false,
 			"v2.ImportIncident":                                   false,
+			"v2.ImportIncidentUserDefinedFieldValues":             false,
 			"v2.LinkPageToIncident":                               false,
 			"v2.ListGlobalIncidentHandles":                        false,
 			"v2.ListIncidentAttachments":                          false,
