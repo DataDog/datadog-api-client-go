@@ -928,6 +928,114 @@ func (a *SoftwareCatalogApi) PreviewCatalogEntities(ctx _context.Context) (Entit
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UpdateCatalogEntity Patch an entity.
+// Change only some fields of an existing entity in Software Catalog.
+// Use `POST` to replace the whole entity.
+//
+// This endpoint follows these rules:
+//
+// 1. Only the fields in the request change. A field that the entity does not have yet is added.
+// 2. Objects merge key by key. Lists and single values are replaced as a whole.
+//   - `metadata.tags: ["a"]` replaces the whole tag list. To add one tag, send the full list.
+//   - Each `extensions.<name>` is replaced as a whole. A patch to one extension does not change the others.
+//   - `spec.interface.definition` is replaced as a whole.
+//
+// 3. `null` removes a field. If a parent object becomes empty, it is removed too.
+//   - `null` on `apiVersion`, `kind`, or `metadata.name` returns `400`.
+//   - `null` does not remove a value that the entity inherits from its parent (`metadata.inheritFrom`).
+//     Software Catalog applies the parent value again. To change an inherited value, change the parent.
+//
+// 4. The server validates the merged entity with the same rules as `POST`. It does not validate the patch alone.
+// 5. This endpoint supports only v3 entities that have a stored raw document. Other entities return `400`.
+// 6. This endpoint never creates an entity. If the entity does not exist, it returns `404`.
+// 7. The write is asynchronous. The response is `202` and contains the merged entity, like `POST`.
+func (a *SoftwareCatalogApi) UpdateCatalogEntity(ctx _context.Context, body PatchCatalogEntityRequest) (UpsertCatalogEntityResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodPatch
+		localVarPostBody    interface{}
+		localVarReturnValue UpsertCatalogEntityResponse
+	)
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SoftwareCatalogApi.UpdateCatalogEntity")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/catalog/entity"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Content-Type"] = "application/json"
+	localVarHeaderParams["Accept"] = "application/json"
+
+	// body params
+	localVarPostBody = &body
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // UpsertCatalogEntity Create or update entities.
 // Create or update entities in Software Catalog.
 func (a *SoftwareCatalogApi) UpsertCatalogEntity(ctx _context.Context, body UpsertCatalogEntityRequest) (UpsertCatalogEntityResponse, *_nethttp.Response, error) {
