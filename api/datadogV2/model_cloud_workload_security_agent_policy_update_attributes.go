@@ -14,12 +14,19 @@ type CloudWorkloadSecurityAgentPolicyUpdateAttributes struct {
 	Description *string `json:"description,omitempty"`
 	// Whether the policy is enabled
 	Enabled *bool `json:"enabled,omitempty"`
-	// The host tags defining where this policy is deployed
+	// The host tags defining where this policy is deployed.
+	// Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
+	// Deprecated
 	HostTags []string `json:"hostTags,omitempty"`
-	// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+	// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+	// are linked with OR.
+	// `hostTags` and `hostTagsLists` cannot both be set.
 	HostTagsLists [][]string `json:"hostTagsLists,omitempty"`
-	// The name of the policy
+	// The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
 	Name *string `json:"name,omitempty"`
+	// The new status of rules in the policy. Each rule ID can appear only once.
+	// A rule of another custom policy that is not in this policy yet is added to it.
+	Rules []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate `json:"rules,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -99,6 +106,7 @@ func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) SetEnabled(v bool) {
 }
 
 // GetHostTags returns the HostTags field value if set, zero value otherwise.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) GetHostTags() []string {
 	if o == nil || o.HostTags == nil {
 		var ret []string
@@ -109,6 +117,7 @@ func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) GetHostTags() []strin
 
 // GetHostTagsOk returns a tuple with the HostTags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) GetHostTagsOk() (*[]string, bool) {
 	if o == nil || o.HostTags == nil {
 		return nil, false
@@ -122,6 +131,7 @@ func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) HasHostTags() bool {
 }
 
 // SetHostTags gets a reference to the given []string and assigns it to the HostTags field.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) SetHostTags(v []string) {
 	o.HostTags = v
 }
@@ -182,6 +192,34 @@ func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) SetName(v string) {
 	o.Name = &v
 }
 
+// GetRules returns the Rules field value if set, zero value otherwise.
+func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) GetRules() []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate {
+	if o == nil || o.Rules == nil {
+		var ret []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate
+		return ret
+	}
+	return o.Rules
+}
+
+// GetRulesOk returns a tuple with the Rules field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) GetRulesOk() (*[]CloudWorkloadSecurityAgentPolicyRuleStatusUpdate, bool) {
+	if o == nil || o.Rules == nil {
+		return nil, false
+	}
+	return &o.Rules, true
+}
+
+// HasRules returns a boolean if a field has been set.
+func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) HasRules() bool {
+	return o != nil && o.Rules != nil
+}
+
+// SetRules gets a reference to the given []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate and assigns it to the Rules field.
+func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) SetRules(v []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate) {
+	o.Rules = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o CloudWorkloadSecurityAgentPolicyUpdateAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -203,6 +241,9 @@ func (o CloudWorkloadSecurityAgentPolicyUpdateAttributes) MarshalJSON() ([]byte,
 	if o.Name != nil {
 		toSerialize["name"] = o.Name
 	}
+	if o.Rules != nil {
+		toSerialize["rules"] = o.Rules
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -213,18 +254,19 @@ func (o CloudWorkloadSecurityAgentPolicyUpdateAttributes) MarshalJSON() ([]byte,
 // UnmarshalJSON deserializes the given payload.
 func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description   *string    `json:"description,omitempty"`
-		Enabled       *bool      `json:"enabled,omitempty"`
-		HostTags      []string   `json:"hostTags,omitempty"`
-		HostTagsLists [][]string `json:"hostTagsLists,omitempty"`
-		Name          *string    `json:"name,omitempty"`
+		Description   *string                                            `json:"description,omitempty"`
+		Enabled       *bool                                              `json:"enabled,omitempty"`
+		HostTags      []string                                           `json:"hostTags,omitempty"`
+		HostTagsLists [][]string                                         `json:"hostTagsLists,omitempty"`
+		Name          *string                                            `json:"name,omitempty"`
+		Rules         []CloudWorkloadSecurityAgentPolicyRuleStatusUpdate `json:"rules,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "enabled", "hostTags", "hostTagsLists", "name"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "enabled", "hostTags", "hostTagsLists", "name", "rules"})
 	} else {
 		return err
 	}
@@ -233,6 +275,7 @@ func (o *CloudWorkloadSecurityAgentPolicyUpdateAttributes) UnmarshalJSON(bytes [
 	o.HostTags = all.HostTags
 	o.HostTagsLists = all.HostTagsLists
 	o.Name = all.Name
+	o.Rules = all.Rules
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

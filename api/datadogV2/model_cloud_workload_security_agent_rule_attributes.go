@@ -12,13 +12,13 @@ import (
 type CloudWorkloadSecurityAgentRuleAttributes struct {
 	// The array of actions the rule can perform if triggered
 	Actions []CloudWorkloadSecurityAgentRuleAction `json:"actions,omitempty"`
-	// The version of the Agent
+	// The version of the Agent. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
 	AgentConstraint *string `json:"agentConstraint,omitempty"`
 	// The version constraint of the Datadog Agent the rule applies to
 	AgentVersion *string `json:"agent_version,omitempty"`
 	// The category of the Agent rule
 	Category *string `json:"category,omitempty"`
-	// The ID of the user who created the rule
+	// The ID of the user who created the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
 	CreationAuthorUuId *string `json:"creationAuthorUuId,omitempty"`
 	// When the Agent rule was created, timestamp in milliseconds
 	CreationDate *int64 `json:"creationDate,omitempty"`
@@ -48,15 +48,13 @@ type CloudWorkloadSecurityAgentRuleAttributes struct {
 	ProductTags []string `json:"product_tags,omitempty"`
 	// Whether the rule is silent.
 	Silent *bool `json:"silent,omitempty"`
-	// The ID of the user who updated the rule
+	// The ID of the user who updated the rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
 	UpdateAuthorUuId *string `json:"updateAuthorUuId,omitempty"`
 	// Timestamp in milliseconds when the Agent rule was last updated
 	UpdateDate *int64 `json:"updateDate,omitempty"`
-	// When the Agent rule was last updated, timestamp in milliseconds
-	UpdatedAt *int64 `json:"updatedAt,omitempty"`
 	// The attributes of the user who last updated the Agent rule
 	Updater *CloudWorkloadSecurityAgentRuleUpdaterAttributes `json:"updater,omitempty"`
-	// The version of the Agent rule
+	// The version of the Agent rule. Only returned by the deprecated `/api/v2/security_monitoring/cloud_workload_security/agent_rules` endpoints.
 	Version *int64 `json:"version,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -669,34 +667,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) SetUpdateDate(v int64) {
 	o.UpdateDate = &v
 }
 
-// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) GetUpdatedAt() int64 {
-	if o == nil || o.UpdatedAt == nil {
-		var ret int64
-		return ret
-	}
-	return *o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) GetUpdatedAtOk() (*int64, bool) {
-	if o == nil || o.UpdatedAt == nil {
-		return nil, false
-	}
-	return o.UpdatedAt, true
-}
-
-// HasUpdatedAt returns a boolean if a field has been set.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) HasUpdatedAt() bool {
-	return o != nil && o.UpdatedAt != nil
-}
-
-// SetUpdatedAt gets a reference to the given int64 and assigns it to the UpdatedAt field.
-func (o *CloudWorkloadSecurityAgentRuleAttributes) SetUpdatedAt(v int64) {
-	o.UpdatedAt = &v
-}
-
 // GetUpdater returns the Updater field value if set, zero value otherwise.
 func (o *CloudWorkloadSecurityAgentRuleAttributes) GetUpdater() CloudWorkloadSecurityAgentRuleUpdaterAttributes {
 	if o == nil || o.Updater == nil {
@@ -822,9 +792,6 @@ func (o CloudWorkloadSecurityAgentRuleAttributes) MarshalJSON() ([]byte, error) 
 	if o.UpdateDate != nil {
 		toSerialize["updateDate"] = o.UpdateDate
 	}
-	if o.UpdatedAt != nil {
-		toSerialize["updatedAt"] = o.UpdatedAt
-	}
 	if o.Updater != nil {
 		toSerialize["updater"] = o.Updater
 	}
@@ -862,7 +829,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 		Silent             *bool                                            `json:"silent,omitempty"`
 		UpdateAuthorUuId   *string                                          `json:"updateAuthorUuId,omitempty"`
 		UpdateDate         *int64                                           `json:"updateDate,omitempty"`
-		UpdatedAt          *int64                                           `json:"updatedAt,omitempty"`
 		Updater            *CloudWorkloadSecurityAgentRuleUpdaterAttributes `json:"updater,omitempty"`
 		Version            *int64                                           `json:"version,omitempty"`
 	}{}
@@ -871,7 +837,7 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agentConstraint", "agent_version", "category", "creationAuthorUuId", "creationDate", "creator", "defaultRule", "description", "disabled", "enabled", "every", "expression", "filters", "group_id", "monitoring", "name", "product_tags", "silent", "updateAuthorUuId", "updateDate", "updatedAt", "updater", "version"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"actions", "agentConstraint", "agent_version", "category", "creationAuthorUuId", "creationDate", "creator", "defaultRule", "description", "disabled", "enabled", "every", "expression", "filters", "group_id", "monitoring", "name", "product_tags", "silent", "updateAuthorUuId", "updateDate", "updater", "version"})
 	} else {
 		return err
 	}
@@ -901,7 +867,6 @@ func (o *CloudWorkloadSecurityAgentRuleAttributes) UnmarshalJSON(bytes []byte) (
 	o.Silent = all.Silent
 	o.UpdateAuthorUuId = all.UpdateAuthorUuId
 	o.UpdateDate = all.UpdateDate
-	o.UpdatedAt = all.UpdatedAt
 	if all.Updater != nil && all.Updater.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

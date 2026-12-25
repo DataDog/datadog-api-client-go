@@ -22,7 +22,8 @@ type CloudWorkloadSecurityAgentPolicyAttributes struct {
 	DisabledRulesCount *int32 `json:"disabledRulesCount,omitempty"`
 	// Whether the Agent policy is enabled
 	Enabled *bool `json:"enabled,omitempty"`
-	// The host tags defining where this policy is deployed
+	// The host tags defining where this policy is deployed. Deprecated: use `hostTagsLists` instead.
+	// Deprecated
 	HostTags []string `json:"hostTags,omitempty"`
 	// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
 	HostTagsLists [][]string `json:"hostTagsLists,omitempty"`
@@ -36,16 +37,12 @@ type CloudWorkloadSecurityAgentPolicyAttributes struct {
 	PolicyType *string `json:"policyType,omitempty"`
 	// The version of the policy
 	PolicyVersion *string `json:"policyVersion,omitempty"`
-	// The priority of the policy
-	Priority *int64 `json:"priority,omitempty"`
 	// The number of rules in this policy
 	RuleCount *int32 `json:"ruleCount,omitempty"`
 	// The ID of the Datadog-managed default policy this policy is derived from
 	SourceDefaultPolicyId *string `json:"sourceDefaultPolicyId,omitempty"`
 	// Timestamp in milliseconds when the policy was last updated
 	UpdateDate *int64 `json:"updateDate,omitempty"`
-	// When the policy was last updated, timestamp in milliseconds
-	UpdatedAt *int64 `json:"updatedAt,omitempty"`
 	// The attributes of the user who last updated the policy
 	Updater *CloudWorkloadSecurityAgentPolicyUpdaterAttributes `json:"updater,omitempty"`
 	// The versions of the policy
@@ -252,6 +249,7 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetEnabled(v bool) {
 }
 
 // GetHostTags returns the HostTags field value if set, zero value otherwise.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetHostTags() []string {
 	if o == nil || o.HostTags == nil {
 		var ret []string
@@ -262,6 +260,7 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetHostTags() []string {
 
 // GetHostTagsOk returns a tuple with the HostTags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetHostTagsOk() (*[]string, bool) {
 	if o == nil || o.HostTags == nil {
 		return nil, false
@@ -275,6 +274,7 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) HasHostTags() bool {
 }
 
 // SetHostTags gets a reference to the given []string and assigns it to the HostTags field.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetHostTags(v []string) {
 	o.HostTags = v
 }
@@ -447,34 +447,6 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetPolicyVersion(v string) 
 	o.PolicyVersion = &v
 }
 
-// GetPriority returns the Priority field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetPriority() int64 {
-	if o == nil || o.Priority == nil {
-		var ret int64
-		return ret
-	}
-	return *o.Priority
-}
-
-// GetPriorityOk returns a tuple with the Priority field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetPriorityOk() (*int64, bool) {
-	if o == nil || o.Priority == nil {
-		return nil, false
-	}
-	return o.Priority, true
-}
-
-// HasPriority returns a boolean if a field has been set.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) HasPriority() bool {
-	return o != nil && o.Priority != nil
-}
-
-// SetPriority gets a reference to the given int64 and assigns it to the Priority field.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetPriority(v int64) {
-	o.Priority = &v
-}
-
 // GetRuleCount returns the RuleCount field value if set, zero value otherwise.
 func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetRuleCount() int32 {
 	if o == nil || o.RuleCount == nil {
@@ -557,34 +529,6 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) HasUpdateDate() bool {
 // SetUpdateDate gets a reference to the given int64 and assigns it to the UpdateDate field.
 func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetUpdateDate(v int64) {
 	o.UpdateDate = &v
-}
-
-// GetUpdatedAt returns the UpdatedAt field value if set, zero value otherwise.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetUpdatedAt() int64 {
-	if o == nil || o.UpdatedAt == nil {
-		var ret int64
-		return ret
-	}
-	return *o.UpdatedAt
-}
-
-// GetUpdatedAtOk returns a tuple with the UpdatedAt field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) GetUpdatedAtOk() (*int64, bool) {
-	if o == nil || o.UpdatedAt == nil {
-		return nil, false
-	}
-	return o.UpdatedAt, true
-}
-
-// HasUpdatedAt returns a boolean if a field has been set.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) HasUpdatedAt() bool {
-	return o != nil && o.UpdatedAt != nil
-}
-
-// SetUpdatedAt gets a reference to the given int64 and assigns it to the UpdatedAt field.
-func (o *CloudWorkloadSecurityAgentPolicyAttributes) SetUpdatedAt(v int64) {
-	o.UpdatedAt = &v
 }
 
 // GetUpdater returns the Updater field value if set, zero value otherwise.
@@ -688,9 +632,6 @@ func (o CloudWorkloadSecurityAgentPolicyAttributes) MarshalJSON() ([]byte, error
 	if o.PolicyVersion != nil {
 		toSerialize["policyVersion"] = o.PolicyVersion
 	}
-	if o.Priority != nil {
-		toSerialize["priority"] = o.Priority
-	}
 	if o.RuleCount != nil {
 		toSerialize["ruleCount"] = o.RuleCount
 	}
@@ -699,9 +640,6 @@ func (o CloudWorkloadSecurityAgentPolicyAttributes) MarshalJSON() ([]byte, error
 	}
 	if o.UpdateDate != nil {
 		toSerialize["updateDate"] = o.UpdateDate
-	}
-	if o.UpdatedAt != nil {
-		toSerialize["updatedAt"] = o.UpdatedAt
 	}
 	if o.Updater != nil {
 		toSerialize["updater"] = o.Updater
@@ -732,11 +670,9 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) UnmarshalJSON(bytes []byte)
 		Pinned                     *bool                                              `json:"pinned,omitempty"`
 		PolicyType                 *string                                            `json:"policyType,omitempty"`
 		PolicyVersion              *string                                            `json:"policyVersion,omitempty"`
-		Priority                   *int64                                             `json:"priority,omitempty"`
 		RuleCount                  *int32                                             `json:"ruleCount,omitempty"`
 		SourceDefaultPolicyId      *string                                            `json:"sourceDefaultPolicyId,omitempty"`
 		UpdateDate                 *int64                                             `json:"updateDate,omitempty"`
-		UpdatedAt                  *int64                                             `json:"updatedAt,omitempty"`
 		Updater                    *CloudWorkloadSecurityAgentPolicyUpdaterAttributes `json:"updater,omitempty"`
 		Versions                   []CloudWorkloadSecurityAgentPolicyVersion          `json:"versions,omitempty"`
 	}{}
@@ -745,7 +681,7 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) UnmarshalJSON(bytes []byte)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"blockingRulesCount", "contentPackUpdateAvailable", "datadogManaged", "description", "disabledRulesCount", "enabled", "hostTags", "hostTagsLists", "monitoringRulesCount", "name", "pinned", "policyType", "policyVersion", "priority", "ruleCount", "sourceDefaultPolicyId", "updateDate", "updatedAt", "updater", "versions"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"blockingRulesCount", "contentPackUpdateAvailable", "datadogManaged", "description", "disabledRulesCount", "enabled", "hostTags", "hostTagsLists", "monitoringRulesCount", "name", "pinned", "policyType", "policyVersion", "ruleCount", "sourceDefaultPolicyId", "updateDate", "updater", "versions"})
 	} else {
 		return err
 	}
@@ -764,11 +700,9 @@ func (o *CloudWorkloadSecurityAgentPolicyAttributes) UnmarshalJSON(bytes []byte)
 	o.Pinned = all.Pinned
 	o.PolicyType = all.PolicyType
 	o.PolicyVersion = all.PolicyVersion
-	o.Priority = all.Priority
 	o.RuleCount = all.RuleCount
 	o.SourceDefaultPolicyId = all.SourceDefaultPolicyId
 	o.UpdateDate = all.UpdateDate
-	o.UpdatedAt = all.UpdatedAt
 	if all.Updater != nil && all.Updater.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

@@ -12,15 +12,23 @@ import (
 
 // CloudWorkloadSecurityAgentPolicyCreateAttributes Create a new Cloud Workload Security Agent policy
 type CloudWorkloadSecurityAgentPolicyCreateAttributes struct {
+	// The ID of a custom policy to copy. The new policy starts with the rules of that policy and, unless
+	// `hostTags` or `hostTagsLists` is set, its host tags.
+	// Datadog-managed policies cannot be cloned.
+	Clones *string `json:"clones,omitempty"`
 	// The description of the policy
 	Description *string `json:"description,omitempty"`
-	// Whether the policy is enabled
+	// Whether the policy is enabled. Defaults to `true`. A policy created with `clones` is always created disabled.
 	Enabled *bool `json:"enabled,omitempty"`
-	// The host tags defining where this policy is deployed
+	// The host tags defining where this policy is deployed.
+	// Deprecated: use `hostTagsLists` instead. `hostTags` and `hostTagsLists` cannot both be set.
+	// Deprecated
 	HostTags []string `json:"hostTags,omitempty"`
-	// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values are linked with OR
+	// The host tags defining where this policy is deployed, the inner values are linked with AND, the outer values
+	// are linked with OR.
+	// `hostTags` and `hostTagsLists` cannot both be set.
 	HostTagsLists [][]string `json:"hostTagsLists,omitempty"`
-	// The name of the policy
+	// The name of the policy. It must be unique: a name already used by another policy returns a `400` error.
 	Name string `json:"name"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -43,6 +51,34 @@ func NewCloudWorkloadSecurityAgentPolicyCreateAttributes(name string) *CloudWork
 func NewCloudWorkloadSecurityAgentPolicyCreateAttributesWithDefaults() *CloudWorkloadSecurityAgentPolicyCreateAttributes {
 	this := CloudWorkloadSecurityAgentPolicyCreateAttributes{}
 	return &this
+}
+
+// GetClones returns the Clones field value if set, zero value otherwise.
+func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) GetClones() string {
+	if o == nil || o.Clones == nil {
+		var ret string
+		return ret
+	}
+	return *o.Clones
+}
+
+// GetClonesOk returns a tuple with the Clones field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) GetClonesOk() (*string, bool) {
+	if o == nil || o.Clones == nil {
+		return nil, false
+	}
+	return o.Clones, true
+}
+
+// HasClones returns a boolean if a field has been set.
+func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) HasClones() bool {
+	return o != nil && o.Clones != nil
+}
+
+// SetClones gets a reference to the given string and assigns it to the Clones field.
+func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) SetClones(v string) {
+	o.Clones = &v
 }
 
 // GetDescription returns the Description field value if set, zero value otherwise.
@@ -102,6 +138,7 @@ func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) SetEnabled(v bool) {
 }
 
 // GetHostTags returns the HostTags field value if set, zero value otherwise.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) GetHostTags() []string {
 	if o == nil || o.HostTags == nil {
 		var ret []string
@@ -112,6 +149,7 @@ func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) GetHostTags() []strin
 
 // GetHostTagsOk returns a tuple with the HostTags field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) GetHostTagsOk() (*[]string, bool) {
 	if o == nil || o.HostTags == nil {
 		return nil, false
@@ -125,6 +163,7 @@ func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) HasHostTags() bool {
 }
 
 // SetHostTags gets a reference to the given []string and assigns it to the HostTags field.
+// Deprecated
 func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) SetHostTags(v []string) {
 	o.HostTags = v
 }
@@ -186,6 +225,9 @@ func (o CloudWorkloadSecurityAgentPolicyCreateAttributes) MarshalJSON() ([]byte,
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.Clones != nil {
+		toSerialize["clones"] = o.Clones
+	}
 	if o.Description != nil {
 		toSerialize["description"] = o.Description
 	}
@@ -209,6 +251,7 @@ func (o CloudWorkloadSecurityAgentPolicyCreateAttributes) MarshalJSON() ([]byte,
 // UnmarshalJSON deserializes the given payload.
 func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		Clones        *string    `json:"clones,omitempty"`
 		Description   *string    `json:"description,omitempty"`
 		Enabled       *bool      `json:"enabled,omitempty"`
 		HostTags      []string   `json:"hostTags,omitempty"`
@@ -223,10 +266,11 @@ func (o *CloudWorkloadSecurityAgentPolicyCreateAttributes) UnmarshalJSON(bytes [
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "enabled", "hostTags", "hostTagsLists", "name"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"clones", "description", "enabled", "hostTags", "hostTagsLists", "name"})
 	} else {
 		return err
 	}
+	o.Clones = all.Clones
 	o.Description = all.Description
 	o.Enabled = all.Enabled
 	o.HostTags = all.HostTags

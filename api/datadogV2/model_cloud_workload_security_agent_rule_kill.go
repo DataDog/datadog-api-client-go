@@ -14,7 +14,7 @@ type CloudWorkloadSecurityAgentRuleKill struct {
 	DisableContainerDisarmer *bool `json:"disable_container_disarmer,omitempty"`
 	// Whether the automatic executable safeguard of the kill action is disabled.
 	DisableExecutableDisarmer *bool `json:"disable_executable_disarmer,omitempty"`
-	// The scope of the kill action.
+	// The scope of the kill action: `process`, `container`, or `cgroup`.
 	Scope *string `json:"scope,omitempty"`
 	// Supported signals for the kill system call
 	Signal *string `json:"signal,omitempty"`

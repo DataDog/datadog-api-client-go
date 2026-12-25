@@ -8,7 +8,9 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CloudWorkloadSecurityAgentRuleAction The action the rule can perform if triggered
+// CloudWorkloadSecurityAgentRuleAction The action the rule can perform if triggered. Each action must set one of `kill`, `set`, `hash`, `coredump`, or
+// `network_filter`:
+// an action with only `log`, `metadata`, or `filter` returns a `400` error.
 type CloudWorkloadSecurityAgentRuleAction struct {
 	// The core dump action applied on the process matching the rule.
 	Coredump *CloudWorkloadSecurityAgentRuleActionCoreDump `json:"coredump,omitempty"`
@@ -22,7 +24,9 @@ type CloudWorkloadSecurityAgentRuleAction struct {
 	Kill *CloudWorkloadSecurityAgentRuleKill `json:"kill,omitempty"`
 	// The log action applied when the rule is triggered. Read-only: responses can contain it, but create and update requests do not support it.
 	Log *CloudWorkloadSecurityAgentRuleActionLog `json:"log,omitempty"`
-	// The metadata action applied on the scope matching the rule
+	// The metadata action applied on the scope matching the rule.
+	// It is not a valid action on its own: the action must also set `kill`, `set`, `hash`, `coredump`, or
+	// `network_filter`.
 	Metadata *CloudWorkloadSecurityAgentRuleActionMetadata `json:"metadata,omitempty"`
 	// The network filter action applied on the network traffic matching the rule.
 	NetworkFilter *CloudWorkloadSecurityAgentRuleActionNetworkFilter `json:"network_filter,omitempty"`

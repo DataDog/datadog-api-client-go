@@ -10,7 +10,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CloudWorkloadSecurityAgentRuleUpdateData Object for a single Agent rule
+// CloudWorkloadSecurityAgentRuleUpdateData Object for a single Agent rule. On the `remote_config/products/cws/agent_rules` endpoint, `id` is required and must match the `agent_rule_id` path parameter, otherwise the request returns a `400` error.
 type CloudWorkloadSecurityAgentRuleUpdateData struct {
 	// Update an existing Cloud Workload Security Agent rule
 	Attributes CloudWorkloadSecurityAgentRuleUpdateAttributes `json:"attributes"`

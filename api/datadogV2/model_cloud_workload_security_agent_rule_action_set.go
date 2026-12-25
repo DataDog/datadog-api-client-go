@@ -24,7 +24,7 @@ type CloudWorkloadSecurityAgentRuleActionSet struct {
 	Name *string `json:"name,omitempty"`
 	// Whether the value of the set action is private.
 	Private *bool `json:"private,omitempty"`
-	// The scope of the set action.
+	// The scope of the set action: `process`, `container`, or `cgroup`.
 	Scope *string `json:"scope,omitempty"`
 	// The scope field of the set action.
 	ScopeField *string `json:"scope_field,omitempty"`
@@ -32,7 +32,7 @@ type CloudWorkloadSecurityAgentRuleActionSet struct {
 	Size *int64 `json:"size,omitempty"`
 	// The time to live of the set action.
 	Ttl *int64 `json:"ttl,omitempty"`
-	// The value of the set action
+	// The value of the set action. An array of strings sets a list of values.
 	Value *CloudWorkloadSecurityAgentRuleActionSetValue `json:"value,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
