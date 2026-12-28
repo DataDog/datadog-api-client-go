@@ -11,6 +11,8 @@ import (
 )
 
 // LogsSort Sort parameters when querying logs.
+// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+// so one page may not reach the end of the time range.
 type LogsSort string
 
 // List of LogsSort.

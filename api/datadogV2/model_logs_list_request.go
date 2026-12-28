@@ -19,6 +19,8 @@ type LogsListRequest struct {
 	// Paging attributes for listing logs.
 	Page *LogsListRequestPage `json:"page,omitempty"`
 	// Sort parameters when querying logs.
+	// The default is `-timestamp` (newest first). With `timestamp`, results start at `filter.from`,
+	// so one page may not reach the end of the time range.
 	Sort *LogsSort `json:"sort,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
