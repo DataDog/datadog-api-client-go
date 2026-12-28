@@ -16,7 +16,7 @@ type RoutingRuleEscalationPolicyAction struct {
 	AckTimeoutMinutes *int64 `json:"ack_timeout_minutes,omitempty"`
 	// The ID of the escalation policy to route to.
 	PolicyId string `json:"policy_id"`
-	// Support hours during which the escalation policy will be executed. Outside of these hours, the escalation policy will be on hold and triggered once the next support hours window starts. This is mutually exclusive with the top-level `time_restriction` field on the routing rule.
+	// Support hours during which this routing action can execute its escalation policy. Outside these windows, policy execution is held until the next window unless a user releases it earlier. Other routing actions can run immediately. The policy is not skipped in favor of a later rule. Windows use local days and times in `time_zone`, not UTC. This is mutually exclusive with the top-level `time_restriction` field on the routing rule.
 	SupportHours *RoutingRuleEscalationPolicyActionSupportHours `json:"support_hours,omitempty"`
 	// Indicates that the action pages an escalation policy. This action can be set once per routing rule item, and is mutually exclusive with the top-level `policy_id` field on the routing rule.
 	Type RoutingRuleEscalationPolicyActionType `json:"type"`

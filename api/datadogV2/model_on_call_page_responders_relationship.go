@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// OnCallPageRespondersRelationship The users responding to the Page.
+// OnCallPageRespondersRelationship Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
 type OnCallPageRespondersRelationship struct {
 	// The list of responders.
 	Data []OnCallPageUserRelationshipData `json:"data,omitempty"`

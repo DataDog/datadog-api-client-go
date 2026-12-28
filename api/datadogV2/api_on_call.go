@@ -1034,7 +1034,26 @@ func (r *GetOnCallEscalationPolicyOptionalParameters) WithInclude(include string
 }
 
 // GetOnCallEscalationPolicy Get On-Call escalation policy.
-// Get an On-Call escalation policy
+// Get an On-Call escalation policy, including its name.
+//
+// Use `include=steps,steps.targets,steps.targets.schedule` to read schedule names and the ordered
+// steps with their schedule, user, or team targets. Match policy and schedule names to the requested
+// rotation; a team's selected policy can serve a different rotation.
+//
+// Read schedule targets as follows:
+//
+//   - `schedules`: The target's `id` is the schedule ID, with the current shift as the default.
+//   - `schedule_target`: The target's own ID can be composite. Use `relationships.schedule.data.id`
+//     as the schedule ID and `attributes.position` as `filter[position]` when calling
+//     `Get on-call responders for a schedule`.
+//
+// To identify the holder, call `Get on-call responders for a schedule` with
+// `include=responders,responders.shifts,responders.shifts.user` and follow the shift-to-user
+// relationship. `escalate_after_seconds` is the wait before the next step.
+//
+// A policy has no support-hours configuration of its own. For a team Page, the `support_hours` of
+// the routing rule's escalation-policy action control when execution of the policy can begin.
+// Use `Get On-Call team routing rules` to inspect those hours and their `time_zone`.
 func (a *OnCallApi) GetOnCallEscalationPolicy(ctx _context.Context, policyId string, o ...GetOnCallEscalationPolicyOptionalParameters) (EscalationPolicy, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1132,7 +1151,19 @@ func (a *OnCallApi) GetOnCallEscalationPolicy(ctx _context.Context, policyId str
 }
 
 // GetOnCallPage Get On-Call Page.
-// Get the details of an On-Call Page.
+// Get the details of an On-Call Page, including its routing and scheduled release state.
+//
+// Read `attributes.release_at` together with `attributes.release_origin`.
+// `team_rules_active_hours` indicates that execution of the routing rule's policy is held until the
+// support-hours window opens unless a user releases it earlier. Other routing actions can run
+// immediately. `manual_snooze` indicates that a user snoozed the Page. `ack_timeout` is an
+// acknowledgment re-trigger timer, not evidence of an initial support-hours hold or notification delivery.
+//
+// `relationships.responders` contains assigned users. Assignment, an acknowledged status, or the
+// absence of `release_at` does not by itself confirm that a notification was delivered.
+// `attributes.escalation_policy_uuid` and `relationships.team_routing_rule` identify the policy and
+// routing rule used by the Page. `Get On-Call team routing rules` returns the rule's current configuration,
+// which can change after routing; use the Page's recorded release fields to explain its pending hold.
 func (a *OnCallApi) GetOnCallPage(ctx _context.Context, pageId string) (OnCallPageResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1236,7 +1267,12 @@ func (r *GetOnCallScheduleOptionalParameters) WithInclude(include string) *GetOn
 }
 
 // GetOnCallSchedule Get On-Call schedule.
-// Get an On-Call schedule
+// Get an On-Call schedule, including its name and configured layers.
+//
+// A schedule describes shift coverage, not whether a team Page reaches its shift users immediately.
+// `List On-Call escalation policies` with `filter[schedule_id]` finds policies that target the schedule;
+// `Get On-Call team routing rules` identifies the policy that each routing rule selects and the `support_hours`
+// of the rule's escalation-policy action. Those hours are expressed in the `time_zone` set in `support_hours`.
 func (a *OnCallApi) GetOnCallSchedule(ctx _context.Context, scheduleId string, o ...GetOnCallScheduleOptionalParameters) (Schedule, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1438,7 +1474,20 @@ func (r *GetOnCallTeamRoutingRulesOptionalParameters) WithInclude(include string
 }
 
 // GetOnCallTeamRoutingRules Get On-Call team routing rules.
-// Get a team's On-Call routing rules
+// Get a team's On-Call routing rules. Pass `include=rules` to read the rule attributes.
+// Without it, rules are returned as references; configured team-level `transformations` are still included.
+//
+// Rules are evaluated in order, and the last rule has no query. An escalation-policy action's
+// `policy_id` identifies the policy whose steps supply the schedule, user, or team targets.
+// `Get On-Call escalation policy` returns that policy's name and targets. A reroute action instead sends
+// the Page through another team's routing rules. A rule can run other actions without invoking a policy.
+//
+// Action-level `support_hours` and rule-level `time_restriction` have different effects.
+// Outside `support_hours`, execution of the selected policy is scheduled for the next window unless
+// a user releases it earlier. Other routing actions, such as sending a Slack message, can run immediately.
+// Outside `time_restriction`, the rule does not match and routing continues to subsequent rules.
+// The day and time windows are local to the configured `time_zone`; convert the timestamp to that
+// zone before comparing it with the windows.
 func (a *OnCallApi) GetOnCallTeamRoutingRules(ctx _context.Context, teamId string, o ...GetOnCallTeamRoutingRulesOptionalParameters) (TeamRoutingRules, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1558,7 +1607,17 @@ func (r *GetScheduleOnCallRespondersOptionalParameters) WithFilterAtTs(filterAtT
 }
 
 // GetScheduleOnCallResponders Get on-call responders for a schedule.
-// Retrieves the on-call responders for the specified schedule, grouped by position (previous, current, next), at a given time. Supports schedules with multiple concurrent on-call responders at a position, by returning a list of shifts per position.
+// Retrieves the on-call responders for the specified schedule, grouped by position
+// (previous, current, next), at a given time. Supports schedules with multiple concurrent on-call
+// responders at a position by returning a list of shifts per position.
+// Pass `include=responders,responders.shifts,responders.shifts.user` and follow the relationships
+// from responders to shifts to users. Without `include`, only responder-group IDs are returned.
+//
+// Shift coverage does not establish whether a team Page notifies these users immediately.
+// `List On-Call escalation policies` with `filter[schedule_id]` finds policies that target the schedule;
+// `Get On-Call team routing rules` identifies the policy that each routing rule selects and the
+// `support_hours` of the rule's escalation-policy action.
+// Compare any support-hours window using its configured `time_zone`.
 func (a *OnCallApi) GetScheduleOnCallResponders(ctx _context.Context, scheduleId string, o ...GetScheduleOnCallRespondersOptionalParameters) (ScheduleOnCallResponders, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -1686,7 +1745,14 @@ func (r *GetScheduleOnCallUserOptionalParameters) WithFilterAtTs(filterAtTs stri
 }
 
 // GetScheduleOnCallUser Get scheduled on-call user.
-// Retrieves the user who is on-call for the specified schedule at a given time. This endpoint does not support schedules with multiple concurrent on-call responders at a position. Deprecated. Use `Get on-call responders for a schedule` instead.
+// Retrieves the user who is on-call for the specified schedule at a given time.
+// This endpoint does not support schedules with multiple concurrent on-call responders at a position.
+// Deprecated. Use `Get on-call responders for a schedule` instead.
+//
+// Shift coverage does not establish whether a team Page notifies that user immediately.
+// `List On-Call escalation policies` with `filter[schedule_id]` finds policies that target the schedule;
+// `Get On-Call team routing rules` identifies the policy that each routing rule selects and the
+// `support_hours` of the rule's escalation-policy action.
 //
 // Deprecated: This API is deprecated.
 func (a *OnCallApi) GetScheduleOnCallUser(ctx _context.Context, scheduleId string, o ...GetScheduleOnCallUserOptionalParameters) (Shift, *_nethttp.Response, error) {
@@ -1806,7 +1872,20 @@ func (r *GetTeamOnCallUsersOptionalParameters) WithInclude(include string) *GetT
 }
 
 // GetTeamOnCallUsers Get team on-call users.
-// Get a team's on-call users at a given time
+// Get a preview of a team's on-call users, based on a simulated high-urgency manual event. The request has
+// no Page context, so the result cannot predict which routing rule a specific Page matches.
+//
+// The returned user references do not identify the escalation policy, schedule, or support hours.
+// Use `Get On-Call team routing rules` with `include=rules` to identify the policy selected by the team's rules,
+// and `Get On-Call escalation policy` to read its name and schedule targets. A team's name does not establish
+// which rotation its rules select.
+//
+// During the preview rule's support hours, `responders` contains candidates from the first nonempty
+// policy step. Outside those hours, `responders` is empty. With
+// `include=responders,escalations,escalations.responders`, `escalations` contains later nonempty steps
+// during support hours and all nonempty steps outside them. Round-robin targets are selected when
+// the Page runs. These candidates do not confirm notification delivery. Time windows use their
+// configured `time_zone`, not UTC.
 func (a *OnCallApi) GetTeamOnCallUsers(ctx _context.Context, teamId string, o ...GetTeamOnCallUsersOptionalParameters) (TeamOnCallResponders, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -2182,6 +2261,18 @@ func (r *ListOnCallEscalationPoliciesOptionalParameters) WithInclude(include str
 
 // ListOnCallEscalationPolicies List On-Call escalation policies.
 // Retrieve a paginated list of On-Call escalation policies, sorted by name.
+//
+// Use `filter[query]` to find a named policy, for example `primary`; a bare word matches policy names
+// case-insensitively. A different team's routing rules might select a policy named for a team's Primary
+// rotation, so a matching team name alone does not confirm which team uses the policy.
+//
+// Each request returns 20 results by default. Follow pagination to retrieve all matches.
+// When `filter[query]` is set, `filter[team_id]`, `filter[user_id]`, and `filter[schedule_id]` are ignored.
+// To use one of these filters, omit `filter[query]` and compare policy names in the results.
+//
+// Use `include=steps,steps.targets,steps.targets.schedule` to inspect the policy's targets.
+// `filter[team_id]` returns policies that belong to the team or target it in a step; it does not identify
+// which policy the team's routing rules select. `Get On-Call team routing rules` provides that relationship.
 func (a *OnCallApi) ListOnCallEscalationPolicies(ctx _context.Context, o ...ListOnCallEscalationPoliciesOptionalParameters) (EscalationPolicies, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet

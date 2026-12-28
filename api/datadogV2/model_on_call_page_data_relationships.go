@@ -18,7 +18,7 @@ type OnCallPageDataRelationships struct {
 	JiraIssue *OnCallPageJiraIssueRelationship `json:"jira_issue,omitempty"`
 	// Links between the Page and other Datadog resources, such as incidents. Always empty when listing Pages.
 	Links *OnCallPageLinksRelationship `json:"links,omitempty"`
-	// The users responding to the Page.
+	// Users assigned as responders to the Page. Assignment does not confirm that a notification was delivered.
 	Responders *OnCallPageRespondersRelationship `json:"responders,omitempty"`
 	// The next action scheduled on the Page, such as an escalation.
 	ScheduledAction *OnCallPageScheduledActionRelationship `json:"scheduled_action,omitempty"`
