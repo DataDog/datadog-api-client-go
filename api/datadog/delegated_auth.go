@@ -24,28 +24,34 @@ const (
 	applicationJson     = "application/json"
 )
 
+// delegatedTokenHTTPClient bounds the exchange even when the caller's context has no deadline.
+var delegatedTokenHTTPClient = &http.Client{Timeout: 30 * time.Second}
+
 func GetDelegatedToken(ctx context.Context, orgUUID, delegatedAuthProof string) (*DelegatedTokenCredentials, error) {
+	if ctx == nil {
+		ctx = context.Background()
+	}
 	url, err := GetDelegatedTokenUrl(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("failed to get URL for delegated token: %w", err)
 	}
-	req, err := http.NewRequest(http.MethodPost, url, bytes.NewBuffer([]byte("")))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, url, bytes.NewBuffer([]byte("")))
 	if err != nil {
 		return nil, err
 	}
 	req.Header.Set(contentTypeHeader, applicationJson)
 	req.Header.Set(authorizationHeader, fmt.Sprintf("%s %s", authorizationType, delegatedAuthProof))
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		return nil, err
-	}
-	tokenBytes, err := io.ReadAll(resp.Body)
+	resp, err := delegatedTokenHTTPClient.Do(req)
 	if err != nil {
 		return nil, err
 	}
 	defer func(Body io.ReadCloser) {
 		_ = Body.Close()
 	}(resp.Body)
+	tokenBytes, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
 
 	if resp.StatusCode != http.StatusOK {
 		return nil, fmt.Errorf("failed to get token: %s", resp.Status)
