@@ -13,13 +13,13 @@ import (
 
 // ViewershipHistorySessionDataAttributes Attributes of a viewership history session entry, capturing when it was last watched and the associated event data.
 type ViewershipHistorySessionDataAttributes struct {
-	// Unique identifier of the RUM event associated with the watched session.
+	// Event ID sent when the watch was recorded. Sessions on the `replay` track are looked up by session ID, not by this event ID.
 	EventId *string `json:"event_id,omitempty"`
 	// Timestamp when the session was last watched by the user.
 	LastWatchedAt time.Time `json:"last_watched_at"`
 	// Raw event data associated with the replay session.
 	SessionEvent map[string]interface{} `json:"session_event,omitempty"`
-	// Replay track identifier indicating which recording track the session belongs to.
+	// Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Watches recorded without `data_source` are on `replay`.
 	Track *string `json:"track,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`

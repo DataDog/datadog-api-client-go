@@ -19,6 +19,7 @@ func main() {
 		Data: datadogV2.WatchData{
 			Attributes: &datadogV2.WatchDataAttributes{
 				ApplicationId: uuid.MustParse("abcd1234-0000-0000-abcd-1234abcd5678"),
+				DataSource:    datadog.PtrString("replay"),
 				EventId:       "11111111-2222-3333-4444-555555555555",
 				Timestamp:     time.Date(2026, 1, 13, 17, 15, 53, 208340, time.UTC),
 			},

@@ -12,7 +12,7 @@ import (
 type PlaylistsSessionDataAttributes struct {
 	// Raw event data associated with the replay session.
 	SessionEvent map[string]interface{} `json:"session_event,omitempty"`
-	// Replay track identifier indicating which recording track the session belongs to.
+	// Track the session was recorded on: `replay`, `rum`, or `prodlytics`. Sessions added without `data_source` are on `replay`.
 	Track *string `json:"track,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
