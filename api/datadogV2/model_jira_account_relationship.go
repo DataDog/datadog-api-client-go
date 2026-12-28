@@ -12,8 +12,8 @@ import (
 
 // JiraAccountRelationship Relationship to a Jira account
 type JiraAccountRelationship struct {
-	// Data object for a Jira account
-	Data JiraAccountData `json:"data"`
+	// Reference to a Jira account resource
+	Data JiraAccountReference `json:"data"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -23,7 +23,7 @@ type JiraAccountRelationship struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewJiraAccountRelationship(data JiraAccountData) *JiraAccountRelationship {
+func NewJiraAccountRelationship(data JiraAccountReference) *JiraAccountRelationship {
 	this := JiraAccountRelationship{}
 	this.Data = data
 	return &this
@@ -38,9 +38,9 @@ func NewJiraAccountRelationshipWithDefaults() *JiraAccountRelationship {
 }
 
 // GetData returns the Data field value.
-func (o *JiraAccountRelationship) GetData() JiraAccountData {
+func (o *JiraAccountRelationship) GetData() JiraAccountReference {
 	if o == nil {
-		var ret JiraAccountData
+		var ret JiraAccountReference
 		return ret
 	}
 	return o.Data
@@ -48,7 +48,7 @@ func (o *JiraAccountRelationship) GetData() JiraAccountData {
 
 // GetDataOk returns a tuple with the Data field value
 // and a boolean to check if the value has been set.
-func (o *JiraAccountRelationship) GetDataOk() (*JiraAccountData, bool) {
+func (o *JiraAccountRelationship) GetDataOk() (*JiraAccountReference, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -56,7 +56,7 @@ func (o *JiraAccountRelationship) GetDataOk() (*JiraAccountData, bool) {
 }
 
 // SetData sets field value.
-func (o *JiraAccountRelationship) SetData(v JiraAccountData) {
+func (o *JiraAccountRelationship) SetData(v JiraAccountReference) {
 	o.Data = v
 }
 
@@ -77,7 +77,7 @@ func (o JiraAccountRelationship) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *JiraAccountRelationship) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Data *JiraAccountData `json:"data"`
+		Data *JiraAccountReference `json:"data"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
