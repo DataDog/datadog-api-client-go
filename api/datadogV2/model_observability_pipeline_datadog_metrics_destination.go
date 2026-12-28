@@ -20,6 +20,12 @@ type ObservabilityPipelineDatadogMetricsDestination struct {
 	Id string `json:"id"`
 	// A list of component IDs whose output is used as the input for this component.
 	Inputs []string `json:"inputs"`
+	// A list of routing rules that forward matching metrics to Datadog organizations
+	// using dedicated API keys. Each metric is sent to every route whose `include` query
+	// it matches. When one or more routes are configured, metrics that match no route are
+	// dropped and are not sent to the Worker's own organization.
+	// Requires Observability Pipelines Worker 2.27.0 or later.
+	Routes []ObservabilityPipelineDatadogMetricsDestinationRoute `json:"routes,omitempty"`
 	// The destination type. The value should always be `datadog_metrics`.
 	Type ObservabilityPipelineDatadogMetricsDestinationType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -123,6 +129,34 @@ func (o *ObservabilityPipelineDatadogMetricsDestination) SetInputs(v []string) {
 	o.Inputs = v
 }
 
+// GetRoutes returns the Routes field value if set, zero value otherwise.
+func (o *ObservabilityPipelineDatadogMetricsDestination) GetRoutes() []ObservabilityPipelineDatadogMetricsDestinationRoute {
+	if o == nil || o.Routes == nil {
+		var ret []ObservabilityPipelineDatadogMetricsDestinationRoute
+		return ret
+	}
+	return o.Routes
+}
+
+// GetRoutesOk returns a tuple with the Routes field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ObservabilityPipelineDatadogMetricsDestination) GetRoutesOk() (*[]ObservabilityPipelineDatadogMetricsDestinationRoute, bool) {
+	if o == nil || o.Routes == nil {
+		return nil, false
+	}
+	return &o.Routes, true
+}
+
+// HasRoutes returns a boolean if a field has been set.
+func (o *ObservabilityPipelineDatadogMetricsDestination) HasRoutes() bool {
+	return o != nil && o.Routes != nil
+}
+
+// SetRoutes gets a reference to the given []ObservabilityPipelineDatadogMetricsDestinationRoute and assigns it to the Routes field.
+func (o *ObservabilityPipelineDatadogMetricsDestination) SetRoutes(v []ObservabilityPipelineDatadogMetricsDestinationRoute) {
+	o.Routes = v
+}
+
 // GetType returns the Type field value.
 func (o *ObservabilityPipelineDatadogMetricsDestination) GetType() ObservabilityPipelineDatadogMetricsDestinationType {
 	if o == nil {
@@ -157,6 +191,9 @@ func (o ObservabilityPipelineDatadogMetricsDestination) MarshalJSON() ([]byte, e
 	}
 	toSerialize["id"] = o.Id
 	toSerialize["inputs"] = o.Inputs
+	if o.Routes != nil {
+		toSerialize["routes"] = o.Routes
+	}
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -168,10 +205,11 @@ func (o ObservabilityPipelineDatadogMetricsDestination) MarshalJSON() ([]byte, e
 // UnmarshalJSON deserializes the given payload.
 func (o *ObservabilityPipelineDatadogMetricsDestination) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Buffer *ObservabilityPipelineBufferOptions                 `json:"buffer,omitempty"`
-		Id     *string                                             `json:"id"`
-		Inputs *[]string                                           `json:"inputs"`
-		Type   *ObservabilityPipelineDatadogMetricsDestinationType `json:"type"`
+		Buffer *ObservabilityPipelineBufferOptions                   `json:"buffer,omitempty"`
+		Id     *string                                               `json:"id"`
+		Inputs *[]string                                             `json:"inputs"`
+		Routes []ObservabilityPipelineDatadogMetricsDestinationRoute `json:"routes,omitempty"`
+		Type   *ObservabilityPipelineDatadogMetricsDestinationType   `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -187,7 +225,7 @@ func (o *ObservabilityPipelineDatadogMetricsDestination) UnmarshalJSON(bytes []b
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"buffer", "id", "inputs", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"buffer", "id", "inputs", "routes", "type"})
 	} else {
 		return err
 	}
@@ -196,6 +234,7 @@ func (o *ObservabilityPipelineDatadogMetricsDestination) UnmarshalJSON(bytes []b
 	o.Buffer = all.Buffer
 	o.Id = *all.Id
 	o.Inputs = *all.Inputs
+	o.Routes = all.Routes
 	if !all.Type.IsValid() {
 		hasInvalidField = true
 	} else {
