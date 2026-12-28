@@ -39,7 +39,7 @@ type SearchServiceLevelObjectiveAttributes struct {
 	MonitorIds datadog.NullableList[int64] `json:"monitor_ids,omitempty"`
 	// The name of the service level objective object.
 	Name *string `json:"name,omitempty"`
-	// calculated status and error budget remaining.
+	// Calculated status and error budget remaining.
 	OverallStatus []SLOOverallStatuses `json:"overall_status,omitempty"`
 	// A metric-based SLO. **Required if type is `metric`**. Note that Datadog only allows the sum by aggregator
 	// to be used because this will sum up all request counts instead of averaging them, or taking the max or
