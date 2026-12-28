@@ -225,6 +225,7 @@ func (a *APMTraceApi) GetPrunedTraceByID(ctx _context.Context, traceId string, o
 // GetTraceByIDOptionalParameters holds optional parameters for GetTraceByID.
 type GetTraceByIDOptionalParameters struct {
 	IncludeFields *[]string
+	TimeHint      *int32
 }
 
 // NewGetTraceByIDOptionalParameters creates an empty struct for parameters.
@@ -236,6 +237,12 @@ func NewGetTraceByIDOptionalParameters() *GetTraceByIDOptionalParameters {
 // WithIncludeFields sets the corresponding parameter name and returns the struct.
 func (r *GetTraceByIDOptionalParameters) WithIncludeFields(includeFields []string) *GetTraceByIDOptionalParameters {
 	r.IncludeFields = &includeFields
+	return r
+}
+
+// WithTimeHint sets the corresponding parameter name and returns the struct.
+func (r *GetTraceByIDOptionalParameters) WithTimeHint(timeHint int32) *GetTraceByIDOptionalParameters {
+	r.TimeHint = &timeHint
 	return r
 }
 
@@ -291,6 +298,9 @@ func (a *APMTraceApi) GetTraceByID(ctx _context.Context, traceId string, o ...Ge
 		} else {
 			localVarQueryParams.Add("include_fields", datadog.ParameterToString(t, "multi"))
 		}
+	}
+	if optionalParams.TimeHint != nil {
+		localVarQueryParams.Add("time_hint", datadog.ParameterToString(*optionalParams.TimeHint, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
