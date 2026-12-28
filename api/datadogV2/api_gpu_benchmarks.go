@@ -1634,7 +1634,8 @@ func (a *GPUBenchmarksApi) GetGPUBenchmarkSweep(ctx _context.Context, sweepId uu
 
 // ImportGPUBenchmarkRunOptionalParameters holds optional parameters for ImportGPUBenchmarkRun.
 type ImportGPUBenchmarkRunOptionalParameters struct {
-	File *_io.Reader
+	File      *_io.Reader
+	UtcOffset *string
 }
 
 // NewImportGPUBenchmarkRunOptionalParameters creates an empty struct for parameters.
@@ -1649,6 +1650,12 @@ func (r *ImportGPUBenchmarkRunOptionalParameters) WithFile(file _io.Reader) *Imp
 	return r
 }
 
+// WithUtcOffset sets the corresponding parameter name and returns the struct.
+func (r *ImportGPUBenchmarkRunOptionalParameters) WithUtcOffset(utcOffset string) *ImportGPUBenchmarkRunOptionalParameters {
+	r.UtcOffset = &utcOffset
+	return r
+}
+
 // ImportGPUBenchmarkRun Import a GPU benchmark run.
 // Import a GPU inference benchmark that you ran yourself with NVIDIA AIPerf 0.13 or later.
 // Send its summary file, `profile_export_aiperf.json`, as the multipart field `file`. It can be
@@ -1659,9 +1666,13 @@ func (r *ImportGPUBenchmarkRunOptionalParameters) WithFile(file _io.Reader) *Imp
 // imported run with a run that was not imported reports `source_changed`, because they were
 // measured from different networks.
 //
+// AIPerf writes `start_time` and `end_time` in the time zone of the machine that ran it, without an
+// offset. Send that time zone's offset, like `+02:00`, as the multipart field `utc_offset`, or the
+// times are read as UTC.
+//
 // The file is refused if it is not an AIPerf summary, comes from a cancelled run, has no successful
-// request, or ends in the future. An organization can import the same file only once: importing it
-// again returns 409.
+// request, has a negative or out-of-range value, starts before 2025, or ends in the future. An
+// organization can import the same file only once: importing it again returns 409.
 func (a *GPUBenchmarksApi) ImportGPUBenchmarkRun(ctx _context.Context, benchmarkId uuid.UUID, o ...ImportGPUBenchmarkRunOptionalParameters) (GpuBenchmarkRunResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
