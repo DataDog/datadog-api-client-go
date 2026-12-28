@@ -8,7 +8,7 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// OktaAPITokenUpdateDomain - The `OktaAPITokenUpdate` `domain`.
+// OktaAPITokenUpdateDomain - [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
 type OktaAPITokenUpdateDomain struct {
 	ActionConnectionLiteralValue               *string
 	ActionConnectionAWSSecretsManagerReference *ActionConnectionAWSSecretsManagerReference

@@ -12,9 +12,9 @@ import (
 
 // OktaAPITokenUpdate The definition of the `OktaAPIToken` object.
 type OktaAPITokenUpdate struct {
-	// The `OktaAPITokenUpdate` `api_token`.
+	// Your [Okta API token](https://developer.okta.com/docs/guides/create-an-api-token/main/). Note: don't provide the `SSWS ` prefix.
 	ApiToken *OktaAPITokenUpdateApiToken `json:"api_token,omitempty"`
-	// The `OktaAPITokenUpdate` `domain`.
+	// [Locate the domain](https://developer.okta.com/docs/guides/find-your-domain/main/) associated with your Okta organization (e.g., `example.okta.com`)
 	Domain *OktaAPITokenUpdateDomain `json:"domain,omitempty"`
 	// The definition of the `OktaAPIToken` object.
 	Type OktaAPITokenType `json:"type"`
