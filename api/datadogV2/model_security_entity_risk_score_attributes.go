@@ -50,6 +50,8 @@ type SecurityEntityRiskScoreAttributes struct {
 	ResolvedEntityId *string `json:"resolvedEntityID,omitempty"`
 	// Human-readable name of the resolved identity, when the row represents a group of entities collapsed under a single identity.
 	ResolvedEntityName *string `json:"resolvedEntityName,omitempty"`
+	// Identifiers of the cloud resources tied to the entity, collected from its security signals and from its misconfiguration and identity-risk findings. Omitted when the entity has no linked resources.
+	ResourceIDs []string `json:"resourceIDs,omitempty"`
 	// Current risk score for the entity.
 	RiskScore float64 `json:"riskScore"`
 	// Change in risk score compared to previous period.
@@ -532,6 +534,34 @@ func (o *SecurityEntityRiskScoreAttributes) SetResolvedEntityName(v string) {
 	o.ResolvedEntityName = &v
 }
 
+// GetResourceIDs returns the ResourceIDs field value if set, zero value otherwise.
+func (o *SecurityEntityRiskScoreAttributes) GetResourceIDs() []string {
+	if o == nil || o.ResourceIDs == nil {
+		var ret []string
+		return ret
+	}
+	return o.ResourceIDs
+}
+
+// GetResourceIDsOk returns a tuple with the ResourceIDs field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityEntityRiskScoreAttributes) GetResourceIDsOk() (*[]string, bool) {
+	if o == nil || o.ResourceIDs == nil {
+		return nil, false
+	}
+	return &o.ResourceIDs, true
+}
+
+// HasResourceIDs returns a boolean if a field has been set.
+func (o *SecurityEntityRiskScoreAttributes) HasResourceIDs() bool {
+	return o != nil && o.ResourceIDs != nil
+}
+
+// SetResourceIDs gets a reference to the given []string and assigns it to the ResourceIDs field.
+func (o *SecurityEntityRiskScoreAttributes) SetResourceIDs(v []string) {
+	o.ResourceIDs = v
+}
+
 // GetRiskScore returns the RiskScore field value.
 func (o *SecurityEntityRiskScoreAttributes) GetRiskScore() float64 {
 	if o == nil {
@@ -721,6 +751,9 @@ func (o SecurityEntityRiskScoreAttributes) MarshalJSON() ([]byte, error) {
 	if o.ResolvedEntityName != nil {
 		toSerialize["resolvedEntityName"] = o.ResolvedEntityName
 	}
+	if o.ResourceIDs != nil {
+		toSerialize["resourceIDs"] = o.ResourceIDs
+	}
 	toSerialize["riskScore"] = o.RiskScore
 	toSerialize["riskScoreEvolution"] = o.RiskScoreEvolution
 	toSerialize["severity"] = o.Severity
@@ -758,6 +791,7 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 		LastDetected         *int64                                     `json:"lastDetected"`
 		ResolvedEntityId     *string                                    `json:"resolvedEntityID,omitempty"`
 		ResolvedEntityName   *string                                    `json:"resolvedEntityName,omitempty"`
+		ResourceIDs          []string                                   `json:"resourceIDs,omitempty"`
 		RiskScore            *float64                                   `json:"riskScore"`
 		RiskScoreEvolution   *float64                                   `json:"riskScoreEvolution"`
 		Severity             *SecurityEntityRiskScoreAttributesSeverity `json:"severity"`
@@ -806,7 +840,7 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"accountIds", "baseRiskScore", "childEntityCount", "configRisks", "entityMetadata", "entityName", "entityProviders", "entityRoles", "entitySubTypes", "entityType", "entityTypes", "firstDetected", "identityAttributes", "lastActivityTitle", "lastDetected", "resolvedEntityID", "resolvedEntityName", "riskScore", "riskScoreEvolution", "severity", "signalsDetected", "topContributorNames", "topContributorScores"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"accountIds", "baseRiskScore", "childEntityCount", "configRisks", "entityMetadata", "entityName", "entityProviders", "entityRoles", "entitySubTypes", "entityType", "entityTypes", "firstDetected", "identityAttributes", "lastActivityTitle", "lastDetected", "resolvedEntityID", "resolvedEntityName", "resourceIDs", "riskScore", "riskScoreEvolution", "severity", "signalsDetected", "topContributorNames", "topContributorScores"})
 	} else {
 		return err
 	}
@@ -838,6 +872,7 @@ func (o *SecurityEntityRiskScoreAttributes) UnmarshalJSON(bytes []byte) (err err
 	o.LastDetected = *all.LastDetected
 	o.ResolvedEntityId = all.ResolvedEntityId
 	o.ResolvedEntityName = all.ResolvedEntityName
+	o.ResourceIDs = all.ResourceIDs
 	o.RiskScore = *all.RiskScore
 	o.RiskScoreEvolution = *all.RiskScoreEvolution
 	if !all.Severity.IsValid() {
