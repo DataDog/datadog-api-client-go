@@ -11,6 +11,8 @@ import (
 )
 
 // IssuesSearchRequestDataAttributesOrderBy The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+// `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+// issue's errors over the time range.
 type IssuesSearchRequestDataAttributesOrderBy string
 
 // List of IssuesSearchRequestDataAttributesOrderBy.
@@ -20,6 +22,7 @@ const (
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_SESSIONS IssuesSearchRequestDataAttributesOrderBy = "IMPACTED_SESSIONS"
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_PRIORITY          IssuesSearchRequestDataAttributesOrderBy = "PRIORITY"
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_ACCOUNTS IssuesSearchRequestDataAttributesOrderBy = "IMPACTED_ACCOUNTS"
+	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_USERS    IssuesSearchRequestDataAttributesOrderBy = "IMPACTED_USERS"
 )
 
 var allowedIssuesSearchRequestDataAttributesOrderByEnumValues = []IssuesSearchRequestDataAttributesOrderBy{
@@ -28,6 +31,7 @@ var allowedIssuesSearchRequestDataAttributesOrderByEnumValues = []IssuesSearchRe
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_SESSIONS,
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_PRIORITY,
 	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_ACCOUNTS,
+	ISSUESSEARCHREQUESTDATAATTRIBUTESORDERBY_IMPACTED_USERS,
 }
 
 // GetAllowedValues reeturns the list of possible values.

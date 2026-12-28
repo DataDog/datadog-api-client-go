@@ -19,6 +19,8 @@ type IssuesSearchRequestDataAttributes struct {
 	// Start date (inclusive) of the query in milliseconds since the Unix epoch.
 	From int64 `json:"from"`
 	// The attribute to sort the search results by, in descending order. Defaults to `TOTAL_COUNT`.
+	// `IMPACTED_ACCOUNTS` and `IMPACTED_USERS` sort by the number of distinct `account.id` or `usr.id` values in the
+	// issue's errors over the time range.
 	OrderBy *IssuesSearchRequestDataAttributesOrderBy `json:"order_by,omitempty"`
 	// Type of application to search errors from: `BROWSER`, `MOBILE`, `BACKEND`, `AGENT` for Agent Observability,
 	// or `ALL`. Unlike `track`, `persona` also matches errors sent directly to Error Tracking.
