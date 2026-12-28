@@ -13820,6 +13820,171 @@ func (a *SecurityMonitoringApi) ListMultipleRulesets(ctx _context.Context, body 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// ListMutedIndicatorsOptionalParameters holds optional parameters for ListMutedIndicators.
+type ListMutedIndicatorsOptionalParameters struct {
+	Limit  *int32
+	Offset *int32
+	Query  *string
+	Sort   *MutedIndicatorSortField
+	Order  *MutedIndicatorSortOrder
+}
+
+// NewListMutedIndicatorsOptionalParameters creates an empty struct for parameters.
+func NewListMutedIndicatorsOptionalParameters() *ListMutedIndicatorsOptionalParameters {
+	this := ListMutedIndicatorsOptionalParameters{}
+	return &this
+}
+
+// WithLimit sets the corresponding parameter name and returns the struct.
+func (r *ListMutedIndicatorsOptionalParameters) WithLimit(limit int32) *ListMutedIndicatorsOptionalParameters {
+	r.Limit = &limit
+	return r
+}
+
+// WithOffset sets the corresponding parameter name and returns the struct.
+func (r *ListMutedIndicatorsOptionalParameters) WithOffset(offset int32) *ListMutedIndicatorsOptionalParameters {
+	r.Offset = &offset
+	return r
+}
+
+// WithQuery sets the corresponding parameter name and returns the struct.
+func (r *ListMutedIndicatorsOptionalParameters) WithQuery(query string) *ListMutedIndicatorsOptionalParameters {
+	r.Query = &query
+	return r
+}
+
+// WithSort sets the corresponding parameter name and returns the struct.
+func (r *ListMutedIndicatorsOptionalParameters) WithSort(sort MutedIndicatorSortField) *ListMutedIndicatorsOptionalParameters {
+	r.Sort = &sort
+	return r
+}
+
+// WithOrder sets the corresponding parameter name and returns the struct.
+func (r *ListMutedIndicatorsOptionalParameters) WithOrder(order MutedIndicatorSortOrder) *ListMutedIndicatorsOptionalParameters {
+	r.Order = &order
+	return r
+}
+
+// ListMutedIndicators List muted indicators.
+// Get the known-good indicators that are muted for the organization, combining
+// the global known-good list maintained by Datadog with indicators muted by the
+// organization. Each indicator appears once.
+func (a *SecurityMonitoringApi) ListMutedIndicators(ctx _context.Context, o ...ListMutedIndicatorsOptionalParameters) (MutedIndicatorsListResponse, *_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod  = _nethttp.MethodGet
+		localVarPostBody    interface{}
+		localVarReturnValue MutedIndicatorsListResponse
+		optionalParams      ListMutedIndicatorsOptionalParameters
+	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type ListMutedIndicatorsOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
+
+	operationId := "v2.ListMutedIndicators"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.SecurityMonitoringApi.ListMutedIndicators")
+	if err != nil {
+		return localVarReturnValue, nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/security/siem/muted-indicators"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	if optionalParams.Limit != nil {
+		localVarQueryParams.Add("limit", datadog.ParameterToString(*optionalParams.Limit, ""))
+	}
+	if optionalParams.Offset != nil {
+		localVarQueryParams.Add("offset", datadog.ParameterToString(*optionalParams.Offset, ""))
+	}
+	if optionalParams.Query != nil {
+		localVarQueryParams.Add("query", datadog.ParameterToString(*optionalParams.Query, ""))
+	}
+	if optionalParams.Sort != nil {
+		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
+	}
+	if optionalParams.Order != nil {
+		localVarQueryParams.Add("order", datadog.ParameterToString(*optionalParams.Order, ""))
+	}
+	localVarHeaderParams["Accept"] = "application/json"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return localVarReturnValue, nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarReturnValue, localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 403 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarReturnValue, localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.Client.Decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 // ListSampleLogGenerationSubscriptionsOptionalParameters holds optional parameters for ListSampleLogGenerationSubscriptions.
 type ListSampleLogGenerationSubscriptionsOptionalParameters struct {
 	Status         *SampleLogGenerationSubscriptionsStatusFilter

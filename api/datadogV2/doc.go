@@ -1691,6 +1691,7 @@
 //   - [SecurityMonitoringApi.ListHistoricalJobs]
 //   - [SecurityMonitoringApi.ListIndicatorsOfCompromise]
 //   - [SecurityMonitoringApi.ListMultipleRulesets]
+//   - [SecurityMonitoringApi.ListMutedIndicators]
 //   - [SecurityMonitoringApi.ListSampleLogGenerationSubscriptions]
 //   - [SecurityMonitoringApi.ListScannedAssetsMetadata]
 //   - [SecurityMonitoringApi.ListSecurityFilterVersions]
