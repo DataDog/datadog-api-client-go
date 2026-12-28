@@ -52,7 +52,9 @@ type scopeClaims struct {
 	OrgUUID  string
 }
 
-// CheckDatadogScoped requires a single datadog/{orgUUID} audience; it does not verify the signature.
+// CheckDatadogScoped requires a token with a single audience that names orgUUID: either datadog/{orgUUID},
+// or, for identity providers that cannot issue that audience (such as Microsoft Entra ID), any other audience
+// with a matching dd_org_uuid claim. It does not verify the signature.
 func CheckDatadogScoped(token, orgUUID string, now time.Time) error {
 	claims, err := decodeClaims(token)
 	if err != nil {
@@ -64,13 +66,13 @@ func CheckDatadogScoped(token, orgUUID string, now time.Time) error {
 	case len(claims.Audience) == 0:
 		return &TokenScopeError{Reason: "no aud claim"}
 	case len(claims.Audience) > 1:
-		return &TokenScopeError{Reason: fmt.Sprintf("aud has %d values; only a single Datadog audience for the configured org is accepted", len(claims.Audience))}
+		return &TokenScopeError{Reason: fmt.Sprintf("aud has %d values; only a single audience for the configured org is accepted", len(claims.Audience))}
 	case claims.Audience[0] != want && strings.HasPrefix(claims.Audience[0], audiencePrefix):
 		return &TokenScopeError{Reason: "aud is a datadog/ audience that does not match the configured org UUID"}
-	case claims.Audience[0] != want:
-		return &TokenScopeError{Reason: "aud is not a Datadog audience"}
+	case claims.Audience[0] != want && claims.OrgUUID == "":
+		return &TokenScopeError{Reason: "aud is not a Datadog audience and no dd_org_uuid claim names the org"}
 	}
-	if claims.OrgUUID != "" && claims.OrgUUID != orgUUID {
+	if claims.OrgUUID != "" && compactUUID(claims.OrgUUID) != compactUUID(orgUUID) {
 		return &TokenScopeError{Reason: "dd_org_uuid does not match the configured org UUID"}
 	}
 	if claims.Expiry == nil {
@@ -83,6 +85,12 @@ func CheckDatadogScoped(token, orgUUID string, now time.Time) error {
 		return &TokenScopeError{Reason: "token expired at " + expiry.UTC().Format(time.RFC3339)}
 	}
 	return nil
+}
+
+// compactUUID drops hyphens and case, so a dd_org_uuid in the compact form some identity providers require
+// (Oracle Identity Domains reject hyphens in claim values) names the same org, as Datadog accepts it.
+func compactUUID(value string) string {
+	return strings.ToLower(strings.ReplaceAll(value, "-", ""))
 }
 
 func decodeClaims(token string) (*scopeClaims, error) {
