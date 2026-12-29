@@ -1665,6 +1665,8 @@ func (a *CloudCostManagementApi) GetBudget(ctx _context.Context, budgetId string
 
 // GetCommitmentsCommitmentListOptionalParameters holds optional parameters for GetCommitmentsCommitmentList.
 type GetCommitmentsCommitmentListOptionalParameters struct {
+	Product        *string
+	ProductScope   *CommitmentsProductScope
 	FilterBy       *string
 	CommitmentType *CommitmentsCommitmentType
 }
@@ -1673,6 +1675,18 @@ type GetCommitmentsCommitmentListOptionalParameters struct {
 func NewGetCommitmentsCommitmentListOptionalParameters() *GetCommitmentsCommitmentListOptionalParameters {
 	this := GetCommitmentsCommitmentListOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCommitmentListOptionalParameters) WithProduct(product string) *GetCommitmentsCommitmentListOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCommitmentListOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsCommitmentListOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -1688,8 +1702,8 @@ func (r *GetCommitmentsCommitmentListOptionalParameters) WithCommitmentType(comm
 }
 
 // GetCommitmentsCommitmentList Get commitments list.
-// Get a list of individual cloud commitments (Reserved Instances or Savings Plans) with their utilization details. The response schema varies based on the provider, product, and commitment type.
-func (a *CloudCostManagementApi) GetCommitmentsCommitmentList(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsCommitmentListOptionalParameters) (CommitmentsListResponse, *_nethttp.Response, error) {
+// Get a list of individual cloud commitments (Reserved Instances, Savings Plans, Azure pre-purchase plans, or GCP Flex committed use discounts) with their utilization details. The response schema varies based on the provider, product, and commitment type.
+func (a *CloudCostManagementApi) GetCommitmentsCommitmentList(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsCommitmentListOptionalParameters) (CommitmentsListResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -1724,9 +1738,14 @@ func (a *CloudCostManagementApi) GetCommitmentsCommitmentList(ctx _context.Conte
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -1793,13 +1812,27 @@ func (a *CloudCostManagementApi) GetCommitmentsCommitmentList(ctx _context.Conte
 
 // GetCommitmentsCoverageScalarOptionalParameters holds optional parameters for GetCommitmentsCoverageScalar.
 type GetCommitmentsCoverageScalarOptionalParameters struct {
-	FilterBy *string
+	Product      *string
+	ProductScope *CommitmentsProductScope
+	FilterBy     *string
 }
 
 // NewGetCommitmentsCoverageScalarOptionalParameters creates an empty struct for parameters.
 func NewGetCommitmentsCoverageScalarOptionalParameters() *GetCommitmentsCoverageScalarOptionalParameters {
 	this := GetCommitmentsCoverageScalarOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCoverageScalarOptionalParameters) WithProduct(product string) *GetCommitmentsCoverageScalarOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCoverageScalarOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsCoverageScalarOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -1810,7 +1843,7 @@ func (r *GetCommitmentsCoverageScalarOptionalParameters) WithFilterBy(filterBy s
 
 // GetCommitmentsCoverageScalar Get commitments coverage (scalar).
 // Get scalar coverage metrics for cloud commitment programs, including hours and cost coverage percentages.
-func (a *CloudCostManagementApi) GetCommitmentsCoverageScalar(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsCoverageScalarOptionalParameters) (CommitmentsCoverageScalarResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsCoverageScalar(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsCoverageScalarOptionalParameters) (CommitmentsCoverageScalarResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -1845,9 +1878,14 @@ func (a *CloudCostManagementApi) GetCommitmentsCoverageScalar(ctx _context.Conte
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -1911,13 +1949,27 @@ func (a *CloudCostManagementApi) GetCommitmentsCoverageScalar(ctx _context.Conte
 
 // GetCommitmentsCoverageTimeseriesOptionalParameters holds optional parameters for GetCommitmentsCoverageTimeseries.
 type GetCommitmentsCoverageTimeseriesOptionalParameters struct {
-	FilterBy *string
+	Product      *string
+	ProductScope *CommitmentsProductScope
+	FilterBy     *string
 }
 
 // NewGetCommitmentsCoverageTimeseriesOptionalParameters creates an empty struct for parameters.
 func NewGetCommitmentsCoverageTimeseriesOptionalParameters() *GetCommitmentsCoverageTimeseriesOptionalParameters {
 	this := GetCommitmentsCoverageTimeseriesOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCoverageTimeseriesOptionalParameters) WithProduct(product string) *GetCommitmentsCoverageTimeseriesOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsCoverageTimeseriesOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsCoverageTimeseriesOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -1928,7 +1980,7 @@ func (r *GetCommitmentsCoverageTimeseriesOptionalParameters) WithFilterBy(filter
 
 // GetCommitmentsCoverageTimeseries Get commitments coverage (timeseries).
 // Get timeseries coverage metrics for cloud commitment programs, broken down by coverage type for both hours and cost. AWS and Azure report Reserved Instances, Savings Plans, On-Demand, and Spot. GCP reports Flex Committed Use Discounts and On-Demand.
-func (a *CloudCostManagementApi) GetCommitmentsCoverageTimeseries(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsCoverageTimeseriesOptionalParameters) (CommitmentsCoverageTimeseriesResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsCoverageTimeseries(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsCoverageTimeseriesOptionalParameters) (CommitmentsCoverageTimeseriesResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -1963,9 +2015,14 @@ func (a *CloudCostManagementApi) GetCommitmentsCoverageTimeseries(ctx _context.C
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -2029,13 +2086,27 @@ func (a *CloudCostManagementApi) GetCommitmentsCoverageTimeseries(ctx _context.C
 
 // GetCommitmentsOnDemandHotspotsScalarOptionalParameters holds optional parameters for GetCommitmentsOnDemandHotspotsScalar.
 type GetCommitmentsOnDemandHotspotsScalarOptionalParameters struct {
-	FilterBy *string
+	Product      *string
+	ProductScope *CommitmentsProductScope
+	FilterBy     *string
 }
 
 // NewGetCommitmentsOnDemandHotspotsScalarOptionalParameters creates an empty struct for parameters.
 func NewGetCommitmentsOnDemandHotspotsScalarOptionalParameters() *GetCommitmentsOnDemandHotspotsScalarOptionalParameters {
 	this := GetCommitmentsOnDemandHotspotsScalarOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsOnDemandHotspotsScalarOptionalParameters) WithProduct(product string) *GetCommitmentsOnDemandHotspotsScalarOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsOnDemandHotspotsScalarOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsOnDemandHotspotsScalarOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -2046,7 +2117,7 @@ func (r *GetCommitmentsOnDemandHotspotsScalarOptionalParameters) WithFilterBy(fi
 
 // GetCommitmentsOnDemandHotspotsScalar Get commitments on-demand hot spots (scalar).
 // Get scalar on-demand hot-spots data for cloud commitment programs, showing per-dimension breakdowns of on-demand spending with coverage metrics and potential savings.
-func (a *CloudCostManagementApi) GetCommitmentsOnDemandHotspotsScalar(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsOnDemandHotspotsScalarOptionalParameters) (CommitmentsOnDemandHotspotsScalarResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsOnDemandHotspotsScalar(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsOnDemandHotspotsScalarOptionalParameters) (CommitmentsOnDemandHotspotsScalarResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2081,9 +2152,14 @@ func (a *CloudCostManagementApi) GetCommitmentsOnDemandHotspotsScalar(ctx _conte
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -2147,13 +2223,27 @@ func (a *CloudCostManagementApi) GetCommitmentsOnDemandHotspotsScalar(ctx _conte
 
 // GetCommitmentsSavingsScalarOptionalParameters holds optional parameters for GetCommitmentsSavingsScalar.
 type GetCommitmentsSavingsScalarOptionalParameters struct {
-	FilterBy *string
+	Product      *string
+	ProductScope *CommitmentsProductScope
+	FilterBy     *string
 }
 
 // NewGetCommitmentsSavingsScalarOptionalParameters creates an empty struct for parameters.
 func NewGetCommitmentsSavingsScalarOptionalParameters() *GetCommitmentsSavingsScalarOptionalParameters {
 	this := GetCommitmentsSavingsScalarOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsSavingsScalarOptionalParameters) WithProduct(product string) *GetCommitmentsSavingsScalarOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsSavingsScalarOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsSavingsScalarOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -2164,7 +2254,7 @@ func (r *GetCommitmentsSavingsScalarOptionalParameters) WithFilterBy(filterBy st
 
 // GetCommitmentsSavingsScalar Get commitments savings (scalar).
 // Get scalar savings metrics for cloud commitment programs, including realized savings and effective savings rate.
-func (a *CloudCostManagementApi) GetCommitmentsSavingsScalar(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsSavingsScalarOptionalParameters) (CommitmentsSavingsScalarResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsSavingsScalar(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsSavingsScalarOptionalParameters) (CommitmentsSavingsScalarResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2199,9 +2289,14 @@ func (a *CloudCostManagementApi) GetCommitmentsSavingsScalar(ctx _context.Contex
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -2265,13 +2360,27 @@ func (a *CloudCostManagementApi) GetCommitmentsSavingsScalar(ctx _context.Contex
 
 // GetCommitmentsSavingsTimeseriesOptionalParameters holds optional parameters for GetCommitmentsSavingsTimeseries.
 type GetCommitmentsSavingsTimeseriesOptionalParameters struct {
-	FilterBy *string
+	Product      *string
+	ProductScope *CommitmentsProductScope
+	FilterBy     *string
 }
 
 // NewGetCommitmentsSavingsTimeseriesOptionalParameters creates an empty struct for parameters.
 func NewGetCommitmentsSavingsTimeseriesOptionalParameters() *GetCommitmentsSavingsTimeseriesOptionalParameters {
 	this := GetCommitmentsSavingsTimeseriesOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsSavingsTimeseriesOptionalParameters) WithProduct(product string) *GetCommitmentsSavingsTimeseriesOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsSavingsTimeseriesOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsSavingsTimeseriesOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -2282,7 +2391,7 @@ func (r *GetCommitmentsSavingsTimeseriesOptionalParameters) WithFilterBy(filterB
 
 // GetCommitmentsSavingsTimeseries Get commitments savings (timeseries).
 // Get timeseries savings metrics for cloud commitment programs, including actual cost, on-demand equivalent cost, realized savings, and effective savings rate over time.
-func (a *CloudCostManagementApi) GetCommitmentsSavingsTimeseries(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsSavingsTimeseriesOptionalParameters) (CommitmentsSavingsTimeseriesResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsSavingsTimeseries(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsSavingsTimeseriesOptionalParameters) (CommitmentsSavingsTimeseriesResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2317,9 +2426,14 @@ func (a *CloudCostManagementApi) GetCommitmentsSavingsTimeseries(ctx _context.Co
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -2383,6 +2497,8 @@ func (a *CloudCostManagementApi) GetCommitmentsSavingsTimeseries(ctx _context.Co
 
 // GetCommitmentsUtilizationScalarOptionalParameters holds optional parameters for GetCommitmentsUtilizationScalar.
 type GetCommitmentsUtilizationScalarOptionalParameters struct {
+	Product        *string
+	ProductScope   *CommitmentsProductScope
 	FilterBy       *string
 	CommitmentType *CommitmentsCommitmentType
 }
@@ -2391,6 +2507,18 @@ type GetCommitmentsUtilizationScalarOptionalParameters struct {
 func NewGetCommitmentsUtilizationScalarOptionalParameters() *GetCommitmentsUtilizationScalarOptionalParameters {
 	this := GetCommitmentsUtilizationScalarOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsUtilizationScalarOptionalParameters) WithProduct(product string) *GetCommitmentsUtilizationScalarOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsUtilizationScalarOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsUtilizationScalarOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -2407,7 +2535,7 @@ func (r *GetCommitmentsUtilizationScalarOptionalParameters) WithCommitmentType(c
 
 // GetCommitmentsUtilizationScalar Get commitments utilization (scalar).
 // Get scalar utilization metrics for cloud commitment programs, including utilization percentage and unused cost.
-func (a *CloudCostManagementApi) GetCommitmentsUtilizationScalar(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsUtilizationScalarOptionalParameters) (CommitmentsUtilizationScalarResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsUtilizationScalar(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsUtilizationScalarOptionalParameters) (CommitmentsUtilizationScalarResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2442,9 +2570,14 @@ func (a *CloudCostManagementApi) GetCommitmentsUtilizationScalar(ctx _context.Co
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}
@@ -2511,6 +2644,8 @@ func (a *CloudCostManagementApi) GetCommitmentsUtilizationScalar(ctx _context.Co
 
 // GetCommitmentsUtilizationTimeseriesOptionalParameters holds optional parameters for GetCommitmentsUtilizationTimeseries.
 type GetCommitmentsUtilizationTimeseriesOptionalParameters struct {
+	Product        *string
+	ProductScope   *CommitmentsProductScope
 	FilterBy       *string
 	CommitmentType *CommitmentsCommitmentType
 }
@@ -2519,6 +2654,18 @@ type GetCommitmentsUtilizationTimeseriesOptionalParameters struct {
 func NewGetCommitmentsUtilizationTimeseriesOptionalParameters() *GetCommitmentsUtilizationTimeseriesOptionalParameters {
 	this := GetCommitmentsUtilizationTimeseriesOptionalParameters{}
 	return &this
+}
+
+// WithProduct sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsUtilizationTimeseriesOptionalParameters) WithProduct(product string) *GetCommitmentsUtilizationTimeseriesOptionalParameters {
+	r.Product = &product
+	return r
+}
+
+// WithProductScope sets the corresponding parameter name and returns the struct.
+func (r *GetCommitmentsUtilizationTimeseriesOptionalParameters) WithProductScope(productScope CommitmentsProductScope) *GetCommitmentsUtilizationTimeseriesOptionalParameters {
+	r.ProductScope = &productScope
+	return r
 }
 
 // WithFilterBy sets the corresponding parameter name and returns the struct.
@@ -2535,7 +2682,7 @@ func (r *GetCommitmentsUtilizationTimeseriesOptionalParameters) WithCommitmentTy
 
 // GetCommitmentsUtilizationTimeseries Get commitments utilization (timeseries).
 // Get timeseries utilization metrics for cloud commitment programs, including used and unused cost series over time.
-func (a *CloudCostManagementApi) GetCommitmentsUtilizationTimeseries(ctx _context.Context, provider CommitmentsProvider, product string, start int64, end int64, o ...GetCommitmentsUtilizationTimeseriesOptionalParameters) (CommitmentsUtilizationTimeseriesResponse, *_nethttp.Response, error) {
+func (a *CloudCostManagementApi) GetCommitmentsUtilizationTimeseries(ctx _context.Context, provider CommitmentsProvider, start int64, end int64, o ...GetCommitmentsUtilizationTimeseriesOptionalParameters) (CommitmentsUtilizationTimeseriesResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
 		localVarPostBody    interface{}
@@ -2570,9 +2717,14 @@ func (a *CloudCostManagementApi) GetCommitmentsUtilizationTimeseries(ctx _contex
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
 	localVarQueryParams.Add("provider", datadog.ParameterToString(provider, ""))
-	localVarQueryParams.Add("product", datadog.ParameterToString(product, ""))
 	localVarQueryParams.Add("start", datadog.ParameterToString(start, ""))
 	localVarQueryParams.Add("end", datadog.ParameterToString(end, ""))
+	if optionalParams.Product != nil {
+		localVarQueryParams.Add("product", datadog.ParameterToString(*optionalParams.Product, ""))
+	}
+	if optionalParams.ProductScope != nil {
+		localVarQueryParams.Add("productScope", datadog.ParameterToString(*optionalParams.ProductScope, ""))
+	}
 	if optionalParams.FilterBy != nil {
 		localVarQueryParams.Add("filterBy", datadog.ParameterToString(*optionalParams.FilterBy, ""))
 	}

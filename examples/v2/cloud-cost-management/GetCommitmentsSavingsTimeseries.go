@@ -19,7 +19,7 @@ func main() {
 	configuration.SetUnstableOperationEnabled("v2.GetCommitmentsSavingsTimeseries", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewCloudCostManagementApi(apiClient)
-	resp, r, err := api.GetCommitmentsSavingsTimeseries(ctx, datadogV2.COMMITMENTSPROVIDER_AWS, "product", 9223372036854775807, 9223372036854775807, *datadogV2.NewGetCommitmentsSavingsTimeseriesOptionalParameters())
+	resp, r, err := api.GetCommitmentsSavingsTimeseries(ctx, datadogV2.COMMITMENTSPROVIDER_AWS, 9223372036854775807, 9223372036854775807, *datadogV2.NewGetCommitmentsSavingsTimeseriesOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `CloudCostManagementApi.GetCommitmentsSavingsTimeseries`: %v\n", err)

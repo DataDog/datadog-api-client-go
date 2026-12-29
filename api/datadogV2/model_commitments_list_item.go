@@ -10,12 +10,14 @@ import (
 
 // CommitmentsListItem - A commitment item, which varies based on the provider, product, and commitment type.
 type CommitmentsListItem struct {
-	CommitmentsAwsEC2RICommitment         *CommitmentsAwsEC2RICommitment
-	CommitmentsAwsRDSRICommitment         *CommitmentsAwsRDSRICommitment
-	CommitmentsAwsElasticacheRICommitment *CommitmentsAwsElasticacheRICommitment
-	CommitmentsAwsSPCommitment            *CommitmentsAwsSPCommitment
-	CommitmentsAzureVMRICommitment        *CommitmentsAzureVMRICommitment
-	CommitmentsAzureComputeSPCommitment   *CommitmentsAzureComputeSPCommitment
+	CommitmentsAwsEC2RICommitment             *CommitmentsAwsEC2RICommitment
+	CommitmentsAwsRDSRICommitment             *CommitmentsAwsRDSRICommitment
+	CommitmentsAwsElasticacheRICommitment     *CommitmentsAwsElasticacheRICommitment
+	CommitmentsAwsSPCommitment                *CommitmentsAwsSPCommitment
+	CommitmentsAzureVMRICommitment            *CommitmentsAzureVMRICommitment
+	CommitmentsAzureComputeSPCommitment       *CommitmentsAzureComputeSPCommitment
+	CommitmentsAzurePrePurchasePlanCommitment *CommitmentsAzurePrePurchasePlanCommitment
+	CommitmentsGcpFlexCUDCommitment           *CommitmentsGcpFlexCUDCommitment
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -49,6 +51,16 @@ func CommitmentsAzureVMRICommitmentAsCommitmentsListItem(v *CommitmentsAzureVMRI
 // CommitmentsAzureComputeSPCommitmentAsCommitmentsListItem is a convenience function that returns CommitmentsAzureComputeSPCommitment wrapped in CommitmentsListItem.
 func CommitmentsAzureComputeSPCommitmentAsCommitmentsListItem(v *CommitmentsAzureComputeSPCommitment) CommitmentsListItem {
 	return CommitmentsListItem{CommitmentsAzureComputeSPCommitment: v}
+}
+
+// CommitmentsAzurePrePurchasePlanCommitmentAsCommitmentsListItem is a convenience function that returns CommitmentsAzurePrePurchasePlanCommitment wrapped in CommitmentsListItem.
+func CommitmentsAzurePrePurchasePlanCommitmentAsCommitmentsListItem(v *CommitmentsAzurePrePurchasePlanCommitment) CommitmentsListItem {
+	return CommitmentsListItem{CommitmentsAzurePrePurchasePlanCommitment: v}
+}
+
+// CommitmentsGcpFlexCUDCommitmentAsCommitmentsListItem is a convenience function that returns CommitmentsGcpFlexCUDCommitment wrapped in CommitmentsListItem.
+func CommitmentsGcpFlexCUDCommitmentAsCommitmentsListItem(v *CommitmentsGcpFlexCUDCommitment) CommitmentsListItem {
+	return CommitmentsListItem{CommitmentsGcpFlexCUDCommitment: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -157,6 +169,40 @@ func (obj *CommitmentsListItem) UnmarshalJSON(data []byte) error {
 		obj.CommitmentsAzureComputeSPCommitment = nil
 	}
 
+	// try to unmarshal data into CommitmentsAzurePrePurchasePlanCommitment
+	err = datadog.Unmarshal(data, &obj.CommitmentsAzurePrePurchasePlanCommitment)
+	if err == nil {
+		if obj.CommitmentsAzurePrePurchasePlanCommitment != nil && obj.CommitmentsAzurePrePurchasePlanCommitment.UnparsedObject == nil {
+			jsonCommitmentsAzurePrePurchasePlanCommitment, _ := datadog.Marshal(obj.CommitmentsAzurePrePurchasePlanCommitment)
+			if string(jsonCommitmentsAzurePrePurchasePlanCommitment) == "{}" { // empty struct
+				obj.CommitmentsAzurePrePurchasePlanCommitment = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.CommitmentsAzurePrePurchasePlanCommitment = nil
+		}
+	} else {
+		obj.CommitmentsAzurePrePurchasePlanCommitment = nil
+	}
+
+	// try to unmarshal data into CommitmentsGcpFlexCUDCommitment
+	err = datadog.Unmarshal(data, &obj.CommitmentsGcpFlexCUDCommitment)
+	if err == nil {
+		if obj.CommitmentsGcpFlexCUDCommitment != nil && obj.CommitmentsGcpFlexCUDCommitment.UnparsedObject == nil {
+			jsonCommitmentsGcpFlexCUDCommitment, _ := datadog.Marshal(obj.CommitmentsGcpFlexCUDCommitment)
+			if string(jsonCommitmentsGcpFlexCUDCommitment) == "{}" { // empty struct
+				obj.CommitmentsGcpFlexCUDCommitment = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.CommitmentsGcpFlexCUDCommitment = nil
+		}
+	} else {
+		obj.CommitmentsGcpFlexCUDCommitment = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.CommitmentsAwsEC2RICommitment = nil
@@ -165,6 +211,8 @@ func (obj *CommitmentsListItem) UnmarshalJSON(data []byte) error {
 		obj.CommitmentsAwsSPCommitment = nil
 		obj.CommitmentsAzureVMRICommitment = nil
 		obj.CommitmentsAzureComputeSPCommitment = nil
+		obj.CommitmentsAzurePrePurchasePlanCommitment = nil
+		obj.CommitmentsGcpFlexCUDCommitment = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -194,6 +242,14 @@ func (obj CommitmentsListItem) MarshalJSON() ([]byte, error) {
 
 	if obj.CommitmentsAzureComputeSPCommitment != nil {
 		return datadog.Marshal(&obj.CommitmentsAzureComputeSPCommitment)
+	}
+
+	if obj.CommitmentsAzurePrePurchasePlanCommitment != nil {
+		return datadog.Marshal(&obj.CommitmentsAzurePrePurchasePlanCommitment)
+	}
+
+	if obj.CommitmentsGcpFlexCUDCommitment != nil {
+		return datadog.Marshal(&obj.CommitmentsGcpFlexCUDCommitment)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -226,6 +282,14 @@ func (obj *CommitmentsListItem) GetActualInstance() interface{} {
 
 	if obj.CommitmentsAzureComputeSPCommitment != nil {
 		return obj.CommitmentsAzureComputeSPCommitment
+	}
+
+	if obj.CommitmentsAzurePrePurchasePlanCommitment != nil {
+		return obj.CommitmentsAzurePrePurchasePlanCommitment
+	}
+
+	if obj.CommitmentsGcpFlexCUDCommitment != nil {
+		return obj.CommitmentsGcpFlexCUDCommitment
 	}
 
 	// all schemas are nil

@@ -19,7 +19,7 @@ func main() {
 	configuration.SetUnstableOperationEnabled("v2.GetCommitmentsCoverageScalar", true)
 	apiClient := datadog.NewAPIClient(configuration)
 	api := datadogV2.NewCloudCostManagementApi(apiClient)
-	resp, r, err := api.GetCommitmentsCoverageScalar(ctx, datadogV2.COMMITMENTSPROVIDER_AWS, "product", 9223372036854775807, 9223372036854775807, *datadogV2.NewGetCommitmentsCoverageScalarOptionalParameters())
+	resp, r, err := api.GetCommitmentsCoverageScalar(ctx, datadogV2.COMMITMENTSPROVIDER_AWS, 9223372036854775807, 9223372036854775807, *datadogV2.NewGetCommitmentsCoverageScalarOptionalParameters())
 
 	if err != nil {
 		fmt.Fprintf(os.Stderr, "Error when calling `CloudCostManagementApi.GetCommitmentsCoverageScalar`: %v\n", err)
