@@ -33,8 +33,15 @@ type ExperimentsVariantResultsV2DTODataAttributesMetricsItems struct {
 	Numerator datadog.NullableFloat64 `json:"numerator,omitempty"`
 	// Name of the property used to split this metric result.
 	SubMetricPropertyName *string `json:"sub_metric_property_name,omitempty"`
+	// Read-only. The `pipeline_column_suffix` of the metric SQL model property for this breakout. The breakout's
+	// warehouse column is `aggregation_<AGGREGATION_SUFFIX>_<PROPERTY_SUFFIX>_<VALUE_SUFFIX>`. Absent on rows
+	// without a breakout.
+	SubMetricPropertySuffix *string `json:"sub_metric_property_suffix,omitempty"`
 	// Property value represented by this split metric result.
 	SubMetricPropertyValue *string `json:"sub_metric_property_value,omitempty"`
+	// Read-only. The `pipeline_column_suffix` of the property value for this breakout. Absent on rows without a
+	// breakout.
+	SubMetricValueSuffix *string `json:"sub_metric_value_suffix,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -387,6 +394,34 @@ func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) SetSubMetricP
 	o.SubMetricPropertyName = &v
 }
 
+// GetSubMetricPropertySuffix returns the SubMetricPropertySuffix field value if set, zero value otherwise.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) GetSubMetricPropertySuffix() string {
+	if o == nil || o.SubMetricPropertySuffix == nil {
+		var ret string
+		return ret
+	}
+	return *o.SubMetricPropertySuffix
+}
+
+// GetSubMetricPropertySuffixOk returns a tuple with the SubMetricPropertySuffix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) GetSubMetricPropertySuffixOk() (*string, bool) {
+	if o == nil || o.SubMetricPropertySuffix == nil {
+		return nil, false
+	}
+	return o.SubMetricPropertySuffix, true
+}
+
+// HasSubMetricPropertySuffix returns a boolean if a field has been set.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) HasSubMetricPropertySuffix() bool {
+	return o != nil && o.SubMetricPropertySuffix != nil
+}
+
+// SetSubMetricPropertySuffix gets a reference to the given string and assigns it to the SubMetricPropertySuffix field.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) SetSubMetricPropertySuffix(v string) {
+	o.SubMetricPropertySuffix = &v
+}
+
 // GetSubMetricPropertyValue returns the SubMetricPropertyValue field value if set, zero value otherwise.
 func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) GetSubMetricPropertyValue() string {
 	if o == nil || o.SubMetricPropertyValue == nil {
@@ -413,6 +448,34 @@ func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) HasSubMetricP
 // SetSubMetricPropertyValue gets a reference to the given string and assigns it to the SubMetricPropertyValue field.
 func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) SetSubMetricPropertyValue(v string) {
 	o.SubMetricPropertyValue = &v
+}
+
+// GetSubMetricValueSuffix returns the SubMetricValueSuffix field value if set, zero value otherwise.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) GetSubMetricValueSuffix() string {
+	if o == nil || o.SubMetricValueSuffix == nil {
+		var ret string
+		return ret
+	}
+	return *o.SubMetricValueSuffix
+}
+
+// GetSubMetricValueSuffixOk returns a tuple with the SubMetricValueSuffix field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) GetSubMetricValueSuffixOk() (*string, bool) {
+	if o == nil || o.SubMetricValueSuffix == nil {
+		return nil, false
+	}
+	return o.SubMetricValueSuffix, true
+}
+
+// HasSubMetricValueSuffix returns a boolean if a field has been set.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) HasSubMetricValueSuffix() bool {
+	return o != nil && o.SubMetricValueSuffix != nil
+}
+
+// SetSubMetricValueSuffix gets a reference to the given string and assigns it to the SubMetricValueSuffix field.
+func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) SetSubMetricValueSuffix(v string) {
+	o.SubMetricValueSuffix = &v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -454,8 +517,14 @@ func (o ExperimentsVariantResultsV2DTODataAttributesMetricsItems) MarshalJSON() 
 	if o.SubMetricPropertyName != nil {
 		toSerialize["sub_metric_property_name"] = o.SubMetricPropertyName
 	}
+	if o.SubMetricPropertySuffix != nil {
+		toSerialize["sub_metric_property_suffix"] = o.SubMetricPropertySuffix
+	}
 	if o.SubMetricPropertyValue != nil {
 		toSerialize["sub_metric_property_value"] = o.SubMetricPropertyValue
+	}
+	if o.SubMetricValueSuffix != nil {
+		toSerialize["sub_metric_value_suffix"] = o.SubMetricValueSuffix
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -478,14 +547,16 @@ func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) UnmarshalJSON
 		MetricName                *string                                                                  `json:"metric_name,omitempty"`
 		Numerator                 datadog.NullableFloat64                                                  `json:"numerator,omitempty"`
 		SubMetricPropertyName     *string                                                                  `json:"sub_metric_property_name,omitempty"`
+		SubMetricPropertySuffix   *string                                                                  `json:"sub_metric_property_suffix,omitempty"`
 		SubMetricPropertyValue    *string                                                                  `json:"sub_metric_property_value,omitempty"`
+		SubMetricValueSuffix      *string                                                                  `json:"sub_metric_value_suffix,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"analyses", "assignment_count", "coverage", "coverage_summary", "coverage_unavailable_reason", "denominator", "desired_change", "metric_id", "metric_name", "numerator", "sub_metric_property_name", "sub_metric_property_value"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"analyses", "assignment_count", "coverage", "coverage_summary", "coverage_unavailable_reason", "denominator", "desired_change", "metric_id", "metric_name", "numerator", "sub_metric_property_name", "sub_metric_property_suffix", "sub_metric_property_value", "sub_metric_value_suffix"})
 	} else {
 		return err
 	}
@@ -509,7 +580,9 @@ func (o *ExperimentsVariantResultsV2DTODataAttributesMetricsItems) UnmarshalJSON
 	o.MetricName = all.MetricName
 	o.Numerator = all.Numerator
 	o.SubMetricPropertyName = all.SubMetricPropertyName
+	o.SubMetricPropertySuffix = all.SubMetricPropertySuffix
 	o.SubMetricPropertyValue = all.SubMetricPropertyValue
+	o.SubMetricValueSuffix = all.SubMetricValueSuffix
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

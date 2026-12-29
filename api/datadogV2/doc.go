@@ -759,6 +759,7 @@
 //   - [ExperimentsApi.ListHoldoutExperiments]
 //   - [ExperimentsApi.ListHoldouts]
 //   - [ExperimentsApi.ListMetricCollections]
+//   - [ExperimentsApi.ListMetricSQLModelPropertyValues]
 //   - [ExperimentsApi.ListMetricSQLModels]
 //   - [ExperimentsApi.ListMetrics]
 //   - [ExperimentsApi.ListSubjectTypes]
