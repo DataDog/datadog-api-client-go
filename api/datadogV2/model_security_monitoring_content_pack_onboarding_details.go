@@ -13,9 +13,9 @@ import (
 // SecurityMonitoringContentPackOnboardingDetails Content pack details returned when Cloud SIEM is inactive for the requesting organization.
 type SecurityMonitoringContentPackOnboardingDetails struct {
 	// The installation status of the related integration.
-	IntegrationInstalledStatus *SecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status,omitempty"`
+	IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status,omitempty"`
 	// Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-	LogsSeenFromAnyIndex bool `json:"logs_seen_from_any_index"`
+	LogsSeenFromAnyIndex datadog.NullableBool `json:"logs_seen_from_any_index"`
 	// Type for onboarding content pack details.
 	Type SecurityMonitoringContentPackOnboardingDetailsType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -27,7 +27,7 @@ type SecurityMonitoringContentPackOnboardingDetails struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewSecurityMonitoringContentPackOnboardingDetails(logsSeenFromAnyIndex bool, typeVar SecurityMonitoringContentPackOnboardingDetailsType) *SecurityMonitoringContentPackOnboardingDetails {
+func NewSecurityMonitoringContentPackOnboardingDetails(logsSeenFromAnyIndex datadog.NullableBool, typeVar SecurityMonitoringContentPackOnboardingDetailsType) *SecurityMonitoringContentPackOnboardingDetails {
 	this := SecurityMonitoringContentPackOnboardingDetails{}
 	this.LogsSeenFromAnyIndex = logsSeenFromAnyIndex
 	this.Type = typeVar
@@ -42,55 +42,68 @@ func NewSecurityMonitoringContentPackOnboardingDetailsWithDefaults() *SecurityMo
 	return &this
 }
 
-// GetIntegrationInstalledStatus returns the IntegrationInstalledStatus field value if set, zero value otherwise.
+// GetIntegrationInstalledStatus returns the IntegrationInstalledStatus field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *SecurityMonitoringContentPackOnboardingDetails) GetIntegrationInstalledStatus() SecurityMonitoringContentPackIntegrationStatus {
-	if o == nil || o.IntegrationInstalledStatus == nil {
+	if o == nil || o.IntegrationInstalledStatus.Get() == nil {
 		var ret SecurityMonitoringContentPackIntegrationStatus
 		return ret
 	}
-	return *o.IntegrationInstalledStatus
+	return *o.IntegrationInstalledStatus.Get()
 }
 
 // GetIntegrationInstalledStatusOk returns a tuple with the IntegrationInstalledStatus field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackOnboardingDetails) GetIntegrationInstalledStatusOk() (*SecurityMonitoringContentPackIntegrationStatus, bool) {
-	if o == nil || o.IntegrationInstalledStatus == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.IntegrationInstalledStatus, true
+	return o.IntegrationInstalledStatus.Get(), o.IntegrationInstalledStatus.IsSet()
 }
 
 // HasIntegrationInstalledStatus returns a boolean if a field has been set.
 func (o *SecurityMonitoringContentPackOnboardingDetails) HasIntegrationInstalledStatus() bool {
-	return o != nil && o.IntegrationInstalledStatus != nil
+	return o != nil && o.IntegrationInstalledStatus.IsSet()
 }
 
-// SetIntegrationInstalledStatus gets a reference to the given SecurityMonitoringContentPackIntegrationStatus and assigns it to the IntegrationInstalledStatus field.
+// SetIntegrationInstalledStatus gets a reference to the given NullableSecurityMonitoringContentPackIntegrationStatus and assigns it to the IntegrationInstalledStatus field.
 func (o *SecurityMonitoringContentPackOnboardingDetails) SetIntegrationInstalledStatus(v SecurityMonitoringContentPackIntegrationStatus) {
-	o.IntegrationInstalledStatus = &v
+	o.IntegrationInstalledStatus.Set(&v)
+}
+
+// SetIntegrationInstalledStatusNil sets the value for IntegrationInstalledStatus to be an explicit nil.
+func (o *SecurityMonitoringContentPackOnboardingDetails) SetIntegrationInstalledStatusNil() {
+	o.IntegrationInstalledStatus.Set(nil)
+}
+
+// UnsetIntegrationInstalledStatus ensures that no value is present for IntegrationInstalledStatus, not even an explicit nil.
+func (o *SecurityMonitoringContentPackOnboardingDetails) UnsetIntegrationInstalledStatus() {
+	o.IntegrationInstalledStatus.Unset()
 }
 
 // GetLogsSeenFromAnyIndex returns the LogsSeenFromAnyIndex field value.
+// If the value is explicit nil, the zero value for bool will be returned.
 func (o *SecurityMonitoringContentPackOnboardingDetails) GetLogsSeenFromAnyIndex() bool {
-	if o == nil {
+	if o == nil || o.LogsSeenFromAnyIndex.Get() == nil {
 		var ret bool
 		return ret
 	}
-	return o.LogsSeenFromAnyIndex
+	return *o.LogsSeenFromAnyIndex.Get()
 }
 
 // GetLogsSeenFromAnyIndexOk returns a tuple with the LogsSeenFromAnyIndex field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackOnboardingDetails) GetLogsSeenFromAnyIndexOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.LogsSeenFromAnyIndex, true
+	return o.LogsSeenFromAnyIndex.Get(), o.LogsSeenFromAnyIndex.IsSet()
 }
 
 // SetLogsSeenFromAnyIndex sets field value.
 func (o *SecurityMonitoringContentPackOnboardingDetails) SetLogsSeenFromAnyIndex(v bool) {
-	o.LogsSeenFromAnyIndex = v
+	o.LogsSeenFromAnyIndex.Set(&v)
 }
 
 // GetType returns the Type field value.
@@ -122,10 +135,10 @@ func (o SecurityMonitoringContentPackOnboardingDetails) MarshalJSON() ([]byte, e
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
-	if o.IntegrationInstalledStatus != nil {
-		toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus
+	if o.IntegrationInstalledStatus.IsSet() {
+		toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus.Get()
 	}
-	toSerialize["logs_seen_from_any_index"] = o.LogsSeenFromAnyIndex
+	toSerialize["logs_seen_from_any_index"] = o.LogsSeenFromAnyIndex.Get()
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -137,14 +150,14 @@ func (o SecurityMonitoringContentPackOnboardingDetails) MarshalJSON() ([]byte, e
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityMonitoringContentPackOnboardingDetails) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		IntegrationInstalledStatus *SecurityMonitoringContentPackIntegrationStatus     `json:"integration_installed_status,omitempty"`
-		LogsSeenFromAnyIndex       *bool                                               `json:"logs_seen_from_any_index"`
-		Type                       *SecurityMonitoringContentPackOnboardingDetailsType `json:"type"`
+		IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status,omitempty"`
+		LogsSeenFromAnyIndex       datadog.NullableBool                                   `json:"logs_seen_from_any_index"`
+		Type                       *SecurityMonitoringContentPackOnboardingDetailsType    `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
-	if all.LogsSeenFromAnyIndex == nil {
+	if !all.LogsSeenFromAnyIndex.IsSet() {
 		return fmt.Errorf("required field logs_seen_from_any_index missing")
 	}
 	if all.Type == nil {
@@ -158,12 +171,12 @@ func (o *SecurityMonitoringContentPackOnboardingDetails) UnmarshalJSON(bytes []b
 	}
 
 	hasInvalidField := false
-	if all.IntegrationInstalledStatus != nil && !all.IntegrationInstalledStatus.IsValid() {
+	if all.IntegrationInstalledStatus.Get() != nil && !all.IntegrationInstalledStatus.Get().IsValid() {
 		hasInvalidField = true
 	} else {
 		o.IntegrationInstalledStatus = all.IntegrationInstalledStatus
 	}
-	o.LogsSeenFromAnyIndex = *all.LogsSeenFromAnyIndex
+	o.LogsSeenFromAnyIndex = all.LogsSeenFromAnyIndex
 	if !all.Type.IsValid() {
 		hasInvalidField = true
 	} else {

@@ -15,14 +15,14 @@ type SecurityMonitoringContentPackLogsDetails struct {
 	// The activation status of a content pack.
 	CpActivation SecurityMonitoringContentPackActivation `json:"cp_activation"`
 	// Timestamp bucket indicating when logs were last collected.
-	DataLastSeen SecurityMonitoringContentPackTimestampBucket `json:"data_last_seen"`
+	DataLastSeen NullableSecurityMonitoringContentPackTimestampBucket `json:"data_last_seen"`
 	// Whether filters (Security Filters or Index Query depending on the pricing model) are
 	// present and correctly configured to route logs into Cloud SIEM.
 	FiltersConfigured bool `json:"filters_configured"`
 	// The installation status of the related integration.
-	IntegrationInstalledStatus SecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
+	IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
 	// Whether logs for this content pack have been seen in any Datadog index in the last 72 hours.
-	LogsSeenFromAnyIndex bool `json:"logs_seen_from_any_index"`
+	LogsSeenFromAnyIndex datadog.NullableBool `json:"logs_seen_from_any_index"`
 	// Whether the Cloud SIEM index configuration is incorrect (only applies to certain pricing models).
 	SiemIndexIncorrect bool `json:"siem_index_incorrect"`
 	// The filtered data type.
@@ -36,7 +36,7 @@ type SecurityMonitoringContentPackLogsDetails struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewSecurityMonitoringContentPackLogsDetails(cpActivation SecurityMonitoringContentPackActivation, dataLastSeen SecurityMonitoringContentPackTimestampBucket, filtersConfigured bool, integrationInstalledStatus SecurityMonitoringContentPackIntegrationStatus, logsSeenFromAnyIndex bool, siemIndexIncorrect bool, typeVar SecurityFilterFilteredDataType) *SecurityMonitoringContentPackLogsDetails {
+func NewSecurityMonitoringContentPackLogsDetails(cpActivation SecurityMonitoringContentPackActivation, dataLastSeen NullableSecurityMonitoringContentPackTimestampBucket, filtersConfigured bool, integrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus, logsSeenFromAnyIndex datadog.NullableBool, siemIndexIncorrect bool, typeVar SecurityFilterFilteredDataType) *SecurityMonitoringContentPackLogsDetails {
 	this := SecurityMonitoringContentPackLogsDetails{}
 	this.CpActivation = cpActivation
 	this.DataLastSeen = dataLastSeen
@@ -80,26 +80,28 @@ func (o *SecurityMonitoringContentPackLogsDetails) SetCpActivation(v SecurityMon
 }
 
 // GetDataLastSeen returns the DataLastSeen field value.
+// If the value is explicit nil, the zero value for SecurityMonitoringContentPackTimestampBucket will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetDataLastSeen() SecurityMonitoringContentPackTimestampBucket {
-	if o == nil {
+	if o == nil || o.DataLastSeen.Get() == nil {
 		var ret SecurityMonitoringContentPackTimestampBucket
 		return ret
 	}
-	return o.DataLastSeen
+	return *o.DataLastSeen.Get()
 }
 
 // GetDataLastSeenOk returns a tuple with the DataLastSeen field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetDataLastSeenOk() (*SecurityMonitoringContentPackTimestampBucket, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DataLastSeen, true
+	return o.DataLastSeen.Get(), o.DataLastSeen.IsSet()
 }
 
 // SetDataLastSeen sets field value.
 func (o *SecurityMonitoringContentPackLogsDetails) SetDataLastSeen(v SecurityMonitoringContentPackTimestampBucket) {
-	o.DataLastSeen = v
+	o.DataLastSeen.Set(&v)
 }
 
 // GetFiltersConfigured returns the FiltersConfigured field value.
@@ -126,49 +128,53 @@ func (o *SecurityMonitoringContentPackLogsDetails) SetFiltersConfigured(v bool) 
 }
 
 // GetIntegrationInstalledStatus returns the IntegrationInstalledStatus field value.
+// If the value is explicit nil, the zero value for SecurityMonitoringContentPackIntegrationStatus will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetIntegrationInstalledStatus() SecurityMonitoringContentPackIntegrationStatus {
-	if o == nil {
+	if o == nil || o.IntegrationInstalledStatus.Get() == nil {
 		var ret SecurityMonitoringContentPackIntegrationStatus
 		return ret
 	}
-	return o.IntegrationInstalledStatus
+	return *o.IntegrationInstalledStatus.Get()
 }
 
 // GetIntegrationInstalledStatusOk returns a tuple with the IntegrationInstalledStatus field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetIntegrationInstalledStatusOk() (*SecurityMonitoringContentPackIntegrationStatus, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.IntegrationInstalledStatus, true
+	return o.IntegrationInstalledStatus.Get(), o.IntegrationInstalledStatus.IsSet()
 }
 
 // SetIntegrationInstalledStatus sets field value.
 func (o *SecurityMonitoringContentPackLogsDetails) SetIntegrationInstalledStatus(v SecurityMonitoringContentPackIntegrationStatus) {
-	o.IntegrationInstalledStatus = v
+	o.IntegrationInstalledStatus.Set(&v)
 }
 
 // GetLogsSeenFromAnyIndex returns the LogsSeenFromAnyIndex field value.
+// If the value is explicit nil, the zero value for bool will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetLogsSeenFromAnyIndex() bool {
-	if o == nil {
+	if o == nil || o.LogsSeenFromAnyIndex.Get() == nil {
 		var ret bool
 		return ret
 	}
-	return o.LogsSeenFromAnyIndex
+	return *o.LogsSeenFromAnyIndex.Get()
 }
 
 // GetLogsSeenFromAnyIndexOk returns a tuple with the LogsSeenFromAnyIndex field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackLogsDetails) GetLogsSeenFromAnyIndexOk() (*bool, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.LogsSeenFromAnyIndex, true
+	return o.LogsSeenFromAnyIndex.Get(), o.LogsSeenFromAnyIndex.IsSet()
 }
 
 // SetLogsSeenFromAnyIndex sets field value.
 func (o *SecurityMonitoringContentPackLogsDetails) SetLogsSeenFromAnyIndex(v bool) {
-	o.LogsSeenFromAnyIndex = v
+	o.LogsSeenFromAnyIndex.Set(&v)
 }
 
 // GetSiemIndexIncorrect returns the SiemIndexIncorrect field value.
@@ -224,10 +230,10 @@ func (o SecurityMonitoringContentPackLogsDetails) MarshalJSON() ([]byte, error) 
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["cp_activation"] = o.CpActivation
-	toSerialize["data_last_seen"] = o.DataLastSeen
+	toSerialize["data_last_seen"] = o.DataLastSeen.Get()
 	toSerialize["filters_configured"] = o.FiltersConfigured
-	toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus
-	toSerialize["logs_seen_from_any_index"] = o.LogsSeenFromAnyIndex
+	toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus.Get()
+	toSerialize["logs_seen_from_any_index"] = o.LogsSeenFromAnyIndex.Get()
 	toSerialize["siem_index_incorrect"] = o.SiemIndexIncorrect
 	toSerialize["type"] = o.Type
 
@@ -240,13 +246,13 @@ func (o SecurityMonitoringContentPackLogsDetails) MarshalJSON() ([]byte, error) 
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityMonitoringContentPackLogsDetails) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CpActivation               *SecurityMonitoringContentPackActivation        `json:"cp_activation"`
-		DataLastSeen               *SecurityMonitoringContentPackTimestampBucket   `json:"data_last_seen"`
-		FiltersConfigured          *bool                                           `json:"filters_configured"`
-		IntegrationInstalledStatus *SecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
-		LogsSeenFromAnyIndex       *bool                                           `json:"logs_seen_from_any_index"`
-		SiemIndexIncorrect         *bool                                           `json:"siem_index_incorrect"`
-		Type                       *SecurityFilterFilteredDataType                 `json:"type"`
+		CpActivation               *SecurityMonitoringContentPackActivation               `json:"cp_activation"`
+		DataLastSeen               NullableSecurityMonitoringContentPackTimestampBucket   `json:"data_last_seen"`
+		FiltersConfigured          *bool                                                  `json:"filters_configured"`
+		IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
+		LogsSeenFromAnyIndex       datadog.NullableBool                                   `json:"logs_seen_from_any_index"`
+		SiemIndexIncorrect         *bool                                                  `json:"siem_index_incorrect"`
+		Type                       *SecurityFilterFilteredDataType                        `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -254,16 +260,16 @@ func (o *SecurityMonitoringContentPackLogsDetails) UnmarshalJSON(bytes []byte) (
 	if all.CpActivation == nil {
 		return fmt.Errorf("required field cp_activation missing")
 	}
-	if all.DataLastSeen == nil {
+	if !all.DataLastSeen.IsSet() {
 		return fmt.Errorf("required field data_last_seen missing")
 	}
 	if all.FiltersConfigured == nil {
 		return fmt.Errorf("required field filters_configured missing")
 	}
-	if all.IntegrationInstalledStatus == nil {
+	if !all.IntegrationInstalledStatus.IsSet() {
 		return fmt.Errorf("required field integration_installed_status missing")
 	}
-	if all.LogsSeenFromAnyIndex == nil {
+	if !all.LogsSeenFromAnyIndex.IsSet() {
 		return fmt.Errorf("required field logs_seen_from_any_index missing")
 	}
 	if all.SiemIndexIncorrect == nil {
@@ -285,18 +291,18 @@ func (o *SecurityMonitoringContentPackLogsDetails) UnmarshalJSON(bytes []byte) (
 	} else {
 		o.CpActivation = *all.CpActivation
 	}
-	if !all.DataLastSeen.IsValid() {
+	if all.DataLastSeen.Get() != nil && !all.DataLastSeen.Get().IsValid() {
 		hasInvalidField = true
 	} else {
-		o.DataLastSeen = *all.DataLastSeen
+		o.DataLastSeen = all.DataLastSeen
 	}
 	o.FiltersConfigured = *all.FiltersConfigured
-	if !all.IntegrationInstalledStatus.IsValid() {
+	if all.IntegrationInstalledStatus.Get() != nil && !all.IntegrationInstalledStatus.Get().IsValid() {
 		hasInvalidField = true
 	} else {
-		o.IntegrationInstalledStatus = *all.IntegrationInstalledStatus
+		o.IntegrationInstalledStatus = all.IntegrationInstalledStatus
 	}
-	o.LogsSeenFromAnyIndex = *all.LogsSeenFromAnyIndex
+	o.LogsSeenFromAnyIndex = all.LogsSeenFromAnyIndex
 	o.SiemIndexIncorrect = *all.SiemIndexIncorrect
 	if !all.Type.IsValid() {
 		hasInvalidField = true

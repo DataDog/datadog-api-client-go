@@ -22,6 +22,7 @@ const (
 	SECURITYMONITORINGCONTENTPACKSTATUS_WARNING        SecurityMonitoringContentPackStatus = "warning"
 	SECURITYMONITORINGCONTENTPACKSTATUS_BROKEN         SecurityMonitoringContentPackStatus = "broken"
 	SECURITYMONITORINGCONTENTPACKSTATUS_NOT_CONFIGURED SecurityMonitoringContentPackStatus = "not_configured"
+	SECURITYMONITORINGCONTENTPACKSTATUS_UNRESOLVED     SecurityMonitoringContentPackStatus = "unresolved"
 )
 
 var allowedSecurityMonitoringContentPackStatusEnumValues = []SecurityMonitoringContentPackStatus{
@@ -32,6 +33,7 @@ var allowedSecurityMonitoringContentPackStatusEnumValues = []SecurityMonitoringC
 	SECURITYMONITORINGCONTENTPACKSTATUS_WARNING,
 	SECURITYMONITORINGCONTENTPACKSTATUS_BROKEN,
 	SECURITYMONITORINGCONTENTPACKSTATUS_NOT_CONFIGURED,
+	SECURITYMONITORINGCONTENTPACKSTATUS_UNRESOLVED,
 }
 
 // GetAllowedValues reeturns the list of possible values.

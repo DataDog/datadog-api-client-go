@@ -15,9 +15,9 @@ type SecurityMonitoringContentPackThreatIntelDetails struct {
 	// The activation status of a content pack.
 	CpActivation SecurityMonitoringContentPackActivation `json:"cp_activation"`
 	// Timestamp bucket indicating when logs were last collected.
-	DataLastSeen SecurityMonitoringContentPackTimestampBucket `json:"data_last_seen"`
+	DataLastSeen NullableSecurityMonitoringContentPackTimestampBucket `json:"data_last_seen"`
 	// The installation status of the related integration.
-	IntegrationInstalledStatus SecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
+	IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
 	// Type for threat intelligence content pack details.
 	Type SecurityMonitoringContentPackThreatIntelDetailsType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -29,7 +29,7 @@ type SecurityMonitoringContentPackThreatIntelDetails struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewSecurityMonitoringContentPackThreatIntelDetails(cpActivation SecurityMonitoringContentPackActivation, dataLastSeen SecurityMonitoringContentPackTimestampBucket, integrationInstalledStatus SecurityMonitoringContentPackIntegrationStatus, typeVar SecurityMonitoringContentPackThreatIntelDetailsType) *SecurityMonitoringContentPackThreatIntelDetails {
+func NewSecurityMonitoringContentPackThreatIntelDetails(cpActivation SecurityMonitoringContentPackActivation, dataLastSeen NullableSecurityMonitoringContentPackTimestampBucket, integrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus, typeVar SecurityMonitoringContentPackThreatIntelDetailsType) *SecurityMonitoringContentPackThreatIntelDetails {
 	this := SecurityMonitoringContentPackThreatIntelDetails{}
 	this.CpActivation = cpActivation
 	this.DataLastSeen = dataLastSeen
@@ -70,49 +70,53 @@ func (o *SecurityMonitoringContentPackThreatIntelDetails) SetCpActivation(v Secu
 }
 
 // GetDataLastSeen returns the DataLastSeen field value.
+// If the value is explicit nil, the zero value for SecurityMonitoringContentPackTimestampBucket will be returned.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) GetDataLastSeen() SecurityMonitoringContentPackTimestampBucket {
-	if o == nil {
+	if o == nil || o.DataLastSeen.Get() == nil {
 		var ret SecurityMonitoringContentPackTimestampBucket
 		return ret
 	}
-	return o.DataLastSeen
+	return *o.DataLastSeen.Get()
 }
 
 // GetDataLastSeenOk returns a tuple with the DataLastSeen field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) GetDataLastSeenOk() (*SecurityMonitoringContentPackTimestampBucket, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.DataLastSeen, true
+	return o.DataLastSeen.Get(), o.DataLastSeen.IsSet()
 }
 
 // SetDataLastSeen sets field value.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) SetDataLastSeen(v SecurityMonitoringContentPackTimestampBucket) {
-	o.DataLastSeen = v
+	o.DataLastSeen.Set(&v)
 }
 
 // GetIntegrationInstalledStatus returns the IntegrationInstalledStatus field value.
+// If the value is explicit nil, the zero value for SecurityMonitoringContentPackIntegrationStatus will be returned.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) GetIntegrationInstalledStatus() SecurityMonitoringContentPackIntegrationStatus {
-	if o == nil {
+	if o == nil || o.IntegrationInstalledStatus.Get() == nil {
 		var ret SecurityMonitoringContentPackIntegrationStatus
 		return ret
 	}
-	return o.IntegrationInstalledStatus
+	return *o.IntegrationInstalledStatus.Get()
 }
 
 // GetIntegrationInstalledStatusOk returns a tuple with the IntegrationInstalledStatus field value
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) GetIntegrationInstalledStatusOk() (*SecurityMonitoringContentPackIntegrationStatus, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.IntegrationInstalledStatus, true
+	return o.IntegrationInstalledStatus.Get(), o.IntegrationInstalledStatus.IsSet()
 }
 
 // SetIntegrationInstalledStatus sets field value.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) SetIntegrationInstalledStatus(v SecurityMonitoringContentPackIntegrationStatus) {
-	o.IntegrationInstalledStatus = v
+	o.IntegrationInstalledStatus.Set(&v)
 }
 
 // GetType returns the Type field value.
@@ -145,8 +149,8 @@ func (o SecurityMonitoringContentPackThreatIntelDetails) MarshalJSON() ([]byte, 
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["cp_activation"] = o.CpActivation
-	toSerialize["data_last_seen"] = o.DataLastSeen
-	toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus
+	toSerialize["data_last_seen"] = o.DataLastSeen.Get()
+	toSerialize["integration_installed_status"] = o.IntegrationInstalledStatus.Get()
 	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
@@ -158,10 +162,10 @@ func (o SecurityMonitoringContentPackThreatIntelDetails) MarshalJSON() ([]byte, 
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityMonitoringContentPackThreatIntelDetails) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CpActivation               *SecurityMonitoringContentPackActivation             `json:"cp_activation"`
-		DataLastSeen               *SecurityMonitoringContentPackTimestampBucket        `json:"data_last_seen"`
-		IntegrationInstalledStatus *SecurityMonitoringContentPackIntegrationStatus      `json:"integration_installed_status"`
-		Type                       *SecurityMonitoringContentPackThreatIntelDetailsType `json:"type"`
+		CpActivation               *SecurityMonitoringContentPackActivation               `json:"cp_activation"`
+		DataLastSeen               NullableSecurityMonitoringContentPackTimestampBucket   `json:"data_last_seen"`
+		IntegrationInstalledStatus NullableSecurityMonitoringContentPackIntegrationStatus `json:"integration_installed_status"`
+		Type                       *SecurityMonitoringContentPackThreatIntelDetailsType   `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -169,10 +173,10 @@ func (o *SecurityMonitoringContentPackThreatIntelDetails) UnmarshalJSON(bytes []
 	if all.CpActivation == nil {
 		return fmt.Errorf("required field cp_activation missing")
 	}
-	if all.DataLastSeen == nil {
+	if !all.DataLastSeen.IsSet() {
 		return fmt.Errorf("required field data_last_seen missing")
 	}
-	if all.IntegrationInstalledStatus == nil {
+	if !all.IntegrationInstalledStatus.IsSet() {
 		return fmt.Errorf("required field integration_installed_status missing")
 	}
 	if all.Type == nil {
@@ -191,15 +195,15 @@ func (o *SecurityMonitoringContentPackThreatIntelDetails) UnmarshalJSON(bytes []
 	} else {
 		o.CpActivation = *all.CpActivation
 	}
-	if !all.DataLastSeen.IsValid() {
+	if all.DataLastSeen.Get() != nil && !all.DataLastSeen.Get().IsValid() {
 		hasInvalidField = true
 	} else {
-		o.DataLastSeen = *all.DataLastSeen
+		o.DataLastSeen = all.DataLastSeen
 	}
-	if !all.IntegrationInstalledStatus.IsValid() {
+	if all.IntegrationInstalledStatus.Get() != nil && !all.IntegrationInstalledStatus.Get().IsValid() {
 		hasInvalidField = true
 	} else {
-		o.IntegrationInstalledStatus = *all.IntegrationInstalledStatus
+		o.IntegrationInstalledStatus = all.IntegrationInstalledStatus
 	}
 	if !all.Type.IsValid() {
 		hasInvalidField = true

@@ -70,3 +70,47 @@ func (v SecurityMonitoringContentPackTimestampBucket) IsValid() bool {
 func (v SecurityMonitoringContentPackTimestampBucket) Ptr() *SecurityMonitoringContentPackTimestampBucket {
 	return &v
 }
+
+// NullableSecurityMonitoringContentPackTimestampBucket handles when a null is used for SecurityMonitoringContentPackTimestampBucket.
+type NullableSecurityMonitoringContentPackTimestampBucket struct {
+	value *SecurityMonitoringContentPackTimestampBucket
+	isSet bool
+}
+
+// Get returns the associated value.
+func (v NullableSecurityMonitoringContentPackTimestampBucket) Get() *SecurityMonitoringContentPackTimestampBucket {
+	return v.value
+}
+
+// Set changes the value and indicates it's been called.
+func (v *NullableSecurityMonitoringContentPackTimestampBucket) Set(val *SecurityMonitoringContentPackTimestampBucket) {
+	v.value = val
+	v.isSet = true
+}
+
+// IsSet returns whether Set has been called.
+func (v NullableSecurityMonitoringContentPackTimestampBucket) IsSet() bool {
+	return v.isSet
+}
+
+// Unset sets the value to nil and resets the set flag.
+func (v *NullableSecurityMonitoringContentPackTimestampBucket) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+// NewNullableSecurityMonitoringContentPackTimestampBucket initializes the struct as if Set has been called.
+func NewNullableSecurityMonitoringContentPackTimestampBucket(val *SecurityMonitoringContentPackTimestampBucket) *NullableSecurityMonitoringContentPackTimestampBucket {
+	return &NullableSecurityMonitoringContentPackTimestampBucket{value: val, isSet: true}
+}
+
+// MarshalJSON serializes the associated value.
+func (v NullableSecurityMonitoringContentPackTimestampBucket) MarshalJSON() ([]byte, error) {
+	return datadog.Marshal(v.value)
+}
+
+// UnmarshalJSON deserializes the payload and sets the flag as if Set has been called.
+func (v *NullableSecurityMonitoringContentPackTimestampBucket) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return datadog.Unmarshal(src, &v.value)
+}
