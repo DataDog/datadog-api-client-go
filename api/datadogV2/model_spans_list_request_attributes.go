@@ -12,6 +12,13 @@ import (
 type SpansListRequestAttributes struct {
 	// The search and filter query settings.
 	Filter *SpansQueryFilter `json:"filter,omitempty"`
+	// Span fields to return, for example `error.message`, `http.*`, or `kube_cluster_name`. Each entry matches custom attribute
+	// paths and tag keys, with or without a leading `@`, and `*` matches any run of characters.
+	// Selecting a parent such as `error` or `http` returns its whole object.
+	// The `custom`, `tags`, and `error` fields are filtered; top-level span fields such as IDs, `service`,
+	// `resource_name`, `status`, and timestamps are always returned.
+	// When omitted, all fields are returned. At most 100 entries of up to 256 characters each.
+	IncludeFields []string `json:"include_fields,omitempty"`
 	// Global query options that are used during the query.
 	// Note: You should only supply timezone or time offset but not both otherwise the query will fail.
 	Options *SpansQueryOptions `json:"options,omitempty"`
@@ -71,6 +78,34 @@ func (o *SpansListRequestAttributes) HasFilter() bool {
 // SetFilter gets a reference to the given SpansQueryFilter and assigns it to the Filter field.
 func (o *SpansListRequestAttributes) SetFilter(v SpansQueryFilter) {
 	o.Filter = &v
+}
+
+// GetIncludeFields returns the IncludeFields field value if set, zero value otherwise.
+func (o *SpansListRequestAttributes) GetIncludeFields() []string {
+	if o == nil || o.IncludeFields == nil {
+		var ret []string
+		return ret
+	}
+	return o.IncludeFields
+}
+
+// GetIncludeFieldsOk returns a tuple with the IncludeFields field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SpansListRequestAttributes) GetIncludeFieldsOk() (*[]string, bool) {
+	if o == nil || o.IncludeFields == nil {
+		return nil, false
+	}
+	return &o.IncludeFields, true
+}
+
+// HasIncludeFields returns a boolean if a field has been set.
+func (o *SpansListRequestAttributes) HasIncludeFields() bool {
+	return o != nil && o.IncludeFields != nil
+}
+
+// SetIncludeFields gets a reference to the given []string and assigns it to the IncludeFields field.
+func (o *SpansListRequestAttributes) SetIncludeFields(v []string) {
+	o.IncludeFields = v
 }
 
 // GetOptions returns the Options field value if set, zero value otherwise.
@@ -166,6 +201,9 @@ func (o SpansListRequestAttributes) MarshalJSON() ([]byte, error) {
 	if o.Filter != nil {
 		toSerialize["filter"] = o.Filter
 	}
+	if o.IncludeFields != nil {
+		toSerialize["include_fields"] = o.IncludeFields
+	}
 	if o.Options != nil {
 		toSerialize["options"] = o.Options
 	}
@@ -185,17 +223,18 @@ func (o SpansListRequestAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *SpansListRequestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Filter  *SpansQueryFilter     `json:"filter,omitempty"`
-		Options *SpansQueryOptions    `json:"options,omitempty"`
-		Page    *SpansListRequestPage `json:"page,omitempty"`
-		Sort    *SpansSort            `json:"sort,omitempty"`
+		Filter        *SpansQueryFilter     `json:"filter,omitempty"`
+		IncludeFields []string              `json:"include_fields,omitempty"`
+		Options       *SpansQueryOptions    `json:"options,omitempty"`
+		Page          *SpansListRequestPage `json:"page,omitempty"`
+		Sort          *SpansSort            `json:"sort,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"filter", "options", "page", "sort"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"filter", "include_fields", "options", "page", "sort"})
 	} else {
 		return err
 	}
@@ -205,6 +244,7 @@ func (o *SpansListRequestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Filter = all.Filter
+	o.IncludeFields = all.IncludeFields
 	if all.Options != nil && all.Options.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

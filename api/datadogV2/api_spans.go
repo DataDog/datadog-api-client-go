@@ -8,6 +8,7 @@ import (
 	_context "context"
 	_nethttp "net/http"
 	_neturl "net/url"
+	"reflect"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
@@ -267,12 +268,13 @@ func (a *SpansApi) ListSpansWithPagination(ctx _context.Context, body SpansListR
 
 // ListSpansGetOptionalParameters holds optional parameters for ListSpansGet.
 type ListSpansGetOptionalParameters struct {
-	FilterQuery *string
-	FilterFrom  *string
-	FilterTo    *string
-	Sort        *SpansSort
-	PageCursor  *string
-	PageLimit   *int32
+	FilterQuery   *string
+	FilterFrom    *string
+	FilterTo      *string
+	Sort          *SpansSort
+	PageCursor    *string
+	PageLimit     *int32
+	IncludeFields *[]string
 }
 
 // NewListSpansGetOptionalParameters creates an empty struct for parameters.
@@ -314,6 +316,12 @@ func (r *ListSpansGetOptionalParameters) WithPageCursor(pageCursor string) *List
 // WithPageLimit sets the corresponding parameter name and returns the struct.
 func (r *ListSpansGetOptionalParameters) WithPageLimit(pageLimit int32) *ListSpansGetOptionalParameters {
 	r.PageLimit = &pageLimit
+	return r
+}
+
+// WithIncludeFields sets the corresponding parameter name and returns the struct.
+func (r *ListSpansGetOptionalParameters) WithIncludeFields(includeFields []string) *ListSpansGetOptionalParameters {
+	r.IncludeFields = &includeFields
 	return r
 }
 
@@ -369,6 +377,17 @@ func (a *SpansApi) ListSpansGet(ctx _context.Context, o ...ListSpansGetOptionalP
 	}
 	if optionalParams.PageLimit != nil {
 		localVarQueryParams.Add("page[limit]", datadog.ParameterToString(*optionalParams.PageLimit, ""))
+	}
+	if optionalParams.IncludeFields != nil {
+		t := *optionalParams.IncludeFields
+		if reflect.TypeOf(t).Kind() == reflect.Slice {
+			s := reflect.ValueOf(t)
+			for i := 0; i < s.Len(); i++ {
+				localVarQueryParams.Add("include_fields", datadog.ParameterToString(s.Index(i), "multi"))
+			}
+		} else {
+			localVarQueryParams.Add("include_fields", datadog.ParameterToString(t, "multi"))
+		}
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
