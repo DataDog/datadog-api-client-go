@@ -364,3 +364,149 @@ func TestDelegatedTokenExplicitAuthenticateIsSafeDuringRequests(t *testing.T) {
 		t.Fatalf("API call after concurrent explicit authentication: %v", err)
 	}
 }
+
+// orderedDelegatedTokenProvider holds its nth exchange until release[n] closes; exchanges past the list return at once.
+type orderedDelegatedTokenProvider struct {
+	calls   atomic.Int32
+	started chan struct{}
+	release []chan struct{}
+}
+
+func newOrderedDelegatedTokenProvider(held int) *orderedDelegatedTokenProvider {
+	provider := &orderedDelegatedTokenProvider{started: make(chan struct{}, held)}
+	for i := 0; i < held; i++ {
+		provider.release = append(provider.release, make(chan struct{}))
+	}
+	return provider
+}
+
+func (provider *orderedDelegatedTokenProvider) Authenticate(ctx context.Context, config *datadog.DelegatedTokenConfig) (*datadog.DelegatedTokenCredentials, error) {
+	call := int(provider.calls.Add(1))
+	if call <= len(provider.release) {
+		provider.started <- struct{}{}
+		select {
+		case <-provider.release[call-1]:
+		case <-ctx.Done():
+			return nil, ctx.Err()
+		}
+	}
+	return &datadog.DelegatedTokenCredentials{
+		OrgUUID:        config.OrgUUID,
+		DelegatedToken: fmt.Sprintf("token-%d", call),
+		Expiration:     time.Now().Add(15 * time.Minute),
+	}, nil
+}
+
+func TestDelegatedTokenOlderRefreshDoesNotReplaceExplicitToken(t *testing.T) {
+	tests := []struct {
+		name        string
+		credentials *datadog.DelegatedTokenCredentials
+		wantFirst   string
+	}{
+		{
+			name:        "background refresh",
+			credentials: &datadog.DelegatedTokenCredentials{DelegatedToken: "current-token", Expiration: time.Now().Add(time.Minute)},
+			wantFirst:   "Bearer current-token",
+		},
+		// The waiting request must also get the newer token.
+		{name: "request waiting on the refresh", credentials: &datadog.DelegatedTokenCredentials{}, wantFirst: "Bearer token-2"},
+	}
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			api := newRefreshTestAPI(t)
+			provider := newOrderedDelegatedTokenProvider(1)
+			users, ctx := refreshTestClient(api, provider, test.credentials)
+
+			first := make(chan error, 1)
+			go func() {
+				_, _, err := users.GetCurrentUser(ctx)
+				first <- err
+			}()
+			<-provider.started
+			if test.wantFirst == "Bearer current-token" {
+				if err := <-first; err != nil {
+					t.Fatalf("API call during the background refresh: %v", err)
+				}
+				first <- nil
+			}
+
+			explicit, err := users.Client.GetDelegatedToken(ctx)
+			if err != nil || explicit.DelegatedToken != "token-2" {
+				t.Fatalf("explicit authentication = %+v (error %v), want token-2", explicit, err)
+			}
+			close(provider.release[0])
+			if err := <-first; err != nil {
+				t.Fatalf("API call: %v", err)
+			}
+			if got := api.lastBearer(); got != test.wantFirst {
+				t.Fatalf("authorization = %q, want %q", got, test.wantFirst)
+			}
+
+			// The older refresh finishes in the background, so keep checking for long enough to catch it.
+			for deadline := time.Now().Add(200 * time.Millisecond); time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
+				if _, _, err := users.GetCurrentUser(ctx); err != nil {
+					t.Fatalf("API call after the older refresh: %v", err)
+				}
+				if got := api.lastBearer(); got != "Bearer token-2" {
+					t.Fatalf("authorization = %q, want the newer explicit token kept", got)
+				}
+			}
+			if provider.calls.Load() != 2 {
+				t.Fatalf("%d exchanges, want 2", provider.calls.Load())
+			}
+		})
+	}
+}
+
+func TestDelegatedTokenOlderExplicitAuthenticateDoesNotReplaceRefreshedToken(t *testing.T) {
+	api := newRefreshTestAPI(t)
+	provider := newOrderedDelegatedTokenProvider(1)
+	users, ctx := refreshTestClient(api, provider, &datadog.DelegatedTokenCredentials{})
+
+	explicit := make(chan error, 1)
+	go func() {
+		_, err := users.Client.GetDelegatedToken(ctx)
+		explicit <- err
+	}()
+	<-provider.started
+	if _, _, err := users.GetCurrentUser(ctx); err != nil || api.lastBearer() != "Bearer token-2" {
+		t.Fatalf("authorization = %q (error %v), want the refreshed token", api.lastBearer(), err)
+	}
+	close(provider.release[0])
+	if err := <-explicit; err != nil {
+		t.Fatalf("explicit authentication: %v", err)
+	}
+	if _, _, err := users.GetCurrentUser(ctx); err != nil || api.lastBearer() != "Bearer token-2" {
+		t.Fatalf("authorization = %q (error %v), want the newer refreshed token kept", api.lastBearer(), err)
+	}
+}
+
+func TestDelegatedTokenNewerExplicitTokenReplacesOlderRefresh(t *testing.T) {
+	api := newRefreshTestAPI(t)
+	provider := newOrderedDelegatedTokenProvider(2)
+	users, ctx := refreshTestClient(api, provider, &datadog.DelegatedTokenCredentials{})
+
+	request, explicit := make(chan error, 1), make(chan error, 1)
+	go func() {
+		_, _, err := users.GetCurrentUser(ctx)
+		request <- err
+	}()
+	<-provider.started
+	go func() {
+		_, err := users.Client.GetDelegatedToken(ctx)
+		explicit <- err
+	}()
+	<-provider.started
+
+	close(provider.release[0])
+	if err := <-request; err != nil || api.lastBearer() != "Bearer token-1" {
+		t.Fatalf("authorization = %q (error %v), want the older refresh's token first", api.lastBearer(), err)
+	}
+	close(provider.release[1])
+	if err := <-explicit; err != nil {
+		t.Fatalf("explicit authentication: %v", err)
+	}
+	if _, _, err := users.GetCurrentUser(ctx); err != nil || api.lastBearer() != "Bearer token-2" {
+		t.Fatalf("authorization = %q (error %v), want the newer explicit token", api.lastBearer(), err)
+	}
+}
