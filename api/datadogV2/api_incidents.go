@@ -1763,14 +1763,39 @@ func (a *IncidentsApi) CreateIncidentStatus(ctx _context.Context, body IncidentS
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// CreateIncidentTodoOptionalParameters holds optional parameters for CreateIncidentTodo.
+type CreateIncidentTodoOptionalParameters struct {
+	ExpectedFollowUpMode *IncidentTodoExpectedFollowUpMode
+}
+
+// NewCreateIncidentTodoOptionalParameters creates an empty struct for parameters.
+func NewCreateIncidentTodoOptionalParameters() *CreateIncidentTodoOptionalParameters {
+	this := CreateIncidentTodoOptionalParameters{}
+	return &this
+}
+
+// WithExpectedFollowUpMode sets the corresponding parameter name and returns the struct.
+func (r *CreateIncidentTodoOptionalParameters) WithExpectedFollowUpMode(expectedFollowUpMode IncidentTodoExpectedFollowUpMode) *CreateIncidentTodoOptionalParameters {
+	r.ExpectedFollowUpMode = &expectedFollowUpMode
+	return r
+}
+
 // CreateIncidentTodo Create an incident todo.
 // Create an incident todo.
-func (a *IncidentsApi) CreateIncidentTodo(ctx _context.Context, incidentId string, body IncidentTodoCreateRequest) (IncidentTodoResponse, *_nethttp.Response, error) {
+func (a *IncidentsApi) CreateIncidentTodo(ctx _context.Context, incidentId string, body IncidentTodoCreateRequest, o ...CreateIncidentTodoOptionalParameters) (IncidentTodoResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
 		localVarPostBody    interface{}
 		localVarReturnValue IncidentTodoResponse
+		optionalParams      CreateIncidentTodoOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type CreateIncidentTodoOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	operationId := "v2.CreateIncidentTodo"
 	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
@@ -1792,6 +1817,9 @@ func (a *IncidentsApi) CreateIncidentTodo(ctx _context.Context, incidentId strin
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.ExpectedFollowUpMode != nil {
+		localVarQueryParams.Add("expected_follow_up_mode", datadog.ParameterToString(*optionalParams.ExpectedFollowUpMode, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -1839,7 +1867,7 @@ func (a *IncidentsApi) CreateIncidentTodo(ctx _context.Context, incidentId strin
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -4161,7 +4189,8 @@ func (a *IncidentsApi) GetGlobalIncidentSettings(ctx _context.Context) (GlobalIn
 
 // GetIncidentOptionalParameters holds optional parameters for GetIncident.
 type GetIncidentOptionalParameters struct {
-	Include *[]IncidentRelatedObject
+	Include             *[]IncidentRelatedObject
+	IncludeFollowUpMode *bool
 }
 
 // NewGetIncidentOptionalParameters creates an empty struct for parameters.
@@ -4173,6 +4202,12 @@ func NewGetIncidentOptionalParameters() *GetIncidentOptionalParameters {
 // WithInclude sets the corresponding parameter name and returns the struct.
 func (r *GetIncidentOptionalParameters) WithInclude(include []IncidentRelatedObject) *GetIncidentOptionalParameters {
 	r.Include = &include
+	return r
+}
+
+// WithIncludeFollowUpMode sets the corresponding parameter name and returns the struct.
+func (r *GetIncidentOptionalParameters) WithIncludeFollowUpMode(includeFollowUpMode bool) *GetIncidentOptionalParameters {
+	r.IncludeFollowUpMode = &includeFollowUpMode
 	return r
 }
 
@@ -4215,6 +4250,9 @@ func (a *IncidentsApi) GetIncident(ctx _context.Context, incidentId string, o ..
 	localVarFormParams := _neturl.Values{}
 	if optionalParams.Include != nil {
 		localVarQueryParams.Add("include", datadog.ParameterToString(*optionalParams.Include, "csv"))
+	}
+	if optionalParams.IncludeFollowUpMode != nil {
+		localVarQueryParams.Add("include_follow_up_mode", datadog.ParameterToString(*optionalParams.IncludeFollowUpMode, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -10187,14 +10225,53 @@ func (a *IncidentsApi) UpdateIncidentStatus(ctx _context.Context, statusId uuid.
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UpdateIncidentTodoOptionalParameters holds optional parameters for UpdateIncidentTodo.
+type UpdateIncidentTodoOptionalParameters struct {
+	ExpectedFollowUpMode   *IncidentTodoExpectedFollowUpMode
+	UpdateFields           *string
+	PreserveCompletionTime *bool
+}
+
+// NewUpdateIncidentTodoOptionalParameters creates an empty struct for parameters.
+func NewUpdateIncidentTodoOptionalParameters() *UpdateIncidentTodoOptionalParameters {
+	this := UpdateIncidentTodoOptionalParameters{}
+	return &this
+}
+
+// WithExpectedFollowUpMode sets the corresponding parameter name and returns the struct.
+func (r *UpdateIncidentTodoOptionalParameters) WithExpectedFollowUpMode(expectedFollowUpMode IncidentTodoExpectedFollowUpMode) *UpdateIncidentTodoOptionalParameters {
+	r.ExpectedFollowUpMode = &expectedFollowUpMode
+	return r
+}
+
+// WithUpdateFields sets the corresponding parameter name and returns the struct.
+func (r *UpdateIncidentTodoOptionalParameters) WithUpdateFields(updateFields string) *UpdateIncidentTodoOptionalParameters {
+	r.UpdateFields = &updateFields
+	return r
+}
+
+// WithPreserveCompletionTime sets the corresponding parameter name and returns the struct.
+func (r *UpdateIncidentTodoOptionalParameters) WithPreserveCompletionTime(preserveCompletionTime bool) *UpdateIncidentTodoOptionalParameters {
+	r.PreserveCompletionTime = &preserveCompletionTime
+	return r
+}
+
 // UpdateIncidentTodo Update an incident todo.
 // Update an incident todo.
-func (a *IncidentsApi) UpdateIncidentTodo(ctx _context.Context, incidentId string, todoId string, body IncidentTodoPatchRequest) (IncidentTodoResponse, *_nethttp.Response, error) {
+func (a *IncidentsApi) UpdateIncidentTodo(ctx _context.Context, incidentId string, todoId string, body IncidentTodoPatchRequest, o ...UpdateIncidentTodoOptionalParameters) (IncidentTodoResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPatch
 		localVarPostBody    interface{}
 		localVarReturnValue IncidentTodoResponse
+		optionalParams      UpdateIncidentTodoOptionalParameters
 	)
+
+	if len(o) > 1 {
+		return localVarReturnValue, nil, datadog.ReportError("only one argument of type UpdateIncidentTodoOptionalParameters is allowed")
+	}
+	if len(o) == 1 {
+		optionalParams = o[0]
+	}
 
 	operationId := "v2.UpdateIncidentTodo"
 	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
@@ -10217,6 +10294,15 @@ func (a *IncidentsApi) UpdateIncidentTodo(ctx _context.Context, incidentId strin
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.ExpectedFollowUpMode != nil {
+		localVarQueryParams.Add("expected_follow_up_mode", datadog.ParameterToString(*optionalParams.ExpectedFollowUpMode, ""))
+	}
+	if optionalParams.UpdateFields != nil {
+		localVarQueryParams.Add("update_fields", datadog.ParameterToString(*optionalParams.UpdateFields, ""))
+	}
+	if optionalParams.PreserveCompletionTime != nil {
+		localVarQueryParams.Add("preserve_completion_time", datadog.ParameterToString(*optionalParams.PreserveCompletionTime, ""))
+	}
 	localVarHeaderParams["Content-Type"] = "application/json"
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -10264,7 +10350,7 @@ func (a *IncidentsApi) UpdateIncidentTodo(ctx _context.Context, incidentId strin
 			newErr.ErrorModel = v
 			return localVarReturnValue, localVarHTTPResponse, newErr
 		}
-		if localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
