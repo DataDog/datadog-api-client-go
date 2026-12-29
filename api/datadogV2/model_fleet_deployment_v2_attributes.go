@@ -15,6 +15,10 @@ type FleetDeploymentV2Attributes struct {
 	// Ordered list of configuration file operations applied by this deployment.
 	// Absent for package deployments, which have no configuration file operations.
 	ConfigOperations []FleetDeploymentOperation `json:"config_operations,omitempty"`
+	// Validation result of a package upgrade deployment dry run. Populated only when
+	// `dry_run` is `true` on `POST /api/v2/fleet/deployments/upgrade`; absent on real
+	// deployments and list responses.
+	DryRun *FleetDeploymentPackageUpgradeV2DryRunResult `json:"dry_run,omitempty"`
 	// Duration of the deployment in seconds, computed as `finished_at - started_at`.
 	// Zero if the deployment has not finished.
 	DurationSeconds *int64 `json:"duration_seconds,omitempty"`
@@ -118,6 +122,34 @@ func (o *FleetDeploymentV2Attributes) HasConfigOperations() bool {
 // SetConfigOperations gets a reference to the given []FleetDeploymentOperation and assigns it to the ConfigOperations field.
 func (o *FleetDeploymentV2Attributes) SetConfigOperations(v []FleetDeploymentOperation) {
 	o.ConfigOperations = v
+}
+
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *FleetDeploymentV2Attributes) GetDryRun() FleetDeploymentPackageUpgradeV2DryRunResult {
+	if o == nil || o.DryRun == nil {
+		var ret FleetDeploymentPackageUpgradeV2DryRunResult
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FleetDeploymentV2Attributes) GetDryRunOk() (*FleetDeploymentPackageUpgradeV2DryRunResult, bool) {
+	if o == nil || o.DryRun == nil {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *FleetDeploymentV2Attributes) HasDryRun() bool {
+	return o != nil && o.DryRun != nil
+}
+
+// SetDryRun gets a reference to the given FleetDeploymentPackageUpgradeV2DryRunResult and assigns it to the DryRun field.
+func (o *FleetDeploymentV2Attributes) SetDryRun(v FleetDeploymentPackageUpgradeV2DryRunResult) {
+	o.DryRun = &v
 }
 
 // GetDurationSeconds returns the DurationSeconds field value if set, zero value otherwise.
@@ -468,6 +500,9 @@ func (o FleetDeploymentV2Attributes) MarshalJSON() ([]byte, error) {
 	if o.ConfigOperations != nil {
 		toSerialize["config_operations"] = o.ConfigOperations
 	}
+	if o.DryRun != nil {
+		toSerialize["dry_run"] = o.DryRun
+	}
 	if o.DurationSeconds != nil {
 		toSerialize["duration_seconds"] = o.DurationSeconds
 	}
@@ -514,32 +549,39 @@ func (o FleetDeploymentV2Attributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *FleetDeploymentV2Attributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Author              *string                    `json:"author,omitempty"`
-		ConfigOperations    []FleetDeploymentOperation `json:"config_operations,omitempty"`
-		DurationSeconds     *int64                     `json:"duration_seconds,omitempty"`
-		ErrorSummary        *string                    `json:"error_summary,omitempty"`
-		EstimatedFinishedAt *int64                     `json:"estimated_finished_at,omitempty"`
-		FinishedAt          *int64                     `json:"finished_at,omitempty"`
-		IsScheduled         *bool                      `json:"is_scheduled,omitempty"`
-		Query               *string                    `json:"query,omitempty"`
-		ScheduleId          *string                    `json:"schedule_id,omitempty"`
-		StartedAt           *int64                     `json:"started_at,omitempty"`
-		Status              *string                    `json:"status,omitempty"`
-		TargetVersions      []string                   `json:"target_versions,omitempty"`
-		TotalHosts          *int64                     `json:"total_hosts,omitempty"`
-		UpdateType          *string                    `json:"update_type,omitempty"`
+		Author              *string                                      `json:"author,omitempty"`
+		ConfigOperations    []FleetDeploymentOperation                   `json:"config_operations,omitempty"`
+		DryRun              *FleetDeploymentPackageUpgradeV2DryRunResult `json:"dry_run,omitempty"`
+		DurationSeconds     *int64                                       `json:"duration_seconds,omitempty"`
+		ErrorSummary        *string                                      `json:"error_summary,omitempty"`
+		EstimatedFinishedAt *int64                                       `json:"estimated_finished_at,omitempty"`
+		FinishedAt          *int64                                       `json:"finished_at,omitempty"`
+		IsScheduled         *bool                                        `json:"is_scheduled,omitempty"`
+		Query               *string                                      `json:"query,omitempty"`
+		ScheduleId          *string                                      `json:"schedule_id,omitempty"`
+		StartedAt           *int64                                       `json:"started_at,omitempty"`
+		Status              *string                                      `json:"status,omitempty"`
+		TargetVersions      []string                                     `json:"target_versions,omitempty"`
+		TotalHosts          *int64                                       `json:"total_hosts,omitempty"`
+		UpdateType          *string                                      `json:"update_type,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"author", "config_operations", "duration_seconds", "error_summary", "estimated_finished_at", "finished_at", "is_scheduled", "query", "schedule_id", "started_at", "status", "target_versions", "total_hosts", "update_type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"author", "config_operations", "dry_run", "duration_seconds", "error_summary", "estimated_finished_at", "finished_at", "is_scheduled", "query", "schedule_id", "started_at", "status", "target_versions", "total_hosts", "update_type"})
 	} else {
 		return err
 	}
+
+	hasInvalidField := false
 	o.Author = all.Author
 	o.ConfigOperations = all.ConfigOperations
+	if all.DryRun != nil && all.DryRun.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.DryRun = all.DryRun
 	o.DurationSeconds = all.DurationSeconds
 	o.ErrorSummary = all.ErrorSummary
 	o.EstimatedFinishedAt = all.EstimatedFinishedAt
@@ -555,6 +597,10 @@ func (o *FleetDeploymentV2Attributes) UnmarshalJSON(bytes []byte) (err error) {
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties
+	}
+
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
