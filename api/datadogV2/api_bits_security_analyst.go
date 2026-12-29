@@ -1387,6 +1387,7 @@ type ListSecurityAgentSituationalKnowledgeOptionalParameters struct {
 	FilterAuthorUuid    *[]string
 	FilterExpiresBefore *time.Time
 	FilterExpiresAfter  *time.Time
+	FilterLearnedByBits *bool
 	Sort                *SecurityAgentSituationalKnowledgeSort
 	PageNumber          *int64
 	PageSize            *int64
@@ -1431,6 +1432,12 @@ func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithFilterExpi
 // WithFilterExpiresAfter sets the corresponding parameter name and returns the struct.
 func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithFilterExpiresAfter(filterExpiresAfter time.Time) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
 	r.FilterExpiresAfter = &filterExpiresAfter
+	return r
+}
+
+// WithFilterLearnedByBits sets the corresponding parameter name and returns the struct.
+func (r *ListSecurityAgentSituationalKnowledgeOptionalParameters) WithFilterLearnedByBits(filterLearnedByBits bool) *ListSecurityAgentSituationalKnowledgeOptionalParameters {
+	r.FilterLearnedByBits = &filterLearnedByBits
 	return r
 }
 
@@ -1513,6 +1520,9 @@ func (a *BitsSecurityAnalystApi) ListSecurityAgentSituationalKnowledge(ctx _cont
 	}
 	if optionalParams.FilterExpiresAfter != nil {
 		localVarQueryParams.Add("filter[expires_after]", datadog.ParameterToString(*optionalParams.FilterExpiresAfter, ""))
+	}
+	if optionalParams.FilterLearnedByBits != nil {
+		localVarQueryParams.Add("filter[learned_by_bits]", datadog.ParameterToString(*optionalParams.FilterLearnedByBits, ""))
 	}
 	if optionalParams.Sort != nil {
 		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
