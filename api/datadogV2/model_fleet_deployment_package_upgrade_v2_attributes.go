@@ -12,6 +12,11 @@ import (
 
 // FleetDeploymentPackageUpgradeV2Attributes Attributes for creating a new v2 package upgrade deployment.
 type FleetDeploymentPackageUpgradeV2Attributes struct {
+	// Set to `true` to validate the target packages and versions against the catalog
+	// and resolve target hosts without creating or starting a deployment. At runtime,
+	// dry-run requests return HTTP 200 with `data.id` set to `"dry-run"` and the
+	// validation result in `data.attributes.dry_run`.
+	DryRun *bool `json:"dry_run,omitempty"`
 	// Query used to filter and select target hosts for the deployment. Uses the Datadog query syntax.
 	FilterQuery string `json:"filter_query"`
 	// List of packages and their target versions to deploy to the selected hosts.
@@ -38,6 +43,34 @@ func NewFleetDeploymentPackageUpgradeV2Attributes(filterQuery string, targetPack
 func NewFleetDeploymentPackageUpgradeV2AttributesWithDefaults() *FleetDeploymentPackageUpgradeV2Attributes {
 	this := FleetDeploymentPackageUpgradeV2Attributes{}
 	return &this
+}
+
+// GetDryRun returns the DryRun field value if set, zero value otherwise.
+func (o *FleetDeploymentPackageUpgradeV2Attributes) GetDryRun() bool {
+	if o == nil || o.DryRun == nil {
+		var ret bool
+		return ret
+	}
+	return *o.DryRun
+}
+
+// GetDryRunOk returns a tuple with the DryRun field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FleetDeploymentPackageUpgradeV2Attributes) GetDryRunOk() (*bool, bool) {
+	if o == nil || o.DryRun == nil {
+		return nil, false
+	}
+	return o.DryRun, true
+}
+
+// HasDryRun returns a boolean if a field has been set.
+func (o *FleetDeploymentPackageUpgradeV2Attributes) HasDryRun() bool {
+	return o != nil && o.DryRun != nil
+}
+
+// SetDryRun gets a reference to the given bool and assigns it to the DryRun field.
+func (o *FleetDeploymentPackageUpgradeV2Attributes) SetDryRun(v bool) {
+	o.DryRun = &v
 }
 
 // GetFilterQuery returns the FilterQuery field value.
@@ -92,6 +125,9 @@ func (o FleetDeploymentPackageUpgradeV2Attributes) MarshalJSON() ([]byte, error)
 	if o.UnparsedObject != nil {
 		return datadog.Marshal(o.UnparsedObject)
 	}
+	if o.DryRun != nil {
+		toSerialize["dry_run"] = o.DryRun
+	}
 	toSerialize["filter_query"] = o.FilterQuery
 	toSerialize["target_packages"] = o.TargetPackages
 
@@ -104,6 +140,7 @@ func (o FleetDeploymentPackageUpgradeV2Attributes) MarshalJSON() ([]byte, error)
 // UnmarshalJSON deserializes the given payload.
 func (o *FleetDeploymentPackageUpgradeV2Attributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
+		DryRun         *bool                     `json:"dry_run,omitempty"`
 		FilterQuery    *string                   `json:"filter_query"`
 		TargetPackages *[]FleetDeploymentPackage `json:"target_packages"`
 	}{}
@@ -118,10 +155,11 @@ func (o *FleetDeploymentPackageUpgradeV2Attributes) UnmarshalJSON(bytes []byte) 
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"filter_query", "target_packages"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"dry_run", "filter_query", "target_packages"})
 	} else {
 		return err
 	}
+	o.DryRun = all.DryRun
 	o.FilterQuery = *all.FilterQuery
 	o.TargetPackages = *all.TargetPackages
 
