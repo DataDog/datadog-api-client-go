@@ -17,6 +17,7 @@ type ApplicationSecurityWafCustomRuleTags struct {
 	// A `business_logic` rule cannot be blocking.
 	Category ApplicationSecurityWafCustomRuleTagsCategory `json:"category"`
 	// The type of the WAF rule, associated with the category will form the security activity.
+	// Set it to `_auto` to let Datadog infer the type from the endpoint (method and route) of the matched request.
 	Type string `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
