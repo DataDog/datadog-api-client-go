@@ -10,9 +10,10 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// UpdateOutcomesAsyncRequestItem Scorecard outcome for a single entity and rule.
+// UpdateOutcomesAsyncRequestItem Scorecard outcome for a single entity and rule. A request that sends the same `rule_id` and `entity_reference` twice returns 400. When two references name the same entity in different forms, such as `service:my-service` and `service:default/my-service`, the first result is kept.
+// A result for an unknown `rule_id` is skipped. An outcome counts in scores and campaigns only when its entity is in the rule's scope.
 type UpdateOutcomesAsyncRequestItem struct {
-	// The unique reference for an IDP entity.
+	// The unique reference for an IDP entity, as `kind:name` or `kind:namespace/name`.
 	EntityReference string `json:"entity_reference"`
 	// Any remarks regarding the scorecard rule's evaluation. Supports HTML hyperlinks.
 	Remarks *string `json:"remarks,omitempty"`

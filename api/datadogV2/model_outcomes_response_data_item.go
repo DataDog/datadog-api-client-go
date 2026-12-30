@@ -14,7 +14,7 @@ type OutcomesResponseDataItem struct {
 	Attributes *OutcomesBatchResponseAttributes `json:"attributes,omitempty"`
 	// The unique ID for a rule outcome.
 	Id *string `json:"id,omitempty"`
-	// The JSON:API relationship to a scorecard rule.
+	// The JSON:API relationships of an outcome.
 	Relationships *RuleOutcomeRelationships `json:"relationships,omitempty"`
 	// The JSON:API type for an outcome.
 	Type *OutcomeType `json:"type,omitempty"`

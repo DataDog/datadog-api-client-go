@@ -12,6 +12,8 @@ import (
 type ListRulesResponseLinks struct {
 	// Link for the next set of rules.
 	Next *string `json:"next,omitempty"`
+	// Link for the previous set of rules. Omitted when the offset is lower than the page size.
+	Previous *string `json:"previous,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -62,6 +64,34 @@ func (o *ListRulesResponseLinks) SetNext(v string) {
 	o.Next = &v
 }
 
+// GetPrevious returns the Previous field value if set, zero value otherwise.
+func (o *ListRulesResponseLinks) GetPrevious() string {
+	if o == nil || o.Previous == nil {
+		var ret string
+		return ret
+	}
+	return *o.Previous
+}
+
+// GetPreviousOk returns a tuple with the Previous field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListRulesResponseLinks) GetPreviousOk() (*string, bool) {
+	if o == nil || o.Previous == nil {
+		return nil, false
+	}
+	return o.Previous, true
+}
+
+// HasPrevious returns a boolean if a field has been set.
+func (o *ListRulesResponseLinks) HasPrevious() bool {
+	return o != nil && o.Previous != nil
+}
+
+// SetPrevious gets a reference to the given string and assigns it to the Previous field.
+func (o *ListRulesResponseLinks) SetPrevious(v string) {
+	o.Previous = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o ListRulesResponseLinks) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -70,6 +100,9 @@ func (o ListRulesResponseLinks) MarshalJSON() ([]byte, error) {
 	}
 	if o.Next != nil {
 		toSerialize["next"] = o.Next
+	}
+	if o.Previous != nil {
+		toSerialize["previous"] = o.Previous
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -81,18 +114,20 @@ func (o ListRulesResponseLinks) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ListRulesResponseLinks) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Next *string `json:"next,omitempty"`
+		Next     *string `json:"next,omitempty"`
+		Previous *string `json:"previous,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"next"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"next", "previous"})
 	} else {
 		return err
 	}
 	o.Next = all.Next
+	o.Previous = all.Previous
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

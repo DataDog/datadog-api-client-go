@@ -5,17 +5,21 @@
 package datadogV2
 
 import (
+	"fmt"
+
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// OutcomesResponseIncludedItem Attributes of the included rule.
+// OutcomesResponseIncludedItem The rule of an outcome, returned with `include=rule`.
 type OutcomesResponseIncludedItem struct {
 	// Details of a rule.
 	Attributes *OutcomesResponseIncludedRuleAttributes `json:"attributes,omitempty"`
 	// The unique ID for a scorecard rule.
-	Id *string `json:"id,omitempty"`
+	Id string `json:"id"`
+	// Resources related to the included rule.
+	Relationships *OutcomeIncludedRuleRelationships `json:"relationships,omitempty"`
 	// The JSON:API type for scorecard rules.
-	Type *RuleType `json:"type,omitempty"`
+	Type RuleType `json:"type"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -25,10 +29,10 @@ type OutcomesResponseIncludedItem struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewOutcomesResponseIncludedItem() *OutcomesResponseIncludedItem {
+func NewOutcomesResponseIncludedItem(id string, typeVar RuleType) *OutcomesResponseIncludedItem {
 	this := OutcomesResponseIncludedItem{}
-	var typeVar RuleType = RULETYPE_RULE
-	this.Type = &typeVar
+	this.Id = id
+	this.Type = typeVar
 	return &this
 }
 
@@ -38,7 +42,7 @@ func NewOutcomesResponseIncludedItem() *OutcomesResponseIncludedItem {
 func NewOutcomesResponseIncludedItemWithDefaults() *OutcomesResponseIncludedItem {
 	this := OutcomesResponseIncludedItem{}
 	var typeVar RuleType = RULETYPE_RULE
-	this.Type = &typeVar
+	this.Type = typeVar
 	return &this
 }
 
@@ -70,60 +74,78 @@ func (o *OutcomesResponseIncludedItem) SetAttributes(v OutcomesResponseIncludedR
 	o.Attributes = &v
 }
 
-// GetId returns the Id field value if set, zero value otherwise.
+// GetId returns the Id field value.
 func (o *OutcomesResponseIncludedItem) GetId() string {
-	if o == nil || o.Id == nil {
+	if o == nil {
 		var ret string
 		return ret
 	}
-	return *o.Id
+	return o.Id
 }
 
-// GetIdOk returns a tuple with the Id field value if set, nil otherwise
+// GetIdOk returns a tuple with the Id field value
 // and a boolean to check if the value has been set.
 func (o *OutcomesResponseIncludedItem) GetIdOk() (*string, bool) {
-	if o == nil || o.Id == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Id, true
+	return &o.Id, true
 }
 
-// HasId returns a boolean if a field has been set.
-func (o *OutcomesResponseIncludedItem) HasId() bool {
-	return o != nil && o.Id != nil
-}
-
-// SetId gets a reference to the given string and assigns it to the Id field.
+// SetId sets field value.
 func (o *OutcomesResponseIncludedItem) SetId(v string) {
-	o.Id = &v
+	o.Id = v
 }
 
-// GetType returns the Type field value if set, zero value otherwise.
+// GetRelationships returns the Relationships field value if set, zero value otherwise.
+func (o *OutcomesResponseIncludedItem) GetRelationships() OutcomeIncludedRuleRelationships {
+	if o == nil || o.Relationships == nil {
+		var ret OutcomeIncludedRuleRelationships
+		return ret
+	}
+	return *o.Relationships
+}
+
+// GetRelationshipsOk returns a tuple with the Relationships field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OutcomesResponseIncludedItem) GetRelationshipsOk() (*OutcomeIncludedRuleRelationships, bool) {
+	if o == nil || o.Relationships == nil {
+		return nil, false
+	}
+	return o.Relationships, true
+}
+
+// HasRelationships returns a boolean if a field has been set.
+func (o *OutcomesResponseIncludedItem) HasRelationships() bool {
+	return o != nil && o.Relationships != nil
+}
+
+// SetRelationships gets a reference to the given OutcomeIncludedRuleRelationships and assigns it to the Relationships field.
+func (o *OutcomesResponseIncludedItem) SetRelationships(v OutcomeIncludedRuleRelationships) {
+	o.Relationships = &v
+}
+
+// GetType returns the Type field value.
 func (o *OutcomesResponseIncludedItem) GetType() RuleType {
-	if o == nil || o.Type == nil {
+	if o == nil {
 		var ret RuleType
 		return ret
 	}
-	return *o.Type
+	return o.Type
 }
 
-// GetTypeOk returns a tuple with the Type field value if set, nil otherwise
+// GetTypeOk returns a tuple with the Type field value
 // and a boolean to check if the value has been set.
 func (o *OutcomesResponseIncludedItem) GetTypeOk() (*RuleType, bool) {
-	if o == nil || o.Type == nil {
+	if o == nil {
 		return nil, false
 	}
-	return o.Type, true
+	return &o.Type, true
 }
 
-// HasType returns a boolean if a field has been set.
-func (o *OutcomesResponseIncludedItem) HasType() bool {
-	return o != nil && o.Type != nil
-}
-
-// SetType gets a reference to the given RuleType and assigns it to the Type field.
+// SetType sets field value.
 func (o *OutcomesResponseIncludedItem) SetType(v RuleType) {
-	o.Type = &v
+	o.Type = v
 }
 
 // MarshalJSON serializes the struct using spec logic.
@@ -135,12 +157,11 @@ func (o OutcomesResponseIncludedItem) MarshalJSON() ([]byte, error) {
 	if o.Attributes != nil {
 		toSerialize["attributes"] = o.Attributes
 	}
-	if o.Id != nil {
-		toSerialize["id"] = o.Id
+	toSerialize["id"] = o.Id
+	if o.Relationships != nil {
+		toSerialize["relationships"] = o.Relationships
 	}
-	if o.Type != nil {
-		toSerialize["type"] = o.Type
-	}
+	toSerialize["type"] = o.Type
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -151,16 +172,23 @@ func (o OutcomesResponseIncludedItem) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *OutcomesResponseIncludedItem) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Attributes *OutcomesResponseIncludedRuleAttributes `json:"attributes,omitempty"`
-		Id         *string                                 `json:"id,omitempty"`
-		Type       *RuleType                               `json:"type,omitempty"`
+		Attributes    *OutcomesResponseIncludedRuleAttributes `json:"attributes,omitempty"`
+		Id            *string                                 `json:"id"`
+		Relationships *OutcomeIncludedRuleRelationships       `json:"relationships,omitempty"`
+		Type          *RuleType                               `json:"type"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
+	if all.Id == nil {
+		return fmt.Errorf("required field id missing")
+	}
+	if all.Type == nil {
+		return fmt.Errorf("required field type missing")
+	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "id", "type"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"attributes", "id", "relationships", "type"})
 	} else {
 		return err
 	}
@@ -170,11 +198,15 @@ func (o *OutcomesResponseIncludedItem) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Attributes = all.Attributes
-	o.Id = all.Id
-	if all.Type != nil && !all.Type.IsValid() {
+	o.Id = *all.Id
+	if all.Relationships != nil && all.Relationships.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.Relationships = all.Relationships
+	if !all.Type.IsValid() {
 		hasInvalidField = true
 	} else {
-		o.Type = all.Type
+		o.Type = *all.Type
 	}
 
 	if len(additionalProperties) > 0 {

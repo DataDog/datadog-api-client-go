@@ -12,8 +12,8 @@ import (
 type OutcomesResponse struct {
 	// List of rule outcomes.
 	Data []OutcomesResponseDataItem `json:"data,omitempty"`
-	// Array of rule details.
-	Included []OutcomesResponseIncludedItem `json:"included,omitempty"`
+	// Resources related to the returned outcomes, requested with `include`. Sparse fieldsets (`fields[<type>]`) can remove their attributes.
+	Included []OutcomesResponseIncludedResource `json:"included,omitempty"`
 	// Pagination links for rule outcomes.
 	Links *OutcomesResponseLinks `json:"links,omitempty"`
 	// Metadata for scores response.
@@ -69,9 +69,9 @@ func (o *OutcomesResponse) SetData(v []OutcomesResponseDataItem) {
 }
 
 // GetIncluded returns the Included field value if set, zero value otherwise.
-func (o *OutcomesResponse) GetIncluded() []OutcomesResponseIncludedItem {
+func (o *OutcomesResponse) GetIncluded() []OutcomesResponseIncludedResource {
 	if o == nil || o.Included == nil {
-		var ret []OutcomesResponseIncludedItem
+		var ret []OutcomesResponseIncludedResource
 		return ret
 	}
 	return o.Included
@@ -79,7 +79,7 @@ func (o *OutcomesResponse) GetIncluded() []OutcomesResponseIncludedItem {
 
 // GetIncludedOk returns a tuple with the Included field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutcomesResponse) GetIncludedOk() (*[]OutcomesResponseIncludedItem, bool) {
+func (o *OutcomesResponse) GetIncludedOk() (*[]OutcomesResponseIncludedResource, bool) {
 	if o == nil || o.Included == nil {
 		return nil, false
 	}
@@ -91,8 +91,8 @@ func (o *OutcomesResponse) HasIncluded() bool {
 	return o != nil && o.Included != nil
 }
 
-// SetIncluded gets a reference to the given []OutcomesResponseIncludedItem and assigns it to the Included field.
-func (o *OutcomesResponse) SetIncluded(v []OutcomesResponseIncludedItem) {
+// SetIncluded gets a reference to the given []OutcomesResponseIncludedResource and assigns it to the Included field.
+func (o *OutcomesResponse) SetIncluded(v []OutcomesResponseIncludedResource) {
 	o.Included = v
 }
 
@@ -180,10 +180,10 @@ func (o OutcomesResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *OutcomesResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Data     []OutcomesResponseDataItem     `json:"data,omitempty"`
-		Included []OutcomesResponseIncludedItem `json:"included,omitempty"`
-		Links    *OutcomesResponseLinks         `json:"links,omitempty"`
-		Meta     *PaginatedResponseMeta         `json:"meta,omitempty"`
+		Data     []OutcomesResponseDataItem         `json:"data,omitempty"`
+		Included []OutcomesResponseIncludedResource `json:"included,omitempty"`
+		Links    *OutcomesResponseLinks             `json:"links,omitempty"`
+		Meta     *PaginatedResponseMeta             `json:"meta,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)

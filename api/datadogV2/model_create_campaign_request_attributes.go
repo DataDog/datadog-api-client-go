@@ -11,22 +11,28 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CreateCampaignRequestAttributes Attributes for creating a new campaign.
+// CreateCampaignRequestAttributes Attributes for creating a new campaign. `status` defaults to `not_started`.
+// The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
 type CreateCampaignRequestAttributes struct {
 	// The description of the campaign.
 	Description *string `json:"description,omitempty"`
 	// The due date of the campaign.
 	DueDate *time.Time `json:"due_date,omitempty"`
-	// Entity scope query to filter entities for this campaign.
+	// The legacy entity query that filters the entities of the campaign, up to 2,000 characters. Use `policy_scope` instead.
+	// Deprecated
 	EntityScope *string `json:"entity_scope,omitempty"`
-	// Guidance for the campaign.
+	// Guidance for the campaign, up to 20,000 characters.
 	Guidance *string `json:"guidance,omitempty"`
-	// The unique key for the campaign.
+	// The unique key for the campaign. It cannot be changed later. A key already used in the organization returns 409.
 	Key string `json:"key"`
 	// The name of the campaign.
 	Name string `json:"name"`
-	// The UUID of the campaign owner.
+	// The ID of the team that owns the campaign, a UUID. Datadog checks only the UUID format, not that the team exists.
 	OwnerId string `json:"owner_id"`
+	// The entities a rule or campaign applies to, as one entity query per kind. Replaces `scope_query` on rules and `entity_scope` on campaigns; do not send both.
+	PolicyScope *ScorecardPolicyScope `json:"policy_scope,omitempty"`
+	// The priority of the campaign.
+	Priority *CampaignPriority `json:"priority,omitempty"`
 	// Array of rule IDs associated with this campaign.
 	RuleIds []string `json:"rule_ids"`
 	// The start date of the campaign.
@@ -117,6 +123,7 @@ func (o *CreateCampaignRequestAttributes) SetDueDate(v time.Time) {
 }
 
 // GetEntityScope returns the EntityScope field value if set, zero value otherwise.
+// Deprecated
 func (o *CreateCampaignRequestAttributes) GetEntityScope() string {
 	if o == nil || o.EntityScope == nil {
 		var ret string
@@ -127,6 +134,7 @@ func (o *CreateCampaignRequestAttributes) GetEntityScope() string {
 
 // GetEntityScopeOk returns a tuple with the EntityScope field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CreateCampaignRequestAttributes) GetEntityScopeOk() (*string, bool) {
 	if o == nil || o.EntityScope == nil {
 		return nil, false
@@ -140,6 +148,7 @@ func (o *CreateCampaignRequestAttributes) HasEntityScope() bool {
 }
 
 // SetEntityScope gets a reference to the given string and assigns it to the EntityScope field.
+// Deprecated
 func (o *CreateCampaignRequestAttributes) SetEntityScope(v string) {
 	o.EntityScope = &v
 }
@@ -241,6 +250,62 @@ func (o *CreateCampaignRequestAttributes) SetOwnerId(v string) {
 	o.OwnerId = v
 }
 
+// GetPolicyScope returns the PolicyScope field value if set, zero value otherwise.
+func (o *CreateCampaignRequestAttributes) GetPolicyScope() ScorecardPolicyScope {
+	if o == nil || o.PolicyScope == nil {
+		var ret ScorecardPolicyScope
+		return ret
+	}
+	return *o.PolicyScope
+}
+
+// GetPolicyScopeOk returns a tuple with the PolicyScope field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCampaignRequestAttributes) GetPolicyScopeOk() (*ScorecardPolicyScope, bool) {
+	if o == nil || o.PolicyScope == nil {
+		return nil, false
+	}
+	return o.PolicyScope, true
+}
+
+// HasPolicyScope returns a boolean if a field has been set.
+func (o *CreateCampaignRequestAttributes) HasPolicyScope() bool {
+	return o != nil && o.PolicyScope != nil
+}
+
+// SetPolicyScope gets a reference to the given ScorecardPolicyScope and assigns it to the PolicyScope field.
+func (o *CreateCampaignRequestAttributes) SetPolicyScope(v ScorecardPolicyScope) {
+	o.PolicyScope = &v
+}
+
+// GetPriority returns the Priority field value if set, zero value otherwise.
+func (o *CreateCampaignRequestAttributes) GetPriority() CampaignPriority {
+	if o == nil || o.Priority == nil {
+		var ret CampaignPriority
+		return ret
+	}
+	return *o.Priority
+}
+
+// GetPriorityOk returns a tuple with the Priority field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateCampaignRequestAttributes) GetPriorityOk() (*CampaignPriority, bool) {
+	if o == nil || o.Priority == nil {
+		return nil, false
+	}
+	return o.Priority, true
+}
+
+// HasPriority returns a boolean if a field has been set.
+func (o *CreateCampaignRequestAttributes) HasPriority() bool {
+	return o != nil && o.Priority != nil
+}
+
+// SetPriority gets a reference to the given CampaignPriority and assigns it to the Priority field.
+func (o *CreateCampaignRequestAttributes) SetPriority(v CampaignPriority) {
+	o.Priority = &v
+}
+
 // GetRuleIds returns the RuleIds field value.
 func (o *CreateCampaignRequestAttributes) GetRuleIds() []string {
 	if o == nil {
@@ -340,6 +405,12 @@ func (o CreateCampaignRequestAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize["key"] = o.Key
 	toSerialize["name"] = o.Name
 	toSerialize["owner_id"] = o.OwnerId
+	if o.PolicyScope != nil {
+		toSerialize["policy_scope"] = o.PolicyScope
+	}
+	if o.Priority != nil {
+		toSerialize["priority"] = o.Priority
+	}
 	toSerialize["rule_ids"] = o.RuleIds
 	if o.StartDate.Nanosecond() == 0 {
 		toSerialize["start_date"] = o.StartDate.Format("2006-01-02T15:04:05Z07:00")
@@ -359,16 +430,18 @@ func (o CreateCampaignRequestAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CreateCampaignRequestAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Description *string         `json:"description,omitempty"`
-		DueDate     *time.Time      `json:"due_date,omitempty"`
-		EntityScope *string         `json:"entity_scope,omitempty"`
-		Guidance    *string         `json:"guidance,omitempty"`
-		Key         *string         `json:"key"`
-		Name        *string         `json:"name"`
-		OwnerId     *string         `json:"owner_id"`
-		RuleIds     *[]string       `json:"rule_ids"`
-		StartDate   *time.Time      `json:"start_date"`
-		Status      *CampaignStatus `json:"status,omitempty"`
+		Description *string               `json:"description,omitempty"`
+		DueDate     *time.Time            `json:"due_date,omitempty"`
+		EntityScope *string               `json:"entity_scope,omitempty"`
+		Guidance    *string               `json:"guidance,omitempty"`
+		Key         *string               `json:"key"`
+		Name        *string               `json:"name"`
+		OwnerId     *string               `json:"owner_id"`
+		PolicyScope *ScorecardPolicyScope `json:"policy_scope,omitempty"`
+		Priority    *CampaignPriority     `json:"priority,omitempty"`
+		RuleIds     *[]string             `json:"rule_ids"`
+		StartDate   *time.Time            `json:"start_date"`
+		Status      *CampaignStatus       `json:"status,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -390,7 +463,7 @@ func (o *CreateCampaignRequestAttributes) UnmarshalJSON(bytes []byte) (err error
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"description", "due_date", "entity_scope", "guidance", "key", "name", "owner_id", "rule_ids", "start_date", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"description", "due_date", "entity_scope", "guidance", "key", "name", "owner_id", "policy_scope", "priority", "rule_ids", "start_date", "status"})
 	} else {
 		return err
 	}
@@ -403,6 +476,15 @@ func (o *CreateCampaignRequestAttributes) UnmarshalJSON(bytes []byte) (err error
 	o.Key = *all.Key
 	o.Name = *all.Name
 	o.OwnerId = *all.OwnerId
+	if all.PolicyScope != nil && all.PolicyScope.UnparsedObject != nil && o.UnparsedObject == nil {
+		hasInvalidField = true
+	}
+	o.PolicyScope = all.PolicyScope
+	if all.Priority != nil && !all.Priority.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.Priority = all.Priority
+	}
 	o.RuleIds = *all.RuleIds
 	o.StartDate = *all.StartDate
 	if all.Status != nil && !all.Status.IsValid() {

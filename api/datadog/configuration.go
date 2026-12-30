@@ -1632,6 +1632,8 @@ func NewConfiguration() *Configuration {
 			"v2.GetRUMConfig":                                     false,
 			"v2.UpdateRUMConfig":                                  false,
 			"v2.CreateScorecardOutcomesBatch":                     false,
+			"v2.LinkWorkflowToScorecardRule":                      false,
+			"v2.UnlinkWorkflowFromScorecardRule":                  false,
 			"v2.GetEntityRiskContributors":                        false,
 			"v2.GetEntityRiskScore":                               false,
 			"v2.ListEntityRiskScores":                             false,

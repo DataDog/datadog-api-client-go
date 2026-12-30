@@ -12,9 +12,11 @@ import (
 
 // RuleAttributes Details of a rule.
 type RuleAttributes struct {
-	// The scorecard name to which this rule must belong.
+	// The scorecard name to which this rule must belong. Use `scorecard_name` instead.
 	// Deprecated
 	Category *string `json:"category,omitempty"`
+	// Commit of the Git repository the rule was last ingested from. Set for rules managed in Git.
+	CommitSha *string `json:"commit_sha,omitempty"`
 	// Creation time of the rule outcome.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 	// Defines if the rule is a custom rule.
@@ -23,18 +25,31 @@ type RuleAttributes struct {
 	Description *string `json:"description,omitempty"`
 	// If enabled, the rule is calculated as part of the score.
 	Enabled *bool `json:"enabled,omitempty"`
+	// How a rule defined in a Git repository was ingested. Omitted for rules managed through the API or the UI.
+	IngestionSource *string `json:"ingestion_source,omitempty"`
 	// The maturity level of the rule (1, 2, or 3).
 	Level *int32 `json:"level,omitempty"`
 	// Time of the last rule outcome modification.
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
 	// Name of the rule.
 	Name *string `json:"name,omitempty"`
-	// Owner of the rule.
+	// Handle of the team that owns the rule. Datadog does not check that the team exists.
 	Owner *string `json:"owner,omitempty"`
-	// A query to filter which entities this rule applies to.
+	// The DDSQL query that evaluates a `ddsql` rule. See `policy_definition` in the create request for the query contract.
+	PolicyDefinition *string `json:"policy_definition,omitempty"`
+	// How the rule is evaluated: `ddsql` for a rule evaluated by the DDSQL query in `policy_definition`, or `manual` for a rule whose outcomes come from a linked workflow or from the outcomes API.
+	// Omitted for a manual rule created without a policy type. Built-in rules can return other values, such as `com.datadoghq.*` types.
+	PolicyType *string `json:"policy_type,omitempty"`
+	// The legacy query that filters which entities this rule applies to.
+	// Read the `policy_scope` resource instead, returned in `included` on create and update, and with `include=policy_scope` on list.
+	// Deprecated
 	ScopeQuery *string `json:"scope_query,omitempty"`
 	// The scorecard name to which this rule must belong.
 	ScorecardName *string `json:"scorecard_name,omitempty"`
+	// Path of the file that defines the rule in its Git repository. Set for rules managed in Git.
+	SourceFilePath *string `json:"source_file_path,omitempty"`
+	// ID of the Git repository that defines the rule. Set for rules managed in Git, whose policy and scope cannot be changed through the API.
+	SourceRepoId *string `json:"source_repo_id,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -86,6 +101,34 @@ func (o *RuleAttributes) HasCategory() bool {
 // Deprecated
 func (o *RuleAttributes) SetCategory(v string) {
 	o.Category = &v
+}
+
+// GetCommitSha returns the CommitSha field value if set, zero value otherwise.
+func (o *RuleAttributes) GetCommitSha() string {
+	if o == nil || o.CommitSha == nil {
+		var ret string
+		return ret
+	}
+	return *o.CommitSha
+}
+
+// GetCommitShaOk returns a tuple with the CommitSha field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetCommitShaOk() (*string, bool) {
+	if o == nil || o.CommitSha == nil {
+		return nil, false
+	}
+	return o.CommitSha, true
+}
+
+// HasCommitSha returns a boolean if a field has been set.
+func (o *RuleAttributes) HasCommitSha() bool {
+	return o != nil && o.CommitSha != nil
+}
+
+// SetCommitSha gets a reference to the given string and assigns it to the CommitSha field.
+func (o *RuleAttributes) SetCommitSha(v string) {
+	o.CommitSha = &v
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
@@ -200,6 +243,34 @@ func (o *RuleAttributes) SetEnabled(v bool) {
 	o.Enabled = &v
 }
 
+// GetIngestionSource returns the IngestionSource field value if set, zero value otherwise.
+func (o *RuleAttributes) GetIngestionSource() string {
+	if o == nil || o.IngestionSource == nil {
+		var ret string
+		return ret
+	}
+	return *o.IngestionSource
+}
+
+// GetIngestionSourceOk returns a tuple with the IngestionSource field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetIngestionSourceOk() (*string, bool) {
+	if o == nil || o.IngestionSource == nil {
+		return nil, false
+	}
+	return o.IngestionSource, true
+}
+
+// HasIngestionSource returns a boolean if a field has been set.
+func (o *RuleAttributes) HasIngestionSource() bool {
+	return o != nil && o.IngestionSource != nil
+}
+
+// SetIngestionSource gets a reference to the given string and assigns it to the IngestionSource field.
+func (o *RuleAttributes) SetIngestionSource(v string) {
+	o.IngestionSource = &v
+}
+
 // GetLevel returns the Level field value if set, zero value otherwise.
 func (o *RuleAttributes) GetLevel() int32 {
 	if o == nil || o.Level == nil {
@@ -312,7 +383,64 @@ func (o *RuleAttributes) SetOwner(v string) {
 	o.Owner = &v
 }
 
+// GetPolicyDefinition returns the PolicyDefinition field value if set, zero value otherwise.
+func (o *RuleAttributes) GetPolicyDefinition() string {
+	if o == nil || o.PolicyDefinition == nil {
+		var ret string
+		return ret
+	}
+	return *o.PolicyDefinition
+}
+
+// GetPolicyDefinitionOk returns a tuple with the PolicyDefinition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetPolicyDefinitionOk() (*string, bool) {
+	if o == nil || o.PolicyDefinition == nil {
+		return nil, false
+	}
+	return o.PolicyDefinition, true
+}
+
+// HasPolicyDefinition returns a boolean if a field has been set.
+func (o *RuleAttributes) HasPolicyDefinition() bool {
+	return o != nil && o.PolicyDefinition != nil
+}
+
+// SetPolicyDefinition gets a reference to the given string and assigns it to the PolicyDefinition field.
+func (o *RuleAttributes) SetPolicyDefinition(v string) {
+	o.PolicyDefinition = &v
+}
+
+// GetPolicyType returns the PolicyType field value if set, zero value otherwise.
+func (o *RuleAttributes) GetPolicyType() string {
+	if o == nil || o.PolicyType == nil {
+		var ret string
+		return ret
+	}
+	return *o.PolicyType
+}
+
+// GetPolicyTypeOk returns a tuple with the PolicyType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetPolicyTypeOk() (*string, bool) {
+	if o == nil || o.PolicyType == nil {
+		return nil, false
+	}
+	return o.PolicyType, true
+}
+
+// HasPolicyType returns a boolean if a field has been set.
+func (o *RuleAttributes) HasPolicyType() bool {
+	return o != nil && o.PolicyType != nil
+}
+
+// SetPolicyType gets a reference to the given string and assigns it to the PolicyType field.
+func (o *RuleAttributes) SetPolicyType(v string) {
+	o.PolicyType = &v
+}
+
 // GetScopeQuery returns the ScopeQuery field value if set, zero value otherwise.
+// Deprecated
 func (o *RuleAttributes) GetScopeQuery() string {
 	if o == nil || o.ScopeQuery == nil {
 		var ret string
@@ -323,6 +451,7 @@ func (o *RuleAttributes) GetScopeQuery() string {
 
 // GetScopeQueryOk returns a tuple with the ScopeQuery field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *RuleAttributes) GetScopeQueryOk() (*string, bool) {
 	if o == nil || o.ScopeQuery == nil {
 		return nil, false
@@ -336,6 +465,7 @@ func (o *RuleAttributes) HasScopeQuery() bool {
 }
 
 // SetScopeQuery gets a reference to the given string and assigns it to the ScopeQuery field.
+// Deprecated
 func (o *RuleAttributes) SetScopeQuery(v string) {
 	o.ScopeQuery = &v
 }
@@ -368,6 +498,62 @@ func (o *RuleAttributes) SetScorecardName(v string) {
 	o.ScorecardName = &v
 }
 
+// GetSourceFilePath returns the SourceFilePath field value if set, zero value otherwise.
+func (o *RuleAttributes) GetSourceFilePath() string {
+	if o == nil || o.SourceFilePath == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourceFilePath
+}
+
+// GetSourceFilePathOk returns a tuple with the SourceFilePath field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetSourceFilePathOk() (*string, bool) {
+	if o == nil || o.SourceFilePath == nil {
+		return nil, false
+	}
+	return o.SourceFilePath, true
+}
+
+// HasSourceFilePath returns a boolean if a field has been set.
+func (o *RuleAttributes) HasSourceFilePath() bool {
+	return o != nil && o.SourceFilePath != nil
+}
+
+// SetSourceFilePath gets a reference to the given string and assigns it to the SourceFilePath field.
+func (o *RuleAttributes) SetSourceFilePath(v string) {
+	o.SourceFilePath = &v
+}
+
+// GetSourceRepoId returns the SourceRepoId field value if set, zero value otherwise.
+func (o *RuleAttributes) GetSourceRepoId() string {
+	if o == nil || o.SourceRepoId == nil {
+		var ret string
+		return ret
+	}
+	return *o.SourceRepoId
+}
+
+// GetSourceRepoIdOk returns a tuple with the SourceRepoId field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *RuleAttributes) GetSourceRepoIdOk() (*string, bool) {
+	if o == nil || o.SourceRepoId == nil {
+		return nil, false
+	}
+	return o.SourceRepoId, true
+}
+
+// HasSourceRepoId returns a boolean if a field has been set.
+func (o *RuleAttributes) HasSourceRepoId() bool {
+	return o != nil && o.SourceRepoId != nil
+}
+
+// SetSourceRepoId gets a reference to the given string and assigns it to the SourceRepoId field.
+func (o *RuleAttributes) SetSourceRepoId(v string) {
+	o.SourceRepoId = &v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o RuleAttributes) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -376,6 +562,9 @@ func (o RuleAttributes) MarshalJSON() ([]byte, error) {
 	}
 	if o.Category != nil {
 		toSerialize["category"] = o.Category
+	}
+	if o.CommitSha != nil {
+		toSerialize["commit_sha"] = o.CommitSha
 	}
 	if o.CreatedAt != nil {
 		if o.CreatedAt.Nanosecond() == 0 {
@@ -393,6 +582,9 @@ func (o RuleAttributes) MarshalJSON() ([]byte, error) {
 	if o.Enabled != nil {
 		toSerialize["enabled"] = o.Enabled
 	}
+	if o.IngestionSource != nil {
+		toSerialize["ingestion_source"] = o.IngestionSource
+	}
 	if o.Level != nil {
 		toSerialize["level"] = o.Level
 	}
@@ -409,11 +601,23 @@ func (o RuleAttributes) MarshalJSON() ([]byte, error) {
 	if o.Owner != nil {
 		toSerialize["owner"] = o.Owner
 	}
+	if o.PolicyDefinition != nil {
+		toSerialize["policy_definition"] = o.PolicyDefinition
+	}
+	if o.PolicyType != nil {
+		toSerialize["policy_type"] = o.PolicyType
+	}
 	if o.ScopeQuery != nil {
 		toSerialize["scope_query"] = o.ScopeQuery
 	}
 	if o.ScorecardName != nil {
 		toSerialize["scorecard_name"] = o.ScorecardName
+	}
+	if o.SourceFilePath != nil {
+		toSerialize["source_file_path"] = o.SourceFilePath
+	}
+	if o.SourceRepoId != nil {
+		toSerialize["source_repo_id"] = o.SourceRepoId
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -425,38 +629,50 @@ func (o RuleAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *RuleAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Category      *string    `json:"category,omitempty"`
-		CreatedAt     *time.Time `json:"created_at,omitempty"`
-		Custom        *bool      `json:"custom,omitempty"`
-		Description   *string    `json:"description,omitempty"`
-		Enabled       *bool      `json:"enabled,omitempty"`
-		Level         *int32     `json:"level,omitempty"`
-		ModifiedAt    *time.Time `json:"modified_at,omitempty"`
-		Name          *string    `json:"name,omitempty"`
-		Owner         *string    `json:"owner,omitempty"`
-		ScopeQuery    *string    `json:"scope_query,omitempty"`
-		ScorecardName *string    `json:"scorecard_name,omitempty"`
+		Category         *string    `json:"category,omitempty"`
+		CommitSha        *string    `json:"commit_sha,omitempty"`
+		CreatedAt        *time.Time `json:"created_at,omitempty"`
+		Custom           *bool      `json:"custom,omitempty"`
+		Description      *string    `json:"description,omitempty"`
+		Enabled          *bool      `json:"enabled,omitempty"`
+		IngestionSource  *string    `json:"ingestion_source,omitempty"`
+		Level            *int32     `json:"level,omitempty"`
+		ModifiedAt       *time.Time `json:"modified_at,omitempty"`
+		Name             *string    `json:"name,omitempty"`
+		Owner            *string    `json:"owner,omitempty"`
+		PolicyDefinition *string    `json:"policy_definition,omitempty"`
+		PolicyType       *string    `json:"policy_type,omitempty"`
+		ScopeQuery       *string    `json:"scope_query,omitempty"`
+		ScorecardName    *string    `json:"scorecard_name,omitempty"`
+		SourceFilePath   *string    `json:"source_file_path,omitempty"`
+		SourceRepoId     *string    `json:"source_repo_id,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"category", "created_at", "custom", "description", "enabled", "level", "modified_at", "name", "owner", "scope_query", "scorecard_name"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"category", "commit_sha", "created_at", "custom", "description", "enabled", "ingestion_source", "level", "modified_at", "name", "owner", "policy_definition", "policy_type", "scope_query", "scorecard_name", "source_file_path", "source_repo_id"})
 	} else {
 		return err
 	}
 	o.Category = all.Category
+	o.CommitSha = all.CommitSha
 	o.CreatedAt = all.CreatedAt
 	o.Custom = all.Custom
 	o.Description = all.Description
 	o.Enabled = all.Enabled
+	o.IngestionSource = all.IngestionSource
 	o.Level = all.Level
 	o.ModifiedAt = all.ModifiedAt
 	o.Name = all.Name
 	o.Owner = all.Owner
+	o.PolicyDefinition = all.PolicyDefinition
+	o.PolicyType = all.PolicyType
 	o.ScopeQuery = all.ScopeQuery
 	o.ScorecardName = all.ScorecardName
+	o.SourceFilePath = all.SourceFilePath
+	o.SourceRepoId = all.SourceRepoId
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

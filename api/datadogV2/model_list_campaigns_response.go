@@ -14,6 +14,8 @@ import (
 type ListCampaignsResponse struct {
 	// Array of campaigns.
 	Data []CampaignResponseData `json:"data"`
+	// Resources related to the returned campaigns. Holds the policy scope of each campaign that has one, and the scores returned with `include=scores`.
+	Included []CampaignResponseIncludedItem `json:"included,omitempty"`
 	// Metadata for scores response.
 	Meta PaginatedResponseMeta `json:"meta"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
@@ -63,6 +65,34 @@ func (o *ListCampaignsResponse) SetData(v []CampaignResponseData) {
 	o.Data = v
 }
 
+// GetIncluded returns the Included field value if set, zero value otherwise.
+func (o *ListCampaignsResponse) GetIncluded() []CampaignResponseIncludedItem {
+	if o == nil || o.Included == nil {
+		var ret []CampaignResponseIncludedItem
+		return ret
+	}
+	return o.Included
+}
+
+// GetIncludedOk returns a tuple with the Included field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *ListCampaignsResponse) GetIncludedOk() (*[]CampaignResponseIncludedItem, bool) {
+	if o == nil || o.Included == nil {
+		return nil, false
+	}
+	return &o.Included, true
+}
+
+// HasIncluded returns a boolean if a field has been set.
+func (o *ListCampaignsResponse) HasIncluded() bool {
+	return o != nil && o.Included != nil
+}
+
+// SetIncluded gets a reference to the given []CampaignResponseIncludedItem and assigns it to the Included field.
+func (o *ListCampaignsResponse) SetIncluded(v []CampaignResponseIncludedItem) {
+	o.Included = v
+}
+
 // GetMeta returns the Meta field value.
 func (o *ListCampaignsResponse) GetMeta() PaginatedResponseMeta {
 	if o == nil {
@@ -93,6 +123,9 @@ func (o ListCampaignsResponse) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["data"] = o.Data
+	if o.Included != nil {
+		toSerialize["included"] = o.Included
+	}
 	toSerialize["meta"] = o.Meta
 
 	for key, value := range o.AdditionalProperties {
@@ -104,8 +137,9 @@ func (o ListCampaignsResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *ListCampaignsResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Data *[]CampaignResponseData `json:"data"`
-		Meta *PaginatedResponseMeta  `json:"meta"`
+		Data     *[]CampaignResponseData        `json:"data"`
+		Included []CampaignResponseIncludedItem `json:"included,omitempty"`
+		Meta     *PaginatedResponseMeta         `json:"meta"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -118,13 +152,14 @@ func (o *ListCampaignsResponse) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"data", "meta"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"data", "included", "meta"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.Data = *all.Data
+	o.Included = all.Included
 	if all.Meta.UnparsedObject != nil && o.UnparsedObject == nil {
 		hasInvalidField = true
 	}

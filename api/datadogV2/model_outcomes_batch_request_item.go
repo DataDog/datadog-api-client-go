@@ -16,7 +16,7 @@ type OutcomesBatchRequestItem struct {
 	Remarks *string `json:"remarks,omitempty"`
 	// The unique ID for a scorecard rule.
 	RuleId string `json:"rule_id"`
-	// The unique name for a service in the catalog.
+	// The unique name for a service in the catalog. Deprecated with this endpoint; use `entity_reference` with `POST /api/v2/scorecard/outcomes` instead.
 	ServiceName string `json:"service_name"`
 	// The state of the rule evaluation.
 	State State `json:"state"`

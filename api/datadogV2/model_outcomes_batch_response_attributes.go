@@ -14,14 +14,18 @@ import (
 type OutcomesBatchResponseAttributes struct {
 	// Creation time of the rule outcome.
 	CreatedAt *time.Time `json:"created_at,omitempty"`
-	// Time of last rule outcome modification.
+	// Time of last rule outcome modification. Can be omitted.
 	ModifiedAt *time.Time `json:"modified_at,omitempty"`
 	// Any remarks regarding the scorecard rule's evaluation, and supports HTML hyperlinks.
 	Remarks *string `json:"remarks,omitempty"`
-	// The unique name for a service in the catalog.
+	// The unique name for a service in the catalog. Use the `entity` relationship instead.
+	// Deprecated
 	ServiceName *string `json:"service_name,omitempty"`
-	// The state of the rule evaluation.
-	State *State `json:"state,omitempty"`
+	// What wrote the outcome: `dd_evaluator` (a DDSQL rule evaluation), `dd_workflow` (a workflow), `dd_ui`, `dd_sdk` (a Datadog API client), `dd_terraform`, `api`, `user`, or `system`.
+	// On writes, it comes from the `DD-Origin` header when it holds a known value, else from the `User-Agent` header; it defaults to `api`.
+	Source *string `json:"source,omitempty"`
+	// The state of an outcome. `n/a` means the rule has no data for the entity; it cannot be written.
+	State *OutcomeState `json:"state,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -129,6 +133,7 @@ func (o *OutcomesBatchResponseAttributes) SetRemarks(v string) {
 }
 
 // GetServiceName returns the ServiceName field value if set, zero value otherwise.
+// Deprecated
 func (o *OutcomesBatchResponseAttributes) GetServiceName() string {
 	if o == nil || o.ServiceName == nil {
 		var ret string
@@ -139,6 +144,7 @@ func (o *OutcomesBatchResponseAttributes) GetServiceName() string {
 
 // GetServiceNameOk returns a tuple with the ServiceName field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *OutcomesBatchResponseAttributes) GetServiceNameOk() (*string, bool) {
 	if o == nil || o.ServiceName == nil {
 		return nil, false
@@ -152,14 +158,43 @@ func (o *OutcomesBatchResponseAttributes) HasServiceName() bool {
 }
 
 // SetServiceName gets a reference to the given string and assigns it to the ServiceName field.
+// Deprecated
 func (o *OutcomesBatchResponseAttributes) SetServiceName(v string) {
 	o.ServiceName = &v
 }
 
+// GetSource returns the Source field value if set, zero value otherwise.
+func (o *OutcomesBatchResponseAttributes) GetSource() string {
+	if o == nil || o.Source == nil {
+		var ret string
+		return ret
+	}
+	return *o.Source
+}
+
+// GetSourceOk returns a tuple with the Source field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *OutcomesBatchResponseAttributes) GetSourceOk() (*string, bool) {
+	if o == nil || o.Source == nil {
+		return nil, false
+	}
+	return o.Source, true
+}
+
+// HasSource returns a boolean if a field has been set.
+func (o *OutcomesBatchResponseAttributes) HasSource() bool {
+	return o != nil && o.Source != nil
+}
+
+// SetSource gets a reference to the given string and assigns it to the Source field.
+func (o *OutcomesBatchResponseAttributes) SetSource(v string) {
+	o.Source = &v
+}
+
 // GetState returns the State field value if set, zero value otherwise.
-func (o *OutcomesBatchResponseAttributes) GetState() State {
+func (o *OutcomesBatchResponseAttributes) GetState() OutcomeState {
 	if o == nil || o.State == nil {
-		var ret State
+		var ret OutcomeState
 		return ret
 	}
 	return *o.State
@@ -167,7 +202,7 @@ func (o *OutcomesBatchResponseAttributes) GetState() State {
 
 // GetStateOk returns a tuple with the State field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *OutcomesBatchResponseAttributes) GetStateOk() (*State, bool) {
+func (o *OutcomesBatchResponseAttributes) GetStateOk() (*OutcomeState, bool) {
 	if o == nil || o.State == nil {
 		return nil, false
 	}
@@ -179,8 +214,8 @@ func (o *OutcomesBatchResponseAttributes) HasState() bool {
 	return o != nil && o.State != nil
 }
 
-// SetState gets a reference to the given State and assigns it to the State field.
-func (o *OutcomesBatchResponseAttributes) SetState(v State) {
+// SetState gets a reference to the given OutcomeState and assigns it to the State field.
+func (o *OutcomesBatchResponseAttributes) SetState(v OutcomeState) {
 	o.State = &v
 }
 
@@ -210,6 +245,9 @@ func (o OutcomesBatchResponseAttributes) MarshalJSON() ([]byte, error) {
 	if o.ServiceName != nil {
 		toSerialize["service_name"] = o.ServiceName
 	}
+	if o.Source != nil {
+		toSerialize["source"] = o.Source
+	}
 	if o.State != nil {
 		toSerialize["state"] = o.State
 	}
@@ -223,18 +261,19 @@ func (o OutcomesBatchResponseAttributes) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *OutcomesBatchResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		CreatedAt   *time.Time `json:"created_at,omitempty"`
-		ModifiedAt  *time.Time `json:"modified_at,omitempty"`
-		Remarks     *string    `json:"remarks,omitempty"`
-		ServiceName *string    `json:"service_name,omitempty"`
-		State       *State     `json:"state,omitempty"`
+		CreatedAt   *time.Time    `json:"created_at,omitempty"`
+		ModifiedAt  *time.Time    `json:"modified_at,omitempty"`
+		Remarks     *string       `json:"remarks,omitempty"`
+		ServiceName *string       `json:"service_name,omitempty"`
+		Source      *string       `json:"source,omitempty"`
+		State       *OutcomeState `json:"state,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "modified_at", "remarks", "service_name", "state"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "modified_at", "remarks", "service_name", "source", "state"})
 	} else {
 		return err
 	}
@@ -244,6 +283,7 @@ func (o *OutcomesBatchResponseAttributes) UnmarshalJSON(bytes []byte) (err error
 	o.ModifiedAt = all.ModifiedAt
 	o.Remarks = all.Remarks
 	o.ServiceName = all.ServiceName
+	o.Source = all.Source
 	if all.State != nil && !all.State.IsValid() {
 		hasInvalidField = true
 	} else {
