@@ -1,0 +1,102 @@
+// Unless explicitly stated otherwise all files in this repository are licensed under the Apache-2.0 License.
+// This product includes software developed at Datadog (https://www.datadoghq.com/).
+// Copyright 2019-Present Datadog, Inc.
+
+package datadogV2
+
+import (
+	"fmt"
+
+	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+)
+
+// SecurityAgentDetectionRuleUpdateAttributes The new setting of a detection rule.
+type SecurityAgentDetectionRuleUpdateAttributes struct {
+	// `true` turns Bits Security Analyst on for the rule; a rule that is not eligible returns `400`. `false`
+	// turns it off, for any rule in the list.
+	Enabled bool `json:"enabled"`
+	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
+	UnparsedObject       map[string]interface{} `json:"-"`
+	AdditionalProperties map[string]interface{} `json:"-"`
+}
+
+// NewSecurityAgentDetectionRuleUpdateAttributes instantiates a new SecurityAgentDetectionRuleUpdateAttributes object.
+// This constructor will assign default values to properties that have it defined,
+// and makes sure properties required by API are set, but the set of arguments
+// will change when the set of required properties is changed.
+func NewSecurityAgentDetectionRuleUpdateAttributes(enabled bool) *SecurityAgentDetectionRuleUpdateAttributes {
+	this := SecurityAgentDetectionRuleUpdateAttributes{}
+	this.Enabled = enabled
+	return &this
+}
+
+// NewSecurityAgentDetectionRuleUpdateAttributesWithDefaults instantiates a new SecurityAgentDetectionRuleUpdateAttributes object.
+// This constructor will only assign default values to properties that have it defined,
+// but it doesn't guarantee that properties required by API are set.
+func NewSecurityAgentDetectionRuleUpdateAttributesWithDefaults() *SecurityAgentDetectionRuleUpdateAttributes {
+	this := SecurityAgentDetectionRuleUpdateAttributes{}
+	return &this
+}
+
+// GetEnabled returns the Enabled field value.
+func (o *SecurityAgentDetectionRuleUpdateAttributes) GetEnabled() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+	return o.Enabled
+}
+
+// GetEnabledOk returns a tuple with the Enabled field value
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentDetectionRuleUpdateAttributes) GetEnabledOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Enabled, true
+}
+
+// SetEnabled sets field value.
+func (o *SecurityAgentDetectionRuleUpdateAttributes) SetEnabled(v bool) {
+	o.Enabled = v
+}
+
+// MarshalJSON serializes the struct using spec logic.
+func (o SecurityAgentDetectionRuleUpdateAttributes) MarshalJSON() ([]byte, error) {
+	toSerialize := map[string]interface{}{}
+	if o.UnparsedObject != nil {
+		return datadog.Marshal(o.UnparsedObject)
+	}
+	toSerialize["enabled"] = o.Enabled
+
+	for key, value := range o.AdditionalProperties {
+		toSerialize[key] = value
+	}
+	return datadog.Marshal(toSerialize)
+}
+
+// UnmarshalJSON deserializes the given payload.
+func (o *SecurityAgentDetectionRuleUpdateAttributes) UnmarshalJSON(bytes []byte) (err error) {
+	all := struct {
+		Enabled *bool `json:"enabled"`
+	}{}
+	if err = datadog.Unmarshal(bytes, &all); err != nil {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
+	}
+	if all.Enabled == nil {
+		return fmt.Errorf("required field enabled missing")
+	}
+	additionalProperties := make(map[string]interface{})
+	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
+		datadog.DeleteKeys(additionalProperties, &[]string{"enabled"})
+	} else {
+		return err
+	}
+	o.Enabled = *all.Enabled
+
+	if len(additionalProperties) > 0 {
+		o.AdditionalProperties = additionalProperties
+	}
+
+	return nil
+}
