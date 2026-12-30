@@ -12,6 +12,7 @@ import (
 	"os"
 	"runtime"
 	"strings"
+	"sync"
 	"time"
 
 	client "github.com/DataDog/datadog-api-client-go/v2"
@@ -82,6 +83,13 @@ type DelegatedTokenCredentials struct {
 	DelegatedToken string
 	DelegatedProof string
 	Expiration     time.Time
+
+	mu         sync.Mutex
+	refresh    *delegatedTokenRefresh
+	obtainedAt time.Time
+	// Attempts are numbered in start order; tokenAttempt is the one that produced the current token.
+	lastAttempt  uint64
+	tokenAttempt uint64
 }
 
 // DelegatedTokenConfig provides cloud provider based authentication configuration.
