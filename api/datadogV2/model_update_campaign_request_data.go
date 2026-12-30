@@ -12,7 +12,8 @@ import (
 
 // UpdateCampaignRequestData Data for updating a campaign.
 type UpdateCampaignRequestData struct {
-	// Attributes for updating a campaign.
+	// Attributes for updating a campaign. The update replaces the campaign: `name`, `owner_id`, `status`, `start_date`, and `rule_ids` are required, and an omitted `description`, `guidance`, `policy_scope`, `entity_scope`, `due_date`, or `priority` is cleared.
+	// Unknown rule IDs in `rule_ids` return 400.
 	Attributes UpdateCampaignRequestAttributes `json:"attributes"`
 	// The JSON:API type for campaigns.
 	Type CampaignType `json:"type"`

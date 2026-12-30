@@ -15,14 +15,24 @@ import (
 func main() {
 	body := datadogV2.UpdateRuleRequest{
 		Data: &datadogV2.UpdateRuleRequestData{
-			Attributes: &datadogV2.RuleAttributesRequest{
-				Enabled:       datadog.PtrBool(true),
-				Level:         datadog.PtrInt32(2),
-				Name:          datadog.PtrString("Team Defined"),
-				ScopeQuery:    datadog.PtrString("kind:service"),
-				ScorecardName: datadog.PtrString("Deployments automated via Deployment Trains"),
-			},
 			Type: datadogV2.RULETYPE_RULE.Ptr(),
+			Attributes: &datadogV2.RuleAttributesRequest{
+				Name:          datadog.PtrString("Team Defined"),
+				Enabled:       datadog.PtrBool(true),
+				ScorecardId:   datadog.PtrString("q8MQxk8TCqrHnWkp"),
+				ScorecardName: datadog.PtrString("Deployments automated via Deployment Trains"),
+				Level:         datadog.PtrInt32(2),
+				PolicyScope: &datadogV2.ScorecardPolicyScope{
+					Scopes: []datadogV2.ScorecardPolicyScopeEntry{
+						{
+							Kind:  "service",
+							Query: "team:my-team",
+						},
+					},
+				},
+				PolicyType:       datadogV2.RULEPOLICYTYPE_DDSQL.Ptr(),
+				PolicyDefinition: datadog.PtrString("SELECT 'service' AS entity_kind, service.name AS entity_key, CASE WHEN service.name IN (SELECT service_name FROM dd.service_deployments) THEN 'pass' ELSE 'fail' END AS state FROM dd.services AS service WHERE service.is_archived = FALSE"),
+			},
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

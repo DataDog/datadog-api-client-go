@@ -14,6 +14,8 @@ import (
 type PaginatedResponseMeta struct {
 	// Number of entities in this response.
 	Count int64 `json:"count"`
+	// On campaign lists, the number of campaigns that match the filters. `total` is then the number of campaigns in the organization.
+	FilteredTotal *int64 `json:"filtered_total,omitempty"`
 	// Pagination limit.
 	Limit int64 `json:"limit"`
 	// Pagination offset.
@@ -67,6 +69,34 @@ func (o *PaginatedResponseMeta) GetCountOk() (*int64, bool) {
 // SetCount sets field value.
 func (o *PaginatedResponseMeta) SetCount(v int64) {
 	o.Count = v
+}
+
+// GetFilteredTotal returns the FilteredTotal field value if set, zero value otherwise.
+func (o *PaginatedResponseMeta) GetFilteredTotal() int64 {
+	if o == nil || o.FilteredTotal == nil {
+		var ret int64
+		return ret
+	}
+	return *o.FilteredTotal
+}
+
+// GetFilteredTotalOk returns a tuple with the FilteredTotal field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *PaginatedResponseMeta) GetFilteredTotalOk() (*int64, bool) {
+	if o == nil || o.FilteredTotal == nil {
+		return nil, false
+	}
+	return o.FilteredTotal, true
+}
+
+// HasFilteredTotal returns a boolean if a field has been set.
+func (o *PaginatedResponseMeta) HasFilteredTotal() bool {
+	return o != nil && o.FilteredTotal != nil
+}
+
+// SetFilteredTotal gets a reference to the given int64 and assigns it to the FilteredTotal field.
+func (o *PaginatedResponseMeta) SetFilteredTotal(v int64) {
+	o.FilteredTotal = &v
 }
 
 // GetLimit returns the Limit field value.
@@ -145,6 +175,9 @@ func (o PaginatedResponseMeta) MarshalJSON() ([]byte, error) {
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["count"] = o.Count
+	if o.FilteredTotal != nil {
+		toSerialize["filtered_total"] = o.FilteredTotal
+	}
 	toSerialize["limit"] = o.Limit
 	toSerialize["offset"] = o.Offset
 	toSerialize["total"] = o.Total
@@ -158,10 +191,11 @@ func (o PaginatedResponseMeta) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *PaginatedResponseMeta) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Count  *int64 `json:"count"`
-		Limit  *int64 `json:"limit"`
-		Offset *int64 `json:"offset"`
-		Total  *int64 `json:"total"`
+		Count         *int64 `json:"count"`
+		FilteredTotal *int64 `json:"filtered_total,omitempty"`
+		Limit         *int64 `json:"limit"`
+		Offset        *int64 `json:"offset"`
+		Total         *int64 `json:"total"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -180,11 +214,12 @@ func (o *PaginatedResponseMeta) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"count", "limit", "offset", "total"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"count", "filtered_total", "limit", "offset", "total"})
 	} else {
 		return err
 	}
 	o.Count = *all.Count
+	o.FilteredTotal = all.FilteredTotal
 	o.Limit = *all.Limit
 	o.Offset = *all.Offset
 	o.Total = *all.Total

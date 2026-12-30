@@ -16,22 +16,31 @@ import (
 func main() {
 	body := datadogV2.UpdateCampaignRequest{
 		Data: datadogV2.UpdateCampaignRequestData{
+			Type: datadogV2.CAMPAIGNTYPE_CAMPAIGN,
 			Attributes: datadogV2.UpdateCampaignRequestAttributes{
-				Description: datadog.PtrString("Campaign to improve security posture for Q1 2024."),
-				DueDate:     datadog.PtrTime(time.Date(2024, 3, 31, 23, 59, 59, 0, time.UTC)),
-				EntityScope: datadog.PtrString("kind:service AND team:platform"),
-				Guidance:    datadog.PtrString("Please ensure all services pass the security requirements."),
-				Key:         datadog.PtrString("q1-security-2024"),
 				Name:        "Q1 Security Campaign",
+				Key:         datadog.PtrString("q1-security-2024"),
+				Description: datadog.PtrString("Campaign to improve security posture for Q1 2024."),
+				Guidance:    datadog.PtrString("Please ensure all services pass the security requirements."),
 				OwnerId:     "550e8400-e29b-41d4-a716-446655440000",
+				EntityScope: datadog.PtrString("kind:service AND team:platform"),
+				PolicyScope: &datadogV2.ScorecardPolicyScope{
+					Scopes: []datadogV2.ScorecardPolicyScopeEntry{
+						{
+							Kind:  "service",
+							Query: "team:my-team",
+						},
+					},
+				},
+				Priority:  datadogV2.CAMPAIGNPRIORITY_HIGH.Ptr(),
+				Status:    "in_progress",
+				StartDate: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC),
+				DueDate:   datadog.PtrTime(time.Date(2024, 3, 31, 23, 59, 59, 0, time.UTC)),
 				RuleIds: []string{
 					"q8MQxk8TCqrHnWkx",
 					"r9NRyl9UDrsIoXly",
 				},
-				StartDate: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC),
-				Status:    "in_progress",
 			},
-			Type: datadogV2.CAMPAIGNTYPE_CAMPAIGN,
 		},
 	}
 	ctx := datadog.NewDefaultContext(context.Background())

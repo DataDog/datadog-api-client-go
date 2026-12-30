@@ -12,7 +12,8 @@ import (
 
 // CreateCampaignRequestData Data for creating a new campaign.
 type CreateCampaignRequestData struct {
-	// Attributes for creating a new campaign.
+	// Attributes for creating a new campaign. `status` defaults to `not_started`.
+	// The entities of a campaign are, for each of its rules, the entities in both the rule's scope and the campaign's scope.
 	Attributes CreateCampaignRequestAttributes `json:"attributes"`
 	// The JSON:API type for campaigns.
 	Type CampaignType `json:"type"`

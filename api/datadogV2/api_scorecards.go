@@ -12,13 +12,15 @@ import (
 	_neturl "net/url"
 
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
+	"github.com/google/uuid"
 )
 
 // ScorecardsApi service type
 type ScorecardsApi datadog.Service
 
 // CreateScorecardCampaign Create a new campaign.
-// Creates a new scorecard campaign.
+// Creates a new scorecard campaign. A key already used in the organization returns 409.
+// The response includes the campaign's `policy_scope` in `included` when the campaign has a scope.
 func (a *ScorecardsApi) CreateScorecardCampaign(ctx _context.Context, body CreateCampaignRequest) (CampaignResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -74,7 +76,7 @@ func (a *ScorecardsApi) CreateScorecardCampaign(ctx _context.Context, body Creat
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 429 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 || localVarHTTPResponse.StatusCode == 429 {
 			var v JSONAPIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -198,7 +200,10 @@ func (a *ScorecardsApi) CreateScorecardOutcomesBatch(ctx _context.Context, body 
 }
 
 // CreateScorecardRule Create a new rule.
-// Creates a new rule.
+// Creates a new rule. `enabled` defaults to `true` and `level` defaults to `3`.
+// To create a rule evaluated by Datadog, send `policy_type: ddsql` with a DDSQL query in `policy_definition`; Datadog runs the query before saving the rule.
+// To create a manual rule, omit both and post its outcomes with the outcomes API, or link a workflow that posts them.
+// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
 func (a *ScorecardsApi) CreateScorecardRule(ctx _context.Context, body CreateRuleRequest) (CreateRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPost
@@ -287,7 +292,7 @@ func (a *ScorecardsApi) CreateScorecardRule(ctx _context.Context, body CreateRul
 }
 
 // DeleteScorecardCampaign Delete a campaign.
-// Deletes a single campaign by ID or key.
+// Deletes a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
 func (a *ScorecardsApi) DeleteScorecardCampaign(ctx _context.Context, campaignId string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
@@ -355,7 +360,8 @@ func (a *ScorecardsApi) DeleteScorecardCampaign(ctx _context.Context, campaignId
 }
 
 // DeleteScorecardRule Delete a rule.
-// Deletes a single rule.
+// Deletes a single rule. When it is the last rule of its scorecard, the scorecard is deleted too, and the response is 200 with the deleted rule in `data`.
+// Otherwise, the response is 204 with no body.
 func (a *ScorecardsApi) DeleteScorecardRule(ctx _context.Context, ruleId string) (*_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod = _nethttp.MethodDelete
@@ -456,7 +462,7 @@ func (r *GetScorecardCampaignOptionalParameters) WithIncludeMeta(includeMeta boo
 }
 
 // GetScorecardCampaign Get a campaign.
-// Fetches a single campaign by ID or key.
+// Fetches a single campaign by ID or key. A `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
 func (a *ScorecardsApi) GetScorecardCampaign(ctx _context.Context, campaignId string, o ...GetScorecardCampaignOptionalParameters) (CampaignResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -547,19 +553,125 @@ func (a *ScorecardsApi) GetScorecardCampaign(ctx _context.Context, campaignId st
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// LinkWorkflowToScorecardRule Link a workflow to a rule.
+// Links a workflow to a rule, replacing any workflow already linked. Linking does not run the workflow: the workflow runs on its own trigger, such as a schedule, and posts the rule's outcomes with the outcomes API.
+// The link lets the Scorecards UI show the workflow and its runs on the rule. Datadog checks only that `workflow_id` is a UUID, not that the workflow exists.
+func (a *ScorecardsApi) LinkWorkflowToScorecardRule(ctx _context.Context, ruleId string, workflowId uuid.UUID) (*_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod = _nethttp.MethodPut
+		localVarPostBody   interface{}
+	)
+
+	operationId := "v2.LinkWorkflowToScorecardRule"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ScorecardsApi.LinkWorkflowToScorecardRule")
+	if err != nil {
+		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/scorecard/rules/{rule_id}/workflow/{workflow_id}"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{rule_id}", _neturl.PathEscape(datadog.ParameterToString(ruleId, "")))
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{workflow_id}", _neturl.PathEscape(datadog.ParameterToString(workflowId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Accept"] = "*/*"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
 // ListScorecardCampaignsOptionalParameters holds optional parameters for ListScorecardCampaigns.
 type ListScorecardCampaignsOptionalParameters struct {
-	PageLimit            *int64
-	PageOffset           *int64
-	FilterCampaignName   *string
-	FilterCampaignStatus *string
-	FilterCampaignOwner  *string
+	PageSize              *int64
+	PageLimit             *int64
+	PageOffset            *int64
+	FilterCampaignName    *string
+	FilterCampaignStatus  *string
+	FilterCampaignOwner   *string
+	FilterCampaignId      *string
+	FilterRuleId          *string
+	FilterRuleLevel       *string
+	FilterRuleName        *string
+	FilterRuleOwner       *string
+	FilterRuleScorecardId *string
+	FilterRuleEnabled     *bool
+	FilterRuleCustom      *bool
+	Sort                  *string
+	Include               *string
+	IncludeMeta           *bool
 }
 
 // NewListScorecardCampaignsOptionalParameters creates an empty struct for parameters.
 func NewListScorecardCampaignsOptionalParameters() *ListScorecardCampaignsOptionalParameters {
 	this := ListScorecardCampaignsOptionalParameters{}
 	return &this
+}
+
+// WithPageSize sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithPageSize(pageSize int64) *ListScorecardCampaignsOptionalParameters {
+	r.PageSize = &pageSize
+	return r
 }
 
 // WithPageLimit sets the corresponding parameter name and returns the struct.
@@ -592,8 +704,74 @@ func (r *ListScorecardCampaignsOptionalParameters) WithFilterCampaignOwner(filte
 	return r
 }
 
+// WithFilterCampaignId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterCampaignId(filterCampaignId string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterCampaignId = &filterCampaignId
+	return r
+}
+
+// WithFilterRuleId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleId(filterRuleId string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleId = &filterRuleId
+	return r
+}
+
+// WithFilterRuleLevel sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleLevel(filterRuleLevel string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleLevel = &filterRuleLevel
+	return r
+}
+
+// WithFilterRuleName sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleName(filterRuleName string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleName = &filterRuleName
+	return r
+}
+
+// WithFilterRuleOwner sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleOwner(filterRuleOwner string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleOwner = &filterRuleOwner
+	return r
+}
+
+// WithFilterRuleScorecardId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleScorecardId(filterRuleScorecardId string) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleScorecardId = &filterRuleScorecardId
+	return r
+}
+
+// WithFilterRuleEnabled sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleEnabled(filterRuleEnabled bool) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleEnabled = &filterRuleEnabled
+	return r
+}
+
+// WithFilterRuleCustom sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithFilterRuleCustom(filterRuleCustom bool) *ListScorecardCampaignsOptionalParameters {
+	r.FilterRuleCustom = &filterRuleCustom
+	return r
+}
+
+// WithSort sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithSort(sort string) *ListScorecardCampaignsOptionalParameters {
+	r.Sort = &sort
+	return r
+}
+
+// WithInclude sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithInclude(include string) *ListScorecardCampaignsOptionalParameters {
+	r.Include = &include
+	return r
+}
+
+// WithIncludeMeta sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardCampaignsOptionalParameters) WithIncludeMeta(includeMeta bool) *ListScorecardCampaignsOptionalParameters {
+	r.IncludeMeta = &includeMeta
+	return r
+}
+
 // ListScorecardCampaigns List all campaigns.
-// Fetches all scorecard campaigns.
+// Fetches all scorecard campaigns. Filters on campaign attributes and on rules combine: a campaign is returned when it matches the campaign filters and contains at least one rule that matches the rule filters.
 func (a *ScorecardsApi) ListScorecardCampaigns(ctx _context.Context, o ...ListScorecardCampaignsOptionalParameters) (ListCampaignsResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -619,6 +797,9 @@ func (a *ScorecardsApi) ListScorecardCampaigns(ctx _context.Context, o ...ListSc
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := _neturl.Values{}
 	localVarFormParams := _neturl.Values{}
+	if optionalParams.PageSize != nil {
+		localVarQueryParams.Add("page[size]", datadog.ParameterToString(*optionalParams.PageSize, ""))
+	}
 	if optionalParams.PageLimit != nil {
 		localVarQueryParams.Add("page[limit]", datadog.ParameterToString(*optionalParams.PageLimit, ""))
 	}
@@ -633,6 +814,39 @@ func (a *ScorecardsApi) ListScorecardCampaigns(ctx _context.Context, o ...ListSc
 	}
 	if optionalParams.FilterCampaignOwner != nil {
 		localVarQueryParams.Add("filter[campaign][owner]", datadog.ParameterToString(*optionalParams.FilterCampaignOwner, ""))
+	}
+	if optionalParams.FilterCampaignId != nil {
+		localVarQueryParams.Add("filter[campaign][id]", datadog.ParameterToString(*optionalParams.FilterCampaignId, ""))
+	}
+	if optionalParams.FilterRuleId != nil {
+		localVarQueryParams.Add("filter[rule][id]", datadog.ParameterToString(*optionalParams.FilterRuleId, ""))
+	}
+	if optionalParams.FilterRuleLevel != nil {
+		localVarQueryParams.Add("filter[rule][level]", datadog.ParameterToString(*optionalParams.FilterRuleLevel, ""))
+	}
+	if optionalParams.FilterRuleName != nil {
+		localVarQueryParams.Add("filter[rule][name]", datadog.ParameterToString(*optionalParams.FilterRuleName, ""))
+	}
+	if optionalParams.FilterRuleOwner != nil {
+		localVarQueryParams.Add("filter[rule][owner]", datadog.ParameterToString(*optionalParams.FilterRuleOwner, ""))
+	}
+	if optionalParams.FilterRuleScorecardId != nil {
+		localVarQueryParams.Add("filter[rule][scorecard_id]", datadog.ParameterToString(*optionalParams.FilterRuleScorecardId, ""))
+	}
+	if optionalParams.FilterRuleEnabled != nil {
+		localVarQueryParams.Add("filter[rule][enabled]", datadog.ParameterToString(*optionalParams.FilterRuleEnabled, ""))
+	}
+	if optionalParams.FilterRuleCustom != nil {
+		localVarQueryParams.Add("filter[rule][custom]", datadog.ParameterToString(*optionalParams.FilterRuleCustom, ""))
+	}
+	if optionalParams.Sort != nil {
+		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
+	}
+	if optionalParams.Include != nil {
+		localVarQueryParams.Add("include", datadog.ParameterToString(*optionalParams.Include, ""))
+	}
+	if optionalParams.IncludeMeta != nil {
+		localVarQueryParams.Add("include_meta", datadog.ParameterToString(*optionalParams.IncludeMeta, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -697,13 +911,23 @@ type ListScorecardOutcomesOptionalParameters struct {
 	PageSize                 *int64
 	PageOffset               *int64
 	Include                  *string
+	Sort                     *string
 	FieldsOutcome            *string
 	FieldsRule               *string
 	FilterOutcomeServiceName *string
 	FilterOutcomeState       *string
 	FilterRuleEnabled        *bool
+	FilterRuleIsEnabled      *bool
+	FilterRuleIsCustom       *bool
 	FilterRuleId             *string
 	FilterRuleName           *string
+	FilterRuleLevel          *string
+	FilterRuleOwner          *string
+	FilterRuleScorecardId    *string
+	FilterCampaignId         *string
+	FilterEntityReference    *string
+	FilterEntityQuery        *string
+	FilterEntityTags         *string
 }
 
 // NewListScorecardOutcomesOptionalParameters creates an empty struct for parameters.
@@ -727,6 +951,12 @@ func (r *ListScorecardOutcomesOptionalParameters) WithPageOffset(pageOffset int6
 // WithInclude sets the corresponding parameter name and returns the struct.
 func (r *ListScorecardOutcomesOptionalParameters) WithInclude(include string) *ListScorecardOutcomesOptionalParameters {
 	r.Include = &include
+	return r
+}
+
+// WithSort sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithSort(sort string) *ListScorecardOutcomesOptionalParameters {
+	r.Sort = &sort
 	return r
 }
 
@@ -760,6 +990,18 @@ func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleEnabled(filterRu
 	return r
 }
 
+// WithFilterRuleIsEnabled sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleIsEnabled(filterRuleIsEnabled bool) *ListScorecardOutcomesOptionalParameters {
+	r.FilterRuleIsEnabled = &filterRuleIsEnabled
+	return r
+}
+
+// WithFilterRuleIsCustom sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleIsCustom(filterRuleIsCustom bool) *ListScorecardOutcomesOptionalParameters {
+	r.FilterRuleIsCustom = &filterRuleIsCustom
+	return r
+}
+
 // WithFilterRuleId sets the corresponding parameter name and returns the struct.
 func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleId(filterRuleId string) *ListScorecardOutcomesOptionalParameters {
 	r.FilterRuleId = &filterRuleId
@@ -772,8 +1014,52 @@ func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleName(filterRuleN
 	return r
 }
 
+// WithFilterRuleLevel sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleLevel(filterRuleLevel string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterRuleLevel = &filterRuleLevel
+	return r
+}
+
+// WithFilterRuleOwner sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleOwner(filterRuleOwner string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterRuleOwner = &filterRuleOwner
+	return r
+}
+
+// WithFilterRuleScorecardId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterRuleScorecardId(filterRuleScorecardId string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterRuleScorecardId = &filterRuleScorecardId
+	return r
+}
+
+// WithFilterCampaignId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterCampaignId(filterCampaignId string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterCampaignId = &filterCampaignId
+	return r
+}
+
+// WithFilterEntityReference sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterEntityReference(filterEntityReference string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterEntityReference = &filterEntityReference
+	return r
+}
+
+// WithFilterEntityQuery sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterEntityQuery(filterEntityQuery string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterEntityQuery = &filterEntityQuery
+	return r
+}
+
+// WithFilterEntityTags sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardOutcomesOptionalParameters) WithFilterEntityTags(filterEntityTags string) *ListScorecardOutcomesOptionalParameters {
+	r.FilterEntityTags = &filterEntityTags
+	return r
+}
+
 // ListScorecardOutcomes List all rule outcomes.
-// Fetches all rule outcomes.
+// Fetches rule outcomes. The request must have at least one of these filters, or it returns 400: `filter[rule][id]`, `filter[rule][scorecard_id]`, `filter[rule][name]`, `filter[rule][level]`, `filter[rule][owner]`, `filter[rule][is_enabled]`, `filter[rule][is_custom]`, `filter[campaign][id]`, `filter[entity][tags]`, `filter[entity][query]`, `filter[entity][reference]`, or the deprecated `filter[outcome][service_name]`.
+// To list the outcomes of every enabled rule, add `filter[rule][is_enabled]=true`.
+// Outcomes written through the API show up after asynchronous processing, usually within a few minutes.
 func (a *ScorecardsApi) ListScorecardOutcomes(ctx _context.Context, o ...ListScorecardOutcomesOptionalParameters) (OutcomesResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodGet
@@ -808,6 +1094,9 @@ func (a *ScorecardsApi) ListScorecardOutcomes(ctx _context.Context, o ...ListSco
 	if optionalParams.Include != nil {
 		localVarQueryParams.Add("include", datadog.ParameterToString(*optionalParams.Include, ""))
 	}
+	if optionalParams.Sort != nil {
+		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
+	}
 	if optionalParams.FieldsOutcome != nil {
 		localVarQueryParams.Add("fields[outcome]", datadog.ParameterToString(*optionalParams.FieldsOutcome, ""))
 	}
@@ -823,11 +1112,38 @@ func (a *ScorecardsApi) ListScorecardOutcomes(ctx _context.Context, o ...ListSco
 	if optionalParams.FilterRuleEnabled != nil {
 		localVarQueryParams.Add("filter[rule][enabled]", datadog.ParameterToString(*optionalParams.FilterRuleEnabled, ""))
 	}
+	if optionalParams.FilterRuleIsEnabled != nil {
+		localVarQueryParams.Add("filter[rule][is_enabled]", datadog.ParameterToString(*optionalParams.FilterRuleIsEnabled, ""))
+	}
+	if optionalParams.FilterRuleIsCustom != nil {
+		localVarQueryParams.Add("filter[rule][is_custom]", datadog.ParameterToString(*optionalParams.FilterRuleIsCustom, ""))
+	}
 	if optionalParams.FilterRuleId != nil {
 		localVarQueryParams.Add("filter[rule][id]", datadog.ParameterToString(*optionalParams.FilterRuleId, ""))
 	}
 	if optionalParams.FilterRuleName != nil {
 		localVarQueryParams.Add("filter[rule][name]", datadog.ParameterToString(*optionalParams.FilterRuleName, ""))
+	}
+	if optionalParams.FilterRuleLevel != nil {
+		localVarQueryParams.Add("filter[rule][level]", datadog.ParameterToString(*optionalParams.FilterRuleLevel, ""))
+	}
+	if optionalParams.FilterRuleOwner != nil {
+		localVarQueryParams.Add("filter[rule][owner]", datadog.ParameterToString(*optionalParams.FilterRuleOwner, ""))
+	}
+	if optionalParams.FilterRuleScorecardId != nil {
+		localVarQueryParams.Add("filter[rule][scorecard_id]", datadog.ParameterToString(*optionalParams.FilterRuleScorecardId, ""))
+	}
+	if optionalParams.FilterCampaignId != nil {
+		localVarQueryParams.Add("filter[campaign][id]", datadog.ParameterToString(*optionalParams.FilterCampaignId, ""))
+	}
+	if optionalParams.FilterEntityReference != nil {
+		localVarQueryParams.Add("filter[entity][reference]", datadog.ParameterToString(*optionalParams.FilterEntityReference, ""))
+	}
+	if optionalParams.FilterEntityQuery != nil {
+		localVarQueryParams.Add("filter[entity][query]", datadog.ParameterToString(*optionalParams.FilterEntityQuery, ""))
+	}
+	if optionalParams.FilterEntityTags != nil {
+		localVarQueryParams.Add("filter[entity][tags]", datadog.ParameterToString(*optionalParams.FilterEntityTags, ""))
 	}
 	localVarHeaderParams["Accept"] = "application/json"
 
@@ -899,7 +1215,7 @@ func (a *ScorecardsApi) ListScorecardOutcomes(ctx _context.Context, o ...ListSco
 // ListScorecardOutcomesWithPagination provides a paginated version of ListScorecardOutcomes returning a channel with all items.
 func (a *ScorecardsApi) ListScorecardOutcomesWithPagination(ctx _context.Context, o ...ListScorecardOutcomesOptionalParameters) (<-chan datadog.PaginationResult[OutcomesResponseDataItem], func()) {
 	ctx, cancel := _context.WithCancel(ctx)
-	pageSize_ := int64(10)
+	pageSize_ := int64(1000)
 	if len(o) == 0 {
 		o = append(o, ListScorecardOutcomesOptionalParameters{})
 	}
@@ -1208,8 +1524,15 @@ type ListScorecardScoresOptionalParameters struct {
 	FilterRuleScorecardId *string
 	FilterRuleIsCustom    *bool
 	FilterRuleIsEnabled   *bool
+	FilterRuleOwner       *string
+	FilterCampaignId      *string
+	FilterEntityReference *string
+	FilterEntityQuery     *string
+	FilterEntityTags      *string
+	FieldsScore           *string
 	Sort                  *string
 	PageOffset            *int64
+	PageSize              *int64
 	PageLimit             *int64
 }
 
@@ -1255,6 +1578,42 @@ func (r *ListScorecardScoresOptionalParameters) WithFilterRuleIsEnabled(filterRu
 	return r
 }
 
+// WithFilterRuleOwner sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFilterRuleOwner(filterRuleOwner string) *ListScorecardScoresOptionalParameters {
+	r.FilterRuleOwner = &filterRuleOwner
+	return r
+}
+
+// WithFilterCampaignId sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFilterCampaignId(filterCampaignId string) *ListScorecardScoresOptionalParameters {
+	r.FilterCampaignId = &filterCampaignId
+	return r
+}
+
+// WithFilterEntityReference sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFilterEntityReference(filterEntityReference string) *ListScorecardScoresOptionalParameters {
+	r.FilterEntityReference = &filterEntityReference
+	return r
+}
+
+// WithFilterEntityQuery sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFilterEntityQuery(filterEntityQuery string) *ListScorecardScoresOptionalParameters {
+	r.FilterEntityQuery = &filterEntityQuery
+	return r
+}
+
+// WithFilterEntityTags sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFilterEntityTags(filterEntityTags string) *ListScorecardScoresOptionalParameters {
+	r.FilterEntityTags = &filterEntityTags
+	return r
+}
+
+// WithFieldsScore sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithFieldsScore(fieldsScore string) *ListScorecardScoresOptionalParameters {
+	r.FieldsScore = &fieldsScore
+	return r
+}
+
 // WithSort sets the corresponding parameter name and returns the struct.
 func (r *ListScorecardScoresOptionalParameters) WithSort(sort string) *ListScorecardScoresOptionalParameters {
 	r.Sort = &sort
@@ -1264,6 +1623,12 @@ func (r *ListScorecardScoresOptionalParameters) WithSort(sort string) *ListScore
 // WithPageOffset sets the corresponding parameter name and returns the struct.
 func (r *ListScorecardScoresOptionalParameters) WithPageOffset(pageOffset int64) *ListScorecardScoresOptionalParameters {
 	r.PageOffset = &pageOffset
+	return r
+}
+
+// WithPageSize sets the corresponding parameter name and returns the struct.
+func (r *ListScorecardScoresOptionalParameters) WithPageSize(pageSize int64) *ListScorecardScoresOptionalParameters {
+	r.PageSize = &pageSize
 	return r
 }
 
@@ -1319,11 +1684,32 @@ func (a *ScorecardsApi) ListScorecardScores(ctx _context.Context, aggregation Sc
 	if optionalParams.FilterRuleIsEnabled != nil {
 		localVarQueryParams.Add("filter[rule][is_enabled]", datadog.ParameterToString(*optionalParams.FilterRuleIsEnabled, ""))
 	}
+	if optionalParams.FilterRuleOwner != nil {
+		localVarQueryParams.Add("filter[rule][owner]", datadog.ParameterToString(*optionalParams.FilterRuleOwner, ""))
+	}
+	if optionalParams.FilterCampaignId != nil {
+		localVarQueryParams.Add("filter[campaign][id]", datadog.ParameterToString(*optionalParams.FilterCampaignId, ""))
+	}
+	if optionalParams.FilterEntityReference != nil {
+		localVarQueryParams.Add("filter[entity][reference]", datadog.ParameterToString(*optionalParams.FilterEntityReference, ""))
+	}
+	if optionalParams.FilterEntityQuery != nil {
+		localVarQueryParams.Add("filter[entity][query]", datadog.ParameterToString(*optionalParams.FilterEntityQuery, ""))
+	}
+	if optionalParams.FilterEntityTags != nil {
+		localVarQueryParams.Add("filter[entity][tags]", datadog.ParameterToString(*optionalParams.FilterEntityTags, ""))
+	}
+	if optionalParams.FieldsScore != nil {
+		localVarQueryParams.Add("fields[score]", datadog.ParameterToString(*optionalParams.FieldsScore, ""))
+	}
 	if optionalParams.Sort != nil {
 		localVarQueryParams.Add("sort", datadog.ParameterToString(*optionalParams.Sort, ""))
 	}
 	if optionalParams.PageOffset != nil {
 		localVarQueryParams.Add("page[offset]", datadog.ParameterToString(*optionalParams.PageOffset, ""))
+	}
+	if optionalParams.PageSize != nil {
+		localVarQueryParams.Add("page[size]", datadog.ParameterToString(*optionalParams.PageSize, ""))
 	}
 	if optionalParams.PageLimit != nil {
 		localVarQueryParams.Add("page[limit]", datadog.ParameterToString(*optionalParams.PageLimit, ""))
@@ -1540,8 +1926,96 @@ func (a *ScorecardsApi) ListScorecards(ctx _context.Context, o ...ListScorecards
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+// UnlinkWorkflowFromScorecardRule Unlink the workflow from a rule.
+// Removes the link between a rule and its workflow. The workflow itself is not changed and keeps running on its own trigger.
+// Returns 204 also when no workflow is linked.
+func (a *ScorecardsApi) UnlinkWorkflowFromScorecardRule(ctx _context.Context, ruleId string) (*_nethttp.Response, error) {
+	var (
+		localVarHTTPMethod = _nethttp.MethodDelete
+		localVarPostBody   interface{}
+	)
+
+	operationId := "v2.UnlinkWorkflowFromScorecardRule"
+	isOperationEnabled := a.Client.Cfg.IsUnstableOperationEnabled(operationId)
+	if !isOperationEnabled {
+		return nil, datadog.GenericOpenAPIError{ErrorMessage: _fmt.Sprintf("Unstable operation '%s' is disabled", operationId)}
+	}
+	if isOperationEnabled && a.Client.Cfg.Debug {
+		_log.Printf("WARNING: Using unstable operation '%s'", operationId)
+	}
+
+	localBasePath, err := a.Client.Cfg.ServerURLWithContext(ctx, "v2.ScorecardsApi.UnlinkWorkflowFromScorecardRule")
+	if err != nil {
+		return nil, datadog.GenericOpenAPIError{ErrorMessage: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/api/v2/scorecard/rules/{rule_id}/workflow"
+	localVarPath = datadog.ReplacePathParameter(localVarPath, "{rule_id}", _neturl.PathEscape(datadog.ParameterToString(ruleId, "")))
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := _neturl.Values{}
+	localVarFormParams := _neturl.Values{}
+	localVarHeaderParams["Accept"] = "*/*"
+
+	if a.Client.Cfg.DelegatedTokenConfig != nil {
+		err = datadog.UseDelegatedTokenAuth(ctx, &localVarHeaderParams, a.Client.Cfg.DelegatedTokenConfig)
+		if err != nil {
+			return nil, err
+		}
+	} else {
+		datadog.SetAuthKeys(
+			ctx,
+			&localVarHeaderParams,
+			[2]string{"apiKeyAuth", "DD-API-KEY"},
+			[2]string{"appKeyAuth", "DD-APPLICATION-KEY"},
+		)
+	}
+	req, err := a.Client.PrepareRequest(ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, nil)
+	if err != nil {
+		return nil, err
+	}
+
+	localVarHTTPResponse, err := a.Client.CallAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarHTTPResponse, err
+	}
+
+	localVarBody, err := datadog.ReadBody(localVarHTTPResponse)
+	if err != nil {
+		return localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := datadog.GenericOpenAPIError{
+			ErrorBody:    localVarBody,
+			ErrorMessage: localVarHTTPResponse.Status,
+		}
+		if localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
+			var v APIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+			return localVarHTTPResponse, newErr
+		}
+		if localVarHTTPResponse.StatusCode == 429 {
+			var v JSONAPIErrorResponse
+			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+			if err != nil {
+				return localVarHTTPResponse, newErr
+			}
+			newErr.ErrorModel = v
+		}
+		return localVarHTTPResponse, newErr
+	}
+
+	return localVarHTTPResponse, nil
+}
+
 // UpdateScorecardCampaign Update a campaign.
-// Updates an existing campaign.
+// Updates an existing campaign, selected by ID or key: a `campaign_id` that is a UUID is read as the campaign ID; any other value is read as the campaign key.
+// The update replaces the campaign; see the request attributes for the fields that are required or cleared. The ID and the key of a campaign cannot be changed.
 func (a *ScorecardsApi) UpdateScorecardCampaign(ctx _context.Context, campaignId string, body UpdateCampaignRequest) (CampaignResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -1677,7 +2151,7 @@ func (a *ScorecardsApi) UpdateScorecardOutcomes(ctx _context.Context, body Updat
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 409 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {
@@ -1701,7 +2175,10 @@ func (a *ScorecardsApi) UpdateScorecardOutcomes(ctx _context.Context, body Updat
 }
 
 // UpdateScorecardRule Update an existing scorecard rule.
-// Updates an existing rule.
+// Updates an existing rule. The update replaces the rule: an omitted `description`, `owner`, or scope is cleared, and an omitted `enabled` becomes `true`.
+// An omitted `level` is kept, and omitting both `policy_type` and `policy_definition` keeps the stored policy.
+// For a rule defined in a Git repository, the policy and scope in the request are ignored.
+// A rule name already used in the organization, an unknown `scorecard_id`, or an invalid DDSQL query returns 400. For an invalid query, the `code` field of the error in the raw response body is the reason, such as `invalid_syntax` or `missing_columns`.
 func (a *ScorecardsApi) UpdateScorecardRule(ctx _context.Context, ruleId string, body UpdateRuleRequest) (UpdateRuleResponse, *_nethttp.Response, error) {
 	var (
 		localVarHTTPMethod  = _nethttp.MethodPut
@@ -1758,7 +2235,7 @@ func (a *ScorecardsApi) UpdateScorecardRule(ctx _context.Context, ruleId string,
 			ErrorBody:    localVarBody,
 			ErrorMessage: localVarHTTPResponse.Status,
 		}
-		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 {
+		if localVarHTTPResponse.StatusCode == 400 || localVarHTTPResponse.StatusCode == 403 || localVarHTTPResponse.StatusCode == 404 {
 			var v APIErrorResponse
 			err = a.Client.Decode(&v, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
 			if err != nil {

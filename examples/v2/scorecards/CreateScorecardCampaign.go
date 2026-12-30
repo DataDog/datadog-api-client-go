@@ -14,22 +14,28 @@ import (
 )
 
 func main() {
+	// there is a valid "create_scorecard_rule" in the system
+	CreateScorecardRuleDataID := os.Getenv("CREATE_SCORECARD_RULE_DATA_ID")
+
 	body := datadogV2.CreateCampaignRequest{
 		Data: datadogV2.CreateCampaignRequestData{
 			Attributes: datadogV2.CreateCampaignRequestAttributes{
-				Description: datadog.PtrString("Campaign to improve security posture for Q1 2024."),
-				DueDate:     datadog.PtrTime(time.Date(2024, 3, 31, 23, 59, 59, 0, time.UTC)),
-				EntityScope: datadog.PtrString("kind:service AND team:platform"),
-				Guidance:    datadog.PtrString("Please ensure all services pass the security requirements."),
-				Key:         "q1-security-2024",
-				Name:        "Q1 Security Campaign",
-				OwnerId:     "550e8400-e29b-41d4-a716-446655440000",
-				RuleIds: []string{
-					"q8MQxk8TCqrHnWkx",
-					"r9NRyl9UDrsIoXly",
+				Name:      "Example-Scorecard",
+				Key:       "examplescorecard",
+				OwnerId:   "550e8400-e29b-41d4-a716-446655440000",
+				StartDate: time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC),
+				Priority:  datadogV2.CAMPAIGNPRIORITY_HIGH.Ptr(),
+				PolicyScope: &datadogV2.ScorecardPolicyScope{
+					Scopes: []datadogV2.ScorecardPolicyScopeEntry{
+						{
+							Kind:  "service",
+							Query: "*:*",
+						},
+					},
 				},
-				StartDate: time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC),
-				Status:    datadogV2.CAMPAIGNSTATUS_IN_PROGRESS.Ptr(),
+				RuleIds: []string{
+					CreateScorecardRuleDataID,
+				},
 			},
 			Type: datadogV2.CAMPAIGNTYPE_CAMPAIGN,
 		},

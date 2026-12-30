@@ -12,6 +12,9 @@ import (
 type CreateRuleResponse struct {
 	// Create rule response data.
 	Data *CreateRuleResponseData `json:"data,omitempty"`
+	// Resources related to the returned rules. On create and update, it holds the rule's `policy_scope` when the rule has one; a `ddsql` rule saved without a scope has none.
+	// On list, it holds the resources requested with `include`.
+	Included []RuleResponseIncludedItem `json:"included,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
 	AdditionalProperties map[string]interface{} `json:"-"`
@@ -62,6 +65,34 @@ func (o *CreateRuleResponse) SetData(v CreateRuleResponseData) {
 	o.Data = &v
 }
 
+// GetIncluded returns the Included field value if set, zero value otherwise.
+func (o *CreateRuleResponse) GetIncluded() []RuleResponseIncludedItem {
+	if o == nil || o.Included == nil {
+		var ret []RuleResponseIncludedItem
+		return ret
+	}
+	return o.Included
+}
+
+// GetIncludedOk returns a tuple with the Included field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CreateRuleResponse) GetIncludedOk() (*[]RuleResponseIncludedItem, bool) {
+	if o == nil || o.Included == nil {
+		return nil, false
+	}
+	return &o.Included, true
+}
+
+// HasIncluded returns a boolean if a field has been set.
+func (o *CreateRuleResponse) HasIncluded() bool {
+	return o != nil && o.Included != nil
+}
+
+// SetIncluded gets a reference to the given []RuleResponseIncludedItem and assigns it to the Included field.
+func (o *CreateRuleResponse) SetIncluded(v []RuleResponseIncludedItem) {
+	o.Included = v
+}
+
 // MarshalJSON serializes the struct using spec logic.
 func (o CreateRuleResponse) MarshalJSON() ([]byte, error) {
 	toSerialize := map[string]interface{}{}
@@ -70,6 +101,9 @@ func (o CreateRuleResponse) MarshalJSON() ([]byte, error) {
 	}
 	if o.Data != nil {
 		toSerialize["data"] = o.Data
+	}
+	if o.Included != nil {
+		toSerialize["included"] = o.Included
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -81,14 +115,15 @@ func (o CreateRuleResponse) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CreateRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		Data *CreateRuleResponseData `json:"data,omitempty"`
+		Data     *CreateRuleResponseData    `json:"data,omitempty"`
+		Included []RuleResponseIncludedItem `json:"included,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"data"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"data", "included"})
 	} else {
 		return err
 	}
@@ -98,6 +133,7 @@ func (o *CreateRuleResponse) UnmarshalJSON(bytes []byte) (err error) {
 		hasInvalidField = true
 	}
 	o.Data = all.Data
+	o.Included = all.Included
 
 	if len(additionalProperties) > 0 {
 		o.AdditionalProperties = additionalProperties

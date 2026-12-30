@@ -19,21 +19,24 @@ type CampaignResponseAttributes struct {
 	Description *string `json:"description,omitempty"`
 	// The due date of the campaign.
 	DueDate *time.Time `json:"due_date,omitempty"`
-	// Entity scope query to filter entities for this campaign.
+	// The legacy entity query that filters the entities of the campaign. Read the `policy_scope` resource in `included` instead.
+	// Deprecated
 	EntityScope *string `json:"entity_scope,omitempty"`
 	// Guidance for the campaign.
 	Guidance *string `json:"guidance,omitempty"`
 	// The unique key for the campaign.
 	Key string `json:"key"`
-	// Time of last campaign modification.
-	ModifiedAt time.Time `json:"modified_at"`
+	// Time of last campaign modification. Omitted until the campaign is first modified.
+	ModifiedAt *time.Time `json:"modified_at,omitempty"`
 	// The name of the campaign.
 	Name string `json:"name"`
-	// The UUID of the campaign owner.
+	// The ID of the team that owns the campaign.
 	Owner string `json:"owner"`
+	// The priority of the campaign, such as `high`, `medium`, or `low`. Omitted when not set; `no_priority` in a request clears it.
+	Priority *string `json:"priority,omitempty"`
 	// The start date of the campaign.
 	StartDate time.Time `json:"start_date"`
-	// The status of the campaign.
+	// The status of the campaign, such as `not_started`, `in_progress`, or `completed`.
 	Status string `json:"status"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
@@ -44,11 +47,10 @@ type CampaignResponseAttributes struct {
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewCampaignResponseAttributes(createdAt time.Time, key string, modifiedAt time.Time, name string, owner string, startDate time.Time, status string) *CampaignResponseAttributes {
+func NewCampaignResponseAttributes(createdAt time.Time, key string, name string, owner string, startDate time.Time, status string) *CampaignResponseAttributes {
 	this := CampaignResponseAttributes{}
 	this.CreatedAt = createdAt
 	this.Key = key
-	this.ModifiedAt = modifiedAt
 	this.Name = name
 	this.Owner = owner
 	this.StartDate = startDate
@@ -144,6 +146,7 @@ func (o *CampaignResponseAttributes) SetDueDate(v time.Time) {
 }
 
 // GetEntityScope returns the EntityScope field value if set, zero value otherwise.
+// Deprecated
 func (o *CampaignResponseAttributes) GetEntityScope() string {
 	if o == nil || o.EntityScope == nil {
 		var ret string
@@ -154,6 +157,7 @@ func (o *CampaignResponseAttributes) GetEntityScope() string {
 
 // GetEntityScopeOk returns a tuple with the EntityScope field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// Deprecated
 func (o *CampaignResponseAttributes) GetEntityScopeOk() (*string, bool) {
 	if o == nil || o.EntityScope == nil {
 		return nil, false
@@ -167,6 +171,7 @@ func (o *CampaignResponseAttributes) HasEntityScope() bool {
 }
 
 // SetEntityScope gets a reference to the given string and assigns it to the EntityScope field.
+// Deprecated
 func (o *CampaignResponseAttributes) SetEntityScope(v string) {
 	o.EntityScope = &v
 }
@@ -222,27 +227,32 @@ func (o *CampaignResponseAttributes) SetKey(v string) {
 	o.Key = v
 }
 
-// GetModifiedAt returns the ModifiedAt field value.
+// GetModifiedAt returns the ModifiedAt field value if set, zero value otherwise.
 func (o *CampaignResponseAttributes) GetModifiedAt() time.Time {
-	if o == nil {
+	if o == nil || o.ModifiedAt == nil {
 		var ret time.Time
 		return ret
 	}
-	return o.ModifiedAt
+	return *o.ModifiedAt
 }
 
-// GetModifiedAtOk returns a tuple with the ModifiedAt field value
+// GetModifiedAtOk returns a tuple with the ModifiedAt field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *CampaignResponseAttributes) GetModifiedAtOk() (*time.Time, bool) {
-	if o == nil {
+	if o == nil || o.ModifiedAt == nil {
 		return nil, false
 	}
-	return &o.ModifiedAt, true
+	return o.ModifiedAt, true
 }
 
-// SetModifiedAt sets field value.
+// HasModifiedAt returns a boolean if a field has been set.
+func (o *CampaignResponseAttributes) HasModifiedAt() bool {
+	return o != nil && o.ModifiedAt != nil
+}
+
+// SetModifiedAt gets a reference to the given time.Time and assigns it to the ModifiedAt field.
 func (o *CampaignResponseAttributes) SetModifiedAt(v time.Time) {
-	o.ModifiedAt = v
+	o.ModifiedAt = &v
 }
 
 // GetName returns the Name field value.
@@ -289,6 +299,34 @@ func (o *CampaignResponseAttributes) GetOwnerOk() (*string, bool) {
 // SetOwner sets field value.
 func (o *CampaignResponseAttributes) SetOwner(v string) {
 	o.Owner = v
+}
+
+// GetPriority returns the Priority field value if set, zero value otherwise.
+func (o *CampaignResponseAttributes) GetPriority() string {
+	if o == nil || o.Priority == nil {
+		var ret string
+		return ret
+	}
+	return *o.Priority
+}
+
+// GetPriorityOk returns a tuple with the Priority field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CampaignResponseAttributes) GetPriorityOk() (*string, bool) {
+	if o == nil || o.Priority == nil {
+		return nil, false
+	}
+	return o.Priority, true
+}
+
+// HasPriority returns a boolean if a field has been set.
+func (o *CampaignResponseAttributes) HasPriority() bool {
+	return o != nil && o.Priority != nil
+}
+
+// SetPriority gets a reference to the given string and assigns it to the Priority field.
+func (o *CampaignResponseAttributes) SetPriority(v string) {
+	o.Priority = &v
 }
 
 // GetStartDate returns the StartDate field value.
@@ -365,13 +403,18 @@ func (o CampaignResponseAttributes) MarshalJSON() ([]byte, error) {
 		toSerialize["guidance"] = o.Guidance
 	}
 	toSerialize["key"] = o.Key
-	if o.ModifiedAt.Nanosecond() == 0 {
-		toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05Z07:00")
-	} else {
-		toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05.000Z07:00")
+	if o.ModifiedAt != nil {
+		if o.ModifiedAt.Nanosecond() == 0 {
+			toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05Z07:00")
+		} else {
+			toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05.000Z07:00")
+		}
 	}
 	toSerialize["name"] = o.Name
 	toSerialize["owner"] = o.Owner
+	if o.Priority != nil {
+		toSerialize["priority"] = o.Priority
+	}
 	if o.StartDate.Nanosecond() == 0 {
 		toSerialize["start_date"] = o.StartDate.Format("2006-01-02T15:04:05Z07:00")
 	} else {
@@ -394,9 +437,10 @@ func (o *CampaignResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 		EntityScope *string    `json:"entity_scope,omitempty"`
 		Guidance    *string    `json:"guidance,omitempty"`
 		Key         *string    `json:"key"`
-		ModifiedAt  *time.Time `json:"modified_at"`
+		ModifiedAt  *time.Time `json:"modified_at,omitempty"`
 		Name        *string    `json:"name"`
 		Owner       *string    `json:"owner"`
+		Priority    *string    `json:"priority,omitempty"`
 		StartDate   *time.Time `json:"start_date"`
 		Status      *string    `json:"status"`
 	}{}
@@ -408,9 +452,6 @@ func (o *CampaignResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	if all.Key == nil {
 		return fmt.Errorf("required field key missing")
-	}
-	if all.ModifiedAt == nil {
-		return fmt.Errorf("required field modified_at missing")
 	}
 	if all.Name == nil {
 		return fmt.Errorf("required field name missing")
@@ -426,7 +467,7 @@ func (o *CampaignResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "due_date", "entity_scope", "guidance", "key", "modified_at", "name", "owner", "start_date", "status"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"created_at", "description", "due_date", "entity_scope", "guidance", "key", "modified_at", "name", "owner", "priority", "start_date", "status"})
 	} else {
 		return err
 	}
@@ -436,9 +477,10 @@ func (o *CampaignResponseAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	o.EntityScope = all.EntityScope
 	o.Guidance = all.Guidance
 	o.Key = *all.Key
-	o.ModifiedAt = *all.ModifiedAt
+	o.ModifiedAt = all.ModifiedAt
 	o.Name = *all.Name
 	o.Owner = *all.Owner
+	o.Priority = all.Priority
 	o.StartDate = *all.StartDate
 	o.Status = *all.Status
 
