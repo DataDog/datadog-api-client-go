@@ -15,12 +15,18 @@ import (
 type SecurityAgentSituationalKnowledgeAttributes struct {
 	// The data source the entry is about. `null` when none is set.
 	ApplicableDatasource datadog.NullableString `json:"applicable_datasource"`
-	// The UUID of the user who saved this version.
+	// Who saved this version: `bits` when Bits Security Analyst wrote the entry and no person has changed it since,
+	// otherwise `user`.
+	AuthorType *SecurityAgentSituationalKnowledgeAuthorType `json:"author_type,omitempty"`
+	// The UUID of the user who saved this version. `00000000-0000-0000-0000-000000000000` when Bits Security
+	// Analyst saved it (see `author_type`).
 	AuthorUuid string `json:"author_uuid"`
 	// The note Bits Security Analyst reads.
 	Content string `json:"content"`
 	// When the entry expires. `null` when it never expires.
 	ExpirationTime datadog.NullableTime `json:"expiration_time"`
+	// Whether Bits Security Analyst learned the entry. Stays `true` after a person edits it.
+	LearnedByBits *bool `json:"learned_by_bits,omitempty"`
 	// When this version was saved.
 	ModifiedAt time.Time `json:"modified_at"`
 	// The status of an entry. Bits Security Analyst reads `enabled` entries only. These operations only ever
@@ -87,6 +93,34 @@ func (o *SecurityAgentSituationalKnowledgeAttributes) GetApplicableDatasourceOk(
 // SetApplicableDatasource sets field value.
 func (o *SecurityAgentSituationalKnowledgeAttributes) SetApplicableDatasource(v string) {
 	o.ApplicableDatasource.Set(&v)
+}
+
+// GetAuthorType returns the AuthorType field value if set, zero value otherwise.
+func (o *SecurityAgentSituationalKnowledgeAttributes) GetAuthorType() SecurityAgentSituationalKnowledgeAuthorType {
+	if o == nil || o.AuthorType == nil {
+		var ret SecurityAgentSituationalKnowledgeAuthorType
+		return ret
+	}
+	return *o.AuthorType
+}
+
+// GetAuthorTypeOk returns a tuple with the AuthorType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentSituationalKnowledgeAttributes) GetAuthorTypeOk() (*SecurityAgentSituationalKnowledgeAuthorType, bool) {
+	if o == nil || o.AuthorType == nil {
+		return nil, false
+	}
+	return o.AuthorType, true
+}
+
+// HasAuthorType returns a boolean if a field has been set.
+func (o *SecurityAgentSituationalKnowledgeAttributes) HasAuthorType() bool {
+	return o != nil && o.AuthorType != nil
+}
+
+// SetAuthorType gets a reference to the given SecurityAgentSituationalKnowledgeAuthorType and assigns it to the AuthorType field.
+func (o *SecurityAgentSituationalKnowledgeAttributes) SetAuthorType(v SecurityAgentSituationalKnowledgeAuthorType) {
+	o.AuthorType = &v
 }
 
 // GetAuthorUuid returns the AuthorUuid field value.
@@ -158,6 +192,34 @@ func (o *SecurityAgentSituationalKnowledgeAttributes) GetExpirationTimeOk() (*ti
 // SetExpirationTime sets field value.
 func (o *SecurityAgentSituationalKnowledgeAttributes) SetExpirationTime(v time.Time) {
 	o.ExpirationTime.Set(&v)
+}
+
+// GetLearnedByBits returns the LearnedByBits field value if set, zero value otherwise.
+func (o *SecurityAgentSituationalKnowledgeAttributes) GetLearnedByBits() bool {
+	if o == nil || o.LearnedByBits == nil {
+		var ret bool
+		return ret
+	}
+	return *o.LearnedByBits
+}
+
+// GetLearnedByBitsOk returns a tuple with the LearnedByBits field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *SecurityAgentSituationalKnowledgeAttributes) GetLearnedByBitsOk() (*bool, bool) {
+	if o == nil || o.LearnedByBits == nil {
+		return nil, false
+	}
+	return o.LearnedByBits, true
+}
+
+// HasLearnedByBits returns a boolean if a field has been set.
+func (o *SecurityAgentSituationalKnowledgeAttributes) HasLearnedByBits() bool {
+	return o != nil && o.LearnedByBits != nil
+}
+
+// SetLearnedByBits gets a reference to the given bool and assigns it to the LearnedByBits field.
+func (o *SecurityAgentSituationalKnowledgeAttributes) SetLearnedByBits(v bool) {
+	o.LearnedByBits = &v
 }
 
 // GetModifiedAt returns the ModifiedAt field value.
@@ -284,9 +346,15 @@ func (o SecurityAgentSituationalKnowledgeAttributes) MarshalJSON() ([]byte, erro
 		return datadog.Marshal(o.UnparsedObject)
 	}
 	toSerialize["applicable_datasource"] = o.ApplicableDatasource.Get()
+	if o.AuthorType != nil {
+		toSerialize["author_type"] = o.AuthorType
+	}
 	toSerialize["author_uuid"] = o.AuthorUuid
 	toSerialize["content"] = o.Content
 	toSerialize["expiration_time"] = o.ExpirationTime.Get()
+	if o.LearnedByBits != nil {
+		toSerialize["learned_by_bits"] = o.LearnedByBits
+	}
 	if o.ModifiedAt.Nanosecond() == 0 {
 		toSerialize["modified_at"] = o.ModifiedAt.Format("2006-01-02T15:04:05Z07:00")
 	} else {
@@ -306,15 +374,17 @@ func (o SecurityAgentSituationalKnowledgeAttributes) MarshalJSON() ([]byte, erro
 // UnmarshalJSON deserializes the given payload.
 func (o *SecurityAgentSituationalKnowledgeAttributes) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		ApplicableDatasource datadog.NullableString                   `json:"applicable_datasource"`
-		AuthorUuid           *string                                  `json:"author_uuid"`
-		Content              *string                                  `json:"content"`
-		ExpirationTime       datadog.NullableTime                     `json:"expiration_time"`
-		ModifiedAt           *time.Time                               `json:"modified_at"`
-		Status               *SecurityAgentSituationalKnowledgeStatus `json:"status"`
-		Tags                 *[]string                                `json:"tags"`
-		Title                datadog.NullableString                   `json:"title"`
-		Version              *int64                                   `json:"version"`
+		ApplicableDatasource datadog.NullableString                       `json:"applicable_datasource"`
+		AuthorType           *SecurityAgentSituationalKnowledgeAuthorType `json:"author_type,omitempty"`
+		AuthorUuid           *string                                      `json:"author_uuid"`
+		Content              *string                                      `json:"content"`
+		ExpirationTime       datadog.NullableTime                         `json:"expiration_time"`
+		LearnedByBits        *bool                                        `json:"learned_by_bits,omitempty"`
+		ModifiedAt           *time.Time                                   `json:"modified_at"`
+		Status               *SecurityAgentSituationalKnowledgeStatus     `json:"status"`
+		Tags                 *[]string                                    `json:"tags"`
+		Title                datadog.NullableString                       `json:"title"`
+		Version              *int64                                       `json:"version"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -348,16 +418,22 @@ func (o *SecurityAgentSituationalKnowledgeAttributes) UnmarshalJSON(bytes []byte
 	}
 	additionalProperties := make(map[string]interface{})
 	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"applicable_datasource", "author_uuid", "content", "expiration_time", "modified_at", "status", "tags", "title", "version"})
+		datadog.DeleteKeys(additionalProperties, &[]string{"applicable_datasource", "author_type", "author_uuid", "content", "expiration_time", "learned_by_bits", "modified_at", "status", "tags", "title", "version"})
 	} else {
 		return err
 	}
 
 	hasInvalidField := false
 	o.ApplicableDatasource = all.ApplicableDatasource
+	if all.AuthorType != nil && !all.AuthorType.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.AuthorType = all.AuthorType
+	}
 	o.AuthorUuid = *all.AuthorUuid
 	o.Content = *all.Content
 	o.ExpirationTime = all.ExpirationTime
+	o.LearnedByBits = all.LearnedByBits
 	o.ModifiedAt = *all.ModifiedAt
 	if !all.Status.IsValid() {
 		hasInvalidField = true
