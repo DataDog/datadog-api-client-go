@@ -70,3 +70,47 @@ func (v SecurityMonitoringContentPackIntegrationStatus) IsValid() bool {
 func (v SecurityMonitoringContentPackIntegrationStatus) Ptr() *SecurityMonitoringContentPackIntegrationStatus {
 	return &v
 }
+
+// NullableSecurityMonitoringContentPackIntegrationStatus handles when a null is used for SecurityMonitoringContentPackIntegrationStatus.
+type NullableSecurityMonitoringContentPackIntegrationStatus struct {
+	value *SecurityMonitoringContentPackIntegrationStatus
+	isSet bool
+}
+
+// Get returns the associated value.
+func (v NullableSecurityMonitoringContentPackIntegrationStatus) Get() *SecurityMonitoringContentPackIntegrationStatus {
+	return v.value
+}
+
+// Set changes the value and indicates it's been called.
+func (v *NullableSecurityMonitoringContentPackIntegrationStatus) Set(val *SecurityMonitoringContentPackIntegrationStatus) {
+	v.value = val
+	v.isSet = true
+}
+
+// IsSet returns whether Set has been called.
+func (v NullableSecurityMonitoringContentPackIntegrationStatus) IsSet() bool {
+	return v.isSet
+}
+
+// Unset sets the value to nil and resets the set flag.
+func (v *NullableSecurityMonitoringContentPackIntegrationStatus) Unset() {
+	v.value = nil
+	v.isSet = false
+}
+
+// NewNullableSecurityMonitoringContentPackIntegrationStatus initializes the struct as if Set has been called.
+func NewNullableSecurityMonitoringContentPackIntegrationStatus(val *SecurityMonitoringContentPackIntegrationStatus) *NullableSecurityMonitoringContentPackIntegrationStatus {
+	return &NullableSecurityMonitoringContentPackIntegrationStatus{value: val, isSet: true}
+}
+
+// MarshalJSON serializes the associated value.
+func (v NullableSecurityMonitoringContentPackIntegrationStatus) MarshalJSON() ([]byte, error) {
+	return datadog.Marshal(v.value)
+}
+
+// UnmarshalJSON deserializes the payload and sets the flag as if Set has been called.
+func (v *NullableSecurityMonitoringContentPackIntegrationStatus) UnmarshalJSON(src []byte) error {
+	v.isSet = true
+	return datadog.Unmarshal(src, &v.value)
+}
