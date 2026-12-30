@@ -10,18 +10,23 @@ import (
 	"github.com/DataDog/datadog-api-client-go/v2/api/datadog"
 )
 
-// CommitmentsCommitmentType Type of commitment. ri for Reserved Instances, sp for Savings Plans.
+// CommitmentsCommitmentType Type of commitment: `ri` for Reserved Instances, `sp` for Savings Plans, `ppp` for Azure pre-purchase plans,
+// or `flex-cud` for GCP Flex committed use discounts.
 type CommitmentsCommitmentType string
 
 // List of CommitmentsCommitmentType.
 const (
 	COMMITMENTSCOMMITMENTTYPE_RESERVED_INSTANCES CommitmentsCommitmentType = "ri"
 	COMMITMENTSCOMMITMENTTYPE_SAVINGS_PLANS      CommitmentsCommitmentType = "sp"
+	COMMITMENTSCOMMITMENTTYPE_PRE_PURCHASE_PLANS CommitmentsCommitmentType = "ppp"
+	COMMITMENTSCOMMITMENTTYPE_FLEX_CUD           CommitmentsCommitmentType = "flex-cud"
 )
 
 var allowedCommitmentsCommitmentTypeEnumValues = []CommitmentsCommitmentType{
 	COMMITMENTSCOMMITMENTTYPE_RESERVED_INSTANCES,
 	COMMITMENTSCOMMITMENTTYPE_SAVINGS_PLANS,
+	COMMITMENTSCOMMITMENTTYPE_PRE_PURCHASE_PLANS,
+	COMMITMENTSCOMMITMENTTYPE_FLEX_CUD,
 }
 
 // GetAllowedValues reeturns the list of possible values.

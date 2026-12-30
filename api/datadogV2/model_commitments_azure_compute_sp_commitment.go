@@ -25,23 +25,25 @@ type CommitmentsAzureComputeSPCommitment struct {
 	SavingsPlanType *string `json:"savings_plan_type,omitempty"`
 	// The start date of the commitment.
 	StartDate *string `json:"start_date,omitempty"`
+	// Status of an Azure Savings Plan.
+	Status CommitmentsAzureSPStatus `json:"status"`
 	// The commitment term in whole months. Omitted when the term is unknown.
 	TermLengthMonths *int64 `json:"term_length_months,omitempty"`
 	// The utilization percentage of the commitment, from 0 to 100.
 	Utilization *float64 `json:"utilization,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
-	UnparsedObject       map[string]interface{} `json:"-"`
-	AdditionalProperties map[string]interface{} `json:"-"`
+	UnparsedObject map[string]interface{} `json:"-"`
 }
 
 // NewCommitmentsAzureComputeSPCommitment instantiates a new CommitmentsAzureComputeSPCommitment object.
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed.
-func NewCommitmentsAzureComputeSPCommitment(benefitName string, commitmentId string) *CommitmentsAzureComputeSPCommitment {
+func NewCommitmentsAzureComputeSPCommitment(benefitName string, commitmentId string, status CommitmentsAzureSPStatus) *CommitmentsAzureComputeSPCommitment {
 	this := CommitmentsAzureComputeSPCommitment{}
 	this.BenefitName = benefitName
 	this.CommitmentId = commitmentId
+	this.Status = status
 	return &this
 }
 
@@ -211,6 +213,29 @@ func (o *CommitmentsAzureComputeSPCommitment) SetStartDate(v string) {
 	o.StartDate = &v
 }
 
+// GetStatus returns the Status field value.
+func (o *CommitmentsAzureComputeSPCommitment) GetStatus() CommitmentsAzureSPStatus {
+	if o == nil {
+		var ret CommitmentsAzureSPStatus
+		return ret
+	}
+	return o.Status
+}
+
+// GetStatusOk returns a tuple with the Status field value
+// and a boolean to check if the value has been set.
+func (o *CommitmentsAzureComputeSPCommitment) GetStatusOk() (*CommitmentsAzureSPStatus, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Status, true
+}
+
+// SetStatus sets field value.
+func (o *CommitmentsAzureComputeSPCommitment) SetStatus(v CommitmentsAzureSPStatus) {
+	o.Status = v
+}
+
 // GetTermLengthMonths returns the TermLengthMonths field value if set, zero value otherwise.
 func (o *CommitmentsAzureComputeSPCommitment) GetTermLengthMonths() int64 {
 	if o == nil || o.TermLengthMonths == nil {
@@ -287,15 +312,12 @@ func (o CommitmentsAzureComputeSPCommitment) MarshalJSON() ([]byte, error) {
 	if o.StartDate != nil {
 		toSerialize["start_date"] = o.StartDate
 	}
+	toSerialize["status"] = o.Status
 	if o.TermLengthMonths != nil {
 		toSerialize["term_length_months"] = o.TermLengthMonths
 	}
 	if o.Utilization != nil {
 		toSerialize["utilization"] = o.Utilization
-	}
-
-	for key, value := range o.AdditionalProperties {
-		toSerialize[key] = value
 	}
 	return datadog.Marshal(toSerialize)
 }
@@ -303,14 +325,15 @@ func (o CommitmentsAzureComputeSPCommitment) MarshalJSON() ([]byte, error) {
 // UnmarshalJSON deserializes the given payload.
 func (o *CommitmentsAzureComputeSPCommitment) UnmarshalJSON(bytes []byte) (err error) {
 	all := struct {
-		BenefitName           *string  `json:"benefit_name"`
-		CommitmentId          *string  `json:"commitment_id"`
-		CommittedSpendPerHour *float64 `json:"committed_spend_per_hour,omitempty"`
-		ExpirationDate        *string  `json:"expiration_date,omitempty"`
-		SavingsPlanType       *string  `json:"savings_plan_type,omitempty"`
-		StartDate             *string  `json:"start_date,omitempty"`
-		TermLengthMonths      *int64   `json:"term_length_months,omitempty"`
-		Utilization           *float64 `json:"utilization,omitempty"`
+		BenefitName           *string                   `json:"benefit_name"`
+		CommitmentId          *string                   `json:"commitment_id"`
+		CommittedSpendPerHour *float64                  `json:"committed_spend_per_hour,omitempty"`
+		ExpirationDate        *string                   `json:"expiration_date,omitempty"`
+		SavingsPlanType       *string                   `json:"savings_plan_type,omitempty"`
+		StartDate             *string                   `json:"start_date,omitempty"`
+		Status                *CommitmentsAzureSPStatus `json:"status"`
+		TermLengthMonths      *int64                    `json:"term_length_months,omitempty"`
+		Utilization           *float64                  `json:"utilization,omitempty"`
 	}{}
 	if err = datadog.Unmarshal(bytes, &all); err != nil {
 		return datadog.Unmarshal(bytes, &o.UnparsedObject)
@@ -321,23 +344,27 @@ func (o *CommitmentsAzureComputeSPCommitment) UnmarshalJSON(bytes []byte) (err e
 	if all.CommitmentId == nil {
 		return fmt.Errorf("required field commitment_id missing")
 	}
-	additionalProperties := make(map[string]interface{})
-	if err = datadog.UnmarshalUseNumber(bytes, &additionalProperties); err == nil {
-		datadog.DeleteKeys(additionalProperties, &[]string{"benefit_name", "commitment_id", "committed_spend_per_hour", "expiration_date", "savings_plan_type", "start_date", "term_length_months", "utilization"})
-	} else {
-		return err
+	if all.Status == nil {
+		return fmt.Errorf("required field status missing")
 	}
+
+	hasInvalidField := false
 	o.BenefitName = *all.BenefitName
 	o.CommitmentId = *all.CommitmentId
 	o.CommittedSpendPerHour = all.CommittedSpendPerHour
 	o.ExpirationDate = all.ExpirationDate
 	o.SavingsPlanType = all.SavingsPlanType
 	o.StartDate = all.StartDate
+	if !all.Status.IsValid() {
+		hasInvalidField = true
+	} else {
+		o.Status = *all.Status
+	}
 	o.TermLengthMonths = all.TermLengthMonths
 	o.Utilization = all.Utilization
 
-	if len(additionalProperties) > 0 {
-		o.AdditionalProperties = additionalProperties
+	if hasInvalidField {
+		return datadog.Unmarshal(bytes, &o.UnparsedObject)
 	}
 
 	return nil
