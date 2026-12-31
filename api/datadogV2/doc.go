@@ -1822,6 +1822,7 @@
 //   - [SoftwareCatalogApi.ListCatalogKind]
 //   - [SoftwareCatalogApi.ListCatalogRelation]
 //   - [SoftwareCatalogApi.PreviewCatalogEntities]
+//   - [SoftwareCatalogApi.UpdateCatalogEntity]
 //   - [SoftwareCatalogApi.UpsertCatalogEntity]
 //   - [SoftwareCatalogApi.UpsertCatalogKind]
 //   - [SpansApi.AggregateSpans]
