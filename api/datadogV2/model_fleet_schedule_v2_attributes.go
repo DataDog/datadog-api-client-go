@@ -39,10 +39,10 @@ type FleetScheduleV2Attributes struct {
 	UpdatedAt *string `json:"updated_at,omitempty"`
 	// User handle of the person who last updated the schedule.
 	UpdatedBy *string `json:"updated_by,omitempty"`
-	// Number of major versions behind the latest to target for upgrades.
+	// Number of minor versions behind the latest to target for upgrades.
 	// - 0: Always upgrade to the latest version.
-	// - 1: Upgrade to latest minus 1 major version.
-	// - 2: Upgrade to latest minus 2 major versions.
+	// - 1: Upgrade to latest minus 1 minor version.
+	// - 2: Upgrade to latest minus 2 minor versions.
 	VersionToLatest *int64 `json:"version_to_latest,omitempty"`
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject       map[string]interface{} `json:"-"`
