@@ -38,6 +38,7 @@ const (
 	MONITORTYPE_NETWORK_PATH_ALERT        MonitorType = "network-path alert"
 	MONITORTYPE_DATA_JOBS_ALERT           MonitorType = "data-jobs alert"
 	MONITORTYPE_LLM_OBSERVABILITY_ALERT   MonitorType = "llm-observability alert"
+	MONITORTYPE_APM_METRIC_ALERT          MonitorType = "apm-metric alert"
 )
 
 var allowedMonitorTypeEnumValues = []MonitorType{
@@ -64,6 +65,7 @@ var allowedMonitorTypeEnumValues = []MonitorType{
 	MONITORTYPE_NETWORK_PATH_ALERT,
 	MONITORTYPE_DATA_JOBS_ALERT,
 	MONITORTYPE_LLM_OBSERVABILITY_ALERT,
+	MONITORTYPE_APM_METRIC_ALERT,
 }
 
 // GetAllowedValues reeturns the list of possible values.

@@ -17,6 +17,7 @@ type MonitorFormulaAndFunctionQueryDefinition struct {
 	MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition *MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition
 	MonitorFormulaAndFunctionAggregateFilteredQueryDefinition  *MonitorFormulaAndFunctionAggregateFilteredQueryDefinition
 	MonitorFormulaAndFunctionMetricQueryDefinition             *MonitorFormulaAndFunctionMetricQueryDefinition
+	MonitorFormulaAndFunctionApmMetricQueryDefinition          *MonitorFormulaAndFunctionApmMetricQueryDefinition
 
 	// UnparsedObject contains the raw value of the object if there was an error when deserializing into the struct
 	UnparsedObject interface{}
@@ -55,6 +56,11 @@ func MonitorFormulaAndFunctionAggregateFilteredQueryDefinitionAsMonitorFormulaAn
 // MonitorFormulaAndFunctionMetricQueryDefinitionAsMonitorFormulaAndFunctionQueryDefinition is a convenience function that returns MonitorFormulaAndFunctionMetricQueryDefinition wrapped in MonitorFormulaAndFunctionQueryDefinition.
 func MonitorFormulaAndFunctionMetricQueryDefinitionAsMonitorFormulaAndFunctionQueryDefinition(v *MonitorFormulaAndFunctionMetricQueryDefinition) MonitorFormulaAndFunctionQueryDefinition {
 	return MonitorFormulaAndFunctionQueryDefinition{MonitorFormulaAndFunctionMetricQueryDefinition: v}
+}
+
+// MonitorFormulaAndFunctionApmMetricQueryDefinitionAsMonitorFormulaAndFunctionQueryDefinition is a convenience function that returns MonitorFormulaAndFunctionApmMetricQueryDefinition wrapped in MonitorFormulaAndFunctionQueryDefinition.
+func MonitorFormulaAndFunctionApmMetricQueryDefinitionAsMonitorFormulaAndFunctionQueryDefinition(v *MonitorFormulaAndFunctionApmMetricQueryDefinition) MonitorFormulaAndFunctionQueryDefinition {
+	return MonitorFormulaAndFunctionQueryDefinition{MonitorFormulaAndFunctionApmMetricQueryDefinition: v}
 }
 
 // UnmarshalJSON turns data into one of the pointers in the struct.
@@ -180,6 +186,23 @@ func (obj *MonitorFormulaAndFunctionQueryDefinition) UnmarshalJSON(data []byte) 
 		obj.MonitorFormulaAndFunctionMetricQueryDefinition = nil
 	}
 
+	// try to unmarshal data into MonitorFormulaAndFunctionApmMetricQueryDefinition
+	err = datadog.Unmarshal(data, &obj.MonitorFormulaAndFunctionApmMetricQueryDefinition)
+	if err == nil {
+		if obj.MonitorFormulaAndFunctionApmMetricQueryDefinition != nil && obj.MonitorFormulaAndFunctionApmMetricQueryDefinition.UnparsedObject == nil {
+			jsonMonitorFormulaAndFunctionApmMetricQueryDefinition, _ := datadog.Marshal(obj.MonitorFormulaAndFunctionApmMetricQueryDefinition)
+			if string(jsonMonitorFormulaAndFunctionApmMetricQueryDefinition) == "{}" { // empty struct
+				obj.MonitorFormulaAndFunctionApmMetricQueryDefinition = nil
+			} else {
+				match++
+			}
+		} else {
+			obj.MonitorFormulaAndFunctionApmMetricQueryDefinition = nil
+		}
+	} else {
+		obj.MonitorFormulaAndFunctionApmMetricQueryDefinition = nil
+	}
+
 	if match != 1 { // more than 1 match
 		// reset to nil
 		obj.MonitorFormulaAndFunctionEventQueryDefinition = nil
@@ -189,6 +212,7 @@ func (obj *MonitorFormulaAndFunctionQueryDefinition) UnmarshalJSON(data []byte) 
 		obj.MonitorFormulaAndFunctionAggregateAugmentedQueryDefinition = nil
 		obj.MonitorFormulaAndFunctionAggregateFilteredQueryDefinition = nil
 		obj.MonitorFormulaAndFunctionMetricQueryDefinition = nil
+		obj.MonitorFormulaAndFunctionApmMetricQueryDefinition = nil
 		return datadog.Unmarshal(data, &obj.UnparsedObject)
 	}
 	return nil // exactly one match
@@ -222,6 +246,10 @@ func (obj MonitorFormulaAndFunctionQueryDefinition) MarshalJSON() ([]byte, error
 
 	if obj.MonitorFormulaAndFunctionMetricQueryDefinition != nil {
 		return datadog.Marshal(&obj.MonitorFormulaAndFunctionMetricQueryDefinition)
+	}
+
+	if obj.MonitorFormulaAndFunctionApmMetricQueryDefinition != nil {
+		return datadog.Marshal(&obj.MonitorFormulaAndFunctionApmMetricQueryDefinition)
 	}
 
 	if obj.UnparsedObject != nil {
@@ -258,6 +286,10 @@ func (obj *MonitorFormulaAndFunctionQueryDefinition) GetActualInstance() interfa
 
 	if obj.MonitorFormulaAndFunctionMetricQueryDefinition != nil {
 		return obj.MonitorFormulaAndFunctionMetricQueryDefinition
+	}
+
+	if obj.MonitorFormulaAndFunctionApmMetricQueryDefinition != nil {
+		return obj.MonitorFormulaAndFunctionApmMetricQueryDefinition
 	}
 
 	// all schemas are nil
